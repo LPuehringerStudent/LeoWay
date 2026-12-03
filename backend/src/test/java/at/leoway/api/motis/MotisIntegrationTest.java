@@ -1,0 +1,128 @@
+package at.leoway.api.motis;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.*;
+import at.leoway.api.domain.*;
+import at.leoway.api.leaveby.*;
+import at.leoway.api.me.LeaveByResource;
+import at.leoway.api.me.LeaveByClock;
+import at.leoway.api.security.Roles;
+import at.leoway.api.stops.FakeLinzAg;
+import io.quarkus.narayana.jta.QuarkusTransaction;
+import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.junit.QuarkusTestProfile;
+import io.quarkus.test.junit.TestProfile;
+import io.quarkus.test.security.TestSecurity;
+import jakarta.inject.Inject;
+import java.time.*;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.*;
+
+@QuarkusTest
+@TestProfile(MotisIntegrationTest.Profile.class)
+@TestSecurity(user = "motis-student", roles = Roles.STUDENT)
+class MotisIntegrationTest {
+    public static class Profile implements QuarkusTestProfile {
+        @Override public Map<String, String> getConfigOverrides() {
+            return Map.of("leoway.trips.source", "motis", "leoway.motis.base-url", "http://127.0.0.1:18768");
+        }
+    }
+    static final Instant NOW = Instant.parse("2026-11-19T06:00:00Z");
+    static final String HOME = "linzag-2026_at:44:41084:0:1";
+    static final String SCHOOL = "linzag-2026_at:44:41086:0:1";
+    FakeMotis fake;
+    FakeLinzAg linz;
+    long studentId;
+    @Inject MotisStops stops;
+    @Inject MotisDelays delays;
+    @Inject MotisTrips trips;
+    @Inject LeaveByResource leaveBy;
+
+    @BeforeEach void setUp() throws Exception {
+        fake = new FakeMotis(18768); linz = new FakeLinzAg(18766);
+        stops.clearCache(); trips.clearCache();
+        delays.useClock(Clock.fixed(NOW, ZoneOffset.UTC));
+        LeaveByClock.set(leaveBy, Clock.fixed(NOW, ZoneOffset.UTC));
+        QuarkusTransaction.requiringNew().run(() -> {
+            Student student = new Student(); student.username = "motis-student"; student.persist(); studentId = student.id;
+            WebUntisCredential credential = new WebUntisCredential(); credential.studentId = studentId;
+            credential.webUntisUsername = student.username; credential.encryptedAccessKey = new byte[]{1};
+            credential.keyVersion = 1; credential.persist();
+            FirstLessonCache lesson = new FirstLessonCache(); lesson.studentId = studentId;
+            lesson.lessonDate = LocalDate.of(2026, 11, 19); lesson.startAt = Instant.parse("2026-11-19T07:00:00Z");
+            lesson.endAt = lesson.startAt.plusSeconds(3000); lesson.syncedAt = NOW; lesson.persist();
+            SavedRoute route = new SavedRoute(); route.studentId = studentId;
+            route.homeStopId = HOME; route.schoolStopId = SCHOOL;
+            route.walkToStopMinutes = 7; route.walkToSchoolMinutes = 3; route.bufferMinutes = 5; route.persist();
+        });
+    }
+    @AfterEach void clean() {
+        fake.close(); linz.close(); delays.useClock(Clock.systemUTC()); LeaveByClock.set(leaveBy, Clock.systemUTC());
+        QuarkusTransaction.requiringNew().run(() -> {
+            Student.delete("username", "motis-student"); DelayRecord.delete("tripId like 'motis-test-%'");
+        });
+    }
+    @Test void a02HomeUsesMotisWithoutChangingThePublicResponse() {
+        given().get("/api/me/leave-by").then().statusCode(200)
+                .body("status", equalTo("IN_TIME")).body("leaveAt", equalTo("2026-11-19T07:17:00+01:00"))
+                .body("connection.line", equalTo("3 > 11")).body("source", equalTo("TIMETABLE"));
+        assertTrue(fake.queries.stream().anyMatch(q -> q.startsWith("/api/v6/plan")));
+        assertTrue(linz.queries.isEmpty());
+    }
+    @Test void stopSearchExcludesAddressesAndResolvesOldNumericIdsWithoutChangingThem() {
+        given().queryParam("q", "Meixnerkr").get("/api/stops").then().statusCode(200)
+                .body("$", hasSize(1)).body("[0].id", equalTo(SCHOOL));
+        given().queryParam("q", "60500120").get("/api/stops").then().statusCode(200)
+                .body("[0].id", equalTo("60500120")).body("[0].name", containsString("Meixnerkreuzung"));
+        assertEquals(SCHOOL, assertDoesNotThrow(() -> stops.resolve("60500120")));
+        assertTrue(fake.queries.stream().anyMatch(q -> q.contains("type=STOP")));
+        SavedRoute saved = SavedRoute.find("studentId", studentId).firstResult();
+        assertEquals(HOME, saved.homeStopId);
+    }
+    @Test void motisOutageFallsBackToLinzAgForHomeAndStops() {
+        fake.status = 503;
+        given().get("/api/me/leave-by").then().statusCode(200).body("status", equalTo("IN_TIME"));
+        given().queryParam("q", "meixnerkr").get("/api/stops").then().statusCode(200)
+                .body("[0].id", equalTo("60500120"));
+        assertTrue(linz.queries.stream().anyMatch(q -> q.contains("name_origin=at:44:41084")));
+    }
+    @Test void latestDelayMatchesDifferentTripIdsAndKeepsDepartureAndArrivalSeparate() {
+        record("motis-test-first", "3", HOME, "1", "06:24", 2, NOW.minusSeconds(30), null);
+        record("motis-test-last", "11", SCHOOL, "1", "06:36", 4, NOW.minusSeconds(30), null);
+        var c = trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z")).get(1);
+        assertEquals(2, c.delayMinutes()); assertEquals(4, c.arrivalDelayMinutes());
+        // A new observation updates delays even when the MOTIS timetable answer is cached.
+        record("motis-test-last", "11", SCHOOL, "1", "06:36", 6, NOW.minusSeconds(5), null);
+        assertEquals(6, trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z")).get(1).arrivalDelayMinutes());
+    }
+    @Test void staleWrongPlatformWrongTimeAndAmbiguousTripsAreNotLive() {
+        record("motis-test-stale", "11", SCHOOL, "1", "06:36", 20, NOW.minusSeconds(301), null);
+        record("motis-test-platform", "11", SCHOOL, "2", "06:36", 20, NOW.minusSeconds(5), null);
+        record("motis-test-time", "11", SCHOOL, "1", "06:35", 20, NOW.minusSeconds(5), null);
+        record("motis-test-one", "3", HOME, "1", "06:24", 2, NOW.minusSeconds(5), null);
+        record("motis-test-two", "3", HOME, "1", "06:24", 3, NOW.minusSeconds(5), null);
+        var c = trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z")).get(1);
+        assertNull(c.delayMinutes()); assertNull(c.arrivalDelayMinutes()); assertFalse(c.predicted());
+    }
+    @Test void missedTransfersAndCancelledRidesAreExcluded() {
+        record("motis-test-transfer", "3", "linzag-2026_at:44:41085:0:1", "1", "06:31", 4, NOW.minusSeconds(5), null);
+        record("motis-test-cancel", "11", SCHOOL, "1", "06:53", 0, NOW.minusSeconds(5), "TRIP_CANCELLED");
+        assertEquals(1, trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z")).size());
+    }
+    @Test void delayRowsUsingTheOldNumericStopIdMatchTheMotisStation() {
+        record("motis-test-numeric", "11", "60500120", "1", "06:36", 3, NOW.minusSeconds(5), null);
+        var c = trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z")).get(1);
+        assertEquals(3, c.arrivalDelayMinutes());
+    }
+    private static void record(String trip, String line, String stop, String bay, String planned,
+            int delay, Instant collected, String status) {
+        QuarkusTransaction.requiringNew().run(() -> {
+            DelayRecord row = new DelayRecord(); row.source = "linz-ag"; row.tripId = trip; row.line = line;
+            row.stopId = stop; row.bay = bay; row.serviceDate = LocalDate.of(2026, 11, 19);
+            row.plannedAt = Instant.parse("2026-11-19T" + planned + ":00Z"); row.reportedDelay = delay;
+            row.collectedAt = collected; row.tripStatus = status; row.persist();
+        });
+    }
+}

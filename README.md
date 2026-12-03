@@ -113,6 +113,15 @@ restart `npm start`. The default remains `linz-ag`; `npm start` does not downloa
 - Production configuration and the rollout check are in [deploy/README.md](deploy/README.md). Enable MOTIS
   together with the public data credits from #118. Real-server validation is still required before acceptance.
 
+### Data sources
+
+- Data source: Mobilitätsverbünde Österreich OG – [data.mobilitaetsverbuende.at](https://data.mobilitaetsverbuende.at/)
+  (timetables for MOTIS).
+- [Linz AG](https://www.linzag.at/) (live departures).
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (map data).
+
+The same credits appear on the public Privacy page.
+
 ### OpenAPI
 
 - **Swagger UI:** <http://localhost:5080/q/swagger-ui> while the API runs (`npm start` or the local profile).

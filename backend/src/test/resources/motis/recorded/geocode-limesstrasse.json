@@ -1,0 +1,392 @@
+[
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Leonding Limesstraße",
+        "id": "linzag-2026_at:44:41084:0:0",
+        "lat": 48.26570462000001,
+        "lon": 14.257260689999999,
+        "zip": "4060",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Bezirk Linz-Land",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Leonding",
+                "adminLevel": 8.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -20.21908950805664,
+        "modes": [
+            "BUS"
+        ],
+        "importance": 0.0018153386190533638
+    },
+    {
+        "type": "PLACE",
+        "category": "shelter_14",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Limesstraße",
+        "id": "way/1127476088",
+        "lat": 48.2656769,
+        "lon": 14.2572859,
+        "zip": "4060",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Bezirk Linz-Land",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Leonding",
+                "adminLevel": 8.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -19.0
+    },
+    {
+        "type": "PLACE",
+        "category": "shelter_14",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Limesstraße",
+        "id": "way/1127476089",
+        "lat": 48.2657041,
+        "lon": 14.2570452,
+        "zip": "4060",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Bezirk Linz-Land",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Leonding",
+                "adminLevel": 8.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -19.0
+    },
+    {
+        "type": "ADDRESS",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Limesstraße",
+        "id": "",
+        "lat": 48.2673186,
+        "lon": 14.2310186,
+        "zip": "4060",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Bezirk Linz-Land",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Leonding",
+                "adminLevel": 8.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -14.0
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Wels Lilienstraße",
+        "id": "ooe-2026_at:44:42166:0:1",
+        "lat": 48.149767049999994,
+        "lon": 13.987972719999998,
+        "zip": "4600",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Wels",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Lichtenegg",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -5.52628755569458,
+        "modes": [
+            "BUS"
+        ],
+        "importance": 0.0002778579364530742
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Wels Lindenstraße",
+        "id": "ooe-2026_at:44:40184:0:1",
+        "lat": 48.155700210000006,
+        "lon": 14.00391781,
+        "zip": "4600",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Wels",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Lichtenegg",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -5.099999904632568,
+        "modes": [
+            "BUS"
+        ],
+        "importance": 1.7926318832905963e-05
+    },
+    {
+        "type": "PLACE",
+        "category": "parking_16",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Linzerstraße",
+        "id": "way/615930358",
+        "lat": 47.920795,
+        "lon": 13.8043966,
+        "zip": "4810",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Bezirk Gmunden",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Gmunden",
+                "adminLevel": 8.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -4.5
+    },
+    {
+        "type": "PLACE",
+        "category": "shelter_14",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Egger-Lienz-Straße",
+        "id": "way/898411014",
+        "lat": 48.1876317,
+        "lon": 14.0458799,
+        "zip": "4600",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Wels",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Puchberg",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -3.25
+    },
+    {
+        "type": "PLACE",
+        "category": "shelter_14",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Leharstraße",
+        "id": "way/911865750",
+        "lat": 48.0573562,
+        "lon": 14.4451864,
+        "zip": "4400",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Steyr",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -3.25
+    },
+    {
+        "type": "ADDRESS",
+        "tokens": [
+            [
+                0.0,
+                12.0
+            ]
+        ],
+        "name": "Lieglstraße",
+        "id": "",
+        "lat": 48.2568355,
+        "lon": 13.0409031,
+        "zip": "5280",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Bezirk Braunau",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Braunau am Inn",
+                "adminLevel": 8.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            }
+        ],
+        "score": -1.25
+    }
+]

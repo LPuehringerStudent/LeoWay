@@ -1,0 +1,2218 @@
+{
+    "place": {
+        "name": "Linz/Donau Hauptbahnhof",
+        "stopId": "ooe-2026_Pat:44:41164",
+        "importance": 0.5793096423149109,
+        "lat": 48.29067647,
+        "lon": 14.291172089999998,
+        "level": -2.0,
+        "vertexType": "TRANSIT",
+        "modes": [
+            "REGIONAL_RAIL",
+            "TRAM",
+            "BUS"
+        ]
+    },
+    "routes": [
+        {
+            "routeId": "linzag-2026_at:esg:1:",
+            "routeShortName": "1",
+            "routeLongName": "Linz JKU | Universität - Linz Auwiesen",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2027_at:esg:1:",
+            "routeShortName": "1",
+            "routeLongName": "Linz JKU | Universität - Linz Auwiesen",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "rail-2026_13-101-D-j26-1",
+            "routeShortName": "101-D",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-101-D-j27-1",
+            "routeShortName": "101-D",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "linzag-2026_at:esg:12:",
+            "routeShortName": "12",
+            "routeLongName": "Linz Karlhof - Linz Auwiesen",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:12:",
+            "routeShortName": "12",
+            "routeLongName": "Linz Karlhof - Linz Auwiesen",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:17:",
+            "routeShortName": "17",
+            "routeLongName": "Linz Fernheizkraftwerk - Leonding Hitzing",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:17:",
+            "routeShortName": "17",
+            "routeLongName": "Linz Fernheizkraftwerk - Leonding Hitzing",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:19:",
+            "routeShortName": "19",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Pichlinger See",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:19:",
+            "routeShortName": "19",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Pichlinger See",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:2:",
+            "routeShortName": "2",
+            "routeLongName": "Linz JKU | Universität - Linz solarCity",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2027_at:esg:2:",
+            "routeShortName": "2",
+            "routeLongName": "Linz JKU | Universität - Linz solarCity",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45200:",
+            "routeShortName": "200",
+            "routeLongName": "Linz - Ottensheim - Feldkirchen/D. - Aschach/D. Linz - Ottensheim - Feldkirchen/D. - Aschach/D.",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45200:",
+            "routeShortName": "200",
+            "routeLongName": "Linz - Ottensheim - Feldkirchen/D. - Aschach/D. Linz - Ottensheim - Feldkirchen/D. - Aschach/D.",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45201:",
+            "routeShortName": "201",
+            "routeLongName": "Linz - Ottensheim - Goldwörth - Feldkirchen/D. - Aschach/D. - Eferding Linz - Ottensheim - Goldwörth - Feldkirchen - Aschach - Eferding",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45201:",
+            "routeShortName": "201",
+            "routeLongName": "Linz - Ottensheim - Goldwörth - Feldkirchen/D. - Aschach/D. - Eferding Linz - Ottensheim - Goldwörth - Feldkirchen - Aschach - Eferding",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45208:",
+            "routeShortName": "208",
+            "routeLongName": "Linz voestalpine - Ottensheim - Aschach/D. - Hartkirchen Linz voestalpine - Ottensheim - Aschach/D. - Hartkirchen",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45208:",
+            "routeShortName": "208",
+            "routeLongName": "Linz voestalpine - Ottensheim - Aschach/D. - Hartkirchen Linz voestalpine - Ottensheim - Aschach/D. - Hartkirchen",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:29215:",
+            "routeShortName": "215",
+            "routeLongName": "Linz - Ottensheim - Kleinzell - Lembach i. Mkr. Linz - Ottensheim - Kleinzell - Lembach i. Mkr.",
+            "mode": "BUS",
+            "agencyId": "662",
+            "agencyName": "Dr. Richard -Standort Oberösterreich",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:29215:",
+            "routeShortName": "215",
+            "routeLongName": "Linz - Ottensheim - Kleinzell - Lembach i. Mkr. Linz - Ottensheim - Kleinzell - Lembach i. Mkr.",
+            "mode": "BUS",
+            "agencyId": "662",
+            "agencyName": "Dr. Richard -Standort Oberösterreich",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:292301:",
+            "routeShortName": "230",
+            "routeLongName": "Linz - Ottensheim - Rottenegg - Kleinzell - Neufelden - Rohrbach Linz - Neufelden - KEIN DRUCK KO215,230,231  KO230,231",
+            "mode": "BUS",
+            "agencyId": "662",
+            "agencyName": "Dr. Richard -Standort Oberösterreich",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:292308:",
+            "routeShortName": "230",
+            "routeLongName": "Linz - Ottensheim - Rottenegg - Kleinzell - Neufelden - Rohrbach Linz - Neufelden - KEIN DRUCK KO215,230,231  KO230,231",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:292301:",
+            "routeShortName": "230",
+            "routeLongName": "Linz - Ottensheim - Rottenegg - Kleinzell - Neufelden - Rohrbach Linz - Neufelden - KEIN DRUCK KO215,230,231  KO230,231",
+            "mode": "BUS",
+            "agencyId": "662",
+            "agencyName": "Dr. Richard -Standort Oberösterreich",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:292308:",
+            "routeShortName": "230",
+            "routeLongName": "Linz - Ottensheim - Rottenegg - Kleinzell - Neufelden - Rohrbach Linz - Neufelden - KEIN DRUCK KO215,230,231  KO230,231",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:292311:",
+            "routeShortName": "231",
+            "routeLongName": "Linz- St.Martin -Neufelden - Altenfelden - Rohrbach Linz - St.Martin - KEIN DRUCK KO200  KO230,231",
+            "mode": "BUS",
+            "agencyId": "662",
+            "agencyName": "Dr. Richard -Standort Oberösterreich",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:292318:",
+            "routeShortName": "231",
+            "routeLongName": "Linz- St.Martin -Neufelden - Altenfelden - Rohrbach Linz - St.Martin - KEIN DRUCK KO200  KO230,231",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:292311:",
+            "routeShortName": "231",
+            "routeLongName": "Linz- St.Martin -Neufelden - Altenfelden - Rohrbach Linz - St.Martin - KEIN DRUCK KO200  KO230,231",
+            "mode": "BUS",
+            "agencyId": "662",
+            "agencyName": "Dr. Richard -Standort Oberösterreich",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:292318:",
+            "routeShortName": "231",
+            "routeLongName": "Linz- St.Martin -Neufelden - Altenfelden - Rohrbach Linz - St.Martin - KEIN DRUCK KO200  KO230,231",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:29240:",
+            "routeShortName": "240",
+            "routeLongName": "Linz - Rottenegg - Eschelberg/St. Gotthard - Niederwaldkirchen - St.Peter/Wbg. Linz - Eschelberg - St.Peter/Wbg.",
+            "mode": "BUS",
+            "agencyId": "18",
+            "agencyName": "Leitner Adelheid GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:29240:",
+            "routeShortName": "240",
+            "routeLongName": "Linz - Rottenegg - Eschelberg/St. Gotthard - Niederwaldkirchen - St.Peter/Wbg. Linz - Eschelberg - St.Peter/Wbg.",
+            "mode": "BUS",
+            "agencyId": "18",
+            "agencyName": "Leitner Adelheid GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33250:",
+            "routeShortName": "250",
+            "routeLongName": "Linz - Gramastetten - St.Veit - St.Johann/Wbg. - St.Peter/Wbg. Linz - Gramastetten - St.Veit - St.Peter/Wbg.",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33250:",
+            "routeShortName": "250",
+            "routeLongName": "Linz - Gramastetten - St.Veit - St.Johann/Wbg. - St.Peter/Wbg. Linz - Gramastetten - St.Veit - St.Peter/Wbg.",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33251:",
+            "routeShortName": "251",
+            "routeLongName": "Linz - Gramastetten - St.Veit - St.Johann/Wbg. - St.Peter/Wbg. Linz - Gramastetten - St.Veit - St.Peter/Wbg.",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33251:",
+            "routeShortName": "251",
+            "routeLongName": "Linz - Gramastetten - St.Veit - St.Johann/Wbg. - St.Peter/Wbg. Linz - Gramastetten - St.Veit - St.Peter/Wbg.",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33252:",
+            "routeShortName": "252",
+            "routeLongName": "Linz  -  Lichtenberg - Eidenberg - Zwettl/Rodl Linz - Lichtenberg Eidenberg (- Zwettl/Rodl)",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33252:",
+            "routeShortName": "252",
+            "routeLongName": "Linz  -  Lichtenberg - Eidenberg - Zwettl/Rodl Linz - Lichtenberg Eidenberg (- Zwettl/Rodl)",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31260:",
+            "routeShortName": "260",
+            "routeLongName": "Linz - Kirchschlag - Hellmonsödt - Reichenau - Schenkenfelden - Reichenthal Linz - Kirchschlag - Reichenau - Reichenthal",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31260:",
+            "routeShortName": "260",
+            "routeLongName": "Linz - Kirchschlag - Hellmonsödt - Reichenau - Schenkenfelden - Reichenthal Linz - Kirchschlag - Reichenau - Reichenthal",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31265:",
+            "routeShortName": "265",
+            "routeLongName": "Linz - Zwettl/Rodl - Oberneukirchen - Waxenberg - Helfenberg - Haslach/Mühl - Rohrbach-Berg - Aigen-Schlägl Linz - Oberneukirchen - Helfenberg - Rohrbach-Berg",
+            "mode": "BUS",
+            "agencyId": "18",
+            "agencyName": "Leitner Adelheid GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31265:",
+            "routeShortName": "265",
+            "routeLongName": "Linz - Zwettl/Rodl - Oberneukirchen - Waxenberg - Helfenberg - Haslach/Mühl - Rohrbach-Berg - Aigen-Schlägl Linz - Oberneukirchen - Helfenberg - Rohrbach-Berg",
+            "mode": "BUS",
+            "agencyId": "18",
+            "agencyName": "Leitner Adelheid GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31267:",
+            "routeShortName": "267",
+            "routeLongName": "Linz - Zwettl/Rodl - Oberneukirchen - Waxenberg - Traberg - Helfenberg Linz - Oberneukirchen - Traberg - (Helfenberg)",
+            "mode": "BUS",
+            "agencyId": "18",
+            "agencyName": "Leitner Adelheid GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31267:",
+            "routeShortName": "267",
+            "routeLongName": "Linz - Zwettl/Rodl - Oberneukirchen - Waxenberg - Traberg - Helfenberg Linz - Oberneukirchen - Traberg - (Helfenberg)",
+            "mode": "BUS",
+            "agencyId": "18",
+            "agencyName": "Leitner Adelheid GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:27:",
+            "routeShortName": "27",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Chemiepark",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:27:",
+            "routeShortName": "27",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Chemiepark",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31270:",
+            "routeShortName": "270",
+            "routeLongName": "Linz - Zwettl/Rodl - Bad Leonfelden - Vorderweißenbach Linz - Zwettl/Rodl - Bad Leonfelden (- Vorderweißenbach)",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31270:",
+            "routeShortName": "270",
+            "routeLongName": "Linz - Zwettl/Rodl - Bad Leonfelden - Vorderweißenbach Linz - Zwettl/Rodl - Bad Leonfelden (- Vorderweißenbach)",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:3:",
+            "routeShortName": "3",
+            "routeLongName": "Landgutstraße - Trauner Kreuzung",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2027_at:esg:3:",
+            "routeShortName": "3",
+            "routeLongName": "Landgutstraße - Trauner Kreuzung",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31300:",
+            "routeShortName": "300",
+            "routeLongName": "Linz - Hellmonsödt - Reichenau - Schenkenfelden - Reichenthal Linz - Hellmonsödt - Reichenau - Reichenthal",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31300:",
+            "routeShortName": "300",
+            "routeLongName": "Linz - Hellmonsödt - Reichenau - Schenkenfelden - Reichenthal Linz - Hellmonsödt - Reichenau - Reichenthal",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31305:",
+            "routeShortName": "305",
+            "routeLongName": "Linz - Altenberg - Haibach i Mkr. - Reichenau Linz - Altenberg - Haibach i. Mkr. - Reichenau",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31305:",
+            "routeShortName": "305",
+            "routeLongName": "Linz - Altenberg - Haibach i Mkr. - Reichenau Linz - Altenberg - Haibach i. Mkr. - Reichenau",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31306:",
+            "routeShortName": "306",
+            "routeLongName": "Linz - Altenberg - Oberbairing Linz - JKU - Elmberg - Altenberg Oberbairing",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31306:",
+            "routeShortName": "306",
+            "routeLongName": "Linz - Altenberg - Oberbairing Linz - JKU - Elmberg - Altenberg Oberbairing",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:31309:",
+            "routeShortName": "309",
+            "routeLongName": "Linz - Linz Chemiepark - Hellmonsödt - Reichenau - Schenkenfelden - Reichenthal Linz - Chemiepark - Hellmonsödt - Reichenau - Reichenthal",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:31309:",
+            "routeShortName": "309",
+            "routeLongName": "Linz - Linz Chemiepark - Hellmonsödt - Reichenau - Schenkenfelden - Reichenthal Linz - Chemiepark - Hellmonsödt - Reichenau - Reichenthal",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22310:",
+            "routeShortName": "310",
+            "routeLongName": "Linz - Neumarkt i. Mkr. - Freistadt (Schnellverkehr) Linz - Neumarkt i. Mkr.- Freistadt",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22310:",
+            "routeShortName": "310",
+            "routeLongName": "Linz - Neumarkt i. Mkr. - Freistadt (Schnellverkehr) Linz - Neumarkt i. Mkr.- Freistadt",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22311:",
+            "routeShortName": "311",
+            "routeLongName": "Linz - JKU - Pregarten - Hagenberg - Götschka - Freistadt Linz - Pregarten - Hagenberg - Freistadt",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22311:",
+            "routeShortName": "311",
+            "routeLongName": "Linz - JKU - Pregarten - Hagenberg - Götschka - Freistadt Linz - Pregarten - Hagenberg - Freistadt",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22312:",
+            "routeShortName": "312",
+            "routeLongName": "Linz - Gallneukirchen - Unterweitersdorf - Loibersdorf - Neumarkt i. Mkr. - Freistadt Linz - Gallneukirchen - Unterweitersdorf - Freistadt",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22312:",
+            "routeShortName": "312",
+            "routeLongName": "Linz - Gallneukirchen - Unterweitersdorf - Loibersdorf - Neumarkt i. Mkr. - Freistadt Linz - Gallneukirchen - Unterweitersdorf - Freistadt",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22314:",
+            "routeShortName": "314",
+            "routeLongName": "Linz - Gallneukirchen - Alberndorf - Pröselsdorf - Wintersdorf Linz - Gallneukirchen - Alberndorf - Pröselsdorf",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22314:",
+            "routeShortName": "314",
+            "routeLongName": "Linz - Gallneukirchen - Alberndorf - Pröselsdorf - Wintersdorf Linz - Gallneukirchen - Alberndorf - Pröselsdorf",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22339:",
+            "routeShortName": "339",
+            "routeLongName": "Linz - Treffling - Gallneukirchen - Unterweitersdorf - Loibersdorf Linz  - Gallneukirchen - Unterweitersdorf - Loibersdorf",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22339:",
+            "routeShortName": "339",
+            "routeLongName": "Linz - Treffling - Gallneukirchen - Unterweitersdorf - Loibersdorf Linz  - Gallneukirchen - Unterweitersdorf - Loibersdorf",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22340:",
+            "routeShortName": "340",
+            "routeLongName": "Linz - Pregarten - Tragwein - Bad Zell - Königswiesen Linz - Pregarten - Königswiesen",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22340:",
+            "routeShortName": "340",
+            "routeLongName": "Linz - Pregarten - Tragwein - Bad Zell - Königswiesen Linz - Pregarten - Königswiesen",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22341:",
+            "routeShortName": "341",
+            "routeLongName": "Linz - Pregarten - Tragwein - Bad Zell - Schönau - Unterweißenbach Linz - Bad Zell - Unterweißenbach",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22341:",
+            "routeShortName": "341",
+            "routeLongName": "Linz - Pregarten - Tragwein - Bad Zell - Schönau - Unterweißenbach Linz - Bad Zell - Unterweißenbach",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22343:",
+            "routeShortName": "343",
+            "routeLongName": "Linz/Hagenberg - Pregarten - Gutau - St. Leonhard bei Fr. Linz/Hagenberg - Pregarten - Gutau - St. Leonhard b. Fr.",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22343:",
+            "routeShortName": "343",
+            "routeLongName": "Linz/Hagenberg - Pregarten - Gutau - St. Leonhard bei Fr. Linz/Hagenberg - Pregarten - Gutau - St. Leonhard b. Fr.",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:183451:",
+            "routeShortName": "345",
+            "routeLongName": "Linz - Linz Urfahr - Katsdorf - Wartberg/Aist - Pregarten Linz - Katsdorf - Gaisbach-Wartberg - Pregarten",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:183451:",
+            "routeShortName": "345",
+            "routeLongName": "Linz - Linz Urfahr - Katsdorf - Wartberg/Aist - Pregarten Linz - Katsdorf - Gaisbach-Wartberg - Pregarten",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22348:",
+            "routeShortName": "348",
+            "routeLongName": "Linz voestalpine - Pregarten - Bad Zell - Unterweißenbach/Königswiesen - Arbesbach Linz voestalpine - Bad Zell - Unterweißenbach/Arbesbach",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22348:",
+            "routeShortName": "348",
+            "routeLongName": "Linz voestalpine - Pregarten - Bad Zell - Unterweißenbach/Königswiesen - Arbesbach Linz voestalpine - Bad Zell - Unterweißenbach/Arbesbach",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:22349:",
+            "routeShortName": "349",
+            "routeLongName": "Linz voestalpine - Bad Zell - Schönau - Unterweißenbach Linz voestalpine - Bad Zell - Schönau - Unterweißenbach",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:22349:",
+            "routeShortName": "349",
+            "routeLongName": "Linz voestalpine - Bad Zell - Schönau - Unterweißenbach Linz voestalpine - Bad Zell - Schönau - Unterweißenbach",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:183601:",
+            "routeShortName": "360",
+            "routeLongName": "Linz - Linz Urfahr - Steyregg - Luftenberg - Mauthausen Linz - Steyregg - St. Georgen/G. - Mauthausen",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:183601:",
+            "routeShortName": "360",
+            "routeLongName": "Linz - Linz Urfahr - Steyregg - Luftenberg - Mauthausen Linz - Steyregg - St. Georgen/G. - Mauthausen",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:183611:",
+            "routeShortName": "361",
+            "routeLongName": "Linz - Steyregg - Luftenberg - Mauthausen Linz - Steyregg - St. Georgen/G. - Mauthausen",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:183611:",
+            "routeShortName": "361",
+            "routeLongName": "Linz - Steyregg - Luftenberg - Mauthausen Linz - Steyregg - St. Georgen/G. - Mauthausen",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:4:",
+            "routeShortName": "4",
+            "routeLongName": "Landgutstraße - Trauner Kreuzung - Schloss Traun",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2027_at:esg:4:",
+            "routeShortName": "4",
+            "routeLongName": "Landgutstraße - Trauner Kreuzung - Schloss Traun",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45400:",
+            "routeShortName": "400",
+            "routeLongName": "Linz - Asten - Enns - Kronstorf - Steyr Linz - Asten - Enns - Kronstorf - Steyr",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45400:",
+            "routeShortName": "400",
+            "routeLongName": "Linz - Asten - Enns - Kronstorf - Steyr Linz - Asten - Enns - Kronstorf - Steyr",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45407:",
+            "routeShortName": "407",
+            "routeLongName": "St. Florian - Asten - Raffelstetten St. Florian - Asten - Raffelstetten",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45407:",
+            "routeShortName": "407",
+            "routeLongName": "St. Florian - Asten - Raffelstetten St. Florian - Asten - Raffelstetten",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45410:",
+            "routeShortName": "410",
+            "routeLongName": "Linz - St. Florian - Niederneukirchen - Hofkirchen - Wolfern - Steyr Linz - St. Florian - Niederneuk. - Hofk. - Wolfern - Steyr",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45410:",
+            "routeShortName": "410",
+            "routeLongName": "Linz - St. Florian - Niederneukirchen - Hofkirchen - Wolfern - Steyr Linz - St. Florian - Niederneuk. - Hofk. - Wolfern - Steyr",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45411:",
+            "routeShortName": "411",
+            "routeLongName": "Linz - St. Florian - Niederneukirchen - Weichstetten - Sierning Linz - St. Florian - Niederneuk. - Weichstetten - Sierning",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45411:",
+            "routeShortName": "411",
+            "routeLongName": "Linz - St. Florian - Niederneukirchen - Weichstetten - Sierning Linz - St. Florian - Niederneuk. - Weichstetten - Sierning",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45412:",
+            "routeShortName": "412",
+            "routeLongName": "Linz - St. Florian HBLA - Niederneukirchen - Hofkirchen - Hargelsberg Linz - St. Florian - Niederneuk. - Hofkirchen - Hargelsberg",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45412:",
+            "routeShortName": "412",
+            "routeLongName": "Linz - St. Florian HBLA - Niederneukirchen - Hofkirchen - Hargelsberg Linz - St. Florian - Niederneuk. - Hofkirchen - Hargelsberg",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45413:",
+            "routeShortName": "413",
+            "routeLongName": "St. Florian - Hohenbrunn - Kurzenkirchen - St. Marien St. Florian - Hohenbrunn - Kurzenkirchen - St. Marien",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45413:",
+            "routeShortName": "413",
+            "routeLongName": "St. Florian - Hohenbrunn - Kurzenkirchen - St. Marien St. Florian - Hohenbrunn - Kurzenkirchen - St. Marien",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:45:",
+            "routeShortName": "45",
+            "routeLongName": "Linz Stieglbauernstraße - Linz Froschberg",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:45:",
+            "routeShortName": "45",
+            "routeLongName": "Linz Stieglbauernstraße - Linz Froschberg",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:46:",
+            "routeShortName": "46",
+            "routeLongName": "Linz Hafenportal - Linz Froschberg",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:46:",
+            "routeShortName": "46",
+            "routeLongName": "Linz Hafenportal - Linz Froschberg",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33600:",
+            "routeShortName": "600",
+            "routeLongName": "Linz - Unionkreuzung - PlusCity - Hörsching - Marchtrenk - Wels Linz - PlusCity - Marchtrenk - Wels",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33600:",
+            "routeShortName": "600",
+            "routeLongName": "Linz - Unionkreuzung - PlusCity - Hörsching - Marchtrenk - Wels Linz - PlusCity - Marchtrenk - Wels",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:21601:",
+            "routeShortName": "601",
+            "routeLongName": "Linz - Leonding - Pasching - Hörsching - Trauner Kreuzung Linz Hauptbahnhof - Flughafen - Traun Trauner Kreuzung",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:21601:",
+            "routeShortName": "601",
+            "routeLongName": "Linz - Leonding - Pasching - Hörsching - Trauner Kreuzung Linz Hauptbahnhof - Flughafen - Traun Trauner Kreuzung",
+            "mode": "BUS",
+            "agencyId": "300",
+            "agencyName": "sabtours Busbetrieb GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33609:",
+            "routeShortName": "609",
+            "routeLongName": "Linz voestalpine - Hörsching - Marchtrenk - Wels Linz voestalpine - Hörsching - Marchtrenk - Wels",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33609:",
+            "routeShortName": "609",
+            "routeLongName": "Linz voestalpine - Hörsching - Marchtrenk - Wels Linz voestalpine - Hörsching - Marchtrenk - Wels",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33610:",
+            "routeShortName": "610",
+            "routeLongName": "Traun - Haid Traun - Haid",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33610:",
+            "routeShortName": "610",
+            "routeLongName": "Traun - Haid Traun - Haid",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:33612:",
+            "routeShortName": "612",
+            "routeLongName": "Linz Hbf - Unionkreuzung - St. Martin - Traun Linz - St. Martin - Traun",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:33612:",
+            "routeShortName": "612",
+            "routeLongName": "Linz Hbf - Unionkreuzung - St. Martin - Traun Linz - St. Martin - Traun",
+            "mode": "BUS",
+            "agencyId": "10",
+            "agencyName": "Wilhelm Welser Verkehrsbetriebe GmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2026_at:oov:45670:",
+            "routeShortName": "670",
+            "routeLongName": "Linz - Wilhering - Eferding - Hartkirchen - Haibach o. d. Donau - St. Agatha (- Engelhartszell - Passau) Linz - Wilhering - Eferding - Hartkirchen - Haibach - Passau",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "ooe-2027_at:oov:45670:",
+            "routeShortName": "670",
+            "routeLongName": "Linz - Wilhering - Eferding - Hartkirchen - Haibach o. d. Donau - St. Agatha (- Engelhartszell - Passau) Linz - Wilhering - Eferding - Hartkirchen - Haibach - Passau",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Österreichische Postbus AG",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:70:",
+            "routeShortName": "70",
+            "routeLongName": "Linz Schiffswerft - Traun Stadtfriedhof Linz",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:70:",
+            "routeShortName": "70",
+            "routeLongName": "Linz Schiffswerft - Traun Stadtfriedhof Linz",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:71:",
+            "routeShortName": "71",
+            "routeLongName": "Linz Industriezeile - Linz Baintwiese",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:71:",
+            "routeShortName": "71",
+            "routeLongName": "Linz Industriezeile - Linz Baintwiese",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:72:",
+            "routeShortName": "72",
+            "routeLongName": "Linz Schiffswerft - Traun Stadtfriedhof Linz",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:72:",
+            "routeShortName": "72",
+            "routeLongName": "Linz Schiffswerft - Traun Stadtfriedhof Linz",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:73:",
+            "routeShortName": "73",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Baintwiese",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:73:",
+            "routeShortName": "73",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Baintwiese",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:77:",
+            "routeShortName": "77",
+            "routeLongName": "Linz Hauptbahnhof - Linz Universität",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:77:",
+            "routeShortName": "77",
+            "routeLongName": "Linz Hauptbahnhof - Linz Universität",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "rail-2026_10-A1-j26-1",
+            "routeShortName": "A1",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_12-A1-j26-1",
+            "routeShortName": "A1",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A1-j27-1",
+            "routeShortName": "A1",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-A1-j27-1",
+            "routeShortName": "A1",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A11-j26-1",
+            "routeShortName": "A11",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A11-j27-1",
+            "routeShortName": "A11",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A13-j26-1",
+            "routeShortName": "A13",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A13-j26-1",
+            "routeShortName": "A13",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A13-j27-1",
+            "routeShortName": "A13",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-A13-j27-1",
+            "routeShortName": "A13",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A14-j26-1",
+            "routeShortName": "A14",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A14-j26-1",
+            "routeShortName": "A14",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A14-j27-1",
+            "routeShortName": "A14",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-A14-j27-1",
+            "routeShortName": "A14",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-A15-j27-1",
+            "routeShortName": "A15",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A17-j26-1",
+            "routeShortName": "A17",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-A17-j27-1",
+            "routeShortName": "A17",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A17-B-j26-1",
+            "routeShortName": "A17-B",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A18-j26-1",
+            "routeShortName": "A18",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A18-j27-1",
+            "routeShortName": "A18",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A19-j26-1",
+            "routeShortName": "A19",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A19-j27-1",
+            "routeShortName": "A19",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-A19-j27-1",
+            "routeShortName": "A19",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A20-j26-1",
+            "routeShortName": "A20",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A20-j27-1",
+            "routeShortName": "A20",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A21-j26-1",
+            "routeShortName": "A21",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A21-j27-1",
+            "routeShortName": "A21",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A3-j26-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_12-A3-j26-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A3-j26-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_14-A3-j26-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A3-j27-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-A3-j27-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-A3-j27-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_14-A3-j27-1",
+            "routeShortName": "A3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A5-j26-1",
+            "routeShortName": "A5",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_12-A5-j26-1",
+            "routeShortName": "A5",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A5-j27-1",
+            "routeShortName": "A5",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A6-j26-1",
+            "routeShortName": "A6",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-A6-j27-1",
+            "routeShortName": "A6",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-A62-j26-1",
+            "routeShortName": "A62",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-A62-j27-1",
+            "routeShortName": "A62",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_12-A91-j26-1",
+            "routeShortName": "A91",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-A91-j27-1",
+            "routeShortName": "A91",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_12-A94-j26-1",
+            "routeShortName": "A94",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-A94-j27-1",
+            "routeShortName": "A94",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-A98-j26-1",
+            "routeShortName": "A98",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_14-A98-j27-1",
+            "routeShortName": "A98",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-A99-j27-1",
+            "routeShortName": "A99",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_13-AD3-j26-1",
+            "routeShortName": "AD3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_13-AD3-j27-1",
+            "routeShortName": "AD3",
+            "routeLongName": "Lindau - Bregenz - Bludenz - Innsbruck - Kufstein - Salzburg - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_12-CH2-j26-1",
+            "routeShortName": "CH2",
+            "routeLongName": "",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_12-CH2-j27-1",
+            "routeShortName": "CH2",
+            "routeLongName": "",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_10-HU1-j26-1",
+            "routeShortName": "HU1",
+            "routeLongName": "Kiew-Chop-Budapest-Hegyeshalom-Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "55",
+            "agencyName": "Magyar Allamvasutak",
+            "agencyUrl": "https://jegy.mav.hu",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_10-HU1-j27-1",
+            "routeShortName": "HU1",
+            "routeLongName": "Kiew-Chop-Budapest-Hegyeshalom-Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "linzag-2026_at:esg:82:",
+            "routeShortName": "N82",
+            "routeLongName": "Linz JKU | Universität - Linz solarCity",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2027_at:esg:82:",
+            "routeShortName": "N82",
+            "routeLongName": "Linz JKU | Universität - Linz solarCity",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2026_at:esg:83:",
+            "routeShortName": "N83",
+            "routeLongName": "Linz Hafenportal- Linz Neue Heimat",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:83:",
+            "routeShortName": "N83",
+            "routeLongName": "Linz Hafenportal- Linz Neue Heimat",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:84:",
+            "routeShortName": "N84",
+            "routeLongName": "Linz Hauptbahnhof - Traun Schloss Traun",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "linzag-2027_at:esg:84:",
+            "routeShortName": "N84",
+            "routeLongName": "Linz Hauptbahnhof - Traun Schloss Traun",
+            "mode": "TRAM",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 0
+        },
+        {
+            "routeId": "rail-2026_3-R2-O-j26-1",
+            "routeShortName": "R2",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_3-R2-O-j27-1",
+            "routeShortName": "R2",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-RX1-O-j26-1",
+            "routeShortName": "REX1",
+            "routeLongName": "Bischofshofen - Schladming - Stainach-Irdning - Leoben - Bruck/M - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-RX1-O-j27-1",
+            "routeShortName": "REX1",
+            "routeLongName": "Bischofshofen - Schladming - Stainach-Irdning - Leoben - Bruck/M - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-RX2-S-j26-1",
+            "routeShortName": "REX2",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-RX2-S-j27-1",
+            "routeShortName": "REX2",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-RX3-O-j26-1",
+            "routeShortName": "REX3",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-RX3-O-j27-1",
+            "routeShortName": "REX3",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-R33-O-j26-1",
+            "routeShortName": "REX33",
+            "routeLongName": "Bischofshofen - Schladming - Stainach-Irdning - Leoben - Bruck/M - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-R33-O-j27-1",
+            "routeShortName": "REX33",
+            "routeLongName": "Bischofshofen - Schladming - Stainach-Irdning - Leoben - Bruck/M - Wien",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-RX4-O-j26-1",
+            "routeShortName": "REX4",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-RX4-O-j27-1",
+            "routeShortName": "REX4",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-R50-O-j26-1",
+            "routeShortName": "REX50",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-R50-O-j27-1",
+            "routeShortName": "REX50",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-R51-O-j26-1",
+            "routeShortName": "REX51",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-R51-O-j27-1",
+            "routeShortName": "REX51",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-R53-A-j26-1",
+            "routeShortName": "REX53",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-R53-A-j27-1",
+            "routeShortName": "REX53",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-R70-O-j26-1",
+            "routeShortName": "REX70",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-R70-O-j27-1",
+            "routeShortName": "REX70",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_2-RX1-N-j26-1",
+            "routeShortName": "RX1",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_2-RX1-N-j27-1",
+            "routeShortName": "RX1",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_1-S1-O-j26-1",
+            "routeShortName": "S1",
+            "routeLongName": "Linz - Steyr - Weißenbach-St.Gallen",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_1-S1-O-j27-1",
+            "routeShortName": "S1",
+            "routeLongName": "Linz - Steyr - Weißenbach-St.Gallen",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_1-S2-O-j26-1",
+            "routeShortName": "S2",
+            "routeLongName": "Garsten -Linz - Wels",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_1-S2-O-j27-1",
+            "routeShortName": "S2",
+            "routeLongName": "Garsten -Linz - Wels",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_1-S3-O-j26-1",
+            "routeShortName": "S3",
+            "routeLongName": "Rybnik-Pregarten-Linz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_1-S3-O-j27-1",
+            "routeShortName": "S3",
+            "routeLongName": "Rybnik-Pregarten-Linz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_1-S4-O-j26-1",
+            "routeShortName": "S4",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_1-S4-O-j27-1",
+            "routeShortName": "S4",
+            "routeLongName": "Linz - Selzthal - Graz",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 2
+        },
+        {
+            "routeId": "ooe-2026_at:oov:49555:",
+            "routeShortName": "S5",
+            "routeLongName": "Linz - Eferding Linz - Eferding",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "22",
+            "agencyName": "Stern & Hafferl VerkehrsgesmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 2
+        },
+        {
+            "routeId": "ooe-2027_at:oov:49555:",
+            "routeShortName": "S5",
+            "routeLongName": "Linz - Eferding Linz - Eferding",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "22",
+            "agencyName": "Stern & Hafferl VerkehrsgesmbH",
+            "agencyUrl": "https://www.ooevv.at/",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_20-SV1-M-j26-1",
+            "routeShortName": "SV141",
+            "routeLongName": "SV141",
+            "mode": "BUS",
+            "agencyId": "01",
+            "agencyName": "OEBB Personenverkehr AG Kundenservice",
+            "agencyUrl": "https://www.oebb.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "rail-2026_9-WB1-W-j26-1",
+            "routeShortName": "WB1-W",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "02",
+            "agencyName": "WESTbahn Management GmbH",
+            "agencyUrl": "https://westbahn.at/",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_9-WB1-W-j27-1",
+            "routeShortName": "WB1-W",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "02",
+            "agencyName": "WESTbahn Management GmbH",
+            "agencyUrl": "https://westbahn.at/",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2026_9-WBD-E-j26-1",
+            "routeShortName": "WBD-E",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "02",
+            "agencyName": "WESTbahn Management GmbH",
+            "agencyUrl": "https://westbahn.at/",
+            "routeType": 2
+        },
+        {
+            "routeId": "rail-2027_9-WBD-E-j27-1",
+            "routeShortName": "WBD-E",
+            "routeLongName": "Wien - Salzburg - Kufstein - Innsbruck - Bludenz - Bregenz - Lindau",
+            "mode": "REGIONAL_RAIL",
+            "agencyId": "02",
+            "agencyName": "WESTbahn Management GmbH",
+            "agencyUrl": "https://westbahn.at/",
+            "routeType": 2
+        }
+    ]
+}

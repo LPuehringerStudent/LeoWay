@@ -9,7 +9,8 @@ public final class StopIds {
         return at < 0 ? id : id.substring(at);
     }
 
-    public static boolean nativeId(String id) { return id.contains("_at:"); }
+    /** MOTIS also returns parent stations, such as ooe-2026_Pat:44:41164. */
+    public static boolean nativeId(String id) { return id.contains("_at:") || id.contains("_Pat:"); }
 
     public static boolean globalId(String id) { return global(id).startsWith("at:"); }
 

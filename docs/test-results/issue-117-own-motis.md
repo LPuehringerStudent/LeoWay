@@ -23,9 +23,9 @@ Branch: `feat/117-own-motis`. Local checks on 2026-12-03.
 
 ## Local checks
 
-- Full `mvn verify`: **222 tests, zero failures, errors or skips**, including MOTIS endpoint tests with a temporary
+- Full `mvn verify`: **224 tests, zero failures, errors or skips**, including MOTIS endpoint tests with a temporary
   PostgreSQL database and fake MOTIS/Linz AG servers. Packaged into `backend/target/motis-verify`.
-- Focused compatibility check also covers an existing route with two numeric stop ids: same A02 leave-by time,
+- An existing route with two numeric stop ids is also covered: same A02 leave-by time,
   a real request to fake MOTIS, and both saved ids unchanged in the database.
 - Tests cover A02 (07:17 leave-by), train/regional bus mapping, transfers, walking-only/cancelled trips,
   malformed responses, distinct cold routes without the request gap, cached timetables during an outage,
@@ -35,11 +35,12 @@ Branch: `feat/117-own-motis`. Local checks on 2026-12-03.
 - `node --check scripts/start.mjs`, deployment Compose configuration check and `git diff --check` pass.
 - Generated OpenAPI committed: source descriptions updated, endpoint paths and response shapes unchanged.
 
-## Still required for acceptance
+## Recorded MOTIS journey
 
-The team's MOTIS server is not reachable from this computer. The JSON fixtures are curated from the official
-v2.11.4 schema, **not recorded server answers** (see `backend/src/test/resources/motis/README.md`).
+The test replays production geocode, stop and plan responses for 4 December 2026 with a fixed clock.
+Hauptbahnhof's parent station ID is accepted, and the leave-by endpoint returns tram 3 at 07:39 with arrival
+at Limesstraße at 07:54, including the final six-minute walk. The replay models an empty second page because
+the recording covers the first page only.
 
-Before production acceptance, obtain recorded geocode, exact-stop and plan answers from that server, verify
-the same real route as before the source change, and check a cold route/lesson pair and a MOTIS outage. Enable
-the source together with #118's public data credits. This report does not claim production acceptance.
+The project lead will check the real journey and Linz AG fallback on the server after merge and enable MOTIS
+together with #118's public data credits.

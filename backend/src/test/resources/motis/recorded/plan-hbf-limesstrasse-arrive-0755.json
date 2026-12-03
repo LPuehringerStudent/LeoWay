@@ -1,0 +1,3335 @@
+{
+    "requestParameters": {},
+    "debugOutput": {
+        "algorithm": 1,
+        "direct": 6,
+        "execute_time": 17,
+        "fares": 0,
+        "fastest_direct": 0,
+        "fp_update_prevented_by_lower_bound": 2547,
+        "interval_extensions": 0,
+        "lb_time": 2,
+        "n_dest_offsets": 321,
+        "n_earliest_arrival_updated_by_footpath": 2400,
+        "n_earliest_arrival_updated_by_route": 4539,
+        "n_earliest_trip_calls": 36210,
+        "n_events_skipped_by_early_termination": 0,
+        "n_execute_bwd": 5,
+        "n_execute_fwd": 7,
+        "n_footpaths_visited": 65499,
+        "n_routes_visited": 24937,
+        "n_routing_time": 0,
+        "n_start_offsets": 81,
+        "n_td_dest_offsets": 0,
+        "n_td_start_offsets": 0,
+        "prepare": 79,
+        "prepare_backward_WALK": 34,
+        "prepare_forward_WALK": 45,
+        "route_update_prevented_by_lower_bound": 0,
+        "search_interval_reduction_by_early_termination": 0
+    },
+    "from": {
+        "name": "Linz/Donau Hauptbahnhof",
+        "stopId": "ooe-2026_Pat:44:41164",
+        "importance": 0.5793096423149109,
+        "lat": 48.29067647,
+        "lon": 14.291172089999998,
+        "level": -2.0,
+        "vertexType": "TRANSIT",
+        "modes": [
+            "REGIONAL_RAIL",
+            "TRAM",
+            "BUS"
+        ]
+    },
+    "to": {
+        "name": "Leonding Limesstraße",
+        "stopId": "linzag-2026_at:44:41084:0:0",
+        "importance": 0.0018153386190533638,
+        "lat": 48.26570462000001,
+        "lon": 14.257260689999999,
+        "vertexType": "TRANSIT",
+        "modes": [
+            "BUS"
+        ]
+    },
+    "direct": [],
+    "itineraries": [
+        {
+            "duration": 720,
+            "startTime": "2026-12-04T06:24:00Z",
+            "endTime": "2026-12-04T06:36:00Z",
+            "transfers": 1,
+            "id": "CqoBCgEzEjMyMDI2MTIwNF8wNzoxMF9saW56YWctMjAyNl8xNDA0LlRBLjEtMy1FLWYyNi0xLjI3LkgaG2xpbnphZy0yMDI2X2F0OjQ0OjQxMTY0OjA6MCEwGLcsOiVIQCmG9pjlPpUsQDIbbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4OWGjWZeiIUhAQXQUc1KQhCxASIC5ydgGUJy9ydgGWgRUUkFNYAEKchobbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4IWGjWZeiIUhAKXQUc1KQhCxAMhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NjowOjQ5DaCtva4hSEBBx56gwWSELEBInL3J2AZQlL7J2AZaBFdBTEtgAQqpAQoCMTESMjIwMjYxMjA0XzA2OjUzX2xpbnphZy0yMDI2XzUxLlRBLjItMTEtRS1mMjYtMS4yNi5SGhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NjowOjQhDaCtva4hSEApx56gwWSELEAyG2xpbnphZy0yMDI2X2F0OjQ0OjQxMDg0OjA6MDnopeabAiJIQEFaMVSst4MsQEiUvsnYBlDQvsnYBloDQlVTYAE=",
+            "legs": [
+                {
+                    "mode": "TRAM",
+                    "from": {
+                        "name": "Linz/Donau Hauptbahnhof",
+                        "stopId": "linzag-2026_at:44:41164:0:0",
+                        "importance": 0.5793096423149109,
+                        "lat": 48.29083785,
+                        "lon": 14.291495489999999,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:24:00Z",
+                        "scheduledDeparture": "2026-12-04T06:24:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "REGIONAL_RAIL",
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:33:00Z",
+                        "scheduledArrival": "2026-12-04T06:33:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 540,
+                    "startTime": "2026-12-04T06:24:00Z",
+                    "endTime": "2026-12-04T06:33:00Z",
+                    "scheduledStartTime": "2026-12-04T06:24:00Z",
+                    "scheduledEndTime": "2026-12-04T06:33:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Traun OÖ Trauner Kreuzung",
+                    "tripFrom": {
+                        "name": "Linz/Donau Landgutstraße",
+                        "stopId": "linzag-2026_at:44:40044:0:0",
+                        "importance": 0.010844526812434196,
+                        "lat": 48.31105383,
+                        "lon": 14.27753567,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:10:00Z",
+                        "scheduledDeparture": "2026-12-04T06:10:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Traun OÖ Trauner Kreuzung",
+                        "stopId": "linzag-2026_at:44:48139:0:3",
+                        "importance": 0.009484516456723213,
+                        "lat": 48.233391100000006,
+                        "lon": 14.233823649999998,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:44:00Z",
+                        "scheduledArrival": "2026-12-04T06:44:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:3:",
+                    "routeUrl": "",
+                    "directionId": "0",
+                    "routeType": 0,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_07:10_linzag-2026_1404.TA.1-3-E-f26-1.27.H",
+                    "routeShortName": "3",
+                    "routeLongName": "Landgutstraße - Trauner Kreuzung",
+                    "tripShortName": "",
+                    "displayName": "3",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:10647:10670",
+                    "intermediateStops": [
+                        {
+                            "name": "Linz/Donau Untergaumberg",
+                            "stopId": "linzag-2026_at:44:40294:0:4",
+                            "importance": 0.07138947397470474,
+                            "lat": 48.280317350000004,
+                            "lon": 14.28003298,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:27:00Z",
+                            "departure": "2026-12-04T06:27:00Z",
+                            "scheduledArrival": "2026-12-04T06:27:00Z",
+                            "scheduledDeparture": "2026-12-04T06:27:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "REGIONAL_RAIL",
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Gaumberg",
+                            "stopId": "linzag-2026_at:44:41061:0:2",
+                            "importance": 0.007703238166868687,
+                            "lat": 48.27796788,
+                            "lon": 14.27635887,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:28:00Z",
+                            "departure": "2026-12-04T06:28:00Z",
+                            "scheduledArrival": "2026-12-04T06:28:00Z",
+                            "scheduledDeparture": "2026-12-04T06:28:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Larnhauserweg",
+                            "stopId": "linzag-2026_at:44:41151:0:0",
+                            "importance": 0.007541901431977749,
+                            "lat": 48.27512206000001,
+                            "lon": 14.27347528,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:29:00Z",
+                            "departure": "2026-12-04T06:29:00Z",
+                            "scheduledArrival": "2026-12-04T06:29:00Z",
+                            "scheduledDeparture": "2026-12-04T06:29:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Haag",
+                            "stopId": "linzag-2026_at:44:41064:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.27111612000001,
+                            "lon": 14.268938789999998,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:30:00Z",
+                            "departure": "2026-12-04T06:30:00Z",
+                            "scheduledArrival": "2026-12-04T06:30:00Z",
+                            "scheduledDeparture": "2026-12-04T06:30:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Poststraße",
+                            "stopId": "linzag-2026_at:44:45819:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.267648040000005,
+                            "lon": 14.26465383,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:31:00Z",
+                            "departure": "2026-12-04T06:31:00Z",
+                            "scheduledArrival": "2026-12-04T06:31:00Z",
+                            "scheduledDeparture": "2026-12-04T06:31:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        }
+                    ],
+                    "legGeometry": {
+                        "points": "k`mb{AmahgZQaAvKaMrCaEtByAnAYfBA`B\\|X~PhTbNv[xTl_@bZzZzX|S|S`W~XbZf_@`j@pv@vS~X|NnQ|Q~SnUzVz]n^pQvRzVj\\jT|\\xSx_@rXzj@hg@~fApDbH~IdPdO|UnIzKlf@vh@fH`I|HxJdJvM~CpFnVdb@~QlZnMlTvYxj@bf@f~@tVff@rN`Y~HbRxGlSzIf^tBfHpBvEzAxCfDbFlC~CtElDjFfC~EtAtDl@~BBbWeCjDSpFEjD\\~EtAdEpB~HxGjDzEpJjPnIvNpHlJfKdMjNvOxl@no@fz@x~@vjAfrA~IvMzGrJlAtAdQdSfHpHjFjGzIhL`o@p|@txAnrBt_@|g@fGjIfVxZxvBtrCxMvPfIlJjWhYxp@fw@vQ|RrKbLtJ|KtJtLu@~A",
+                        "precision": 6,
+                        "length": 95
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                },
+                {
+                    "mode": "WALK",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:33:00Z",
+                        "departure": "2026-12-04T06:33:00Z",
+                        "scheduledArrival": "2026-12-04T06:33:00Z",
+                        "scheduledDeparture": "2026-12-04T06:33:00Z",
+                        "vertexType": "TRANSIT",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:4",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26314517000001,
+                        "lon": 14.258581210000001,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:35:00Z",
+                        "scheduledArrival": "2026-12-04T06:35:00Z",
+                        "vertexType": "TRANSIT",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 120,
+                    "startTime": "2026-12-04T06:33:00Z",
+                    "endTime": "2026-12-04T06:35:00Z",
+                    "scheduledStartTime": "2026-12-04T06:33:00Z",
+                    "scheduledEndTime": "2026-12-04T06:35:00Z",
+                    "realTime": false,
+                    "scheduled": false,
+                    "distance": 109.0,
+                    "legGeometry": {
+                        "points": "uev`{AknheZpInK??_A`C??eChG??sEeEiHuI??mA_@??qAa@???h@KzA_@vAc@rAoC~E",
+                        "precision": 6,
+                        "length": 19
+                    },
+                    "steps": [
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "toOsmNode": 847934718,
+                            "polyline": {
+                                "points": "uev`{AknheZpInK",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 847934718,
+                            "toOsmNode": 528372874,
+                            "polyline": {
+                                "points": "c{u`{A{aheZ_A`C",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 528372874,
+                            "toOsmNode": 528372995,
+                            "polyline": {
+                                "points": "c}u`{Ay}geZeChG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 35.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824833,
+                            "fromOsmNode": 528372995,
+                            "toOsmNode": 1813596458,
+                            "polyline": {
+                                "points": "iav`{AougeZsEeEiHuI",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 4.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824798,
+                            "fromOsmNode": 1813596458,
+                            "toOsmNode": 411248703,
+                            "polyline": {
+                                "points": "gqv`{AkfheZmA_@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 5.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824798,
+                            "fromOsmNode": 411248703,
+                            "toOsmNode": 1813596474,
+                            "polyline": {
+                                "points": "usv`{AkgheZqAa@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 23.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "fromOsmNode": 1813596474,
+                            "polyline": {
+                                "points": "gvv`{AmhheZ?h@KzA_@vAc@rAoC~E",
+                                "precision": 6,
+                                "length": 6
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        }
+                    ]
+                },
+                {
+                    "mode": "BUS",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:4",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26314517000001,
+                        "lon": 14.258581210000001,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:35:00Z",
+                        "scheduledDeparture": "2026-12-04T06:35:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Limesstraße",
+                        "stopId": "linzag-2026_at:44:41084:0:0",
+                        "importance": 0.0018153386190533638,
+                        "lat": 48.26570462000001,
+                        "lon": 14.257260689999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:36:00Z",
+                        "scheduledArrival": "2026-12-04T06:36:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "duration": 60,
+                    "startTime": "2026-12-04T06:35:00Z",
+                    "endTime": "2026-12-04T06:36:00Z",
+                    "scheduledStartTime": "2026-12-04T06:35:00Z",
+                    "scheduledEndTime": "2026-12-04T06:36:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Leonding Sporthalle Leonding",
+                    "tripFrom": {
+                        "name": "Linz/Donau Pichlinger See",
+                        "stopId": "linzag-2026_at:44:41028:0:0",
+                        "importance": 0.00244275969453156,
+                        "lat": 48.24125901,
+                        "lon": 14.37844342,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T05:53:00Z",
+                        "scheduledDeparture": "2026-12-04T05:53:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Leonding Sporthalle Leonding",
+                        "stopId": "linzag-2026_at:44:41092:0:0",
+                        "importance": 0.0009650335414335132,
+                        "lat": 48.26748659,
+                        "lon": 14.25656899,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:37:00Z",
+                        "scheduledArrival": "2026-12-04T06:37:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:11:",
+                    "routeUrl": "",
+                    "directionId": "1",
+                    "routeType": 3,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_06:53_linzag-2026_51.TA.2-11-E-f26-1.26.R",
+                    "routeShortName": "11",
+                    "routeLongName": "Leonding Sporthalle Leonding - Linz Pichlinger See",
+                    "tripShortName": "",
+                    "displayName": "11",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:110312:110345",
+                    "intermediateStops": [],
+                    "legGeometry": {
+                        "points": "q}v`{AixgeZpAtAu@bBs@zD]`FcJjAo_@fM}NjFsOnCi@e@}AUm@?k@Xc@t@g@~BkFzBoJhGiYdLyE~A}R`FWyC",
+                        "precision": 6,
+                        "length": 21
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                }
+            ]
+        },
+        {
+            "duration": 900,
+            "startTime": "2026-12-04T06:24:00Z",
+            "endTime": "2026-12-04T06:39:00Z",
+            "transfers": 0,
+            "id": "CqoBCgEzEjMyMDI2MTIwNF8wNzoxMF9saW56YWctMjAyNl8xNDA0LlRBLjEtMy1FLWYyNi0xLjI3LkgaG2xpbnphZy0yMDI2X2F0OjQ0OjQxMTY0OjA6MCEwGLcsOiVIQCmG9pjlPpUsQDIbbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4OWGjWZeiIUhAQXQUc1KQhCxASIC5ydgGUJy9ydgGWgRUUkFNYAEKchobbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4IWGjWZeiIUhAKXQUc1KQhCxAMhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NDowOjA56KXmmwIiSEBBWjFUrLeDLEBInL3J2AZQhMDJ2AZaBFdBTEtgAQ==",
+            "legs": [
+                {
+                    "mode": "TRAM",
+                    "from": {
+                        "name": "Linz/Donau Hauptbahnhof",
+                        "stopId": "linzag-2026_at:44:41164:0:0",
+                        "importance": 0.5793096423149109,
+                        "lat": 48.29083785,
+                        "lon": 14.291495489999999,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:24:00Z",
+                        "scheduledDeparture": "2026-12-04T06:24:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "REGIONAL_RAIL",
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:33:00Z",
+                        "scheduledArrival": "2026-12-04T06:33:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 540,
+                    "startTime": "2026-12-04T06:24:00Z",
+                    "endTime": "2026-12-04T06:33:00Z",
+                    "scheduledStartTime": "2026-12-04T06:24:00Z",
+                    "scheduledEndTime": "2026-12-04T06:33:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Traun OÖ Trauner Kreuzung",
+                    "tripFrom": {
+                        "name": "Linz/Donau Landgutstraße",
+                        "stopId": "linzag-2026_at:44:40044:0:0",
+                        "importance": 0.010844526812434196,
+                        "lat": 48.31105383,
+                        "lon": 14.27753567,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:10:00Z",
+                        "scheduledDeparture": "2026-12-04T06:10:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Traun OÖ Trauner Kreuzung",
+                        "stopId": "linzag-2026_at:44:48139:0:3",
+                        "importance": 0.009484516456723213,
+                        "lat": 48.233391100000006,
+                        "lon": 14.233823649999998,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:44:00Z",
+                        "scheduledArrival": "2026-12-04T06:44:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:3:",
+                    "routeUrl": "",
+                    "directionId": "0",
+                    "routeType": 0,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_07:10_linzag-2026_1404.TA.1-3-E-f26-1.27.H",
+                    "routeShortName": "3",
+                    "routeLongName": "Landgutstraße - Trauner Kreuzung",
+                    "tripShortName": "",
+                    "displayName": "3",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:10647:10670",
+                    "intermediateStops": [
+                        {
+                            "name": "Linz/Donau Untergaumberg",
+                            "stopId": "linzag-2026_at:44:40294:0:4",
+                            "importance": 0.07138947397470474,
+                            "lat": 48.280317350000004,
+                            "lon": 14.28003298,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:27:00Z",
+                            "departure": "2026-12-04T06:27:00Z",
+                            "scheduledArrival": "2026-12-04T06:27:00Z",
+                            "scheduledDeparture": "2026-12-04T06:27:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "REGIONAL_RAIL",
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Gaumberg",
+                            "stopId": "linzag-2026_at:44:41061:0:2",
+                            "importance": 0.007703238166868687,
+                            "lat": 48.27796788,
+                            "lon": 14.27635887,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:28:00Z",
+                            "departure": "2026-12-04T06:28:00Z",
+                            "scheduledArrival": "2026-12-04T06:28:00Z",
+                            "scheduledDeparture": "2026-12-04T06:28:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Larnhauserweg",
+                            "stopId": "linzag-2026_at:44:41151:0:0",
+                            "importance": 0.007541901431977749,
+                            "lat": 48.27512206000001,
+                            "lon": 14.27347528,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:29:00Z",
+                            "departure": "2026-12-04T06:29:00Z",
+                            "scheduledArrival": "2026-12-04T06:29:00Z",
+                            "scheduledDeparture": "2026-12-04T06:29:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Haag",
+                            "stopId": "linzag-2026_at:44:41064:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.27111612000001,
+                            "lon": 14.268938789999998,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:30:00Z",
+                            "departure": "2026-12-04T06:30:00Z",
+                            "scheduledArrival": "2026-12-04T06:30:00Z",
+                            "scheduledDeparture": "2026-12-04T06:30:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Poststraße",
+                            "stopId": "linzag-2026_at:44:45819:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.267648040000005,
+                            "lon": 14.26465383,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:31:00Z",
+                            "departure": "2026-12-04T06:31:00Z",
+                            "scheduledArrival": "2026-12-04T06:31:00Z",
+                            "scheduledDeparture": "2026-12-04T06:31:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        }
+                    ],
+                    "legGeometry": {
+                        "points": "k`mb{AmahgZQaAvKaMrCaEtByAnAYfBA`B\\|X~PhTbNv[xTl_@bZzZzX|S|S`W~XbZf_@`j@pv@vS~X|NnQ|Q~SnUzVz]n^pQvRzVj\\jT|\\xSx_@rXzj@hg@~fApDbH~IdPdO|UnIzKlf@vh@fH`I|HxJdJvM~CpFnVdb@~QlZnMlTvYxj@bf@f~@tVff@rN`Y~HbRxGlSzIf^tBfHpBvEzAxCfDbFlC~CtElDjFfC~EtAtDl@~BBbWeCjDSpFEjD\\~EtAdEpB~HxGjDzEpJjPnIvNpHlJfKdMjNvOxl@no@fz@x~@vjAfrA~IvMzGrJlAtAdQdSfHpHjFjGzIhL`o@p|@txAnrBt_@|g@fGjIfVxZxvBtrCxMvPfIlJjWhYxp@fw@vQ|RrKbLtJ|KtJtLu@~A",
+                        "precision": 6,
+                        "length": 95
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                },
+                {
+                    "mode": "WALK",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:33:00Z",
+                        "departure": "2026-12-04T06:33:00Z",
+                        "scheduledArrival": "2026-12-04T06:33:00Z",
+                        "scheduledDeparture": "2026-12-04T06:33:00Z",
+                        "vertexType": "TRANSIT",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Limesstraße",
+                        "stopId": "linzag-2026_at:44:41084:0:0",
+                        "importance": 0.0018153386190533638,
+                        "lat": 48.26570462000001,
+                        "lon": 14.257260689999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:39:00Z",
+                        "scheduledArrival": "2026-12-04T06:39:00Z",
+                        "vertexType": "TRANSIT",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "duration": 360,
+                    "startTime": "2026-12-04T06:33:00Z",
+                    "endTime": "2026-12-04T06:39:00Z",
+                    "scheduledStartTime": "2026-12-04T06:33:00Z",
+                    "scheduledEndTime": "2026-12-04T06:39:00Z",
+                    "realTime": false,
+                    "scheduled": false,
+                    "distance": 416.0,
+                    "legGeometry": {
+                        "points": "uev`{AknheZpInK??_A`C??eChG??aAz@??eCt@??mBj@??{JxA??aEt@??oEZ??kCj@cCv@??mWtI??}GdC??}WdI??Uo@]_@e@Ui@Io@Og@_@c@m@[w@??qCzB??eBvA??NdA?j@Gj@Ot@Uh@a@l@wAnA??sCxBuDhB??aRbG??oKvD??mAb@mIjC??VnC??VpC??eBr@aCjBaCb@",
+                        "precision": 6,
+                        "length": 66
+                    },
+                    "steps": [
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "toOsmNode": 847934718,
+                            "polyline": {
+                                "points": "uev`{AknheZpInK",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 847934718,
+                            "toOsmNode": 528372874,
+                            "polyline": {
+                                "points": "c{u`{A{aheZ_A`C",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 528372874,
+                            "toOsmNode": 528372995,
+                            "polyline": {
+                                "points": "c}u`{Ay}geZeChG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 4.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 170203333,
+                            "fromOsmNode": 528372995,
+                            "toOsmNode": 1813596431,
+                            "polyline": {
+                                "points": "iav`{AougeZaAz@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 8.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824790,
+                            "fromOsmNode": 1813596431,
+                            "toOsmNode": 1813596440,
+                            "polyline": {
+                                "points": "kcv`{AssgeZeCt@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824790,
+                            "fromOsmNode": 1813596440,
+                            "toOsmNode": 849977210,
+                            "polyline": {
+                                "points": "qgv`{A}qgeZmBj@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 21.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404954,
+                            "fromOsmNode": 849977210,
+                            "toOsmNode": 528505998,
+                            "polyline": {
+                                "points": "_kv`{AqpgeZ{JxA",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "Meixnerkreuzung (Ehrenfellnerstraße)",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 11.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404953,
+                            "fromOsmNode": 528505998,
+                            "toOsmNode": 528505981,
+                            "polyline": {
+                                "points": "{vv`{AwmgeZaEt@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404953,
+                            "fromOsmNode": 528505981,
+                            "toOsmNode": 528505973,
+                            "polyline": {
+                                "points": "}|v`{AalgeZoEZ",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 16.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 528505973,
+                            "toOsmNode": 5861572885,
+                            "polyline": {
+                                "points": "mcw`{AekgeZkCj@cCv@",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 45.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 5861572885,
+                            "toOsmNode": 3688646209,
+                            "polyline": {
+                                "points": "}kw`{AahgeZmWtI",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 17.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 3688646209,
+                            "toOsmNode": 3688646217,
+                            "polyline": {
+                                "points": "kdx`{Ak}feZ}GdC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 46.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 3688646217,
+                            "toOsmNode": 528142689,
+                            "polyline": {
+                                "points": "imx`{AeyfeZ}WdI",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 19.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 528142689,
+                            "toOsmNode": 520640778,
+                            "polyline": {
+                                "points": "gfy`{A_ofeZUo@]_@e@Ui@Io@Og@_@c@m@[w@",
+                                "precision": 6,
+                                "length": 9
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 9.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42320385,
+                            "fromOsmNode": 520640778,
+                            "toOsmNode": 979044361,
+                            "polyline": {
+                                "points": "coy`{AewfeZqCzB",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 7.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42320385,
+                            "fromOsmNode": 979044361,
+                            "toOsmNode": 520640815,
+                            "polyline": {
+                                "points": "usy`{AisfeZeBvA",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 19.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 520640815,
+                            "toOsmNode": 528142667,
+                            "polyline": {
+                                "points": "{vy`{AqpfeZNdA?j@Gj@Ot@Uh@a@l@wAnA",
+                                "precision": 6,
+                                "length": 8
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 20.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 528142667,
+                            "toOsmNode": 979044438,
+                            "polyline": {
+                                "points": "s{y`{AudfeZsCxBuDhB",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 35.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 979044438,
+                            "toOsmNode": 530260658,
+                            "polyline": {
+                                "points": "}ez`{Aq}eeZaRbG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 23.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 530260658,
+                            "toOsmNode": 774887710,
+                            "polyline": {
+                                "points": "_yz`{AmueeZoKvD",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 774887710,
+                            "toOsmNode": 849992005,
+                            "polyline": {
+                                "points": "oe{`{AuoeeZmAb@mIjC",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 5.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 71440224,
+                            "fromOsmNode": 849992005,
+                            "toOsmNode": 849991969,
+                            "polyline": {
+                                "points": "kr{`{AejeeZVnC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 71440224,
+                            "fromOsmNode": 849991969,
+                            "toOsmNode": 849992003,
+                            "polyline": {
+                                "points": "sq{`{AueeeZVpC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 21.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "fromOsmNode": 849992003,
+                            "polyline": {
+                                "points": "{p{`{AcaeeZeBr@aCjBaCb@",
+                                "precision": 6,
+                                "length": 4
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "duration": 900,
+            "startTime": "2026-12-04T06:31:00Z",
+            "endTime": "2026-12-04T06:46:00Z",
+            "transfers": 0,
+            "id": "CqoBCgE0EjMyMDI2MTIwNF8wNzoxN19saW56YWctMjAyNl8xNzkyLlRBLjEtNC1FLWYyNi0xLjE2LkgaG2xpbnphZy0yMDI2X2F0OjQ0OjQxMTY0OjA6MCEwGLcsOiVIQCmG9pjlPpUsQDIbbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4OWGjWZeiIUhAQXQUc1KQhCxASKS8ydgGUMDAydgGWgRUUkFNYAEKchobbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4IWGjWZeiIUhAKXQUc1KQhCxAMhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NDowOjA56KXmmwIiSEBBWjFUrLeDLEBIwMDJ2AZQqMPJ2AZaBFdBTEtgAQ==",
+            "legs": [
+                {
+                    "mode": "TRAM",
+                    "from": {
+                        "name": "Linz/Donau Hauptbahnhof",
+                        "stopId": "linzag-2026_at:44:41164:0:0",
+                        "importance": 0.5793096423149109,
+                        "lat": 48.29083785,
+                        "lon": 14.291495489999999,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:31:00Z",
+                        "scheduledDeparture": "2026-12-04T06:31:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "REGIONAL_RAIL",
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:40:00Z",
+                        "scheduledArrival": "2026-12-04T06:40:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 540,
+                    "startTime": "2026-12-04T06:31:00Z",
+                    "endTime": "2026-12-04T06:40:00Z",
+                    "scheduledStartTime": "2026-12-04T06:31:00Z",
+                    "scheduledEndTime": "2026-12-04T06:40:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Traun OÖ Schloss Traun",
+                    "tripFrom": {
+                        "name": "Linz/Donau Landgutstraße",
+                        "stopId": "linzag-2026_at:44:40044:0:0",
+                        "importance": 0.010844526812434196,
+                        "lat": 48.31105383,
+                        "lon": 14.27753567,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:17:00Z",
+                        "scheduledDeparture": "2026-12-04T06:17:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Traun OÖ Schloss Traun",
+                        "stopId": "linzag-2026_at:44:41695:0:2",
+                        "importance": 0.0038174097426235676,
+                        "lat": 48.21850758,
+                        "lon": 14.238458949999998,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:55:00Z",
+                        "scheduledArrival": "2026-12-04T06:55:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:4:",
+                    "routeUrl": "",
+                    "directionId": "0",
+                    "routeType": 0,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_07:17_linzag-2026_1792.TA.1-4-E-f26-1.16.H",
+                    "routeShortName": "4",
+                    "routeLongName": "Landgutstraße - Trauner Kreuzung - Schloss Traun",
+                    "tripShortName": "",
+                    "displayName": "4",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:19778:19803",
+                    "intermediateStops": [
+                        {
+                            "name": "Linz/Donau Untergaumberg",
+                            "stopId": "linzag-2026_at:44:40294:0:4",
+                            "importance": 0.07138947397470474,
+                            "lat": 48.280317350000004,
+                            "lon": 14.28003298,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:34:00Z",
+                            "departure": "2026-12-04T06:34:00Z",
+                            "scheduledArrival": "2026-12-04T06:34:00Z",
+                            "scheduledDeparture": "2026-12-04T06:34:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "REGIONAL_RAIL",
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Gaumberg",
+                            "stopId": "linzag-2026_at:44:41061:0:2",
+                            "importance": 0.007703238166868687,
+                            "lat": 48.27796788,
+                            "lon": 14.27635887,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:35:00Z",
+                            "departure": "2026-12-04T06:35:00Z",
+                            "scheduledArrival": "2026-12-04T06:35:00Z",
+                            "scheduledDeparture": "2026-12-04T06:35:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Larnhauserweg",
+                            "stopId": "linzag-2026_at:44:41151:0:0",
+                            "importance": 0.007541901431977749,
+                            "lat": 48.27512206000001,
+                            "lon": 14.27347528,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:36:00Z",
+                            "departure": "2026-12-04T06:36:00Z",
+                            "scheduledArrival": "2026-12-04T06:36:00Z",
+                            "scheduledDeparture": "2026-12-04T06:36:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Haag",
+                            "stopId": "linzag-2026_at:44:41064:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.27111612000001,
+                            "lon": 14.268938789999998,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:37:00Z",
+                            "departure": "2026-12-04T06:37:00Z",
+                            "scheduledArrival": "2026-12-04T06:37:00Z",
+                            "scheduledDeparture": "2026-12-04T06:37:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Poststraße",
+                            "stopId": "linzag-2026_at:44:45819:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.267648040000005,
+                            "lon": 14.26465383,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:38:00Z",
+                            "departure": "2026-12-04T06:38:00Z",
+                            "scheduledArrival": "2026-12-04T06:38:00Z",
+                            "scheduledDeparture": "2026-12-04T06:38:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        }
+                    ],
+                    "legGeometry": {
+                        "points": "k`mb{AmahgZQaAvKaMrCaEtByAnAYfBA`B\\|X~PhTbNv[xTl_@bZzZzX|S|S`W~XbZf_@`j@pv@vS~X|NnQ|Q~SnUzVz]n^pQvRzVj\\jT|\\xSx_@rXzj@hg@~fApDbH~IdPdO|UnIzKlf@vh@fH`I|HxJdJvM~CpFnVdb@~QlZnMlTvYxj@bf@f~@tVff@rN`Y~HbRxGlSzIf^tBfHpBvEzAxCfDbFlC~CtElDjFfC~EtAtDl@~BBbWeCjDSpFEjD\\~EtAdEpB~HxGjDzEpJjPnIvNpHlJfKdMjNvOxl@no@fz@x~@vjAfrA~IvMzGrJlAtAdQdSfHpHjFjGzIhL`o@p|@txAnrBt_@|g@fGjIfVxZxvBtrCxMvPfIlJjWhYxp@fw@vQ|RrKbLtJ|KtJtLu@~A",
+                        "precision": 6,
+                        "length": 95
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                },
+                {
+                    "mode": "WALK",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:40:00Z",
+                        "departure": "2026-12-04T06:40:00Z",
+                        "scheduledArrival": "2026-12-04T06:40:00Z",
+                        "scheduledDeparture": "2026-12-04T06:40:00Z",
+                        "vertexType": "TRANSIT",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Limesstraße",
+                        "stopId": "linzag-2026_at:44:41084:0:0",
+                        "importance": 0.0018153386190533638,
+                        "lat": 48.26570462000001,
+                        "lon": 14.257260689999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:46:00Z",
+                        "scheduledArrival": "2026-12-04T06:46:00Z",
+                        "vertexType": "TRANSIT",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "duration": 360,
+                    "startTime": "2026-12-04T06:40:00Z",
+                    "endTime": "2026-12-04T06:46:00Z",
+                    "scheduledStartTime": "2026-12-04T06:40:00Z",
+                    "scheduledEndTime": "2026-12-04T06:46:00Z",
+                    "realTime": false,
+                    "scheduled": false,
+                    "distance": 416.0,
+                    "legGeometry": {
+                        "points": "uev`{AknheZpInK??_A`C??eChG??aAz@??eCt@??mBj@??{JxA??aEt@??oEZ??kCj@cCv@??mWtI??}GdC??}WdI??Uo@]_@e@Ui@Io@Og@_@c@m@[w@??qCzB??eBvA??NdA?j@Gj@Ot@Uh@a@l@wAnA??sCxBuDhB??aRbG??oKvD??mAb@mIjC??VnC??VpC??eBr@aCjBaCb@",
+                        "precision": 6,
+                        "length": 66
+                    },
+                    "steps": [
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "toOsmNode": 847934718,
+                            "polyline": {
+                                "points": "uev`{AknheZpInK",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 847934718,
+                            "toOsmNode": 528372874,
+                            "polyline": {
+                                "points": "c{u`{A{aheZ_A`C",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 528372874,
+                            "toOsmNode": 528372995,
+                            "polyline": {
+                                "points": "c}u`{Ay}geZeChG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 4.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 170203333,
+                            "fromOsmNode": 528372995,
+                            "toOsmNode": 1813596431,
+                            "polyline": {
+                                "points": "iav`{AougeZaAz@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 8.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824790,
+                            "fromOsmNode": 1813596431,
+                            "toOsmNode": 1813596440,
+                            "polyline": {
+                                "points": "kcv`{AssgeZeCt@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824790,
+                            "fromOsmNode": 1813596440,
+                            "toOsmNode": 849977210,
+                            "polyline": {
+                                "points": "qgv`{A}qgeZmBj@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 21.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404954,
+                            "fromOsmNode": 849977210,
+                            "toOsmNode": 528505998,
+                            "polyline": {
+                                "points": "_kv`{AqpgeZ{JxA",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "Meixnerkreuzung (Ehrenfellnerstraße)",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 11.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404953,
+                            "fromOsmNode": 528505998,
+                            "toOsmNode": 528505981,
+                            "polyline": {
+                                "points": "{vv`{AwmgeZaEt@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404953,
+                            "fromOsmNode": 528505981,
+                            "toOsmNode": 528505973,
+                            "polyline": {
+                                "points": "}|v`{AalgeZoEZ",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 16.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 528505973,
+                            "toOsmNode": 5861572885,
+                            "polyline": {
+                                "points": "mcw`{AekgeZkCj@cCv@",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 45.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 5861572885,
+                            "toOsmNode": 3688646209,
+                            "polyline": {
+                                "points": "}kw`{AahgeZmWtI",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 17.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 3688646209,
+                            "toOsmNode": 3688646217,
+                            "polyline": {
+                                "points": "kdx`{Ak}feZ}GdC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 46.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 3688646217,
+                            "toOsmNode": 528142689,
+                            "polyline": {
+                                "points": "imx`{AeyfeZ}WdI",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 19.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 528142689,
+                            "toOsmNode": 520640778,
+                            "polyline": {
+                                "points": "gfy`{A_ofeZUo@]_@e@Ui@Io@Og@_@c@m@[w@",
+                                "precision": 6,
+                                "length": 9
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 9.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42320385,
+                            "fromOsmNode": 520640778,
+                            "toOsmNode": 979044361,
+                            "polyline": {
+                                "points": "coy`{AewfeZqCzB",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 7.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42320385,
+                            "fromOsmNode": 979044361,
+                            "toOsmNode": 520640815,
+                            "polyline": {
+                                "points": "usy`{AisfeZeBvA",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 19.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 520640815,
+                            "toOsmNode": 528142667,
+                            "polyline": {
+                                "points": "{vy`{AqpfeZNdA?j@Gj@Ot@Uh@a@l@wAnA",
+                                "precision": 6,
+                                "length": 8
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 20.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 528142667,
+                            "toOsmNode": 979044438,
+                            "polyline": {
+                                "points": "s{y`{AudfeZsCxBuDhB",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 35.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 979044438,
+                            "toOsmNode": 530260658,
+                            "polyline": {
+                                "points": "}ez`{Aq}eeZaRbG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 23.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 530260658,
+                            "toOsmNode": 774887710,
+                            "polyline": {
+                                "points": "_yz`{AmueeZoKvD",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 774887710,
+                            "toOsmNode": 849992005,
+                            "polyline": {
+                                "points": "oe{`{AuoeeZmAb@mIjC",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 5.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 71440224,
+                            "fromOsmNode": 849992005,
+                            "toOsmNode": 849991969,
+                            "polyline": {
+                                "points": "kr{`{AejeeZVnC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 71440224,
+                            "fromOsmNode": 849991969,
+                            "toOsmNode": 849992003,
+                            "polyline": {
+                                "points": "sq{`{AueeeZVpC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 21.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "fromOsmNode": 849992003,
+                            "polyline": {
+                                "points": "{p{`{AcaeeZeBr@aCjBaCb@",
+                                "precision": 6,
+                                "length": 4
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "duration": 720,
+            "startTime": "2026-12-04T06:39:00Z",
+            "endTime": "2026-12-04T06:51:00Z",
+            "transfers": 1,
+            "id": "CqoBCgEzEjMyMDI2MTIwNF8wNzoyNV9saW56YWctMjAyNl8xNDI5LlRBLjEtMy1FLWYyNi0xLjI3LkgaG2xpbnphZy0yMDI2X2F0OjQ0OjQxMTY0OjA6MCEwGLcsOiVIQCmG9pjlPpUsQDIbbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4OWGjWZeiIUhAQXQUc1KQhCxASITAydgGUKDEydgGWgRUUkFNYAEKchobbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4IWGjWZeiIUhAKXQUc1KQhCxAMhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NjowOjQ5DaCtva4hSEBBx56gwWSELEBIoMTJ2AZQmMXJ2AZaBFdBTEtgAQqpAQoCMTkSMjIwMjYxMjA0XzA3OjExX2xpbnphZy0yMDI2XzU4LlRBLjItMTktRS1mMjYtMS4xNi5SGhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NjowOjQhDaCtva4hSEApx56gwWSELEAyG2xpbnphZy0yMDI2X2F0OjQ0OjQxMDg0OjA6MDnopeabAiJIQEFaMVSst4MsQEiYxcnYBlDUxcnYBloDQlVTYAE=",
+            "legs": [
+                {
+                    "mode": "TRAM",
+                    "from": {
+                        "name": "Linz/Donau Hauptbahnhof",
+                        "stopId": "linzag-2026_at:44:41164:0:0",
+                        "importance": 0.5793096423149109,
+                        "lat": 48.29083785,
+                        "lon": 14.291495489999999,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:39:00Z",
+                        "scheduledDeparture": "2026-12-04T06:39:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "REGIONAL_RAIL",
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:48:00Z",
+                        "scheduledArrival": "2026-12-04T06:48:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 540,
+                    "startTime": "2026-12-04T06:39:00Z",
+                    "endTime": "2026-12-04T06:48:00Z",
+                    "scheduledStartTime": "2026-12-04T06:39:00Z",
+                    "scheduledEndTime": "2026-12-04T06:48:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Traun OÖ Trauner Kreuzung",
+                    "tripFrom": {
+                        "name": "Linz/Donau Landgutstraße",
+                        "stopId": "linzag-2026_at:44:40044:0:0",
+                        "importance": 0.010844526812434196,
+                        "lat": 48.31105383,
+                        "lon": 14.27753567,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:25:00Z",
+                        "scheduledDeparture": "2026-12-04T06:25:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Traun OÖ Trauner Kreuzung",
+                        "stopId": "linzag-2026_at:44:48139:0:3",
+                        "importance": 0.009484516456723213,
+                        "lat": 48.233391100000006,
+                        "lon": 14.233823649999998,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:59:00Z",
+                        "scheduledArrival": "2026-12-04T06:59:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:3:",
+                    "routeUrl": "",
+                    "directionId": "0",
+                    "routeType": 0,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_07:25_linzag-2026_1429.TA.1-3-E-f26-1.27.H",
+                    "routeShortName": "3",
+                    "routeLongName": "Landgutstraße - Trauner Kreuzung",
+                    "tripShortName": "",
+                    "displayName": "3",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:11288:11311",
+                    "intermediateStops": [
+                        {
+                            "name": "Linz/Donau Untergaumberg",
+                            "stopId": "linzag-2026_at:44:40294:0:4",
+                            "importance": 0.07138947397470474,
+                            "lat": 48.280317350000004,
+                            "lon": 14.28003298,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:42:00Z",
+                            "departure": "2026-12-04T06:42:00Z",
+                            "scheduledArrival": "2026-12-04T06:42:00Z",
+                            "scheduledDeparture": "2026-12-04T06:42:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "REGIONAL_RAIL",
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Gaumberg",
+                            "stopId": "linzag-2026_at:44:41061:0:2",
+                            "importance": 0.007703238166868687,
+                            "lat": 48.27796788,
+                            "lon": 14.27635887,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:43:00Z",
+                            "departure": "2026-12-04T06:43:00Z",
+                            "scheduledArrival": "2026-12-04T06:43:00Z",
+                            "scheduledDeparture": "2026-12-04T06:43:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Larnhauserweg",
+                            "stopId": "linzag-2026_at:44:41151:0:0",
+                            "importance": 0.007541901431977749,
+                            "lat": 48.27512206000001,
+                            "lon": 14.27347528,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:44:00Z",
+                            "departure": "2026-12-04T06:44:00Z",
+                            "scheduledArrival": "2026-12-04T06:44:00Z",
+                            "scheduledDeparture": "2026-12-04T06:44:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Haag",
+                            "stopId": "linzag-2026_at:44:41064:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.27111612000001,
+                            "lon": 14.268938789999998,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:45:00Z",
+                            "departure": "2026-12-04T06:45:00Z",
+                            "scheduledArrival": "2026-12-04T06:45:00Z",
+                            "scheduledDeparture": "2026-12-04T06:45:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Poststraße",
+                            "stopId": "linzag-2026_at:44:45819:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.267648040000005,
+                            "lon": 14.26465383,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:46:00Z",
+                            "departure": "2026-12-04T06:46:00Z",
+                            "scheduledArrival": "2026-12-04T06:46:00Z",
+                            "scheduledDeparture": "2026-12-04T06:46:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        }
+                    ],
+                    "legGeometry": {
+                        "points": "k`mb{AmahgZQaAvKaMrCaEtByAnAYfBA`B\\|X~PhTbNv[xTl_@bZzZzX|S|S`W~XbZf_@`j@pv@vS~X|NnQ|Q~SnUzVz]n^pQvRzVj\\jT|\\xSx_@rXzj@hg@~fApDbH~IdPdO|UnIzKlf@vh@fH`I|HxJdJvM~CpFnVdb@~QlZnMlTvYxj@bf@f~@tVff@rN`Y~HbRxGlSzIf^tBfHpBvEzAxCfDbFlC~CtElDjFfC~EtAtDl@~BBbWeCjDSpFEjD\\~EtAdEpB~HxGjDzEpJjPnIvNpHlJfKdMjNvOxl@no@fz@x~@vjAfrA~IvMzGrJlAtAdQdSfHpHjFjGzIhL`o@p|@txAnrBt_@|g@fGjIfVxZxvBtrCxMvPfIlJjWhYxp@fw@vQ|RrKbLtJ|KtJtLu@~A",
+                        "precision": 6,
+                        "length": 95
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                },
+                {
+                    "mode": "WALK",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:48:00Z",
+                        "departure": "2026-12-04T06:48:00Z",
+                        "scheduledArrival": "2026-12-04T06:48:00Z",
+                        "scheduledDeparture": "2026-12-04T06:48:00Z",
+                        "vertexType": "TRANSIT",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:4",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26314517000001,
+                        "lon": 14.258581210000001,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:50:00Z",
+                        "scheduledArrival": "2026-12-04T06:50:00Z",
+                        "vertexType": "TRANSIT",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 120,
+                    "startTime": "2026-12-04T06:48:00Z",
+                    "endTime": "2026-12-04T06:50:00Z",
+                    "scheduledStartTime": "2026-12-04T06:48:00Z",
+                    "scheduledEndTime": "2026-12-04T06:50:00Z",
+                    "realTime": false,
+                    "scheduled": false,
+                    "distance": 109.0,
+                    "legGeometry": {
+                        "points": "uev`{AknheZpInK??_A`C??eChG??sEeEiHuI??mA_@??qAa@???h@KzA_@vAc@rAoC~E",
+                        "precision": 6,
+                        "length": 19
+                    },
+                    "steps": [
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "toOsmNode": 847934718,
+                            "polyline": {
+                                "points": "uev`{AknheZpInK",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 847934718,
+                            "toOsmNode": 528372874,
+                            "polyline": {
+                                "points": "c{u`{A{aheZ_A`C",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 528372874,
+                            "toOsmNode": 528372995,
+                            "polyline": {
+                                "points": "c}u`{Ay}geZeChG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 35.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824833,
+                            "fromOsmNode": 528372995,
+                            "toOsmNode": 1813596458,
+                            "polyline": {
+                                "points": "iav`{AougeZsEeEiHuI",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 4.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824798,
+                            "fromOsmNode": 1813596458,
+                            "toOsmNode": 411248703,
+                            "polyline": {
+                                "points": "gqv`{AkfheZmA_@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 5.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824798,
+                            "fromOsmNode": 411248703,
+                            "toOsmNode": 1813596474,
+                            "polyline": {
+                                "points": "usv`{AkgheZqAa@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 23.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "fromOsmNode": 1813596474,
+                            "polyline": {
+                                "points": "gvv`{AmhheZ?h@KzA_@vAc@rAoC~E",
+                                "precision": 6,
+                                "length": 6
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        }
+                    ]
+                },
+                {
+                    "mode": "BUS",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:4",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26314517000001,
+                        "lon": 14.258581210000001,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:50:00Z",
+                        "scheduledDeparture": "2026-12-04T06:50:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Limesstraße",
+                        "stopId": "linzag-2026_at:44:41084:0:0",
+                        "importance": 0.0018153386190533638,
+                        "lat": 48.26570462000001,
+                        "lon": 14.257260689999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:51:00Z",
+                        "scheduledArrival": "2026-12-04T06:51:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "duration": 60,
+                    "startTime": "2026-12-04T06:50:00Z",
+                    "endTime": "2026-12-04T06:51:00Z",
+                    "scheduledStartTime": "2026-12-04T06:50:00Z",
+                    "scheduledEndTime": "2026-12-04T06:51:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Linz/Donau Fernheizkraftwerk",
+                    "tripFrom": {
+                        "name": "Linz/Donau Pichlinger See",
+                        "stopId": "linzag-2026_at:44:41028:0:0",
+                        "importance": 0.00244275969453156,
+                        "lat": 48.24125901,
+                        "lon": 14.37844342,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:11:00Z",
+                        "scheduledDeparture": "2026-12-04T06:11:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Linz/Donau Fernheizkraftwerk",
+                        "stopId": "linzag-2026_at:44:41139:0:1",
+                        "importance": 0.0035392530262470245,
+                        "lat": 48.29987418,
+                        "lon": 14.32153515,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T07:21:00Z",
+                        "scheduledArrival": "2026-12-04T07:21:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:19:",
+                    "routeUrl": "",
+                    "directionId": "1",
+                    "routeType": 3,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_07:11_linzag-2026_58.TA.2-19-E-f26-1.16.R",
+                    "routeShortName": "19",
+                    "routeLongName": "Linz Fernheizkraftwerk - Linz Pichlinger See",
+                    "tripShortName": "",
+                    "displayName": "19",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:115992:116046",
+                    "intermediateStops": [],
+                    "legGeometry": {
+                        "points": "q}v`{AixgeZpAtAu@bBs@zD]`FcJjAo_@fM}NjFsOnCi@e@}AUm@?k@Xc@t@g@~BkFzBoJhGiYdLyE~A}R`FWyC",
+                        "precision": 6,
+                        "length": 21
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                }
+            ]
+        },
+        {
+            "duration": 900,
+            "startTime": "2026-12-04T06:39:00Z",
+            "endTime": "2026-12-04T06:54:00Z",
+            "transfers": 0,
+            "id": "CqoBCgEzEjMyMDI2MTIwNF8wNzoyNV9saW56YWctMjAyNl8xNDI5LlRBLjEtMy1FLWYyNi0xLjI3LkgaG2xpbnphZy0yMDI2X2F0OjQ0OjQxMTY0OjA6MCEwGLcsOiVIQCmG9pjlPpUsQDIbbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4OWGjWZeiIUhAQXQUc1KQhCxASITAydgGUKDEydgGWgRUUkFNYAEKchobbGluemFnLTIwMjZfYXQ6NDQ6NDEwODY6MDo4IWGjWZeiIUhAKXQUc1KQhCxAMhtsaW56YWctMjAyNl9hdDo0NDo0MTA4NDowOjA56KXmmwIiSEBBWjFUrLeDLEBIoMTJ2AZQiMfJ2AZaBFdBTEtgAQ==",
+            "legs": [
+                {
+                    "mode": "TRAM",
+                    "from": {
+                        "name": "Linz/Donau Hauptbahnhof",
+                        "stopId": "linzag-2026_at:44:41164:0:0",
+                        "importance": 0.5793096423149109,
+                        "lat": 48.29083785,
+                        "lon": 14.291495489999999,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:39:00Z",
+                        "scheduledDeparture": "2026-12-04T06:39:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "REGIONAL_RAIL",
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:48:00Z",
+                        "scheduledArrival": "2026-12-04T06:48:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "duration": 540,
+                    "startTime": "2026-12-04T06:39:00Z",
+                    "endTime": "2026-12-04T06:48:00Z",
+                    "scheduledStartTime": "2026-12-04T06:39:00Z",
+                    "scheduledEndTime": "2026-12-04T06:48:00Z",
+                    "realTime": false,
+                    "scheduled": true,
+                    "interlineWithPreviousLeg": false,
+                    "headsign": "Traun OÖ Trauner Kreuzung",
+                    "tripFrom": {
+                        "name": "Linz/Donau Landgutstraße",
+                        "stopId": "linzag-2026_at:44:40044:0:0",
+                        "importance": 0.010844526812434196,
+                        "lat": 48.31105383,
+                        "lon": 14.27753567,
+                        "tz": "Europe/Vienna",
+                        "departure": "2026-12-04T06:25:00Z",
+                        "scheduledDeparture": "2026-12-04T06:25:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "tripTo": {
+                        "name": "Traun OÖ Trauner Kreuzung",
+                        "stopId": "linzag-2026_at:44:48139:0:3",
+                        "importance": 0.009484516456723213,
+                        "lat": 48.233391100000006,
+                        "lon": 14.233823649999998,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:59:00Z",
+                        "scheduledArrival": "2026-12-04T06:59:00Z",
+                        "vertexType": "TRANSIT",
+                        "pickupType": "NORMAL",
+                        "dropoffType": "NORMAL",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "routeId": "linzag-2026_at:esg:3:",
+                    "routeUrl": "",
+                    "directionId": "0",
+                    "routeType": 0,
+                    "agencyName": "Linz Linien GmbH",
+                    "agencyUrl": "http://www.linzag.at",
+                    "agencyFareUrl": "",
+                    "agencyId": "1",
+                    "tripId": "20261204_07:25_linzag-2026_1429.TA.1-3-E-f26-1.27.H",
+                    "routeShortName": "3",
+                    "routeLongName": "Landgutstraße - Trauner Kreuzung",
+                    "tripShortName": "",
+                    "displayName": "3",
+                    "cancelled": false,
+                    "source": "linzag-2026.gtfs.zip/stop_times.txt:11288:11311",
+                    "intermediateStops": [
+                        {
+                            "name": "Linz/Donau Untergaumberg",
+                            "stopId": "linzag-2026_at:44:40294:0:4",
+                            "importance": 0.07138947397470474,
+                            "lat": 48.280317350000004,
+                            "lon": 14.28003298,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:42:00Z",
+                            "departure": "2026-12-04T06:42:00Z",
+                            "scheduledArrival": "2026-12-04T06:42:00Z",
+                            "scheduledDeparture": "2026-12-04T06:42:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "REGIONAL_RAIL",
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Gaumberg",
+                            "stopId": "linzag-2026_at:44:41061:0:2",
+                            "importance": 0.007703238166868687,
+                            "lat": 48.27796788,
+                            "lon": 14.27635887,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:43:00Z",
+                            "departure": "2026-12-04T06:43:00Z",
+                            "scheduledArrival": "2026-12-04T06:43:00Z",
+                            "scheduledDeparture": "2026-12-04T06:43:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Larnhauserweg",
+                            "stopId": "linzag-2026_at:44:41151:0:0",
+                            "importance": 0.007541901431977749,
+                            "lat": 48.27512206000001,
+                            "lon": 14.27347528,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:44:00Z",
+                            "departure": "2026-12-04T06:44:00Z",
+                            "scheduledArrival": "2026-12-04T06:44:00Z",
+                            "scheduledDeparture": "2026-12-04T06:44:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM",
+                                "BUS"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Haag",
+                            "stopId": "linzag-2026_at:44:41064:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.27111612000001,
+                            "lon": 14.268938789999998,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:45:00Z",
+                            "departure": "2026-12-04T06:45:00Z",
+                            "scheduledArrival": "2026-12-04T06:45:00Z",
+                            "scheduledDeparture": "2026-12-04T06:45:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        },
+                        {
+                            "name": "Leonding Poststraße",
+                            "stopId": "linzag-2026_at:44:45819:0:2",
+                            "importance": 0.006466919556260109,
+                            "lat": 48.267648040000005,
+                            "lon": 14.26465383,
+                            "tz": "Europe/Vienna",
+                            "arrival": "2026-12-04T06:46:00Z",
+                            "departure": "2026-12-04T06:46:00Z",
+                            "scheduledArrival": "2026-12-04T06:46:00Z",
+                            "scheduledDeparture": "2026-12-04T06:46:00Z",
+                            "vertexType": "TRANSIT",
+                            "pickupType": "NORMAL",
+                            "dropoffType": "NORMAL",
+                            "cancelled": false,
+                            "arrivalTimestampReason": "NO_RT_DATA",
+                            "departureTimestampReason": "NO_RT_DATA",
+                            "modes": [
+                                "TRAM"
+                            ]
+                        }
+                    ],
+                    "legGeometry": {
+                        "points": "k`mb{AmahgZQaAvKaMrCaEtByAnAYfBA`B\\|X~PhTbNv[xTl_@bZzZzX|S|S`W~XbZf_@`j@pv@vS~X|NnQ|Q~SnUzVz]n^pQvRzVj\\jT|\\xSx_@rXzj@hg@~fApDbH~IdPdO|UnIzKlf@vh@fH`I|HxJdJvM~CpFnVdb@~QlZnMlTvYxj@bf@f~@tVff@rN`Y~HbRxGlSzIf^tBfHpBvEzAxCfDbFlC~CtElDjFfC~EtAtDl@~BBbWeCjDSpFEjD\\~EtAdEpB~HxGjDzEpJjPnIvNpHlJfKdMjNvOxl@no@fz@x~@vjAfrA~IvMzGrJlAtAdQdSfHpHjFjGzIhL`o@p|@txAnrBt_@|g@fGjIfVxZxvBtrCxMvPfIlJjWhYxp@fw@vQ|RrKbLtJ|KtJtLu@~A",
+                        "precision": 6,
+                        "length": 95
+                    },
+                    "bikesAllowed": false,
+                    "wheelchairAccessible": "ACCESSIBLE",
+                    "reservation": "NONE",
+                    "alternatives": []
+                },
+                {
+                    "mode": "WALK",
+                    "from": {
+                        "name": "Leonding Meixnerkreuzung",
+                        "stopId": "linzag-2026_at:44:41086:0:8",
+                        "importance": 0.010413100011646748,
+                        "lat": 48.26277439000001,
+                        "lon": 14.258913589999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:48:00Z",
+                        "departure": "2026-12-04T06:48:00Z",
+                        "scheduledArrival": "2026-12-04T06:48:00Z",
+                        "scheduledDeparture": "2026-12-04T06:48:00Z",
+                        "vertexType": "TRANSIT",
+                        "cancelled": false,
+                        "arrivalTimestampReason": "NO_RT_DATA",
+                        "departureTimestampReason": "NO_RT_DATA",
+                        "modes": [
+                            "TRAM",
+                            "BUS"
+                        ]
+                    },
+                    "to": {
+                        "name": "Leonding Limesstraße",
+                        "stopId": "linzag-2026_at:44:41084:0:0",
+                        "importance": 0.0018153386190533638,
+                        "lat": 48.26570462000001,
+                        "lon": 14.257260689999999,
+                        "tz": "Europe/Vienna",
+                        "arrival": "2026-12-04T06:54:00Z",
+                        "scheduledArrival": "2026-12-04T06:54:00Z",
+                        "vertexType": "TRANSIT",
+                        "modes": [
+                            "BUS"
+                        ]
+                    },
+                    "duration": 360,
+                    "startTime": "2026-12-04T06:48:00Z",
+                    "endTime": "2026-12-04T06:54:00Z",
+                    "scheduledStartTime": "2026-12-04T06:48:00Z",
+                    "scheduledEndTime": "2026-12-04T06:54:00Z",
+                    "realTime": false,
+                    "scheduled": false,
+                    "distance": 416.0,
+                    "legGeometry": {
+                        "points": "uev`{AknheZpInK??_A`C??eChG??aAz@??eCt@??mBj@??{JxA??aEt@??oEZ??kCj@cCv@??mWtI??}GdC??}WdI??Uo@]_@e@Ui@Io@Og@_@c@m@[w@??qCzB??eBvA??NdA?j@Gj@Ot@Uh@a@l@wAnA??sCxBuDhB??aRbG??oKvD??mAb@mIjC??VnC??VpC??eBr@aCjBaCb@",
+                        "precision": 6,
+                        "length": 66
+                    },
+                    "steps": [
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "toOsmNode": 847934718,
+                            "polyline": {
+                                "points": "uev`{AknheZpInK",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 847934718,
+                            "toOsmNode": 528372874,
+                            "polyline": {
+                                "points": "c{u`{A{aheZ_A`C",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42335133,
+                            "fromOsmNode": 528372874,
+                            "toOsmNode": 528372995,
+                            "polyline": {
+                                "points": "c}u`{Ay}geZeChG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 4.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 170203333,
+                            "fromOsmNode": 528372995,
+                            "toOsmNode": 1813596431,
+                            "polyline": {
+                                "points": "iav`{AougeZaAz@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 8.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824790,
+                            "fromOsmNode": 1813596431,
+                            "toOsmNode": 1813596440,
+                            "polyline": {
+                                "points": "kcv`{AssgeZeCt@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 364824790,
+                            "fromOsmNode": 1813596440,
+                            "toOsmNode": 849977210,
+                            "polyline": {
+                                "points": "qgv`{A}qgeZmBj@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 21.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404954,
+                            "fromOsmNode": 849977210,
+                            "toOsmNode": 528505998,
+                            "polyline": {
+                                "points": "_kv`{AqpgeZ{JxA",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "Meixnerkreuzung (Ehrenfellnerstraße)",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 11.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404953,
+                            "fromOsmNode": 528505998,
+                            "toOsmNode": 528505981,
+                            "polyline": {
+                                "points": "{vv`{AwmgeZaEt@",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 12.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 1353404953,
+                            "fromOsmNode": 528505981,
+                            "toOsmNode": 528505973,
+                            "polyline": {
+                                "points": "}|v`{AalgeZoEZ",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 16.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 528505973,
+                            "toOsmNode": 5861572885,
+                            "polyline": {
+                                "points": "mcw`{AekgeZkCj@cCv@",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 45.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 5861572885,
+                            "toOsmNode": 3688646209,
+                            "polyline": {
+                                "points": "}kw`{AahgeZmWtI",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 17.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 3688646209,
+                            "toOsmNode": 3688646217,
+                            "polyline": {
+                                "points": "kdx`{Ak}feZ}GdC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 46.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 3688646217,
+                            "toOsmNode": 528142689,
+                            "polyline": {
+                                "points": "imx`{AeyfeZ}WdI",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 19.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991657,
+                            "fromOsmNode": 528142689,
+                            "toOsmNode": 520640778,
+                            "polyline": {
+                                "points": "gfy`{A_ofeZUo@]_@e@Ui@Io@Og@_@c@m@[w@",
+                                "precision": 6,
+                                "length": 9
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 9.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42320385,
+                            "fromOsmNode": 520640778,
+                            "toOsmNode": 979044361,
+                            "polyline": {
+                                "points": "coy`{AewfeZqCzB",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 7.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 42320385,
+                            "fromOsmNode": 979044361,
+                            "toOsmNode": 520640815,
+                            "polyline": {
+                                "points": "usy`{AisfeZeBvA",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 19.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 520640815,
+                            "toOsmNode": 528142667,
+                            "polyline": {
+                                "points": "{vy`{AqpfeZNdA?j@Gj@Ot@Uh@a@l@wAnA",
+                                "precision": 6,
+                                "length": 8
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 20.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 528142667,
+                            "toOsmNode": 979044438,
+                            "polyline": {
+                                "points": "s{y`{AudfeZsCxBuDhB",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 35.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 979044438,
+                            "toOsmNode": 530260658,
+                            "polyline": {
+                                "points": "}ez`{Aq}eeZaRbG",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 23.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 530260658,
+                            "toOsmNode": 774887710,
+                            "polyline": {
+                                "points": "_yz`{AmueeZoKvD",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 24.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 41991674,
+                            "fromOsmNode": 774887710,
+                            "toOsmNode": 849992005,
+                            "polyline": {
+                                "points": "oe{`{AuoeeZmAb@mIjC",
+                                "precision": 6,
+                                "length": 3
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 5.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 71440224,
+                            "fromOsmNode": 849992005,
+                            "toOsmNode": 849991969,
+                            "polyline": {
+                                "points": "kr{`{AejeeZVnC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 6.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "osmWay": 71440224,
+                            "fromOsmNode": 849991969,
+                            "toOsmNode": 849992003,
+                            "polyline": {
+                                "points": "sq{`{AueeeZVpC",
+                                "precision": 6,
+                                "length": 2
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        },
+                        {
+                            "relativeDirection": "CONTINUE",
+                            "distance": 21.0,
+                            "fromLevel": 0.0,
+                            "toLevel": 0.0,
+                            "fromOsmNode": 849992003,
+                            "polyline": {
+                                "points": "{p{`{AcaeeZeBr@aCjBaCb@",
+                                "precision": 6,
+                                "length": 4
+                            },
+                            "streetName": "",
+                            "exit": "",
+                            "stayOn": false,
+                            "area": false,
+                            "toll": false
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "previousPageCursor": "EARLIER|1796366160",
+    "nextPageCursor": "LATER|1796367360"
+}

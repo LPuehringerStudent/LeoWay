@@ -59,7 +59,8 @@ class MotisIntegrationTest {
         });
     }
     @AfterEach void clean() {
-        fake.close(); linz.close(); delays.useClock(Clock.systemUTC()); LeaveByClock.set(leaveBy, Clock.systemUTC());
+        fake.close(); linz.close(); delays.useClock(Clock.systemUTC()); trips.useClock(Clock.systemUTC());
+        LeaveByClock.set(leaveBy, Clock.systemUTC());
         QuarkusTransaction.requiringNew().run(() -> {
             Student.delete("username", "motis-student"); DelayRecord.delete("tripId like 'motis-test-%'");
         });
@@ -69,6 +70,46 @@ class MotisIntegrationTest {
                 .body("status", equalTo("IN_TIME")).body("leaveAt", equalTo("2026-11-19T07:17:00+01:00"))
                 .body("connection.line", equalTo("3 > 11")).body("source", equalTo("TIMETABLE"));
         assertTrue(fake.queries.stream().anyMatch(q -> q.startsWith("/api/v6/plan")));
+        assertTrue(linz.queries.isEmpty());
+    }
+    @Test void recordedDecemberJourneyUsesTramThreeAndCountsTheFinalWalk() throws Exception {
+        fake.replayRecording = true;
+        String station = "ooe-2026_Pat:44:41164";
+        String destination = "linzag-2026_at:44:41084:0:0";
+        Instant deadline = Instant.parse("2026-12-04T06:55:00Z");
+        Clock clock = Clock.fixed(Instant.parse("2026-12-04T06:00:00Z"), ZoneOffset.UTC);
+        LeaveByClock.set(leaveBy, clock);
+        trips.useClock(clock);
+        delays.useClock(clock);
+        QuarkusTransaction.requiringNew().run(() -> {
+            SavedRoute route = SavedRoute.find("studentId", studentId).firstResult();
+            route.homeStopId = station;
+            route.schoolStopId = destination;
+            route.walkToSchoolMinutes = 0;
+            route.bufferMinutes = 0;
+            FirstLessonCache lesson = FirstLessonCache.findById(studentId);
+            lesson.lessonDate = LocalDate.of(2026, 12, 4);
+            lesson.startAt = deadline;
+            lesson.endAt = deadline.plusSeconds(3000);
+            lesson.syncedAt = clock.instant();
+        });
+
+        assertEquals(station, stops.search("Linz Hauptbahnhof").getFirst().id());
+        assertEquals(destination, stops.search("Limesstraße").getFirst().id());
+        assertEquals("Linz/Donau Hauptbahnhof", stops.search(station).getFirst().name());
+        assertEquals("Leonding Limesstraße", stops.search(destination).getFirst().name());
+
+        given().get("/api/me/leave-by").then().statusCode(200)
+                .body("status", equalTo("IN_TIME"))
+                .body("connection.line", equalTo("3"))
+                .body("connection.departure", equalTo("2026-12-04T07:39:00+01:00"))
+                .body("connection.arrival", equalTo("2026-12-04T07:54:00+01:00"))
+                .body("leaveAt", equalTo("2026-12-04T07:32:00+01:00"))
+                .body("source", equalTo("TIMETABLE"));
+        assertTrue(fake.queries.stream().anyMatch(q -> q.startsWith("/api/v6/plan?")
+                && q.contains("fromPlace=ooe-2026_Pat%3A44%3A41164")
+                && q.contains("time=2026-12-04T06%3A55%3A00Z") && q.contains("arriveBy=true")));
+        assertTrue(fake.queries.stream().anyMatch(q -> q.contains("pageCursor=LATER%7C1796367360")));
         assertTrue(linz.queries.isEmpty());
     }
     @Test void stopSearchExcludesAddressesAndResolvesOldNumericIdsWithoutChangingThem() {

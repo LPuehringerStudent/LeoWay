@@ -37,6 +37,9 @@ public class FakeLinzAg implements AutoCloseable {
         switch (query) {
             case "auwiesen" -> reply(ex, 200, resource("stopfinder-many.json"));
             case "meixnerkr", "60500120", "at:44:41086" -> reply(ex, 200, resource("stopfinder-one.json"));
+            case "60501720" -> reply(ex, 200, resource("stopfinder-one.json")
+                    .replace("60500120", "60501720").replace("41086", "41084")
+                    .replace("Leonding, Meixnerkreuzung", "Linz Hauptbahnhof"));
             case "fail" -> reply(ex, 500, "{}");
             default -> reply(ex, 200, resource("stopfinder-none.json"));
         }

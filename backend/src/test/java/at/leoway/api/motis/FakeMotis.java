@@ -21,7 +21,9 @@ public class FakeMotis implements AutoCloseable {
             String path = exchange.getRequestURI().getPath();
             String body = broken ? "{}" : switch (path) {
                 case "/api/v6/plan" -> fixture("plan.json");
-                case "/api/v1/geocode" -> fixture("geocode.json");
+                case "/api/v1/geocode" -> exchange.getRequestURI().getRawQuery().contains("Hauptbahnhof")
+                        ? fixture("geocode.json").replace("41086", "41084").replace("Leonding, Meixnerkreuzung", "Linz Hauptbahnhof")
+                        : fixture("geocode.json");
                 case "/api/v6/stop" -> "{\"place\":{\"stopId\":\"linzag-2026_at:44:41086:0:1\",\"name\":\"Meixnerkreuzung\",\"lat\":48.262799,\"lon\":14.258649}}";
                 default -> "{}";
             };

@@ -88,6 +88,17 @@ class MotisIntegrationTest {
                 .body("[0].id", equalTo("60500120"));
         assertTrue(linz.queries.stream().anyMatch(q -> q.contains("name_origin=at:44:41084")));
     }
+    @Test void anExistingRouteWithTwoNumericStopIdsStillUsesMotisWithoutRewritingTheRoute() {
+        QuarkusTransaction.requiringNew().run(() -> {
+            SavedRoute route = SavedRoute.find("studentId", studentId).firstResult();
+            route.homeStopId = "60501720"; route.schoolStopId = "60500120";
+        });
+        given().get("/api/me/leave-by").then().statusCode(200)
+                .body("leaveAt", equalTo("2026-11-19T07:17:00+01:00"));
+        assertTrue(fake.queries.stream().anyMatch(q -> q.startsWith("/api/v6/plan")));
+        SavedRoute saved = SavedRoute.find("studentId", studentId).firstResult();
+        assertEquals("60501720", saved.homeStopId); assertEquals("60500120", saved.schoolStopId);
+    }
     @Test void latestDelayMatchesDifferentTripIdsAndKeepsDepartureAndArrivalSeparate() {
         record("motis-test-first", "3", HOME, "1", "06:24", 2, NOW.minusSeconds(30), null);
         record("motis-test-last", "11", SCHOOL, "1", "06:36", 4, NOW.minusSeconds(30), null);

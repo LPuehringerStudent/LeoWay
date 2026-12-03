@@ -69,7 +69,7 @@ function loadMapStyles(): Promise<void> {
       </p>
     }
     <p class="map-help">
-      Map tiles from OpenStreetMap. Stop locations from Linz AG. OpenStreetMap receives your IP address
+      Map tiles from OpenStreetMap. Stop locations from the configured transport data source. OpenStreetMap receives your IP address
       and the requested map area.
     </p>
   `,

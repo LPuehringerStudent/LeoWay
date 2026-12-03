@@ -97,6 +97,22 @@ times. Stop names and positions are resolved again after a reload; only ids and 
 Map tiles load from OpenStreetMap with attribution and normal browser caching. Production hosting must follow
 the [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/).
 
+### MOTIS journeys and stop search (#117)
+
+Home and delay alerts can use the team's own MOTIS planner. The Angular API and saved route format stay the same.
+In the root `.env`, set `LEOWAY_TRIPS_SOURCE=motis` and `LEOWAY_MOTIS_BASE_URL` to a reachable MOTIS server, then
+restart `npm start`. The default remains `linz-ag`; `npm start` does not download MOTIS data or start MOTIS.
+
+- MOTIS supplies planned journeys and public stops. Fresh Linz AG recorder observations supply live delays;
+  without a matching observation the times remain labelled timetable only.
+- Legacy numeric stop ids are translated using Linz AG's global stop id and an exact MOTIS station match.
+  Saved routes are not rewritten. New routes use the MOTIS stop ids returned by stop search.
+- An unavailable MOTIS planner uses its recent cached timetable for up to five minutes after expiry, or falls
+  back to Linz AG. An empty successful result is not treated as an outage. If both sources fail and there is no
+  usable timetable, the existing unavailable state is shown; no journey or live delay is invented.
+- Production configuration and the rollout check are in [deploy/README.md](deploy/README.md). Enable MOTIS
+  together with the public data credits from #118. Real-server validation is still required before acceptance.
+
 ### OpenAPI
 
 - **Swagger UI:** <http://localhost:5080/q/swagger-ui> while the API runs (`npm start` or the local profile).

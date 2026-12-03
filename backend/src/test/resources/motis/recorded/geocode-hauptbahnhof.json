@@ -1,0 +1,368 @@
+[
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Linz/Donau Hauptbahnhof",
+        "id": "ooe-2026_Pat:44:41164",
+        "lat": 48.29067647,
+        "lon": 14.291172089999998,
+        "level": -2.0,
+        "zip": "4020",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Linz",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Innere Stadt",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -28.149999618530273,
+        "modes": [
+            "REGIONAL_RAIL",
+            "TRAM",
+            "BUS"
+        ],
+        "importance": 0.5793096423149109
+    },
+    {
+        "type": "PLACE",
+        "category": "parking_16",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Parkdeck Hauptbahnhof Linz",
+        "id": "node/13335594758",
+        "lat": 48.2894482,
+        "lon": 14.2902498,
+        "zip": "4020",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Linz",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Innere Stadt",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -22.0
+    },
+    {
+        "type": "PLACE",
+        "category": "parking_16",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Parkgarage Hauptbahnhof",
+        "id": "node/206355372",
+        "lat": 48.2893328,
+        "lon": 14.2904432,
+        "zip": "4020",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Linz",
+                "adminLevel": 6.0,
+                "matched": true,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Innere Stadt",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -21.0
+    },
+    {
+        "type": "PLACE",
+        "category": "parking_bicycle_16",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Fahrradgarage Hauptbahnhof Linz",
+        "id": "way/739856128",
+        "lat": 48.2915543,
+        "lon": 14.2912202,
+        "zip": "4020",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Linz",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Innere Stadt",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -21.0
+    },
+    {
+        "type": "PLACE",
+        "category": "police_16",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Polizeiinspektion Hauptbahnhof",
+        "id": "node/201988828",
+        "lat": 48.2903288,
+        "lon": 14.2907987,
+        "zip": "4020",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Linz",
+                "adminLevel": 6.0,
+                "matched": true,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Innere Stadt",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -20.5
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Wels Hauptbahnhof",
+        "id": "rail-2026_Pat:44:42107",
+        "lat": 48.16570111000001,
+        "lon": 14.02671706,
+        "zip": "4600",
+        "areas": [
+            {
+                "name": "Oberösterreich",
+                "adminLevel": 4.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            },
+            {
+                "name": "Wels",
+                "adminLevel": 6.0,
+                "matched": false,
+                "unique": true,
+                "default": true
+            },
+            {
+                "name": "Neustadt",
+                "adminLevel": 10.0,
+                "matched": false,
+                "unique": false,
+                "default": false
+            }
+        ],
+        "score": -19.399999618530273,
+        "modes": [
+            "REGIONAL_RAIL",
+            "BUS"
+        ],
+        "importance": 0.25004586577415466
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Graz Hauptbahnhof",
+        "id": "rail-2026_Pat:46:3040",
+        "lat": 47.07248191,
+        "lon": 15.417506750000001,
+        "level": 0.0,
+        "areas": [],
+        "score": -19.399999618530273,
+        "modes": [
+            "REGIONAL_RAIL",
+            "BUS"
+        ],
+        "importance": 0.31532275676727295
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Wien Hauptbahnhof",
+        "id": "rail-2026_Pat:49:1349",
+        "lat": 48.18518799,
+        "lon": 16.3764134,
+        "level": 0.0,
+        "areas": [],
+        "score": -19.399999618530273,
+        "modes": [
+            "REGIONAL_RAIL",
+            "BUS"
+        ],
+        "importance": 1.0
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Wörgl Hauptbahnhof",
+        "id": "rail-2026_Pat:47:1170",
+        "lat": 47.49124714999999,
+        "lon": 12.060924739999999,
+        "level": 0.0,
+        "areas": [],
+        "score": -19.149999618530273,
+        "modes": [
+            "REGIONAL_RAIL"
+        ],
+        "importance": 0.20920014381408691
+    },
+    {
+        "type": "STOP",
+        "tokens": [
+            [
+                0.0,
+                4.0
+            ],
+            [
+                5.0,
+                12.0
+            ]
+        ],
+        "name": "Leoben Hauptbahnhof",
+        "id": "rail-2026_Pat:46:6344",
+        "lat": 47.38647276,
+        "lon": 15.08998998,
+        "level": 0.0,
+        "areas": [],
+        "score": -18.899999618530273,
+        "modes": [
+            "REGIONAL_RAIL"
+        ],
+        "importance": 0.14553183317184448
+    }
+]

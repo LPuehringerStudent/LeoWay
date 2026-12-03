@@ -765,7 +765,7 @@ paths:
         "429":
           description: Too many new searches right now; see Retry-After (seconds)
         "503":
-          description: The Linz AG stop finder can't be reached
+          description: Neither the selected stop finder nor its backup can be reached
         "401":
           description: Not Authorized
         "403":
@@ -906,8 +906,8 @@ tags:
   description: "Login: POST /j_security_check with j_username and j_password (the\
     \ WebUntis access key)."
 - name: Stops
-  description: "Public-transport stops from the Linz AG stop finder. Stops only, no\
-    \ addresses."
+  description: "Public-transport stops from the configured planner (MOTIS or Linz\
+    \ AG). Stops only, no addresses."
 - name: WebUntis
   description: The logged-in student's WebUntis connection (F01).
 - name: MicroProfile Health

@@ -74,6 +74,8 @@ async function start() {
     QUARKUS_DATASOURCE_PASSWORD: password,
     QUARKUS_PROFILE: 'local',
     LEOWAY_ADMINS: process.env.LEOWAY_ADMINS ?? localSettings.LEOWAY_ADMINS ?? '',
+    LEOWAY_TRIPS_SOURCE: process.env.LEOWAY_TRIPS_SOURCE ?? localSettings.LEOWAY_TRIPS_SOURCE ?? 'linz-ag',
+    LEOWAY_MOTIS_BASE_URL: process.env.LEOWAY_MOTIS_BASE_URL ?? localSettings.LEOWAY_MOTIS_BASE_URL ?? 'http://localhost:8080',
   };
 
   await run('docker', ['compose', 'up', '-d', '--wait', 'db']);

@@ -39,9 +39,10 @@
     <code>tile.openstreetmap.org</code>. OpenStreetMap receives your IP address and the requested map area.
     A map centred on your home stop can reveal the approximate area of that stop, even though LeoWay
     does not collect your GPS position or home address.</li>
-  <li><strong>Linz AG:</strong> stop searches go through the LeoWay server. The server sends your search
-    text to Linz AG to find public transport stops. Linz AG receives the search text and the server's IP
-    address. Your WebUntis access key and timetable are not sent with stop searches.</li>
+  <li><strong>Stop search:</strong> searches go through the LeoWay server to the configured planner: our own
+    MOTIS server or Linz AG. Linz AG is also the backup and resolves older saved stop ids. When Linz AG is used,
+    it receives the stop search text or public stop id and the server's IP address. Your WebUntis access key
+    and timetable are not sent with stop searches. Only public stops are returned.</li>
 </ul>
 
 <h2>Your choice</h2>

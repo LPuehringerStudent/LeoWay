@@ -1,0 +1,16 @@
+[
+  {
+    "type": "STOP",
+    "id": "linzag-2026_at:44:41086:0:1",
+    "name": "Leonding, Meixnerkreuzung",
+    "lat": 48.262799,
+    "lon": 14.258649
+  },
+  {
+    "type": "ADDRESS",
+    "id": "address",
+    "name": "Not a stop",
+    "lat": 48.26,
+    "lon": 14.25
+  }
+]

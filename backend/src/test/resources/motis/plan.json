@@ -1,0 +1,173 @@
+{
+  "itineraries": [
+    {
+      "legs": [
+        {
+          "mode": "TRAM",
+          "routeShortName": "3",
+          "tripId": "mvo-tram-06:16",
+          "from": {
+            "stopId": "linzag-2026_at:44:41084:0:1",
+            "name": "From",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "to": {
+            "stopId": "linzag-2026_at:44:41085:0:1",
+            "name": "To",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "scheduledStartTime": "2026-11-19T06:16:00Z",
+          "scheduledEndTime": "2026-11-19T06:23:00Z",
+          "startTime": "2026-11-19T06:16:00Z",
+          "endTime": "2026-11-19T06:23:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "cancelled": false
+        },
+        {
+          "mode": "BUS",
+          "routeShortName": "11",
+          "tripId": "mvo-bus-06:16",
+          "from": {
+            "stopId": "linzag-2026_at:44:41085:0:1",
+            "name": "From",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "to": {
+            "stopId": "linzag-2026_at:44:41086:0:1",
+            "name": "To",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "scheduledStartTime": "2026-11-19T06:23:00Z",
+          "scheduledEndTime": "2026-11-19T06:30:00Z",
+          "startTime": "2026-11-19T06:23:00Z",
+          "endTime": "2026-11-19T06:30:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "cancelled": false
+        }
+      ]
+    },
+    {
+      "legs": [
+        {
+          "mode": "TRAM",
+          "routeShortName": "3",
+          "tripId": "mvo-tram-06:24",
+          "from": {
+            "stopId": "linzag-2026_at:44:41084:0:1",
+            "name": "From",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "to": {
+            "stopId": "linzag-2026_at:44:41085:0:1",
+            "name": "To",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "scheduledStartTime": "2026-11-19T06:24:00Z",
+          "scheduledEndTime": "2026-11-19T06:31:00Z",
+          "startTime": "2026-11-19T06:24:00Z",
+          "endTime": "2026-11-19T06:31:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "cancelled": false
+        },
+        {
+          "mode": "BUS",
+          "routeShortName": "11",
+          "tripId": "mvo-bus-06:24",
+          "from": {
+            "stopId": "linzag-2026_at:44:41085:0:1",
+            "name": "From",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "to": {
+            "stopId": "linzag-2026_at:44:41086:0:1",
+            "name": "To",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "scheduledStartTime": "2026-11-19T06:31:00Z",
+          "scheduledEndTime": "2026-11-19T06:36:00Z",
+          "startTime": "2026-11-19T06:31:00Z",
+          "endTime": "2026-11-19T06:36:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "cancelled": false
+        }
+      ]
+    },
+    {
+      "legs": [
+        {
+          "mode": "TRAM",
+          "routeShortName": "3",
+          "tripId": "mvo-tram-06:39",
+          "from": {
+            "stopId": "linzag-2026_at:44:41084:0:1",
+            "name": "From",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "to": {
+            "stopId": "linzag-2026_at:44:41085:0:1",
+            "name": "To",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "scheduledStartTime": "2026-11-19T06:39:00Z",
+          "scheduledEndTime": "2026-11-19T06:46:00Z",
+          "startTime": "2026-11-19T06:39:00Z",
+          "endTime": "2026-11-19T06:46:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "cancelled": false
+        },
+        {
+          "mode": "BUS",
+          "routeShortName": "11",
+          "tripId": "mvo-bus-06:39",
+          "from": {
+            "stopId": "linzag-2026_at:44:41085:0:1",
+            "name": "From",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "to": {
+            "stopId": "linzag-2026_at:44:41086:0:1",
+            "name": "To",
+            "lat": 48.26,
+            "lon": 14.25,
+            "scheduledTrack": "1"
+          },
+          "scheduledStartTime": "2026-11-19T06:46:00Z",
+          "scheduledEndTime": "2026-11-19T06:53:00Z",
+          "startTime": "2026-11-19T06:46:00Z",
+          "endTime": "2026-11-19T06:53:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "cancelled": false
+        }
+      ]
+    }
+  ],
+  "nextPageCursor": ""
+}

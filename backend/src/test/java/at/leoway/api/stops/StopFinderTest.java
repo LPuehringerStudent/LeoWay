@@ -17,13 +17,13 @@ import org.junit.jupiter.api.Test;
 /** Parsing, cache expiry and the request gap, without Quarkus. */
 class StopFinderTest {
     FakeLinzAg fake;
-    StopFinder finder;
+    LinzAgStops finder;
     Instant now = Instant.parse("2026-11-18T07:00:00Z");
 
     @BeforeEach
     void setUp() throws Exception {
         fake = new FakeLinzAg(0);
-        finder = new StopFinder();
+        finder = new LinzAgStops();
         finder.json = new ObjectMapper();
         finder.baseUrl = fake.baseUrl();
         finder.cacheTtl = Duration.ofDays(1);
@@ -44,19 +44,19 @@ class StopFinderTest {
     void parsesOneMatchAsObjectAndSeveralAsArray() throws Exception {
         ObjectMapper json = new ObjectMapper();
         assertEquals(List.of(new Stop("60500120", "Leonding, Meixnerkreuzung", 48.262799, 14.258649)),
-                StopFinder.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-one.json"))));
+                LinzAgStops.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-one.json"))));
         assertEquals(List.of("60501810", "60502210", "60508077"),
-                StopFinder.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-many.json")))
+                LinzAgStops.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-many.json")))
                         .stream().map(Stop::id).toList());
         assertEquals(List.of(),
-                StopFinder.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-none.json"))));
+                LinzAgStops.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-none.json"))));
     }
 
     @Test
     void missingOrInvalidCoordinatesDoNotHideAStop() throws Exception {
         for (String coords : List.of("", "bad,coords", "NaN,48", "181,48")) {
             var body = new ObjectMapper().readTree("{\"stopFinder\":{\"points\":[{\"anyType\":\"stop\",\"name\":\"Test\",\"ref\":{\"id\":\"1\",\"coords\":\"" + coords + "\"}}]}}");
-            assertEquals(List.of(new Stop("1", "Test", null, null)), StopFinder.parse(body));
+            assertEquals(List.of(new Stop("1", "Test", null, null)), LinzAgStops.parse(body));
         }
     }
 

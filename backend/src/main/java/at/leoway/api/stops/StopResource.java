@@ -29,7 +29,7 @@ import org.jboss.logging.Logger;
  */
 @Path("/stops")
 @RolesAllowed(Roles.STUDENT)
-@Tag(name = "Stops", description = "Public-transport stops from the Linz AG stop finder. Stops only, no addresses.")
+@Tag(name = "Stops", description = "Public-transport stops from the configured planner (MOTIS or Linz AG). Stops only, no addresses.")
 public class StopResource {
     private static final Logger LOG = Logger.getLogger(StopResource.class);
     static final int MIN_QUERY = 2;
@@ -45,7 +45,7 @@ public class StopResource {
     @APIResponse(responseCode = "400", description = "q is missing, shorter than 2 or longer than 60 characters",
             content = @Content(mediaType = MediaType.APPLICATION_JSON, schema = @Schema(implementation = Errors.class)))
     @APIResponse(responseCode = "429", description = "Too many new searches right now; see Retry-After (seconds)")
-    @APIResponse(responseCode = "503", description = "The Linz AG stop finder can't be reached")
+    @APIResponse(responseCode = "503", description = "Neither the selected stop finder nor its backup can be reached")
     public List<Stop> search(@Parameter(description = "Part of the stop name, e.g. Meixnerkr") @QueryParam("q") String q) {
         String query = q == null ? "" : q.strip();
         if (query.length() < MIN_QUERY || query.length() > MAX_QUERY) {

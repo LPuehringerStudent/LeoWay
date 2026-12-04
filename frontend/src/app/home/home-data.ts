@@ -3,6 +3,7 @@ import { firstValueFrom } from 'rxjs';
 import { LeaveByApi, LeaveByResult } from '../core/leave-by-api';
 import { RoutesApi, SavedRoute } from '../core/routes-api';
 import { Session } from '../core/session';
+import { WayHomeApi, WayHomeResult } from '../core/way-home-api';
 import { WebUntisApi, WebUntisStatus } from '../core/webuntis-api';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -21,6 +22,8 @@ export type HomeData =
       leaveBy: LeaveByResult | null;
       /** When leaveBy was loaded, shown next to timetable-only or outdated times (F03). */
       loadedAt: Date;
+      /** Connections home after the last lesson (F05); null if they could not be loaded. */
+      wayHome?: WayHomeResult | null;
       /** True if the refresh failed and leaveBy is the last good result (see keepLastLeaveBy). */
       outdated?: boolean;
     };
@@ -31,6 +34,7 @@ export class HomeDataService {
   private readonly webUntis = inject(WebUntisApi);
   private readonly routesApi = inject(RoutesApi);
   private readonly leaveByApi = inject(LeaveByApi);
+  private readonly wayHomeApi = inject(WayHomeApi);
 
   async load(): Promise<HomeData> {
     const me = await this.session.refresh();
@@ -40,10 +44,11 @@ export class HomeDataService {
       if (error instanceof HttpErrorResponse && error.status === 403) reconnectRequired = true;
       return null;
     };
-    const [webUntis, routes, leaveBy] = await Promise.all([
+    const [webUntis, routes, leaveBy, wayHome] = await Promise.all([
       firstValueFrom(this.webUntis.status()).catch(unavailable),
       firstValueFrom(this.routesApi.list()).catch(unavailable),
       firstValueFrom(this.leaveByApi.get()).catch(unavailable),
+      firstValueFrom(this.wayHomeApi.get()).catch(unavailable),
     ]);
     return {
       kind: 'student',
@@ -51,6 +56,7 @@ export class HomeDataService {
       webUntis,
       routes,
       leaveBy,
+      wayHome,
       loadedAt: new Date(),
       ...(reconnectRequired ? { reconnectRequired: true } : {}),
     };

@@ -36,6 +36,15 @@
 .board__updated { font-size: 0.875rem; color: var(--on-night-muted); }
 .board__message { color: var(--on-night); }
 
+/* Way home (F05) */
+.way-home__end time { font-weight: 600; }
+.way-home__changed { font-weight: 600; color: var(--late); }
+.way-home__list { list-style: none; padding-left: 0; }
+.way-home__list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; padding: 0.35rem 0; }
+.way-home__list li + li { border-top: 1px solid var(--line); }
+.way-home__ride { font-weight: 600; }
+.way-home__leave { color: var(--muted); }
+
 /* Live data */
 .feed { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
 .feed__dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--muted); flex: none; }

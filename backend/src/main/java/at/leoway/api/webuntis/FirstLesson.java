@@ -18,6 +18,16 @@ public final class FirstLesson {
                 && e.date().equals(lesson.date()) && e.start().isBefore(lesson.end()) && e.end().isAfter(lesson.start()));
     }
 
+    /** The end of a school day (#119): {@code end} of the last lesson that takes place, {@code plannedEnd} of any. */
+    public record DayEnd(LocalDate date, Optional<java.time.LocalTime> end, Optional<java.time.LocalTime> plannedEnd) {}
+
+    public static DayEnd endOf(LocalDate date, List<Lesson> lessons) {
+        List<Lesson> day = lessons.stream().filter(l -> l.date().equals(date)).toList();
+        return new DayEnd(date,
+                day.stream().filter(Lesson::takesPlace).map(Lesson::end).max(Comparator.naturalOrder()),
+                day.stream().map(Lesson::end).max(Comparator.naturalOrder()));
+    }
+
     public static Optional<Lesson> on(LocalDate date, List<Lesson> lessons) {
         return lessons.stream()
                 .filter(l -> l.date().equals(date) && l.takesPlace())

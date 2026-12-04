@@ -16,6 +16,7 @@ describe('HomeDataService', () => {
       http.expectOne('/api/me/webuntis').flush(null, { status: 403, statusText: 'Forbidden' });
       http.expectOne('/api/me/routes').flush(null, { status: 403, statusText: 'Forbidden' });
       http.expectOne('/api/me/leave-by').flush(null, { status: 403, statusText: 'Forbidden' });
+      http.expectOne('/api/me/way-home').flush(null, { status: 403, statusText: 'Forbidden' });
     });
     expect(await result).toEqual({
       kind: 'student',
@@ -23,6 +24,7 @@ describe('HomeDataService', () => {
       webUntis: null,
       routes: null,
       leaveBy: null,
+      wayHome: null,
       loadedAt: expect.any(Date),
       reconnectRequired: true,
     });
@@ -40,6 +42,7 @@ describe('HomeDataService', () => {
       http.expectOne('/api/me/webuntis').flush({ connected: true });
       http.expectOne('/api/me/routes').flush([]);
       http.expectOne('/api/me/leave-by').flush(null, { status: 404, statusText: 'Not Found' });
+      http.expectOne('/api/me/way-home').flush(null, { status: 404, statusText: 'Not Found' });
     });
     expect(await result).toEqual({
       kind: 'student',
@@ -47,6 +50,7 @@ describe('HomeDataService', () => {
       webUntis: { connected: true },
       routes: [],
       leaveBy: null,
+      wayHome: null,
       loadedAt: expect.any(Date),
     });
     expect(TestBed.inject(Session).me()?.admin).toBe(true);
@@ -66,10 +70,20 @@ describe('HomeDataService', () => {
     http
       .expectOne('/api/me/leave-by')
       .flush(null, { status: 503, statusText: 'Service Unavailable' });
+    http.expectOne('/api/me/way-home').flush({
+      status: 'TOO_EARLY',
+      routeId: 1,
+      date: '2026-12-09',
+      lastLessonEnd: '2026-12-09T15:25:00+01:00',
+      plannedEnd: '2026-12-09T15:25:00+01:00',
+      endsEarly: false,
+      connections: [],
+    });
 
     const data = await result;
     expect(data.kind === 'student' && data.leaveBy).toBeNull();
     expect(data.kind === 'student' && data.routes).toEqual([]);
+    expect(data.kind === 'student' && data.wayHome?.status).toBe('TOO_EARLY');
     http.verify();
   });
 });

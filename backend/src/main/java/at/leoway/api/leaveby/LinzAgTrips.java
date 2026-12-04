@@ -80,7 +80,8 @@ public class LinzAgTrips implements ConnectionSource {
     ObjectMapper json;
 
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-    private record Key(String from, String to, Instant arriveBy) {}
+    /** {@code time} is the arrival (arrive by) or, with {@code depart}, the departure (leave after, #119). */
+    private record Key(String from, String to, Instant time, boolean depart) {}
     private record Entry(List<Connection> connections, Instant expires) {}
 
     /** Insertion order, so the oldest entry is dropped first when the cache is full. */
@@ -116,16 +117,21 @@ public class LinzAgTrips implements ConnectionSource {
 
     @Override
     public List<Connection> arrivingBy(String fromStopId, String toStopId, Instant arriveBy) {
-        return get(fromStopId, toStopId, arriveBy, false);
+        return get(new Key(fromStopId, toStopId, arriveBy.truncatedTo(ChronoUnit.MINUTES), false), false);
     }
 
     @Override
     public List<Connection> arrivingByInBackground(String fromStopId, String toStopId, Instant arriveBy) {
-        return get(fromStopId, toStopId, arriveBy, true);
+        return get(new Key(fromStopId, toStopId, arriveBy.truncatedTo(ChronoUnit.MINUTES), false), true);
     }
 
-    private List<Connection> get(String fromStopId, String toStopId, Instant arriveBy, boolean background) {
-        Key key = new Key(fromStopId, toStopId, arriveBy.truncatedTo(ChronoUnit.MINUTES));
+    /** The way home (#119): EFA "depart after". Shares the cache, the gap and the budget with leave-by. */
+    @Override
+    public List<Connection> departingAfter(String fromStopId, String toStopId, Instant departAfter) {
+        return get(new Key(fromStopId, toStopId, departAfter.truncatedTo(ChronoUnit.MINUTES), true), false);
+    }
+
+    private List<Connection> get(Key key, boolean background) {
         CompletableFuture<List<Connection>> mine;
         CompletableFuture<List<Connection>> theirs;
         Instant now;
@@ -154,7 +160,7 @@ public class LinzAgTrips implements ConnectionSource {
         if (theirs != null) return await(theirs);
         try {
             List<Connection> connections = fetch(key);
-            Duration ttl = Duration.between(now, key.arriveBy).compareTo(LIVE_WINDOW) < 0 ? liveTtl : cacheTtl;
+            Duration ttl = Duration.between(now, key.time).compareTo(LIVE_WINDOW) < 0 ? liveTtl : cacheTtl;
             synchronized (this) {
                 cache.remove(key);
                 if (cache.size() >= MAX_CACHED) cache.remove(cache.keySet().iterator().next());
@@ -199,12 +205,12 @@ public class LinzAgTrips implements ConnectionSource {
     }
 
     private String request(Key key) throws IOException, InterruptedException {
-        LocalDateTime local = key.arriveBy.atZone(LeaveBy.VIENNA).toLocalDateTime();
+        LocalDateTime local = key.time.atZone(LeaveBy.VIENNA).toLocalDateTime();
         String params = "outputFormat=JSON&locationServerActive=1&stateless=1"
                 + "&type_origin=any&name_origin=" + key.from + "&type_destination=any&name_destination=" + key.to
                 + "&itdDate=" + local.format(DateTimeFormatter.BASIC_ISO_DATE)
                 + "&itdTime=" + local.format(DateTimeFormatter.ofPattern("HHmm"))
-                + "&itdTripDateTimeDepArr=arr&calcNumberOfTrips=" + TRIPS + "&useRealtime=1";
+                + "&itdTripDateTimeDepArr=" + (key.depart ? "dep" : "arr") + "&calcNumberOfTrips=" + TRIPS + "&useRealtime=1";
         HttpRequest req = HttpRequest.newBuilder(URI.create(baseUrl + "/XML_TRIP_REQUEST2?" + params))
                 .timeout(Duration.ofSeconds(15)).header("User-Agent", "LeoWay-school-project").GET().build();
         HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());

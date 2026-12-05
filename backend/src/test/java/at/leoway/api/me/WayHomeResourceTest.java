@@ -70,7 +70,7 @@ class WayHomeResourceTest {
         untis = new FakeWebUntis(18765);
         untis.timetable = timetable(false);
         linzAg = new FakeLinzAg(18766);
-        at("15:00");
+        now("15:00");
         hugoId = QuarkusTransaction.requiringNew().call(() -> {
             Student s = new Student();
             s.username = "hugo";
@@ -99,7 +99,7 @@ class WayHomeResourceTest {
         QuarkusTransaction.requiringNew().run(() -> Student.delete("username", "hugo"));
     }
 
-    private void at(String time) {
+    private void now(String time) {
         Clock clock = Clock.fixed(at(time), ZoneOffset.UTC);
         resource.useClock(clock);
         trips.reset(clock);
@@ -139,15 +139,15 @@ class WayHomeResourceTest {
     @Test
     void lessonsEndingEarlyMoveTheWayHome() {
         // A05 non-standard: the last lesson is cancelled during the day; the next sync moves the end to 13:50.
-        at("13:00");
+        now("13:00");
         given().get("/api/me/way-home").then().statusCode(200).body("status", equalTo("TOO_EARLY"))
                 .body("lastLessonEnd", equalTo("2026-12-09T15:25:00+01:00"));
 
         untis.timetable = timetable(true);
-        at("13:10"); // cached for 15 minutes: still the old end
+        now("13:10"); // cached for 15 minutes: still the old end
         given().get("/api/me/way-home").then().statusCode(200).body("status", equalTo("TOO_EARLY"));
 
-        at("13:16");
+        now("13:16");
         given().get("/api/me/way-home").then().statusCode(200)
                 .body("status", equalTo("OK"))
                 .body("lastLessonEnd", equalTo("2026-12-09T13:50:00+01:00"))
@@ -159,13 +159,13 @@ class WayHomeResourceTest {
     @Test
     void afterTheLessonTheRequestMovesInQuarterHours() {
         // 15:40: leave from now on. The 15:53 (leave 15:50) is still reachable.
-        at("15:40");
+        now("15:40");
         given().get("/api/me/way-home").then().statusCode(200)
                 .body("connections[0].departure", equalTo("2026-12-09T15:53:00+01:00"));
         assertTrue(linzAg.queries.getLast().contains("itdTime=1530"), linzAg.queries.getLast());
 
         // 15:51: the 15:53 needs leaving at 15:50, gone; the late bus 19 (leave 15:52) is first.
-        at("15:51");
+        now("15:51");
         given().get("/api/me/way-home").then().statusCode(200)
                 .body("connections", hasSize(2))
                 .body("connections[0].departure", equalTo("2026-12-09T15:55:00+01:00"));
@@ -173,10 +173,10 @@ class WayHomeResourceTest {
 
     @Test
     void outsideTheWindowNoConnectionsAreRequested() {
-        at("14:20");
+        now("14:20");
         given().get("/api/me/way-home").then().statusCode(200).body("status", equalTo("TOO_EARLY"))
                 .body("connections", empty());
-        at("17:30");
+        now("17:30");
         given().get("/api/me/way-home").then().statusCode(200).body("status", equalTo("OVER"));
         assertTrue(linzAg.queries.isEmpty());
     }
@@ -198,7 +198,7 @@ class WayHomeResourceTest {
                 .body("lastLessonEnd", equalTo("2026-12-09T15:25:00+01:00"));
 
         untis.users.remove(FakeWebUntis.USER);
-        at("15:30"); // the cache has run out, the key is asked again and rejected
+        now("15:30"); // the cache has run out, the key is asked again and rejected
         given().get("/api/me/way-home").then().statusCode(200).body("status", equalTo("NEEDS_RECONNECT"));
     }
 

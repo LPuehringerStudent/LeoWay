@@ -357,8 +357,15 @@ describe('HomePage way home (F05)', () => {
     expect(t).toContain('Last lesson ends 15:25');
     expect(t).not.toContain('changed');
     expect(card.querySelectorAll('li').length).toBe(2);
-    expect(t).toContain('Line 19 > 3 15:53 → 16:12 leave school 15:50');
-    expect(t).toContain('Line 19 15:55 → 16:12 leave school 15:52');
+    const rows = [...card.querySelectorAll('li')].map((li) =>
+      [...li.querySelectorAll('.way-home__ride, .way-home__leave')].map((e) =>
+        e.textContent?.replace(/\s+/g, ' ').trim(),
+      ),
+    );
+    expect(rows).toEqual([
+      ['Line 19 > 3 15:53 → 16:12', 'leave school 15:50'],
+      ['Line 19 15:55 → 16:12', 'leave school 15:52'],
+    ]);
     const sources = [...card.querySelectorAll('app-time-source')].map((e) => e.textContent?.trim());
     expect(sources[0]).toBe('Timetable only');
     expect(sources[1]).not.toBe('Timetable only');

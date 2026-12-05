@@ -104,7 +104,7 @@
           <p class="way-home__end">Last lesson ends
             <time [attr.datetime]="w.lastLessonEnd">{{ clock(w.lastLessonEnd!) }}</time>
             @if (w.endsEarly) {
-              <span class="way-home__changed">(changed, planned {{ clock(w.plannedEnd!) }})</span>
+              &ngsp;<span class="way-home__changed">(changed, planned {{ clock(w.plannedEnd!) }})</span>
             }
           </p>
           @if (w.connections.length === 0) {

@@ -712,7 +712,9 @@ paths:
   /api/me/way-home:
     get:
       summary: Next connections home after today's last lesson
-      description: "Uses the student's first saved route unless routeId is given,        \ in the other direction. The last lesson is read from WebUntis at most every        \ 15 minutes, so an early finish moves it."
+      description: "Uses the student's first saved route unless routeId is given,\
+        \ in the other direction. The last lesson is read from WebUntis at most every\
+        \ 15 minutes, so an early finish moves it."
       tags:
       - Way home
       parameters:

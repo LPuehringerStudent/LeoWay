@@ -113,6 +113,7 @@ class WayHomeResourceTest {
     @Test
     void standardCaseShowsTheNextConnectionsAfterTheLastLesson() {
         // A05 standard: the 15:23 leaves before the lesson ends; the next three follow, earliest first.
+        // Linz AG gives this trip to the second (timeSec 15:53:30).
         given().get("/api/me/way-home").then().statusCode(200)
                 .body("status", equalTo("OK"))
                 .body("routeId", equalTo((int) routeId))
@@ -121,8 +122,8 @@ class WayHomeResourceTest {
                 .body("endsEarly", equalTo(false))
                 .body("connections", hasSize(3))
                 .body("connections.line", contains("19 > 3", "19", "19"))
-                .body("connections[0].departure", equalTo("2026-12-09T15:53:00+01:00"))
-                .body("connections[0].leaveSchoolAt", equalTo("2026-12-09T15:50:00+01:00"))
+                .body("connections[0].departure", equalTo("2026-12-09T15:53:30+01:00"))
+                .body("connections[0].leaveSchoolAt", equalTo("2026-12-09T15:50:30+01:00"))
                 .body("connections[0].source", equalTo("TIMETABLE"))
                 // Bus 19 at 15:51 runs 4 min late: 15:55, a prediction.
                 .body("connections[1].plannedDeparture", equalTo("2026-12-09T15:51:00+01:00"))
@@ -161,10 +162,10 @@ class WayHomeResourceTest {
         // 15:40: leave from now on. The 15:53 (leave 15:50) is still reachable.
         now("15:40");
         given().get("/api/me/way-home").then().statusCode(200)
-                .body("connections[0].departure", equalTo("2026-12-09T15:53:00+01:00"));
+                .body("connections[0].departure", equalTo("2026-12-09T15:53:30+01:00"));
         assertTrue(linzAg.queries.getLast().contains("itdTime=1530"), linzAg.queries.getLast());
 
-        // 15:51: the 15:53 needs leaving at 15:50, gone; the late bus 19 (leave 15:52) is first.
+        // 15:51: the 15:53 needs leaving at 15:50:30, gone; the late bus 19 (leave 15:52) is first.
         now("15:51");
         given().get("/api/me/way-home").then().statusCode(200)
                 .body("connections", hasSize(2))
@@ -237,7 +238,8 @@ class WayHomeResourceTest {
         assertEquals(at("15:28"), WayHomeResource.requestTime(at("15:25"), at("15:25"), walk));
         // 15:40 + 3 = 15:43, down to 15:30 ... but never before the lesson end + walk.
         assertEquals(at("15:30"), WayHomeResource.requestTime(at("15:25"), at("15:40"), walk));
-        assertEquals(at("15:28"), WayHomeResource.requestTime(at("15:25"), at("15:30"), walk));
+        // 15:30 + 3 = 15:33, down to 15:30.
+        assertEquals(at("15:30"), WayHomeResource.requestTime(at("15:25"), at("15:30"), walk));
         assertEquals(at("16:15"), WayHomeResource.requestTime(at("15:25"), at("16:14"), walk));
     }
 }

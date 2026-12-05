@@ -26,6 +26,17 @@ public interface ConnectionSource {
         return arrivingBy(fromStopId, toStopId, arriveBy);
     }
 
+    /**
+     * Connections from {@code fromStopId} to {@code toStopId} leaving at or after {@code departAfter}, earliest first
+     * (the way home, #119). Times already include real-time data where the source has it. Sources that can't plan
+     * this way answer {@link Unavailable}.
+     *
+     * @throws Unavailable if the source can't answer right now
+     */
+    default List<Connection> departingAfter(String fromStopId, String toStopId, Instant departAfter) {
+        throw new Unavailable("this connection source can't search by departure", null);
+    }
+
     /** The source can't be reached, or is busy and should be asked again after {@code retryAfter} (null: unknown). */
     class Unavailable extends RuntimeException {
         public final Duration retryAfter;

@@ -5,6 +5,7 @@ import { ConnectPage } from './connect/connect-page';
 import { PrivacyPage } from './privacy/privacy-page';
 import { RoutePage } from './route/route-page';
 import { AdminFeedsPage } from './admin/feeds/admin-feeds-page';
+import { LatenessPage } from './lateness/lateness-page';
 
 export const routes: Routes = [
   { path: '', component: HomePage, pathMatch: 'full', title: 'LeoWay' },
@@ -14,6 +15,6 @@ export const routes: Routes = [
   { path: 'admin/feeds', component: AdminFeedsPage, title: 'Feed status · LeoWay' },
   { path: 'connections', component: PlaceholderPage, title: 'Other connections' },
   { path: 'disruptions', component: PlaceholderPage, title: 'Report disruption' },
-  { path: 'lateness', component: PlaceholderPage, title: 'My lateness' },
+  { path: 'lateness', component: LatenessPage, title: 'My lateness · LeoWay' },
   { path: '**', redirectTo: '' },
 ];

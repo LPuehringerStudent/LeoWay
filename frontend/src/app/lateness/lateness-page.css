@@ -1,0 +1,23 @@
+.lateness {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 0;
+  list-style: none;
+}
+.lateness h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+.lateness p {
+  margin: 0;
+}
+.lateness__ride {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+}
+.late {
+  color: var(--late);
+}

@@ -96,6 +96,53 @@ components:
       enum:
       - STOP
       - ADDRESS
+    LatenessConnection:
+      type: object
+      properties:
+        line:
+          type: string
+        stopId:
+          type: string
+        atSchool:
+          type: boolean
+        plannedAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        delayMinutes:
+          type: integer
+          format: int32
+        source:
+          $ref: "#/components/schemas/Source"
+        cancelled:
+          type: boolean
+    LatenessEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        date:
+          $ref: "#/components/schemas/LocalDate"
+        lessonStart:
+          $ref: "#/components/schemas/OffsetDateTime"
+        arrivedAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        minutesLate:
+          type: integer
+          format: int32
+        connection:
+          $ref: "#/components/schemas/LatenessConnection"
+    LatenessList:
+      type: object
+      properties:
+        days:
+          type: integer
+          format: int32
+        hasRoute:
+          type: boolean
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/LatenessEntry"
     LeaveByConnection:
       type: object
       properties:
@@ -592,6 +639,55 @@ paths:
           description: A test message was sent less than 10 s ago; see Retry-After
         "503":
           description: The channel can't be reached right now
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/me/lateness:
+    get:
+      summary: "My lateness entries of the last 30 days, newest first"
+      description: "Each entry is matched with the last trip of the student's first\
+        \ saved route that was planned to arrive in time, and its last recorded delay."
+      tags:
+      - Lateness
+      responses:
+        "200":
+          description: The entries; empty if there are none
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LatenessList"
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/me/lateness/{id}:
+    get:
+      summary: One of my lateness entries with its matched connection
+      tags:
+      - Lateness
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LatenessEntry"
+        "404":
+          description: No such entry of this student
         "401":
           description: Not Authorized
         "403":
@@ -1159,6 +1255,8 @@ tags:
   description: Where the student gets alerts (F04). Targets are never returned.
 - name: Health
   description: Health checks for monitoring.
+- name: Lateness
+  description: "My lateness entries matched with recorded delays (base for F07, F12)."
 - name: Leave-by
   description: When the student has to leave home (F02).
 - name: Places

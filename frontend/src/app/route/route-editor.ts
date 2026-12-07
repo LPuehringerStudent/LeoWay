@@ -47,6 +47,8 @@ export class RouteEditor implements OnInit {
   protected readonly submitted = signal(false);
   protected readonly busy = signal(false);
   protected readonly errors = signal<string[]>([]);
+  /** Walking times filled in from the map (#127), shown next to the field until the student changes it. */
+  protected readonly suggested = signal<{ walkToStopMinutes?: number; walkToSchoolMinutes?: number }>({});
   protected readonly form = this.fb.group({
     walkToStopMinutes: [
       5,
@@ -106,6 +108,33 @@ export class RouteEditor implements OnInit {
   protected select(which: 'home' | 'school', stop: Stop | null) {
     this[which].set(stop);
     this.preview();
+    if (which === 'school' && stop) this.suggestWalkToSchool(stop);
+  }
+
+  /** A suggestion from the map (#127): fills the field; the student can still change it. */
+  protected suggest(field: 'walkToStopMinutes' | 'walkToSchoolMinutes', minutes: number) {
+    if (!Number.isInteger(minutes) || minutes < 0 || minutes > 60) return;
+    this.form.controls[field].setValue(minutes);
+    this.suggested.update((s) => ({ ...s, [field]: minutes }));
+  }
+
+  private suggestWalkToSchool(stop: Stop) {
+    this.stops
+      .walkToSchool(stop.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (minutes) => {
+          if (minutes !== null && this.school()?.id === stop.id) this.suggest('walkToSchoolMinutes', minutes);
+        },
+        // No estimate: the field keeps what is there, as before.
+        error: () => undefined,
+      });
+  }
+
+  /** True while the field still holds the map's suggestion. */
+  protected isSuggested(field: 'walkToStopMinutes' | 'walkToSchoolMinutes'): boolean {
+    const value = this.suggested()[field];
+    return value !== undefined && this.form.controls[field].value === value;
   }
 
   private preview() {

@@ -60,4 +60,28 @@ describe('StopsApi', () => {
       http.verify();
     } finally { vi.useRealTimers(); }
   });
+
+  it('sends addresses and points in the body, never in the URL (L02)', async () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(),
+      { provide: Session, useValue: { me: signal({ username: 'test' }) } }] });
+    const api = TestBed.inject(StopsApi);
+    const http = TestBed.inject(HttpTestingController);
+    api.searchPlaces(' Limesstraße 12 ').subscribe();
+    const search = http.expectOne('/api/places/search');
+    expect(search.request.method).toBe('POST');
+    expect(search.request.body).toEqual({ q: 'Limesstraße 12' });
+    search.flush([{ kind: 'STOP', id: 'at:1', name: 'Stop one' }, { kind: 'ADDRESS', id: null, name: 'Street 1' }]);
+    expect(api.get('at:1')?.name).toBe('Stop one');
+    api.nearbyStops(48.27, 14.25).subscribe();
+    const near = http.expectOne('/api/places/nearby-stops');
+    expect(near.request.method).toBe('POST');
+    expect(near.request.body).toEqual({ latitude: 48.27, longitude: 14.25 });
+    near.flush([{ id: 'at:2', name: 'Near', walkMinutes: 4 }]);
+    expect(api.get('at:2')).toEqual({ id: 'at:2', name: 'Near' });
+    let minutes: number | null = null;
+    api.walkToSchool('at:2').subscribe(m => minutes = m);
+    http.expectOne('/api/stops/walk-to-school?stopId=at%3A2').flush({ minutes: 9 });
+    expect(minutes).toBe(9);
+    http.verify();
+  });
 });

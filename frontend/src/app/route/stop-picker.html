@@ -19,7 +19,7 @@
     autocomplete="off"
     spellcheck="false"
     maxlength="60"
-    placeholder="Search a bus or tram stop"
+    [placeholder]="addresses() ? 'Search a stop or your street' : 'Search a bus or tram stop'"
     [value]="query()"
     (input)="search($any($event.target).value)"
     (focus)="open.set(true)"
@@ -39,8 +39,12 @@
   }
 </div>
 @if (open() && results().length) {
-  <ul [id]="fieldId() + '-results'" role="listbox" [attr.aria-label]="label() + ' suggestions'">
-    @for (stop of results(); track stop.id; let i = $index) {
+  <ul
+    [id]="fieldId() + '-results'"
+    role="listbox"
+    [attr.aria-label]="near() ? 'Stops near ' + near() : label() + ' suggestions'"
+  >
+    @for (stop of results(); track stop.kind + stop.id; let i = $index) {
       <li
         [id]="fieldId() + '-option-' + i"
         role="option"
@@ -49,8 +53,23 @@
         (click)="choose(stop)"
         [class.active]="active() === i"
       >
-        <span>{{ stop.name }}</span
-        ><span class="stop-tag">Stop</span>
+        <span class="option-name">
+          @if (stop.kind === 'ADDRESS') {
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z" /></svg>
+          }
+          {{ stop.name }}</span
+        >@switch (stop.kind) {
+          @case ('ADDRESS') {
+            <span class="stop-tag address-tag">Address · show stops</span>
+          }
+          @case ('NEARBY') {
+            <span class="stop-tag">{{ stop.walkMinutes }} min walk</span>
+          }
+          @default {
+            <span class="stop-tag">Stop</span>
+          }
+        }
       </li>
     }
   </ul>
@@ -58,8 +77,13 @@
 <p [id]="fieldId() + '-help'" class="help" role="status">
   {{
     busy()
-      ? 'Searching stops…'
+      ? near()
+        ? 'Finding stops near this address…'
+        : 'Searching…'
       : message() ||
+        (near() && results().length
+          ? 'Pick a stop near ' + near() + '. The address is not saved.'
+          : '') ||
         (selected()
           ? 'Selected stop · ' + selected()!.id
           : 'Type at least 2 characters, then select a suggestion.')

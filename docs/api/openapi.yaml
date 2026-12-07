@@ -91,6 +91,11 @@ components:
       type: string
       enum:
       - DISCORD
+    Kind1:
+      type: string
+      enum:
+      - STOP
+      - ADDRESS
     LatenessConnection:
       type: object
       properties:
@@ -212,11 +217,59 @@ components:
           type: string
         createdAt:
           $ref: "#/components/schemas/Instant"
+    NearbyStop:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        walkMinutes:
+          type: integer
+          format: int32
     OffsetDateTime:
       type: string
       format: date-time
       examples:
       - 2022-03-10T12:15:50-04:00
+    Place:
+      type: object
+      properties:
+        kind:
+          $ref: "#/components/schemas/Kind1"
+        id:
+          type: string
+        name:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    PlaceSearch:
+      type: object
+      properties:
+        q:
+          type: string
+          description: "Part of a stop name or an address, 2 to 60 characters"
+          examples:
+          - Limesstraße 12
+    Point:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
     Reachability:
       type: object
       properties:
@@ -321,6 +374,12 @@ components:
         longitude:
           type: number
           format: double
+    WalkEstimate:
+      type: object
+      properties:
+        minutes:
+          type: integer
+          format: int32
     WayHomeConnection:
       type: object
       properties:
@@ -875,6 +934,83 @@ paths:
       security:
       - SecurityScheme:
         - student
+  /api/places/nearby-stops:
+    post:
+      summary: "Stops near a point with the walk to them, nearest first"
+      description: "For an address picked in the search: at most 5 stops within 20\
+        \ minutes on foot, one per station. The point is used for this answer only\
+        \ and is not stored."
+      tags:
+      - Places
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Point"
+        required: true
+      responses:
+        "200":
+          description: Nearby stops; empty if none is within 20 minutes on foot
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NearbyStop"
+        "400":
+          description: latitude or longitude missing or out of range
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "503":
+          description: Our MOTIS server can't be reached
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/places/search:
+    post:
+      summary: "Search stops and addresses, stops first"
+      description: "At most 10 stops, then at most 5 addresses. Addresses come from\
+        \ our MOTIS server; if it can't be reached only stops are returned."
+      tags:
+      - Places
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaceSearch"
+        required: true
+      responses:
+        "200":
+          description: "Stops first, then addresses; empty if nothing matches"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Place"
+        "400":
+          description: "q is missing, shorter than 2 or longer than 60 characters"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "429":
+          description: Too many new searches right now; see Retry-After (seconds)
+        "503":
+          description: Neither stops nor addresses can be searched right now
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
   /api/session:
     get:
       summary: Show the current session and whether it can access administration
@@ -949,6 +1085,45 @@ paths:
           description: Too many new searches right now; see Retry-After (seconds)
         "503":
           description: Neither the selected stop finder nor its backup can be reached
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/stops/walk-to-school:
+    get:
+      summary: Estimated walk from a stop to HTL Leonding in minutes (#127)
+      description: "A suggestion for the route editor, computed on our MOTIS server's\
+        \ OpenStreetMap data. minutes is null if no walk within an hour is found."
+      tags:
+      - Stops
+      parameters:
+      - description: A stop id from the search
+        name: stopId
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WalkEstimate"
+        "400":
+          description: stopId is missing or longer than 60 characters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "404":
+          description: The stop is unknown or has no position
+        "429":
+          description: Too many new stop lookups right now; see Retry-After (seconds)
+        "503":
+          description: The stop finder or our MOTIS server can't be reached
         "401":
           description: Not Authorized
         "403":
@@ -1084,6 +1259,9 @@ tags:
   description: "My lateness entries matched with recorded delays (base for F07, F12)."
 - name: Leave-by
   description: When the student has to leave home (F02).
+- name: Places
+  description: Stops and addresses for the route editor. Addresses are never stored
+    (L02).
 - name: Routes
   description: The student's saved routes. Other students' routes always look missing
     (404).
@@ -1091,8 +1269,8 @@ tags:
   description: "Login: POST /j_security_check with j_username and j_password (the\
     \ WebUntis access key)."
 - name: Stops
-  description: "Public-transport stops from the configured planner (MOTIS or Linz\
-    \ AG). Stops only, no addresses."
+  description: Public-transport stops from the configured planner (MOTIS or Linz AG).
+    Stops only; addresses are in Places.
 - name: Way home
   description: Connections home after the last lesson (F05).
 - name: WebUntis

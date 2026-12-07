@@ -22,7 +22,8 @@ public class FakeMotis implements AutoCloseable {
         server.createContext("/api/", exchange -> {
             queries.add(exchange.getRequestURI().toString());
             String path = exchange.getRequestURI().getPath();
-            String body = broken ? "{}" : replayRecording ? recorded(path, exchange.getRequestURI().getQuery()) : switch (path) {
+            String body = broken ? "{}" : walks(path, exchange.getRequestURI().getQuery()) != null
+                    ? walks(path, exchange.getRequestURI().getQuery()) : replayRecording ? recorded(path, exchange.getRequestURI().getQuery()) : switch (path) {
                 case "/api/v6/plan" -> fixture("plan.json");
                 case "/api/v1/geocode" -> exchange.getRequestURI().getRawQuery().contains("Hauptbahnhof")
                         ? fixture("geocode.json").replace("41086", "41084").replace("Leonding, Meixnerkreuzung", "Linz Hauptbahnhof")
@@ -53,6 +54,16 @@ public class FakeMotis implements AutoCloseable {
             default -> "{}";
         };
     }
+    /** Addresses and walks (#126, #127), recorded on our server on 2026-12-07; the same in both modes. */
+    private static String walks(String path, String query) throws IOException {
+        return switch (path) {
+            case "/api/v1/geocode" -> query.contains("type=ADDRESS") ? fixture("recorded/geocode-address-limesstrasse-12.json") : null;
+            case "/api/v6/one-to-all" -> fixture("recorded/one-to-all-school-walk.json");
+            case "/api/v1/one-to-many" -> fixture("recorded/one-to-many-limesstrasse-school.json");
+            default -> null;
+        };
+    }
+
     /** A stop of a loaded dataset, named after its station; null (400) for other datasets. */
     private String stop(String query) {
         String id = query.substring(query.indexOf('=') + 1);

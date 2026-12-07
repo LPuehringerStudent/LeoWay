@@ -12,7 +12,10 @@
     </div>
     <span class="step">01 / 02</span>
   </div>
-  <p class="intro">Select your home and school stops, then enter your walking times.</p>
+  <p class="intro">
+    Select your home and school stops. You can also search your street: LeoWay suggests the stops near it and the
+    walking times, and you can change them.
+  </p>
   @if (errors().length) {
     <div class="error-summary" role="alert" tabindex="-1" #errorBox>
       <strong>Check the following fields</strong>
@@ -28,6 +31,8 @@
     ><app-stop-picker
       fieldId="home-stop"
       label="Home stop"
+      [addresses]="true"
+      (walkSuggested)="suggest('walkToStopMinutes', $event)"
       [selected]="home()"
       (selectedChange)="select('home', $event)"
       [invalid]="submitted() && !home()"
@@ -62,9 +67,13 @@
           step="1"
           required
           formControlName="walkToStopMinutes"
+          aria-describedby="walk-stop-hint"
           [attr.aria-invalid]="submitted() && form.controls.walkToStopMinutes.invalid"
         /><span aria-hidden="true">min</span>
       </div>
+      <p id="walk-stop-hint" class="walk-hint">
+        {{ isSuggested('walkToStopMinutes') ? 'Suggested from your street' : '' }}
+      </p>
     </div>
     <div>
       <label for="walk-school">Walk to school</label>
@@ -78,9 +87,13 @@
           step="1"
           required
           formControlName="walkToSchoolMinutes"
+          aria-describedby="walk-school-hint"
           [attr.aria-invalid]="submitted() && form.controls.walkToSchoolMinutes.invalid"
         /><span aria-hidden="true">min</span>
       </div>
+      <p id="walk-school-hint" class="walk-hint">
+        {{ isSuggested('walkToSchoolMinutes') ? 'Suggested from the map' : '' }}
+      </p>
     </div>
   </div>
   <div class="buffer">
@@ -104,7 +117,7 @@
     </div>
   </div>
   <p class="privacy-note">
-    <span aria-hidden="true">◇</span> Only stop IDs and times are saved. Map requests share your IP
+    <span aria-hidden="true">◇</span> Only stop IDs and times are saved, never your street. Map requests share your IP
     address and map area with OpenStreetMap. <a routerLink="/privacy">Privacy details</a>
   </p>
   <div class="form-actions">

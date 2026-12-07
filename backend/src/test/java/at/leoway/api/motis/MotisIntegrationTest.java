@@ -30,8 +30,9 @@ class MotisIntegrationTest {
         }
     }
     static final Instant NOW = Instant.parse("2026-11-19T06:00:00Z");
-    static final String HOME = "linzag-2026_at:44:41084:0:1";
-    static final String SCHOOL = "linzag-2026_at:44:41086:0:1";
+    /** Saved without the dataset year (linzag-2026_), as stop search returns them. */
+    static final String HOME = "at:44:41084:0:1";
+    static final String SCHOOL = "at:44:41086:0:1";
     FakeMotis fake;
     FakeLinzAg linz;
     long studentId;
@@ -74,8 +75,8 @@ class MotisIntegrationTest {
     }
     @Test void recordedDecemberJourneyUsesTramThreeAndCountsTheFinalWalk() throws Exception {
         fake.replayRecording = true;
-        String station = "ooe-2026_Pat:44:41164";
-        String destination = "linzag-2026_at:44:41084:0:0";
+        String station = "Pat:44:41164";
+        String destination = "at:44:41084:0:0";
         Instant deadline = Instant.parse("2026-12-04T06:55:00Z");
         Clock clock = Clock.fixed(Instant.parse("2026-12-04T06:00:00Z"), ZoneOffset.UTC);
         LeaveByClock.set(leaveBy, clock);
@@ -97,6 +98,8 @@ class MotisIntegrationTest {
         assertEquals(station, stops.search("Linz Hauptbahnhof").getFirst().id());
         assertEquals(destination, stops.search("Limesstraße").getFirst().id());
         assertEquals("Linz/Donau Hauptbahnhof", stops.search(station).getFirst().name());
+        assertEquals("Linz/Donau Hauptbahnhof", stops.search("ooe-2026_" + station).getFirst().name(),
+                "routes saved with the year in the id still load");
         assertEquals("Leonding Limesstraße", stops.search(destination).getFirst().name());
 
         given().get("/api/me/leave-by").then().statusCode(200)
@@ -140,6 +143,30 @@ class MotisIntegrationTest {
         SavedRoute saved = SavedRoute.find("studentId", studentId).firstResult();
         assertEquals("60501720", saved.homeStopId); assertEquals("60500120", saved.schoolStopId);
     }
+    @Test void savedStopsKeepWorkingAfterTheTimetableYearChanges() {
+        // 2026-12-14: the 2027 timetable runs and the 2026 data is gone. The route was saved in November.
+        fake.loaded = java.util.Set.of("linzag-2027");
+        Instant after = Instant.parse("2026-12-14T06:00:00Z");
+        trips.useClock(Clock.fixed(after, ZoneOffset.UTC));
+        assertEquals(3, trips.arrivingBy(HOME, SCHOOL, after.plusSeconds(3420)).size());
+        assertTrue(fake.queries.stream().anyMatch(q -> q.startsWith("/api/v6/plan?")
+                && q.contains("fromPlace=linzag-2027_at%3A44%3A41084%3A0%3A1")));
+        // A route saved with the old prefix in the id maps to the new year too.
+        trips.clearCache();
+        assertEquals(3, trips.arrivingBy("linzag-2026_" + HOME, SCHOOL, after.plusSeconds(3420)).size());
+        assertTrue(linz.queries.isEmpty());
+    }
+    @Test void bothYearsLoadedPlansInTheYearOfTheTrip() {
+        fake.loaded = java.util.Set.of("linzag-2026", "linzag-2027");
+        trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z"));
+        assertTrue(fake.queries.stream().anyMatch(q -> q.contains("fromPlace=linzag-2026_")));
+        assertFalse(fake.queries.stream().anyMatch(q -> q.contains("fromPlace=linzag-2027_")));
+    }
+    @Test void wayHomeDepartsAfterOnMotis() {
+        var found = trips.departingAfter(SCHOOL, HOME, Instant.parse("2026-11-19T14:30:00Z"));
+        assertFalse(found.isEmpty());
+        assertTrue(fake.queries.stream().anyMatch(q -> q.startsWith("/api/v6/plan?") && q.contains("arriveBy=false")));
+    }
     @Test void latestDelayMatchesDifferentTripIdsAndKeepsDepartureAndArrivalSeparate() {
         record("motis-test-first", "3", HOME, "1", "06:24", 2, NOW.minusSeconds(30), null);
         record("motis-test-last", "11", SCHOOL, "1", "06:36", 4, NOW.minusSeconds(30), null);
@@ -159,7 +186,7 @@ class MotisIntegrationTest {
         assertNull(c.delayMinutes()); assertNull(c.arrivalDelayMinutes()); assertFalse(c.predicted());
     }
     @Test void missedTransfersAndCancelledRidesAreExcluded() {
-        record("motis-test-transfer", "3", "linzag-2026_at:44:41085:0:1", "1", "06:31", 4, NOW.minusSeconds(5), null);
+        record("motis-test-transfer", "3", "at:44:41085:0:1", "1", "06:31", 4, NOW.minusSeconds(5), null);
         record("motis-test-cancel", "11", SCHOOL, "1", "06:53", 0, NOW.minusSeconds(5), "TRIP_CANCELLED");
         assertEquals(1, trips.arrivingBy(HOME, SCHOOL, Instant.parse("2026-11-19T06:57:00Z")).size());
     }

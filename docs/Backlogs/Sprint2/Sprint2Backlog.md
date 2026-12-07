@@ -14,7 +14,7 @@ issue with tasks and acceptance criteria on GitHub. Sizes: S = up to a day, M = 
 
 | Feedback | What we do in Sprint 2 |
 |----------|------------------------|
-| Time tracking | Everyone logs hours in the teachers' time-tracking Excel on SharePoint (link from the teachers, not in this public repo). At the end of the sprint a copy goes to `docs/time-tracking/Sprint2.xlsx`. |
+| Time tracking | Everyone logs hours in the teachers' time-tracking Excel on SharePoint (link from the teachers, not in this public repo). At the end of the sprint a copy goes to `docs/time-tracking/Sprint2/Sprint2.xlsx`. |
 | Done Done column | GitHub moves issues to **Done** on merge. **Done Done** is set by hand when the whole Definition of Done below is met and Behrang accepted it. |
 | No bypassing code reviews | Every pull request needs one approval from a team member other than the author; all four are code owners now. Nobody merges with the admin bypass. |
 | Priority tags | Every open issue has a `priority: high`, `priority: medium` or `priority: low` label, taken from the [product backlog](../ProductBacklog.md). Work starts with `high`. |
@@ -87,7 +87,8 @@ time per route).
 
 ## Summary
 
-Status at the end of Sprint 2 (2026-11-26). "Done Done" = the whole Definition of Done is met, checked on production.
+Status at the end of Sprint 2 (2026-11-26). "Done Done" = the whole Definition of Done is met, tested in operation on production (mock data allowed, see
+the teachers' feedback below).
 
 | Epic | Tasks | Done Done | Done, not yet checked on production | Moved to Sprint 3 / open | Focus Area |
 |------|-------|-----------|-------------------------------------|--------------------------|------------|
@@ -127,7 +128,7 @@ Unplanned work added during the sprint, all on the board:
 
 - [x] **Code merged** to `main` through a pull request approved by a team member other than the author, with green CI
   (backend, frontend, authors); no admin bypass
-- [ ] **Time tracked:** hours logged in the teachers' time-tracking Excel (copy in `docs/time-tracking/Sprint2.xlsx`)
+- [x] **Time tracked:** hours logged in the teachers' time-tracking Excel (copy in `docs/time-tracking/Sprint2/Sprint2.xlsx`)
 - [x] **Accepted** by the product owner, then moved to **Done Done** on the board (everything on `main` counts as accepted)
 - [x] **Tests:** new logic has tests; time calculations include daylight-saving cases (CI on `main`: 205 backend, 70 frontend tests)
 - [x] **API docs:** `docs/api/openapi.yaml` regenerated for new endpoints (checked in CI)
@@ -181,7 +182,13 @@ Unplanned work added during the sprint, all on the board:
 
 ## Sprint review feedback (2026-11-26)
 
-No feedback from the teachers yet.
+Feedback from the teachers:
+
+- **Estimate the walking times.** Students should not have to type in how long they walk to the stop and from the
+  stop to school; LeoWay should suggest these times.
+- **Search addresses, not only stops.** The route editor should also find addresses, with stops listed first.
+- **Definition of Done:** Done Done means tested in operation (on production). Mock data is allowed when the real
+  case does not happen on its own, for example a bus that is late enough for a delay warning.
 
 ## Retrospective
 

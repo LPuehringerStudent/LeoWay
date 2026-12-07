@@ -44,7 +44,7 @@ class MotisTripsTest {
     @Test void usesOwnServerCachesSchedulesAndDoesNotRateLimitDifferentRoutes() throws Exception {
         try (var fake = new FakeMotis(0)) {
             MotisClient client = new MotisClient(); client.baseUrl = fake.baseUrl(); client.json = json;
-            MotisStops stops = new MotisStops();
+            MotisStops stops = new MotisStops(); stops.client = client;
             MotisTrips trips = new MotisTrips(); trips.client = client; trips.stops = stops;
             Instant now = Instant.parse("2026-11-18T19:00:00Z");
             trips.useClock(java.time.Clock.fixed(now, java.time.ZoneOffset.UTC));
@@ -57,11 +57,13 @@ class MotisTripsTest {
             String from = "linzag-2026_at:44:41084:0:1", to = "linzag-2026_at:44:41086:0:1";
             assertEquals(3, trips.arrivingBy(from, to, by).size());
             assertEquals(3, trips.arrivingBy(from, to, by).size());
-            assertEquals(1, fake.queries.size());
-            assertEquals(3, trips.arrivingBy("rail-2026_at:44:41084:0:1", to, by).size());
-            assertEquals(2, fake.queries.size());
-            assertTrue(fake.queries.getFirst().contains("arriveBy=true"));
-            assertTrue(fake.queries.getFirst().contains("fromPlace=linzag-2026_at%3A44"));
+            java.util.function.Supplier<List<String>> plans =
+                    () -> fake.queries.stream().filter(q -> q.startsWith("/api/v6/plan")).toList();
+            assertEquals(1, plans.get().size());
+            assertEquals(3, trips.arrivingBy("at:44:41085:0:1", to, by).size());
+            assertEquals(2, plans.get().size());
+            assertTrue(plans.get().getFirst().contains("arriveBy=true"));
+            assertTrue(plans.get().getFirst().contains("fromPlace=linzag-2026_at%3A44"));
             fake.status = 503;
             assertThrows(ConnectionSource.Unavailable.class, () -> trips.arrivingBy(from, to, by.plusSeconds(60)));
             trips.useClock(java.time.Clock.fixed(now.plusSeconds(121), java.time.ZoneOffset.UTC));

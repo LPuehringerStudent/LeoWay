@@ -29,6 +29,17 @@ public class ConnectionSources implements ConnectionSource {
         return get(from, to, by, true);
     }
 
+    /** The way home (#119): MOTIS plans by departure too; Linz AG is the backup like for leave-by. */
+    @Override public List<Connection> departingAfter(String from, String to, Instant after) {
+        if ("motis".equals(source)) {
+            try { return motis.departingAfter(from, to, after); }
+            catch (Unavailable unavailable) {
+                if (Thread.currentThread().isInterrupted()) throw unavailable;
+            }
+        }
+        return linz.departingAfter(StopIds.global(from), StopIds.global(to), after);
+    }
+
     private List<Connection> get(String from, String to, Instant by, boolean background) {
         if ("motis".equals(source)) {
             try { return motis.arrivingBy(from, to, by); }

@@ -62,6 +62,11 @@ public class WebUntisConnection {
         });
     }
 
+    /** How the school day {@code date} ends (#119): last lesson that takes place and last one planned. */
+    public Optional<FirstLesson.DayEnd> dayEnd(long studentId, LocalDate date) {
+        return withClient(studentId, c -> Optional.of(FirstLesson.endOf(date, c.timetable(date, date))));
+    }
+
     private static List<Exam> exams(WebUntisClient c, LocalDate day) {
         try {
             return c.exams(day, day);

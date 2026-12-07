@@ -173,6 +173,11 @@ Recreate the backend with the project's normal deployment procedure. No database
 change is needed. The backend translates existing numeric saved stops in memory using EFA's global stop id;
 the first lookup of an old stop can therefore still require Linz AG. New searches use MOTIS directly.
 
+Stop search returns MOTIS ids without the dataset prefix (`at:44:41084:0:0`, not `linzag-2026_at:44:41084:0:0`),
+because `motis-update.sh` deletes a timetable year's data after it ends. For each trip the backend adds the prefix of
+the timetable year the trip falls in (the year changes on the second Sunday of December) and tries the other loaded
+year if that finds nothing.
+
 Check on production with a real saved route: the stop names and map pins load, Home shows the expected leave-by
 time, and a fresh route/lesson pair does not hit the Linz AG 15-second request gap. Check a temporary MOTIS outage
 in a test environment: its recent timetable or the Linz AG backup should keep answering. Linz AG fallback still

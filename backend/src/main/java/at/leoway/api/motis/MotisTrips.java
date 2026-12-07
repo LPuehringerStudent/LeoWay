@@ -24,7 +24,8 @@ public class MotisTrips implements ConnectionSource {
     public record Ride(String line, String tripId, String from, String to, String fromPlatform,
             String toPlatform, Instant departure, Instant arrival, long transferWalkSeconds) {}
     public record Journey(Connection connection, List<Ride> rides) {}
-    private record Key(String from, String to, Instant by) {}
+    /** {@code arrive}: arrive by {@code time} (leave-by); otherwise depart at or after it (way home, #119). */
+    private record Key(String from, String to, Instant time, boolean arrive) {}
     private record Entry(List<Journey> journeys, Instant expires) {}
     @Inject MotisClient client;
     @Inject MotisStops stops;
@@ -37,22 +38,20 @@ public class MotisTrips implements ConnectionSource {
 
     @Override
     public List<Connection> arrivingBy(String from, String to, Instant arriveBy) {
-        Key key = new Key(from, to, arriveBy.truncatedTo(java.time.temporal.ChronoUnit.MINUTES));
+        return get(new Key(from, to, arriveBy.truncatedTo(java.time.temporal.ChronoUnit.MINUTES), true));
+    }
+
+    @Override
+    public List<Connection> departingAfter(String from, String to, Instant departAfter) {
+        return get(new Key(from, to, departAfter.truncatedTo(java.time.temporal.ChronoUnit.MINUTES), false));
+    }
+
+    private List<Connection> get(Key key) {
         Entry entry;
         synchronized (this) { entry = cache.get(key); }
         if (entry == null || !entry.expires.isAfter(clock.instant())) {
             try {
-                Map<String, String> parameters = new LinkedHashMap<>(Map.of(
-                        "fromPlace", stops.resolve(from), "toPlace", stops.resolve(to),
-                        "time", arriveBy.toString(), "arriveBy", "true", "numItineraries", "4"));
-                JsonNode body = client.get("/api/v6/plan", parameters);
-                List<Journey> found = new ArrayList<>(parse(body));
-                // Include later journeys too: the calculator must be able to say "late", not just "no connection".
-                if (!body.path("nextPageCursor").asText().isBlank()) {
-                    parameters.put("pageCursor", body.path("nextPageCursor").asText());
-                    found.addAll(parse(client.get("/api/v6/plan", parameters)));
-                }
-                entry = new Entry(found.stream().distinct().toList(), clock.instant().plus(Duration.ofMinutes(2)));
+                entry = new Entry(load(key), clock.instant().plus(Duration.ofMinutes(2)));
                 synchronized (this) {
                     if (cache.size() >= 2000) cache.remove(cache.keySet().iterator().next());
                     cache.put(key, entry);
@@ -67,6 +66,35 @@ public class MotisTrips implements ConnectionSource {
             }
         }
         return delays.apply(entry.journeys);
+    }
+
+    /**
+     * Plans in the timetable year that fits the day best and, if that year finds nothing, in the other loaded year
+     * (around the timetable change in December both are loaded). Saved ids carry no year, see {@link StopIds}.
+     */
+    private List<Journey> load(Key key) throws IOException, InterruptedException {
+        java.time.LocalDate day = key.time.atZone(LeaveBy.VIENNA).toLocalDate();
+        List<String> from = stops.natives(stops.resolve(key.from), day);
+        List<String> to = stops.natives(stops.resolve(key.to), day);
+        int years = Math.min(from.size(), to.size());
+        if (years == 0) throw new IOException("Stop not in the loaded MOTIS data");
+        List<Journey> found = List.of();
+        for (int i = 0; i < years && found.isEmpty(); i++) found = plan(from.get(i), to.get(i), key);
+        return found;
+    }
+
+    private List<Journey> plan(String from, String to, Key key) throws IOException, InterruptedException {
+        Map<String, String> parameters = new LinkedHashMap<>(Map.of(
+                "fromPlace", from, "toPlace", to,
+                "time", key.time.toString(), "arriveBy", String.valueOf(key.arrive), "numItineraries", "4"));
+        JsonNode body = client.get("/api/v6/plan", parameters);
+        List<Journey> found = new ArrayList<>(parse(body));
+        // Include later journeys too: the calculator must be able to say "late", not just "no connection".
+        if (!body.path("nextPageCursor").asText().isBlank()) {
+            parameters.put("pageCursor", body.path("nextPageCursor").asText());
+            found.addAll(parse(client.get("/api/v6/plan", parameters)));
+        }
+        return found.stream().distinct().toList();
     }
 
     static List<Journey> parse(JsonNode body) throws IOException {

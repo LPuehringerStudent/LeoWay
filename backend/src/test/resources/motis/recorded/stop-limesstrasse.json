@@ -1,0 +1,75 @@
+{
+    "place": {
+        "name": "Leonding Limesstraße",
+        "stopId": "linzag-2026_at:44:41084:0:0",
+        "importance": 0.0018153386190533638,
+        "lat": 48.26570462000001,
+        "lon": 14.257260689999999,
+        "vertexType": "TRANSIT",
+        "modes": [
+            "BUS"
+        ]
+    },
+    "routes": [
+        {
+            "routeId": "linzag-2026_at:esg:11:",
+            "routeShortName": "11",
+            "routeLongName": "Leonding Sporthalle Leonding - Linz Pichlinger See",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:11:",
+            "routeShortName": "11",
+            "routeLongName": "Leonding Sporthalle Leonding - Linz Pichlinger See",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:19:",
+            "routeShortName": "19",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Pichlinger See",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:19:",
+            "routeShortName": "19",
+            "routeLongName": "Linz Fernheizkraftwerk - Linz Pichlinger See",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2026_at:esg:194:",
+            "routeShortName": "194",
+            "routeLongName": "Linz Stadion - Linz Neue Heimat",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        },
+        {
+            "routeId": "linzag-2027_at:esg:194:",
+            "routeShortName": "194",
+            "routeLongName": "Linz Stadion - Linz Neue Heimat",
+            "mode": "BUS",
+            "agencyId": "1",
+            "agencyName": "Linz Linien GmbH",
+            "agencyUrl": "http://www.linzag.at",
+            "routeType": 3
+        }
+    ]
+}

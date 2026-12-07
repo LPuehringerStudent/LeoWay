@@ -47,6 +47,7 @@ import org.jboss.logging.Logger;
  * Background requests (delay warnings, #63) are also spaced at least {@code background-gap} apart, so they take at
  * most every other slot and the rest stays free for students' own leave-by calls (#101).
  */
+@jakarta.enterprise.inject.Typed(LinzAgTrips.class)
 @ApplicationScoped
 public class LinzAgTrips implements ConnectionSource {
     private static final Logger LOG = Logger.getLogger(LinzAgTrips.class);

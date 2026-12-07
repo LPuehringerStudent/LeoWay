@@ -44,6 +44,8 @@ services:
       LEOWAY_KEY_ENCRYPTION_KEY: ${LEOWAY_KEY_ENCRYPTION_KEY:?set LEOWAY_KEY_ENCRYPTION_KEY in .env}
       LEOWAY_SESSION_KEY: ${LEOWAY_SESSION_KEY:?set LEOWAY_SESSION_KEY in .env}
       LEOWAY_ADMINS: ${LEOWAY_ADMINS:-}
+      LEOWAY_TRIPS_SOURCE: ${LEOWAY_TRIPS_SOURCE:-linz-ag}
+      LEOWAY_MOTIS_BASE_URL: ${LEOWAY_MOTIS_BASE_URL:-http://motis:8080}
     # No port: only the web container talks to it.
 
   web:
@@ -56,7 +58,7 @@ services:
     ports:
       - "${LEOWAY_HTTP_PORT:-8080}:80"
 
-  # Trip planner on the free MVO timetables (#93, #104). Not used by the backend yet. The data comes from
+  # Trip planner on the free MVO timetables (#93, #104), selected with LEOWAY_TRIPS_SOURCE=motis (#117). Data comes from
   # motis-update.sh (nightly, leoway-motis.timer): it imports into a new folder under MOTIS_DIR and points
   # "current" at it. Until the first import ran, this container restarts; app deploys don't wait for it.
   motis:

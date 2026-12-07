@@ -97,7 +97,7 @@ Flyway applies new migrations when the backend starts. Roll back by setting `LEO
 | `db` | PostgreSQL 17 | `127.0.0.1:5432` in the container only |
 | `backend` | Quarkus API, migrations at start | compose network only |
 | `web` | Angular app in nginx, proxies `/api` and `/health/live` | `http://192.168.178.11:8080` on the LAN |
-| `motis` | MOTIS trip planner on the MVO timetables (#104), not used by the backend yet | compose network only |
+| `motis` | MOTIS trip planner on MVO timetables (#104), used when `LEOWAY_TRIPS_SOURCE=motis` (#117) | compose network only |
 
 Uptime Kuma checks `http://192.168.178.11:8080/api/health/ready` (database included).
 
@@ -159,6 +159,34 @@ docker compose exec motis wget -qO- 'http://127.0.0.1:8080/api/v1/geocode?text=L
 
 Licence: the MVO data must be credited ("Data source: Mobilitätsverbünde Österreich OG"). The credit in the app
 comes with the backend switch to MOTIS (#93 follow-ups).
+
+### Connect the backend to MOTIS (#117)
+
+After deploying the credits in #118 and checking the MOTIS import, set these in the server's `deploy/.env`:
+
+```dotenv
+LEOWAY_TRIPS_SOURCE=motis
+LEOWAY_MOTIS_BASE_URL=http://motis:8080
+```
+
+Recreate the backend with the project's normal deployment procedure. No database migration or frontend API
+change is needed. The backend translates existing numeric saved stops in memory using EFA's global stop id;
+the first lookup of an old stop can therefore still require Linz AG. New searches use MOTIS directly.
+
+Stop search returns MOTIS ids without the dataset prefix (`at:44:41084:0:0`, not `linzag-2026_at:44:41084:0:0`),
+because `motis-update.sh` deletes a timetable year's data after it ends. For each trip the backend adds the prefix of
+the timetable year the trip falls in (the year changes on the second Sunday of December) and tries the other loaded
+year if that finds nothing.
+
+Check on production with a real saved route: the stop names and map pins load, Home shows the expected leave-by
+time, and a fresh route/lesson pair does not hit the Linz AG 15-second request gap. Check a temporary MOTIS outage
+in a test environment: its recent timetable or the Linz AG backup should keep answering. Linz AG fallback still
+respects its existing request budget; if both sources fail without cached data the UI shows the existing unavailable
+state. Set `LEOWAY_TRIPS_SOURCE=linz-ag` and recreate the backend to switch back. Background alerts follow the same setting.
+
+Live data is matched separately for each ride by line, global station, platform (when supplied) and planned minute.
+Only observations collected in the last five minutes count. Ambiguous matches remain timetable only; missing
+train live data is never replaced with an invented prediction. Known cancelled rides or missed transfers are excluded.
 
 ## Backup and restore
 

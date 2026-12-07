@@ -13,7 +13,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 /**
  * A local stand-in for the Linz AG stop finder, replaying recorded responses from src/test/resources/linz-ag.
  * Stop finder: "auwiesen" gives several stops and an address, "meixnerkr" one stop, "fail" HTTP 500, anything else
- * none. Trip request: always the trips of trip-arrive-by.json (Hauptbahnhof to Limesstraße, 19.11.2026, by 07:50),
+ * none. Trip request: the trips of trip-arrive-by.json (Hauptbahnhof to Limesstraße, 19.11.2026, by 07:50), or
+ * for "depart after" those of trip-depart-after.json (Limesstraße to Hauptbahnhof, 9.12.2026, from 15:30),
  * HTTP 500 if the origin is "fail", an unusable answer if it is "broken".
  */
 public class FakeLinzAg implements AutoCloseable {
@@ -48,7 +49,8 @@ public class FakeLinzAg implements AutoCloseable {
             case "fail" -> reply(ex, 500, "{}");
             // A ride without points: parses as JSON, but not as a trip.
             case "broken" -> reply(ex, 200, "{\"trips\": [{\"legs\": [{\"mode\": {\"diva\": {\"stateless\": \"esg:1\"}}}]}]}");
-            default -> reply(ex, 200, resource("trip-arrive-by.json"));
+            default -> reply(ex, 200, resource("dep".equals(param(ex.getRequestURI().getRawQuery(), "itdTripDateTimeDepArr"))
+                    ? "trip-depart-after.json" : "trip-arrive-by.json"));
         }
     }
 

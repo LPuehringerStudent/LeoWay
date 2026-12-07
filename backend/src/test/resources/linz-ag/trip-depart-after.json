@@ -1,0 +1,322 @@
+{
+ "trips": [
+  {
+   "duration": "00:19",
+   "interchange": "1",
+   "legs": [
+    {
+     "mode": {
+      "number": "19",
+      "type": "3",
+      "realtime": "0",
+      "diva": {
+       "stateless": "esg:02019:E:H:f26",
+       "tripCode": "183",
+       "attrs": [
+        {
+         "name": "OperatorURL",
+         "value": "http://www.linzag.at"
+        }
+       ]
+      }
+     },
+     "points": [
+      {
+       "name": "Leonding Limesstraße",
+       "ref": {
+        "id": "60501780",
+        "platform": "1"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:23",
+        "timeSec": "15:23:30",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:23",
+        "rtTimeSec": "15:23:30"
+       }
+      },
+      {
+       "name": "Leonding Meixnerkreuzung (Ehrenfellner-Str.)",
+       "ref": {
+        "id": "60500120",
+        "platform": "2"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:24",
+        "timeSec": "15:24:30",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:24",
+        "rtTimeSec": "15:24:30"
+       }
+      }
+     ]
+    },
+    {
+     "mode": {
+      "number": "3",
+      "type": "4",
+      "realtime": "0",
+      "diva": {
+       "stateless": "esg:01003:E:R:f26",
+       "tripCode": "103",
+       "attrs": [
+        {
+         "name": "OperatorURL",
+         "value": "http://www.linzag.at"
+        }
+       ]
+      }
+     },
+     "points": [
+      {
+       "name": "Leonding Meixnerkreuzung",
+       "ref": {
+        "id": "60500120",
+        "platform": "7"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:32",
+        "timeSec": "15:32:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:32",
+        "rtTimeSec": "15:32:00"
+       }
+      },
+      {
+       "name": "Linz/Donau Hauptbahnhof (Tiefgeschoß)",
+       "ref": {
+        "id": "60501720",
+        "platform": "1"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:42",
+        "timeSec": "15:42:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:42",
+        "rtTimeSec": "15:42:00"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "duration": "00:17",
+   "interchange": "0",
+   "legs": [
+    {
+     "mode": {
+      "number": "19",
+      "type": "3",
+      "realtime": "1",
+      "diva": {
+       "stateless": "esg:02019:E:R:f26",
+       "tripCode": "70",
+       "attrs": [
+        {
+         "name": "OperatorURL",
+         "value": "http://www.linzag.at"
+        }
+       ]
+      }
+     },
+     "points": [
+      {
+       "name": "Leonding Limesstraße",
+       "ref": {
+        "id": "60501780",
+        "platform": "0"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:51",
+        "timeSec": "15:51:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:55",
+        "rtTimeSec": "15:55:00"
+       }
+      },
+      {
+       "name": "Linz/Donau Hauptbahnhof (Kärntnerstraße)",
+       "ref": {
+        "id": "60501720",
+        "platform": "4"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "16:08",
+        "timeSec": "16:08:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "16:12",
+        "rtTimeSec": "16:12:00"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "duration": "00:19",
+   "interchange": "1",
+   "legs": [
+    {
+     "mode": {
+      "number": "19",
+      "type": "3",
+      "realtime": "0",
+      "diva": {
+       "stateless": "esg:02019:E:H:f26",
+       "tripCode": "185",
+       "attrs": [
+        {
+         "name": "OperatorURL",
+         "value": "http://www.linzag.at"
+        }
+       ]
+      }
+     },
+     "points": [
+      {
+       "name": "Leonding Limesstraße",
+       "ref": {
+        "id": "60501780",
+        "platform": "1"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:53",
+        "timeSec": "15:53:30",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:53",
+        "rtTimeSec": "15:53:30"
+       }
+      },
+      {
+       "name": "Leonding Meixnerkreuzung (Ehrenfellner-Str.)",
+       "ref": {
+        "id": "60500120",
+        "platform": "2"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "15:54",
+        "timeSec": "15:54:30",
+        "rtDate": "09.12.2026",
+        "rtTime": "15:54",
+        "rtTimeSec": "15:54:30"
+       }
+      }
+     ]
+    },
+    {
+     "mode": {
+      "number": "3",
+      "type": "4",
+      "realtime": "0",
+      "diva": {
+       "stateless": "esg:01003:E:R:f26",
+       "tripCode": "109",
+       "attrs": [
+        {
+         "name": "OperatorURL",
+         "value": "http://www.linzag.at"
+        }
+       ]
+      }
+     },
+     "points": [
+      {
+       "name": "Leonding Meixnerkreuzung",
+       "ref": {
+        "id": "60500120",
+        "platform": "7"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "16:02",
+        "timeSec": "16:02:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "16:02",
+        "rtTimeSec": "16:02:00"
+       }
+      },
+      {
+       "name": "Linz/Donau Hauptbahnhof (Tiefgeschoß)",
+       "ref": {
+        "id": "60501720",
+        "platform": "1"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "16:12",
+        "timeSec": "16:12:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "16:12",
+        "rtTimeSec": "16:12:00"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "duration": "00:17",
+   "interchange": "0",
+   "legs": [
+    {
+     "mode": {
+      "number": "19",
+      "type": "3",
+      "realtime": "0",
+      "diva": {
+       "stateless": "esg:02019:E:R:f26",
+       "tripCode": "71",
+       "attrs": [
+        {
+         "name": "OperatorURL",
+         "value": "http://www.linzag.at"
+        }
+       ]
+      }
+     },
+     "points": [
+      {
+       "name": "Leonding Limesstraße",
+       "ref": {
+        "id": "60501780",
+        "platform": "0"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "16:21",
+        "timeSec": "16:21:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "16:21",
+        "rtTimeSec": "16:21:00"
+       }
+      },
+      {
+       "name": "Linz/Donau Hauptbahnhof (Kärntnerstraße)",
+       "ref": {
+        "id": "60501720",
+        "platform": "4"
+       },
+       "dateTime": {
+        "date": "09.12.2026",
+        "time": "16:38",
+        "timeSec": "16:38:00",
+        "rtDate": "09.12.2026",
+        "rtTime": "16:38",
+        "rtTimeSec": "16:38:00"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

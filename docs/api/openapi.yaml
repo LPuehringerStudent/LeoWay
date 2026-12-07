@@ -274,6 +274,59 @@ components:
         longitude:
           type: number
           format: double
+    WayHomeConnection:
+      type: object
+      properties:
+        line:
+          type: string
+        leaveSchoolAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        plannedDeparture:
+          $ref: "#/components/schemas/OffsetDateTime"
+        departure:
+          $ref: "#/components/schemas/OffsetDateTime"
+        plannedArrival:
+          $ref: "#/components/schemas/OffsetDateTime"
+        arrival:
+          $ref: "#/components/schemas/OffsetDateTime"
+        source:
+          $ref: "#/components/schemas/Source"
+    WayHomeResult:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/WayHomeStatus"
+        routeId:
+          type: integer
+          format: int64
+        date:
+          $ref: "#/components/schemas/LocalDate"
+        lastLessonEnd:
+          $ref: "#/components/schemas/OffsetDateTime"
+        plannedEnd:
+          $ref: "#/components/schemas/OffsetDateTime"
+        endsEarly:
+          type: boolean
+        connections:
+          type: array
+          items:
+            $ref: "#/components/schemas/WayHomeConnection"
+    WayHomeStatus:
+      description: |-
+        OK: the next connections home. NO_CONNECTION: none found that can still be reached.
+        TOO_EARLY: more than an hour before the last lesson ends; OVER: more than two hours after it.
+        NO_LESSONS: no lesson takes place today. NO_ROUTE, NOT_CONNECTED, NEEDS_RECONNECT (WebUntis key
+        rejected): nothing to show.
+      type: string
+      enum:
+      - OK
+      - NO_CONNECTION
+      - TOO_EARLY
+      - OVER
+      - NO_LESSONS
+      - NO_ROUTE
+      - NOT_CONNECTED
+      - NEEDS_RECONNECT
     HealthResponse:
       type: object
       properties:
@@ -656,6 +709,40 @@ paths:
       security:
       - SecurityScheme:
         - student
+  /api/me/way-home:
+    get:
+      summary: Next connections home after today's last lesson
+      description: "Uses the student's first saved route unless routeId is given,\
+        \ in the other direction. The last lesson is read from WebUntis at most every\
+        \ 15 minutes, so an early finish moves it."
+      tags:
+      - Way home
+      parameters:
+      - description: Saved route; default the first one
+        name: routeId
+        in: query
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The result; see status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WayHomeResult"
+        "404":
+          description: routeId is not one of the student's routes
+        "503":
+          description: WebUntis or the connection source can't be reached; Retry-After
+            (seconds) if the source is only busy
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
   /api/me/webuntis:
     get:
       summary: Connection status and the next first lesson (today or the next school
@@ -908,6 +995,8 @@ tags:
 - name: Stops
   description: "Public-transport stops from the Linz AG stop finder. Stops only, no\
     \ addresses."
+- name: Way home
+  description: Connections home after the last lesson (F05).
 - name: WebUntis
   description: The logged-in student's WebUntis connection (F01).
 - name: MicroProfile Health

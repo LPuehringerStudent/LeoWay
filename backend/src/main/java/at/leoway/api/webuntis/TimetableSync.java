@@ -1,6 +1,7 @@
 package at.leoway.api.webuntis;
 
 import at.leoway.api.domain.FirstLessonCache;
+import at.leoway.api.domain.LastLessonCache;
 import at.leoway.api.domain.LatenessEntry;
 import at.leoway.api.domain.WebUntisCredential;
 import io.quarkus.narayana.jta.QuarkusTransaction;
@@ -33,6 +34,8 @@ public class TimetableSync {
     static final ZoneId SCHOOL_ZONE = ZoneId.of("Europe/Vienna");
     /** First key of the advisory locks taken here, so they never clash with other locks. */
     static final int LOCK_SPACE = 59;
+    /** Advisory lock space for the last-lesson cache (#119). */
+    static final int LAST_LESSON_LOCK_SPACE = 119;
 
     @Inject
     WebUntisConnection connection;
@@ -118,6 +121,48 @@ public class TimetableSync {
         stored.filter(c -> !Objects.equals(before[0], c.startAt))
                 .ifPresent(c -> changed.fire(new FirstLessonChanged(studentId, before[0], c.startAt)));
         return stored;
+    }
+
+    /**
+     * Reads how {@code day} ends for the student and replaces the stored last lesson (#119, F05). Called on demand by
+     * the way-home endpoint, so lessons that end early show up during the day. A rejected key is marked on the
+     * connection, then the exception is rethrown. Empty if the student is not connected.
+     */
+    @ActivateRequestContext
+    public Optional<LastLessonCache> syncLastLesson(long studentId, LocalDate day) {
+        return syncLastLesson(studentId, day, clock.instant());
+    }
+
+    /** Like {@link #syncLastLesson(long, LocalDate)}, stored as synced at {@code now} (the caller's clock). */
+    @ActivateRequestContext
+    public Optional<LastLessonCache> syncLastLesson(long studentId, LocalDate day, Instant now) {
+        Optional<FirstLesson.DayEnd> end;
+        try {
+            end = connection.dayEnd(studentId, day);
+        } catch (WebUntisException e) {
+            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) markRejected(studentId);
+            throw e;
+        }
+        if (end.isEmpty()) return Optional.empty();
+        return QuarkusTransaction.requiringNew().call(() -> {
+            // One writer per student, like sync(): two requests on a cold cache would both INSERT.
+            LastLessonCache.getEntityManager()
+                    .createNativeQuery("SELECT pg_advisory_xact_lock(" + LAST_LESSON_LOCK_SPACE
+                            + ", hashtext(CAST(?1 AS text)))")
+                    .setParameter(1, studentId).getSingleResult();
+            if (WebUntisCredential.findById(studentId) == null) return Optional.<LastLessonCache>empty();
+            LastLessonCache c = LastLessonCache.findById(studentId);
+            if (c == null) {
+                c = new LastLessonCache();
+                c.studentId = studentId;
+            }
+            c.lessonDate = day;
+            c.endAt = end.get().end().map(t -> at(day, t)).orElse(null);
+            c.plannedEndAt = end.get().plannedEnd().map(t -> at(day, t)).orElse(null);
+            c.syncedAt = now;
+            c.persist();
+            return Optional.of(c);
+        });
     }
 
     /**

@@ -22,9 +22,11 @@ const saved: SavedRoute = {
 describe('RouteEditor', () => {
   const create = vi.fn();
   const update = vi.fn();
+  const walkToSchool = vi.fn();
   beforeEach(() => {
     create.mockReset().mockReturnValue(of(saved));
     update.mockReset().mockReturnValue(of(saved));
+    walkToSchool.mockReset().mockReturnValue(of(null));
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -34,6 +36,7 @@ describe('RouteEditor', () => {
           useValue: {
             get: (id: string) => (id === home.id ? home : school),
             resolve: (id: string) => of(id === home.id ? home : school),
+            walkToSchool,
           },
         },
       ],
@@ -139,5 +142,42 @@ describe('RouteEditor', () => {
     expect(page.textContent).toContain('Your choices are still here');
     await submit();
     expect(output).toHaveBeenCalledWith(saved);
+  });
+
+  it('suggests both walking times from the map and keeps them editable (#127)', async () => {
+    walkToSchool.mockReturnValue(of(13));
+    const { fixture, page } = render();
+    const pickers = fixture.debugElement.queryAll(By.directive(StopPicker));
+    expect((pickers[0].componentInstance as StopPicker).addresses()).toBe(true);
+    expect((pickers[1].componentInstance as StopPicker).addresses()).toBe(false);
+    (pickers[0].componentInstance as StopPicker).selectedChange.emit(home);
+    (pickers[0].componentInstance as StopPicker).walkSuggested.emit(7);
+    (pickers[1].componentInstance as StopPicker).selectedChange.emit(school);
+    fixture.detectChanges();
+    expect(walkToSchool).toHaveBeenCalledExactlyOnceWith(school.id);
+    const walkStop = page.querySelector<HTMLInputElement>('#walk-stop')!;
+    const walkSchool = page.querySelector<HTMLInputElement>('#walk-school')!;
+    expect(walkStop.value).toBe('7');
+    expect(walkSchool.value).toBe('13');
+    expect(page.querySelector('#walk-stop-hint')?.textContent).toContain('Suggested from your street');
+    expect(page.querySelector('#walk-school-hint')?.textContent).toContain('Suggested from the map');
+    walkSchool.value = '9';
+    walkSchool.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelector('#walk-school-hint')?.textContent?.trim()).toBe('');
+    page.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await fixture.whenStable();
+    expect(create).toHaveBeenCalledWith(
+      expect.objectContaining({ walkToStopMinutes: 7, walkToSchoolMinutes: 9 }),
+    );
+  });
+
+  it('keeps the walk to school when no estimate is available', () => {
+    walkToSchool.mockReturnValue(throwError(() => new HttpErrorResponse({ status: 503 })));
+    const { fixture, page } = render();
+    const pickers = fixture.debugElement.queryAll(By.directive(StopPicker));
+    (pickers[1].componentInstance as StopPicker).selectedChange.emit(school);
+    fixture.detectChanges();
+    expect(page.querySelector<HTMLInputElement>('#walk-school')!.value).toBe('5');
   });
 });

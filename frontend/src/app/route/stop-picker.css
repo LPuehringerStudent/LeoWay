@@ -95,3 +95,12 @@ li:hover {
   border-radius: 0.25rem;
   padding: 0.1rem 0.25rem;
 }
+.option-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.address-tag {
+  border-style: dashed;
+}

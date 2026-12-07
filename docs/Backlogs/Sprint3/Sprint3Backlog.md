@@ -5,8 +5,8 @@
 **Product Owner:** Behrang (@BehrangEl11)
 **Board:** [Sprint3](https://github.com/users/LPuehringerStudent/projects/16)
 
-**Sprint Goal:** LeoWay plans with our own MOTIS, shows the way home after school, alerts by email as well as Discord,
-and shows each student their lateness record next to the recorded delays.
+**Sprint Goal:** LeoWay plans with our own MOTIS, finds addresses and estimates walking times, shows the way home after
+school, alerts by email as well as Discord, and shows each student their lateness record next to the recorded delays.
 
 This finishes Block B of the specification (F04 second channel, F05; F06 stays in the backlog) and prepares Block C
 (delay appeals, F07): the lateness record is what an appeal will point to, and the form teachers are asked what an
@@ -15,7 +15,7 @@ M = several days. "Who" is the proposal for the planning meeting; assignees are 
 
 ---
 
-## Epic 1: Trips on our own data (#93 follow-ups)
+## Epic 1: Trips on our own data (MOTIS, review feedback)
 
 | Task | Who | Definition of Done | Size | Issue |
 |------|-----|--------------------|------|-------|
@@ -59,7 +59,8 @@ Checks left from Sprint 2, done when the case comes up (no new issues):
 ```text
 #117 MOTIS ──┬─> #118 credits (ship together)
              ├─> #119 way home (works on Linz AG too, switches with #117)
-             └─> #126 address search ──> #127 walking times
+             ├─> #127 walk to school (HTL Leonding is a known place)
+             └─> #126 address search ──> #127 walk to the home stop
 #121 my lateness ──> F07 appeals in Sprint 4 (needs #10 answers)
 #120 email alerts      #64 Android alarm      #26, #94 (independent)
 ```
@@ -120,3 +121,5 @@ Same as Sprint 2:
 2. **Way home:** connections home after the last lesson (F05).
 3. **Email alerts:** a second alert channel next to Discord (F04).
 4. **My lateness:** the student's lateness record next to the recorded delays, the base for appeals (F07).
+5. **Address search and walking times (review feedback):** addresses found with stops listed first, walking times
+   suggested instead of typed in.

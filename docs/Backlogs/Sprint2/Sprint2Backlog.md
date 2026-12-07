@@ -87,7 +87,8 @@ time per route).
 
 ## Summary
 
-Status at the end of Sprint 2 (2026-11-26). "Done Done" = the whole Definition of Done is met, checked on production.
+Status at the end of Sprint 2 (2026-11-26). "Done Done" = the whole Definition of Done is met, tested in operation on production (mock data allowed, see
+the teachers' feedback below).
 
 | Epic | Tasks | Done Done | Done, not yet checked on production | Moved to Sprint 3 / open | Focus Area |
 |------|-------|-----------|-------------------------------------|--------------------------|------------|

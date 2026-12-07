@@ -46,6 +46,12 @@ services:
       LEOWAY_ADMINS: ${LEOWAY_ADMINS:-}
       LEOWAY_TRIPS_SOURCE: ${LEOWAY_TRIPS_SOURCE:-linz-ag}
       LEOWAY_MOTIS_BASE_URL: ${LEOWAY_MOTIS_BASE_URL:-http://motis:8080}
+      # Email alerts (#120). All empty: the backend still starts, email alerts are just unavailable.
+      LEOWAY_SMTP_HOST: ${LEOWAY_SMTP_HOST:-}
+      LEOWAY_SMTP_PORT: ${LEOWAY_SMTP_PORT:-}
+      LEOWAY_SMTP_USERNAME: ${LEOWAY_SMTP_USERNAME:-}
+      LEOWAY_SMTP_PASSWORD: ${LEOWAY_SMTP_PASSWORD:-}
+      LEOWAY_MAIL_FROM: ${LEOWAY_MAIL_FROM:-}
     # No port: only the web container talks to it.
 
   web:

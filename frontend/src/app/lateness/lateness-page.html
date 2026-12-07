@@ -1,0 +1,52 @@
+<h1>My lateness</h1>
+@switch (state().kind) {
+  @case ('loading') {
+    <p role="status" class="muted">Loading…</p>
+  }
+  @case ('login') {
+    <p>Log in with WebUntis to see your lateness entries.</p>
+    <p><a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a></p>
+  }
+  @case ('error') {
+    <p class="error" role="alert">Your lateness entries could not be loaded. Please try again later.</p>
+  }
+  @case ('ready') {
+    @if (list(); as list) {
+      <p class="muted">
+        Lateness entries from WebUntis of the last {{ list.days }} days, each with the connection you would have
+        needed that morning and the delay LeoWay recorded for it.
+      </p>
+      @if (!list.hasRoute) {
+        <p class="muted">Save a route to see the recorded delays: <a routerLink="/route">Set up your route</a></p>
+      }
+      @if (list.entries.length === 0) {
+        <p class="card">No lateness entries in the last {{ list.days }} days.</p>
+      } @else {
+        <ul class="lateness">
+          @for (e of list.entries; track e.id) {
+            <li class="card">
+              <h2>{{ day(e.date) }}</h2>
+              <p>
+                <strong>{{ e.minutesLate }} min late</strong>: lesson at
+                <time [attr.datetime]="e.lessonStart">{{ clock(e.lessonStart) }}</time>, arrived
+                <time [attr.datetime]="e.arrivedAt">{{ clock(e.arrivedAt) }}</time>
+              </p>
+              @if (e.connection; as c) {
+                <p class="lateness__ride">
+                  Line {{ c.line }}, planned
+                  <time [attr.datetime]="c.plannedAt">{{ clock(c.plannedAt) }}</time>
+                  {{ c.atSchool ? 'at your school stop' : 'at your home stop' }}:
+                  <strong [class.late]="c.cancelled || (c.delayMinutes ?? 0) > 0">{{ delayText(c) }}</strong>
+                  <app-time-source [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
+                </p>
+              } @else {
+                <p class="muted">No recorded connection found for this morning.</p>
+              }
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+}
+<p><a routerLink="/">Back to Home</a></p>

@@ -97,6 +97,35 @@
       }
     </section>
 
+    @if (h.wayHome; as w) {
+      @if (w.status === 'OK' || w.status === 'NO_CONNECTION') {
+        <section class="card way-home" aria-labelledby="way-home-heading">
+          <h2 id="way-home-heading">Way home</h2>
+          <p class="way-home__end">Last lesson ends
+            <time [attr.datetime]="w.lastLessonEnd">{{ clock(w.lastLessonEnd!) }}</time>
+            @if (w.endsEarly) {
+              &ngsp;<span class="way-home__changed">(changed, planned {{ clock(w.plannedEnd!) }})</span>
+            }
+          </p>
+          @if (w.connections.length === 0) {
+            <p class="muted">No connection home found right now.</p>
+          } @else {
+            <ul class="plain way-home__list">
+              @for (c of w.connections; track c.departure + c.line) {
+                <li>
+                  <span class="way-home__ride">Line {{ c.line }}
+                    <time [attr.datetime]="c.departure">{{ clock(c.departure) }}</time> →
+                    <time [attr.datetime]="c.arrival">{{ clock(c.arrival) }}</time></span>
+                  <span class="way-home__leave">leave school {{ clock(c.leaveSchoolAt) }}</span>
+                  <app-time-source [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      }
+    }
+
     <section class="card" aria-labelledby="route-heading">
       <h2 id="route-heading">Your way to school</h2>
       @if (h.reconnectRequired) {

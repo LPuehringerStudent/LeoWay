@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { FeedHealth, FeedState } from '../core/feed-health';
 import { LeaveByResult } from '../core/leave-by-api';
 import { SavedRoute } from '../core/routes-api';
+import { WayHomeResult } from '../core/way-home-api';
 import { WebUntisStatus } from '../core/webuntis-api';
 import { HomePage, REFRESH_MS } from './home-page';
 import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
@@ -309,5 +310,86 @@ describe('dayLabel', () => {
     expect(dayLabel('2026-11-16', today)).toEqual({ day: 'Today', date: 'Mon 16 Nov' });
     expect(dayLabel('2026-11-17', today).day).toBe('Tomorrow');
     expect(dayLabel('2026-11-19', today).day).toBe('Thursday');
+  });
+});
+
+describe('HomePage way home (F05)', () => {
+  /** The A05 standard case from WayHomeResourceTest: last lesson 15:25, three connections home. */
+  const wayHome = (over: Partial<WayHomeResult> = {}): WayHomeResult => ({
+    status: 'OK',
+    routeId: 1,
+    date: '2026-12-09',
+    lastLessonEnd: '2026-12-09T15:25:00+01:00',
+    plannedEnd: '2026-12-09T15:25:00+01:00',
+    endsEarly: false,
+    connections: [
+      {
+        line: '19 > 3',
+        leaveSchoolAt: '2026-12-09T15:50:00+01:00',
+        plannedDeparture: '2026-12-09T15:53:00+01:00',
+        departure: '2026-12-09T15:53:00+01:00',
+        plannedArrival: '2026-12-09T16:12:00+01:00',
+        arrival: '2026-12-09T16:12:00+01:00',
+        source: 'TIMETABLE',
+      },
+      {
+        line: '19',
+        leaveSchoolAt: '2026-12-09T15:52:00+01:00',
+        plannedDeparture: '2026-12-09T15:51:00+01:00',
+        departure: '2026-12-09T15:55:00+01:00',
+        plannedArrival: '2026-12-09T16:08:00+01:00',
+        arrival: '2026-12-09T16:12:00+01:00',
+        source: 'PREDICTION',
+      },
+    ],
+    ...over,
+  });
+  const withWayHome = (w: WayHomeResult | null): HomeData => ({
+    ...student(lesson(), [ROUTE], leave()),
+    wayHome: w,
+  } as HomeData);
+
+  it('lists the next connections home with when to leave school', async () => {
+    const { page, text } = await render(withWayHome(wayHome()));
+    const card = page.querySelector('.way-home') as HTMLElement;
+    expect(card).not.toBeNull();
+    const t = card.textContent?.replace(/\s+/g, ' ') ?? '';
+    expect(t).toContain('Last lesson ends 15:25');
+    expect(t).not.toContain('changed');
+    expect(card.querySelectorAll('li').length).toBe(2);
+    const rows = [...card.querySelectorAll('li')].map((li) =>
+      [...li.querySelectorAll('.way-home__ride, .way-home__leave')].map((e) =>
+        e.textContent?.replace(/\s+/g, ' ').trim(),
+      ),
+    );
+    expect(rows).toEqual([
+      ['Line 19 > 3 15:53 → 16:12', 'leave school 15:50'],
+      ['Line 19 15:55 → 16:12', 'leave school 15:52'],
+    ]);
+    const sources = [...card.querySelectorAll('app-time-source')].map((e) => e.textContent?.trim());
+    expect(sources[0]).toBe('Timetable only');
+    expect(sources[1]).not.toBe('Timetable only');
+    expect(text()).toContain('Way home');
+  });
+
+  it('marks a last lesson that ends earlier than planned (A05)', async () => {
+    const { page } = await render(
+      withWayHome(wayHome({ lastLessonEnd: '2026-12-09T13:50:00+01:00', endsEarly: true })),
+    );
+    const t = page.querySelector('.way-home')?.textContent?.replace(/\s+/g, ' ') ?? '';
+    expect(t).toContain('Last lesson ends 13:50 (changed, planned 15:25)');
+  });
+
+  it('says when no connection home is found', async () => {
+    const { page } = await render(withWayHome(wayHome({ status: 'NO_CONNECTION', connections: [] })));
+    expect(page.querySelector('.way-home')?.textContent).toContain('No connection home found');
+  });
+
+  it('shows no card outside the time around the last lesson or without data', async () => {
+    for (const w of [wayHome({ status: 'TOO_EARLY', connections: [] }), wayHome({ status: 'OVER', connections: [] }), null]) {
+      TestBed.resetTestingModule();
+      const { page } = await render(withWayHome(w));
+      expect(page.querySelector('.way-home')).toBeNull();
+    }
   });
 });

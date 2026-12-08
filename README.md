@@ -122,6 +122,16 @@ restart `npm start`. The default remains `linz-ag`; `npm start` does not downloa
 
 The same credits appear on the public Privacy page.
 
+### Connection statistics
+
+Open **Statistics** while signed in. Choose a date range and a recorder stop, then apply the filters
+or download the same report as CSV. The default period is the last four weeks in Vienna time.
+
+The report uses Linz AG's latest recorded observation for each past departure. Cancelled departures
+and runs without delay data count as recorded runs but do not enter the delay figures. The default
+late threshold is strictly over 3 minutes (`LEOWAY_STATS_LATE_AFTER_MINUTES`). The 90th percentile
+shows the delay at or below which about 90% of measured runs fall.
+
 ### OpenAPI
 
 - **Swagger UI:** <http://localhost:5080/q/swagger-ui> while the API runs (`npm start` or the local profile).

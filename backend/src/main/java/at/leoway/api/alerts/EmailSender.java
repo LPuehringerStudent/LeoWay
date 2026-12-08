@@ -3,10 +3,11 @@ package at.leoway.api.alerts;
 import at.leoway.api.domain.AlertChannel;
 import io.quarkus.mailer.Mail;
 import io.quarkus.mailer.Mailer;
+import io.vertx.ext.mail.SMTPException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -25,9 +26,12 @@ public class EmailSender implements AlertSender {
     private static final Pattern ADDRESS = Pattern.compile(
             "[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
                     + "(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+)");
-    /** Reply codes that mean the recipient or message is refused for good. Other 5xx (500-504, 53x auth) are setup problems. */
-    private static final Set<Integer> PERMANENT = Set.of(550, 551, 552, 553, 554);
-    private static final Pattern SMTP_CODE = Pattern.compile("(?<![0-9])([45][0-9]{2})(?:[ -]|$)");
+    /**
+     * How the Vert.x mail client starts its message when the recipient or the mail itself is refused (RCPT, DATA).
+     * Refusals at other steps, such as the sender address or the login, are our setup problem, not the student's.
+     */
+    private static final List<String> RECIPIENT_STEPS =
+            List.of("recipient address not accepted", "DATA command not accepted", "sending data failed");
 
     @Inject
     Mailer mailer;
@@ -61,15 +65,15 @@ public class EmailSender implements AlertSender {
     }
 
     /** Permanent recipient refusal becomes Rejected, everything else (connection, auth, timeout, 4xx) Unavailable. */
-    static RuntimeException translate(Throwable failure) {
-        Integer code = null;
-        for (Throwable t = failure; t != null && code == null; t = t.getCause() == t ? null : t.getCause()) {
-            if (t.getMessage() == null) continue;
-            Matcher m = SMTP_CODE.matcher(t.getMessage());
-            if (m.find()) code = Integer.valueOf(m.group(1));
+    private static RuntimeException translate(RuntimeException failure) {
+        for (Throwable t = failure; t != null; t = t.getCause()) {
+            if (t instanceof SMTPException smtp) {
+                if (smtp.isPermanent() && RECIPIENT_STEPS.stream().anyMatch(smtp.getMessage()::startsWith)) {
+                    return new Rejected("SMTP refused the recipient: " + smtp.getReplyCode());
+                }
+                return new Unavailable("email not sent: SMTPException " + smtp.getReplyCode());
+            }
         }
-        if (code != null && PERMANENT.contains(code)) return new Rejected("SMTP refused the recipient: " + code);
-        String what = failure.getClass().getSimpleName();
-        return new Unavailable("email not sent: " + what + (code == null ? "" : " " + code));
+        return new Unavailable("email not sent: " + failure.getClass().getSimpleName());
     }
 }

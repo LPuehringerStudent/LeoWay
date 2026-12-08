@@ -2,17 +2,22 @@ package at.leoway.api.alerts;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.quarkus.mailer.MockMailbox;
 import io.quarkus.mailer.Mailer;
 import io.quarkus.test.junit.QuarkusTest;
+import io.vertx.ext.mail.SMTPException;
 import jakarta.inject.Inject;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /** Which addresses are accepted, what is sent, and how SMTP failures map to Rejected and Unavailable (#120). */
@@ -64,54 +69,68 @@ class EmailSenderTest {
     @Test
     void sendsPlainTextFromTheConfiguredAddress() {
         sender.send(ADDRESS, "Your bus is 5 minutes late.");
-        var sent = mailbox.getMessagesSentTo(ADDRESS);
+        // The MailMessage is what would go to the server, with the configured sender filled in.
+        var sent = mailbox.getMailMessagesSentTo(ADDRESS);
         assertEquals(1, sent.size());
         assertEquals("leoway@test.invalid", sent.get(0).getFrom());
+        assertEquals(List.of(ADDRESS), sent.get(0).getTo());
         assertEquals("LeoWay alert", sent.get(0).getSubject());
         assertEquals("Your bus is 5 minutes late.", sent.get(0).getText());
+        assertNull(sent.get(0).getHtml());
         assertEquals(1, mailbox.getTotalMessagesSent());
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"550", "551", "552", "553", "554"})
-    void permanentRefusalIsRejected(String code) {
-        var e = assertThrows(AlertSender.Rejected.class, () -> failing(new IllegalStateException(
-                "recipient " + ADDRESS + " refused: " + code + " 5.1.1 <" + ADDRESS + ">: user unknown")).send(ADDRESS, "m"));
-        assertFalse(e.getMessage().contains(ADDRESS));
+    @CsvSource({
+        "recipient address not accepted, 550",
+        "recipient address not accepted, 553",
+        "DATA command not accepted, 554",
+        "sending data failed, 552",
+    })
+    void permanentRefusalIsRejected(String step, int code) {
+        var e = assertThrows(AlertSender.Rejected.class, () -> failing(smtp(step, code)).send(ADDRESS, "m"));
         assertEquals("SMTP refused the recipient: " + code, e.getMessage());
     }
 
     @Test
     void refusalInsideACauseIsFound() {
-        assertThrows(AlertSender.Rejected.class, () -> failing(
-                new RuntimeException("send failed", new IllegalStateException("550 no such user " + ADDRESS))).send(ADDRESS, "m"));
+        var wrapped = new RuntimeException("send failed " + ADDRESS, smtp("recipient address not accepted", 550));
+        assertThrows(AlertSender.Rejected.class, () -> failing(wrapped).send(ADDRESS, "m"));
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"421 service not available", "450 mailbox busy", "452 insufficient storage",
-        "535 authentication failed", "530 authentication required", "500 syntax error", "no code at all"})
-    void otherFailuresAreUnavailable(String text) {
-        var e = assertThrows(AlertSender.Unavailable.class,
-                () -> failing(new IllegalStateException(text + " " + ADDRESS)).send(ADDRESS, "m"));
-        assertFalse(e.getMessage().contains(ADDRESS));
+    @CsvSource({
+        "recipient address not accepted, 450",
+        "sending data failed, 421",
+        "sender address not accepted, 550",
+        "sender address not accepted, 553",
+        "AUTH PLAIN failed, 535",
+    })
+    void otherFailuresAreUnavailable(String step, int code) {
+        var e = assertThrows(AlertSender.Unavailable.class, () -> failing(smtp(step, code)).send(ADDRESS, "m"));
+        assertEquals("email not sent: SMTPException " + code, e.getMessage());
     }
 
     @Test
     void connectionFailureIsUnavailable() {
         var e = assertThrows(AlertSender.Unavailable.class,
-                () -> failing(new IOException("Connection refused: smtp.example.com/10.0.0.1:587 for " + ADDRESS)).send(ADDRESS, "m"));
+                () -> failing(new UncheckedIOException(new IOException("Connection refused: smtp.example.com:587 " + ADDRESS))).send(ADDRESS, "m"));
         assertFalse(e.getMessage().contains(ADDRESS));
         assertFalse(e.getMessage().contains("smtp.example.com"));
     }
 
-    /** MockMailbox can't simulate refusals, so a Mailer that fails like the Vert.x client stands in for the server. */
-    private EmailSender failing(Throwable failure) {
+    /** Shaped like the Vert.x client's exception, whose message repeats the server's reply and so the address. */
+    private static SMTPException smtp(String step, int code) {
+        return new SMTPException(step, code, List.of(code + " <" + ADDRESS + "> refused"), false);
+    }
+
+    /** MockMailbox can't simulate refusals, so a Mailer that throws stands in for the server. */
+    private EmailSender failing(RuntimeException failure) {
         var s = new EmailSender();
         s.mailer = new Mailer() {
             @Override
             public void send(io.quarkus.mailer.Mail... mails) {
-                if (failure instanceof RuntimeException r) throw r;
-                throw new RuntimeException(failure);
+                throw failure;
             }
         };
         return s;

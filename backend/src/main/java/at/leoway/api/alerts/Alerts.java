@@ -98,8 +98,7 @@ public class Alerts {
         try {
             sender.send(target, TEST_MESSAGE);
         } catch (AlertSender.Rejected e) {
-            throw new AlertSender.InvalidTarget("Discord did not accept this webhook. Copy the URL again from "
-                    + "the channel's Integrations settings.");
+            throw new AlertSender.InvalidTarget(sender.refusedOnSaveText());
         }
         byte[] encrypted = cipher.encrypt(target, studentId, purpose(kind));
         Instant now = clock.instant();
@@ -131,6 +130,11 @@ public class Alerts {
         throttle(studentId, kind);
         deliver(c, TEST_MESSAGE);
         return QuarkusTransaction.requiringNew().call(() -> Status.of(AlertChannel.find(studentId, kind)));
+    }
+
+    /** What to tell the student after {@link #test} was refused. */
+    public String refusedText(AlertChannel.Kind kind) {
+        return sender(kind).refusedText();
     }
 
     public void remove(long studentId, AlertChannel.Kind kind) {

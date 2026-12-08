@@ -3,8 +3,8 @@ package at.leoway.api.alerts;
 import at.leoway.api.domain.AlertChannel;
 
 /**
- * One alert channel (F04, spec: one notification interface, each channel one implementation). Discord first (#62);
- * push and email follow as further implementations.
+ * One alert channel (F04, spec: one notification interface, each channel one implementation): Discord (#62) and email
+ * (#120); push follows as a further implementation.
  */
 public interface AlertSender {
     AlertChannel.Kind kind();
@@ -24,6 +24,12 @@ public interface AlertSender {
      * @throws Unavailable if it failed for now (rate limit, outage, network): try again later
      */
     void send(String target, String message);
+
+    /** Tells the student that the channel refused the test message while saving, so nothing was stored. */
+    String refusedOnSaveText();
+
+    /** Tells the student that the channel refused a stored target, which is now marked broken. */
+    String refusedText();
 
     class InvalidTarget extends RuntimeException {
         public InvalidTarget(String message) {

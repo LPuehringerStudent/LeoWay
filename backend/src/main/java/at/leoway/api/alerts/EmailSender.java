@@ -56,6 +56,16 @@ public class EmailSender implements AlertSender {
     }
 
     @Override
+    public String refusedOnSaveText() {
+        return "The mail server did not accept this address. Check it for typos or use another one.";
+    }
+
+    @Override
+    public String refusedText() {
+        return "The mail server no longer accepts this address. Enter it again or use another one.";
+    }
+
+    @Override
     public void send(String target, String message) {
         try {
             mailer.send(Mail.withText(target, SUBJECT, message));

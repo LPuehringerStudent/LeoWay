@@ -63,6 +63,16 @@ public class DiscordSender implements AlertSender {
     }
 
     @Override
+    public String refusedOnSaveText() {
+        return "Discord did not accept this webhook. Copy the URL again from the channel's Integrations settings.";
+    }
+
+    @Override
+    public String refusedText() {
+        return "Discord no longer accepts this webhook. Paste a new webhook URL.";
+    }
+
+    @Override
     public void send(String target, String message) {
         ObjectNode body = json.createObjectNode();
         body.put("content", message.length() > MAX_LENGTH ? message.substring(0, MAX_LENGTH) : message);

@@ -53,6 +53,14 @@ components:
         webhookUrl:
           type: string
           description: Webhook URL from the Discord channel's Integrations settings
+    EmailInput:
+      type: object
+      required:
+      - address
+      properties:
+        address:
+          type: string
+          description: Email address that gets the alerts
     Errors:
       type: object
       properties:
@@ -582,6 +590,43 @@ paths:
           description: A test message was sent less than 10 s ago; see Retry-After
         "503":
           description: Discord can't be reached; nothing was stored
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/me/alerts/email:
+    put:
+      summary: Set the email address
+      description: Sends a test email to it and only stores it if the mail server
+        accepts it. Replaces an older one.
+      tags:
+      - Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmailInput"
+        required: true
+      responses:
+        "200":
+          description: Stored; the test email was sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AlertChannelStatus"
+        "400":
+          description: "Not an email address, or the mail server refused it"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "429":
+          description: A test message was sent less than 10 s ago; see Retry-After
+        "503":
+          description: The mail server can't be reached; nothing was stored
         "401":
           description: Not Authorized
         "403":

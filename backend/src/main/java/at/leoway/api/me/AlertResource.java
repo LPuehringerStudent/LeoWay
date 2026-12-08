@@ -28,8 +28,8 @@ import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
 /**
- * The student's alert channels (#62, F04). Discord first. Targets are write-only: no response ever contains the
- * webhook URL or any part of it (S01).
+ * The student's alert channels (#62, #120, F04): Discord and email. Targets are write-only: no response ever contains
+ * the webhook URL, the email address or any part of them (S01).
  */
 @Path("/me/alerts")
 @RolesAllowed(Roles.STUDENT)
@@ -38,6 +38,10 @@ public class AlertResource {
     public record DiscordInput(
             @Schema(required = true, description = "Webhook URL from the Discord channel's Integrations settings")
             String webhookUrl) {}
+
+    public record EmailInput(
+            @Schema(required = true, description = "Email address that gets the alerts")
+            String address) {}
 
     @Inject
     CurrentStudent current;
@@ -62,13 +66,21 @@ public class AlertResource {
     @APIResponse(responseCode = "429", description = "A test message was sent less than 10 s ago; see Retry-After")
     @APIResponse(responseCode = "503", description = "Discord can't be reached; nothing was stored")
     public Alerts.Status setDiscord(DiscordInput input) {
-        try {
-            return alerts.save(current.id(), AlertChannel.Kind.DISCORD, input == null ? null : input.webhookUrl());
-        } catch (AlertSender.InvalidTarget e) {
-            throw Errors.badRequest(e.getMessage());
-        } catch (RuntimeException e) {
-            throw mapped(e);
-        }
+        return save(AlertChannel.Kind.DISCORD, input == null ? null : input.webhookUrl());
+    }
+
+    @PUT
+    @Path("/email")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Set the email address",
+            description = "Sends a test email to it and only stores it if the mail server accepts it. Replaces an older one.")
+    @APIResponse(responseCode = "200", description = "Stored; the test email was sent")
+    @APIResponse(responseCode = "400", description = "Not an email address, or the mail server refused it",
+            content = @Content(mediaType = MediaType.APPLICATION_JSON, schema = @Schema(implementation = Errors.class)))
+    @APIResponse(responseCode = "429", description = "A test message was sent less than 10 s ago; see Retry-After")
+    @APIResponse(responseCode = "503", description = "The mail server can't be reached; nothing was stored")
+    public Alerts.Status setEmail(EmailInput input) {
+        return save(AlertChannel.Kind.EMAIL, input == null ? null : input.address());
     }
 
     @POST
@@ -81,8 +93,12 @@ public class AlertResource {
     @APIResponse(responseCode = "429", description = "A test message was sent less than 10 s ago; see Retry-After")
     @APIResponse(responseCode = "503", description = "The channel can't be reached right now")
     public Alerts.Status test(@PathParam("kind") String kind) {
+        AlertChannel.Kind channel = kind(kind);
         try {
-            return alerts.test(current.id(), kind(kind));
+            return alerts.test(current.id(), channel);
+        } catch (AlertSender.Rejected e) {
+            throw new WebApplicationException(Response.status(409).type(MediaType.APPLICATION_JSON)
+                    .entity(new Errors(List.of(alerts.refusedText(channel)))).build());
         } catch (RuntimeException e) {
             throw mapped(e);
         }
@@ -94,6 +110,16 @@ public class AlertResource {
     @APIResponse(responseCode = "204", description = "Removed (or was not set)")
     public void remove(@PathParam("kind") String kind) {
         alerts.remove(current.id(), kind(kind));
+    }
+
+    private Alerts.Status save(AlertChannel.Kind kind, String input) {
+        try {
+            return alerts.save(current.id(), kind, input);
+        } catch (AlertSender.InvalidTarget e) {
+            throw Errors.badRequest(e.getMessage());
+        } catch (RuntimeException e) {
+            throw mapped(e);
+        }
     }
 
     private static AlertChannel.Kind kind(String kind) {
@@ -109,9 +135,6 @@ public class AlertResource {
             case Alerts.NotSet n -> new NotFoundException();
             case Alerts.TooSoon t -> new WebApplicationException(Response.status(429)
                     .header("Retry-After", Math.max(1, (t.retryAfter.toMillis() + 999) / 1000)).build());
-            case AlertSender.Rejected r -> new WebApplicationException(Response.status(409)
-                    .type(MediaType.APPLICATION_JSON).entity(new Errors(List.of(
-                            "Discord no longer accepts this webhook. Paste a new webhook URL."))).build());
             case AlertSender.Unavailable u -> new WebApplicationException(Response.status(503).build());
             default -> e;
         };

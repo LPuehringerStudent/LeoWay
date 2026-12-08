@@ -7,7 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import at.leoway.api.alerts.AlertSender;
 import at.leoway.api.alerts.Alerts;
+import at.leoway.api.alerts.EmailSender;
 import at.leoway.api.alerts.FakeDiscord;
 import at.leoway.api.domain.AlertChannel;
 import at.leoway.api.domain.DelayRecord;
@@ -21,7 +23,9 @@ import at.leoway.api.leaveby.ConnectionSource;
 import at.leoway.api.leaveby.LeaveBy;
 import at.leoway.api.leaveby.LinzAgTripsAccess;
 import at.leoway.api.stops.FakeLinzAg;
+import io.quarkus.mailer.MockMailbox;
 import io.quarkus.narayana.jta.QuarkusTransaction;
+import io.quarkus.test.junit.QuarkusMock;
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
 import java.time.Clock;
@@ -53,6 +57,8 @@ class DelayWarningsTest {
     static final String HOME_3 = "60501722";
     static final String WEBHOOK = "https://discord.com/api/webhooks/1234567890123456780/" + "wQ3_-".repeat(13) + "xyz";
 
+    static final String EMAIL = "wanda@example.com";
+
     FakeLinzAg linzAg;
     FakeDiscord discord;
     long studentId;
@@ -66,6 +72,9 @@ class DelayWarningsTest {
 
     @Inject
     Alerts alerts;
+
+    @Inject
+    MockMailbox mailbox;
 
     @BeforeEach
     void seed() throws Exception {
@@ -133,6 +142,52 @@ class DelayWarningsTest {
         // The same delay on the next polls: no second message (one per change, not per poll).
         assertEquals(new DelayWarnings.Result(1, 0, 0), warnings.checkAll());
         assertEquals(1, discord.posts.size());
+    }
+
+    @Test
+    void discordAndEmailEachGetOneWarning() {
+        addEmail();
+        delay(6);
+        warnings.checkAll();
+        warnings.checkAll();
+
+        assertEquals(1, discord.posts.size());
+        var mails = mailbox.getMailMessagesSentTo(EMAIL);
+        assertEquals(1, mails.size());
+        assertTrue(mails.getFirst().getText().contains("3 > 11 at 07:24 is 6 min late"), mails.getFirst().getText());
+    }
+
+    @Test
+    void aBrokenDiscordWebhookDoesNotStopTheEmail() {
+        addEmail();
+        discord.deleted.add("1234567890123456780");
+        delay(6);
+        warnings.checkAll();
+
+        assertEquals(1, discord.posts.size(), "tried once and refused");
+        assertEquals(1, mailbox.getMailMessagesSentTo(EMAIL).size());
+    }
+
+    @Test
+    void aBrokenEmailAddressDoesNotStopDiscord() {
+        addEmail();
+        QuarkusMock.installMockForType(new EmailSender() {
+            @Override
+            public void send(String target, String message) {
+                throw new AlertSender.Rejected("refused");
+            }
+        }, EmailSender.class);
+        delay(6);
+        warnings.checkAll();
+
+        assertEquals(1, discord.posts.size());
+        assertNotNull(QuarkusTransaction.requiringNew()
+                .call(() -> AlertChannel.find(studentId, AlertChannel.Kind.EMAIL).brokenAt));
+    }
+
+    private void addEmail() {
+        alerts.save(studentId, AlertChannel.Kind.EMAIL, EMAIL);
+        mailbox.clear(); // the test message
     }
 
     @Test

@@ -91,6 +91,7 @@ components:
       type: string
       enum:
       - DISCORD
+      - EMAIL
     Kind1:
       type: string
       enum:

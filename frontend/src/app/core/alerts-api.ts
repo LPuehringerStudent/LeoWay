@@ -2,9 +2,9 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiClient } from './api-client';
 
-/** One alert channel (`/api/me/alerts`, #62). The target (webhook URL) is never sent back. */
+/** One alert channel (`/api/me/alerts`, #62). The target (webhook URL or email address) is never sent back. */
 export interface AlertChannel {
-  kind: 'DISCORD';
+  kind: 'DISCORD' | 'EMAIL';
   /** False once the channel refused a message for good (webhook deleted); saving it again fixes it. */
   working: boolean;
   since: string;
@@ -24,11 +24,16 @@ export class AlertsApi {
     return this.api.put<AlertChannel>('/api/me/alerts/discord', { webhookUrl });
   }
 
-  test(kind: 'discord'): Observable<AlertChannel> {
+  /** Sends a test email to the address and stores it (encrypted) only if the mail server accepts it. */
+  setEmail(address: string): Observable<AlertChannel> {
+    return this.api.put<AlertChannel>('/api/me/alerts/email', { address });
+  }
+
+  test(kind: 'discord' | 'email'): Observable<AlertChannel> {
     return this.api.post<AlertChannel>(`/api/me/alerts/${kind}/test`, null);
   }
 
-  remove(kind: 'discord'): Observable<void> {
+  remove(kind: 'discord' | 'email'): Observable<void> {
     return this.api.delete(`/api/me/alerts/${kind}`);
   }
 }

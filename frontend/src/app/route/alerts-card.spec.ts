@@ -5,6 +5,8 @@ import { AlertChannel } from '../core/alerts-api';
 import { AlertsCard, errorText } from './alerts-card';
 
 const URL = 'https://discord.com/api/webhooks/1234567890123456789/secret-token';
+const ADDRESS = 'student@example.com';
+const ON_EMAIL: AlertChannel = { kind: 'EMAIL', working: true, since: '2026-11-18T18:00:00Z', brokenAt: null };
 const ON: AlertChannel = { kind: 'DISCORD', working: true, since: '2026-11-18T18:00:00Z', brokenAt: null };
 
 async function render(channels: AlertChannel[]) {
@@ -80,14 +82,107 @@ describe('AlertsCard', () => {
   });
 });
 
+const button = (page: HTMLElement, label: string) =>
+  [...page.querySelectorAll('button')].find((b) => b.textContent?.includes(label))!;
+
+describe('AlertsCard email', () => {
+  it('saves an address, clears the input and never shows it again', async () => {
+    const { http, page, text, settle } = await render([]);
+    const input = page.querySelector<HTMLInputElement>('#email')!;
+    expect(input.type).toBe('email');
+    expect(input.autocomplete).toBe('email');
+    expect(text()).toContain('stores your address encrypted');
+    input.value = ADDRESS;
+    input.dispatchEvent(new Event('input'));
+    await settle();
+    page.querySelectorAll<HTMLFormElement>('form')[1].dispatchEvent(new Event('submit'));
+    const req = http.expectOne('/api/me/alerts/email');
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ address: ADDRESS });
+    req.flush(ON_EMAIL);
+    await settle();
+    expect(text()).toContain('Email: on');
+    expect(text()).toContain('test email is on its way');
+    expect(page.innerHTML).not.toContain(ADDRESS);
+    expect(page.querySelector('#email')).toBeNull();
+    http.verify();
+  });
+
+  it('marks the channel broken when the test email is refused', async () => {
+    const { http, page, text, settle } = await render([ON_EMAIL]);
+    button(page, 'Send test email').click();
+    http.expectOne('/api/me/alerts/email/test').flush(
+      { errors: ['The mail server rejected this address.'] },
+      { status: 409, statusText: 'Conflict' },
+    );
+    await settle();
+    http.expectOne('/api/me/alerts').flush([{ ...ON_EMAIL, working: false, brokenAt: '2026-11-18T19:00:00Z' }]);
+    await vi.waitFor(async () => {
+      await settle();
+      expect(text()).toContain('no longer accepts this address');
+    });
+    expect(text()).toContain('The mail server rejected this address.');
+    expect(button(page, 'Send test email').disabled).toBe(true);
+    http.verify();
+  });
+
+  it('turns email alerts off', async () => {
+    const { http, page, text, settle } = await render([ON_EMAIL]);
+    button(page, 'Turn off email alerts').click();
+    const req = http.expectOne('/api/me/alerts/email');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null, { status: 204, statusText: 'No Content' });
+    await settle();
+    expect(text()).toContain('Email alerts removed');
+    expect(page.querySelector('#email')).not.toBeNull();
+  });
+
+  it('shows the Retry-After wait for a test email', async () => {
+    const { http, page, text, settle } = await render([ON_EMAIL]);
+    button(page, 'Send test email').click();
+    http.expectOne('/api/me/alerts/email/test').flush(null, {
+      status: 429,
+      statusText: 'Too Many Requests',
+      headers: { 'Retry-After': '9' },
+    });
+    await settle();
+    expect(text()).toContain('Wait 9 seconds before sending another test email');
+  });
+
+  it('keeps Discord and email independent', async () => {
+    const { http, page, text, settle } = await render([ON, ON_EMAIL]);
+    button(page, 'Send test message').click();
+    http.expectOne('/api/me/alerts/discord/test').flush(ON);
+    await settle();
+    expect(text()).toContain('Test message sent to Discord.');
+    button(page, 'Turn off email alerts').click();
+    http.expectOne('/api/me/alerts/email').flush(null, { status: 204, statusText: 'No Content' });
+    await settle();
+    expect(text()).toContain('Email alerts removed');
+    expect(text()).toContain('Test message sent to Discord.');
+    expect(text()).toContain('Discord: on');
+    // an error on one channel leaves the other's status alone
+    button(page, 'Send test message').click();
+    http.expectOne('/api/me/alerts/discord/test').flush(null, { status: 503, statusText: 'Unavailable' });
+    await settle();
+    expect(text()).toContain("Discord can't be reached");
+    expect(text()).toContain('Email alerts removed');
+    http.verify();
+  });
+});
+
 describe('errorText', () => {
   const err = (status: number, error: unknown = null, headers = new HttpHeaders()) =>
     new HttpErrorResponse({ status, error, headers });
   it('explains every failure', () => {
-    expect(errorText(err(400, { errors: ['webhookUrl is not a Discord webhook URL'] })))
+    expect(errorText(err(400, { errors: ['webhookUrl is not a Discord webhook URL'] }), 'discord'))
       .toBe('webhookUrl is not a Discord webhook URL');
-    expect(errorText(err(429, null, new HttpHeaders({ 'Retry-After': '6' })))).toContain('Wait 6 seconds');
-    expect(errorText(err(503))).toContain("Discord can't be reached");
-    expect(errorText(new Error('x'))).toContain('Something went wrong');
+    expect(errorText(err(429, null, new HttpHeaders({ 'Retry-After': '6' })), 'discord')).toContain('Wait 6 seconds');
+    expect(errorText(err(503), 'discord')).toContain("Discord can't be reached");
+    expect(errorText(err(503), 'email')).toContain("mail server can't be reached");
+    expect(errorText(err(400), 'email')).toContain('mail server did not accept');
+    expect(errorText(err(409), 'discord')).toContain('Discord did not accept');
+    expect(errorText(err(400, { errors: ['bad address'] }), 'email')).toBe('bad address');
+    expect(errorText(new Error('x'), 'email')).toContain('Something went wrong');
   });
 });

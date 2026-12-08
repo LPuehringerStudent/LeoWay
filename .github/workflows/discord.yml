@@ -1,0 +1,41 @@
+# Posts new issues and pull requests to the team Discord (#26).
+# Needs the repository secret DISCORD_WEBHOOK_URL (Discord: channel settings > Integrations > Webhooks).
+name: Discord notifications
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          KIND: ${{ github.event_name == 'issues' && 'Issue' || 'Pull request' }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
+          URL: ${{ github.event.issue.html_url || github.event.pull_request.html_url }}
+          AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "::notice::DISCORD_WEBHOOK_URL is not set, nothing posted"
+            exit 0
+          fi
+          # Values go through jq, never into the shell or the JSON by hand
+          jq -n --arg kind "$KIND" --arg num "$NUMBER" --arg title "$TITLE" --arg url "$URL" --arg author "$AUTHOR" '{
+            username: "LeoWay GitHub",
+            allowed_mentions: { parse: [] },
+            embeds: [{
+              title: ("\($kind) #\($num): \($title)" | .[0:256]),
+              url: $url,
+              color: (if $kind == "Issue" then 3066993 else 3447003 end),
+              footer: { text: "opened by \($author)" }
+            }]
+          }' > payload.json
+          curl --fail-with-body -sS -H "Content-Type: application/json" --data @payload.json "$WEBHOOK"

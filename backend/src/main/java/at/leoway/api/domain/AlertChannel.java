@@ -16,7 +16,7 @@ import java.time.Instant;
 @Table(name = "alert_channel")
 @IdClass(AlertChannel.Key.class)
 public class AlertChannel extends PanacheEntityBase {
-    public enum Kind { DISCORD }
+    public enum Kind { DISCORD, EMAIL }
 
     /** Composite id (student, kind). A class, not a record: JPA id classes need a no-arg constructor and setters. */
     public static class Key implements Serializable {

@@ -188,6 +188,32 @@ Live data is matched separately for each ride by line, global station, platform 
 Only observations collected in the last five minutes count. Ambiguous matches remain timetable only; missing
 train live data is never replaced with an invented prediction. Known cancelled rides or missed transfers are excluded.
 
+## Email alerts (SMTP, #120)
+
+Students can get alerts by email next to Discord. The backend needs an SMTP server; its settings live only in the
+server's `deploy/.env`, never in the repository. Without them the server starts normally and email alerts are
+unavailable.
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `LEOWAY_SMTP_HOST` | SMTP server | `localhost` (sending fails as unavailable) |
+| `LEOWAY_SMTP_PORT` | port | `587` |
+| `LEOWAY_SMTP_USERNAME` | login | none |
+| `LEOWAY_SMTP_PASSWORD` | password, a secret | none |
+| `LEOWAY_MAIL_FROM` | sender address | none |
+
+**STARTTLS is required:** the connection must upgrade to TLS on the port (587 normally). A provider that only offers
+unencrypted SMTP can't be used.
+
+Set the values in `.env`, copy the compose file if it changed (`rsync` line above) and recreate the backend:
+`docker compose up -d --wait backend`.
+
+Send a test: log in to LeoWay, open **Route and alerts**, enter an email address under Email and press **Save and
+send test email**. Check the inbox (and the spam folder). The address is only stored if the mail server accepts the
+test message.
+
+#120 is only accepted once a test email has reached a real inbox on production.
+
 ## Backup and restore
 
 ```sh

@@ -14,6 +14,7 @@ import jakarta.inject.Inject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.List;
+import java.util.concurrent.CompletionException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -119,9 +120,12 @@ class EmailSenderTest {
         assertFalse(e.getMessage().contains("smtp.example.com"));
     }
 
-    /** Shaped like the Vert.x client's exception, whose message repeats the server's reply and so the address. */
-    private static SMTPException smtp(String step, int code) {
-        return new SMTPException(step, code, List.of(code + " <" + ADDRESS + "> refused"), false);
+    /**
+     * Shaped like a real failure: the Vert.x client's exception isn't a RuntimeException, so the blocking Mailer throws
+     * it wrapped. Its message repeats the server's reply and so the address.
+     */
+    private static CompletionException smtp(String step, int code) {
+        return new CompletionException(new SMTPException(step, code, List.of(code + " <" + ADDRESS + "> refused"), false));
     }
 
     /** MockMailbox can't simulate refusals, so a Mailer that throws stands in for the server. */

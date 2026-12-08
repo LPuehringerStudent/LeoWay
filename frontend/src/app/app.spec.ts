@@ -20,7 +20,9 @@ describe('Admin navigation', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(a => a.textContent?.trim());
-    expect(links).toEqual(admin ? ['Home', 'Admin', 'Route', 'Privacy'] : ['Home', 'Route', 'Privacy']);
+    expect(links).toEqual(admin
+      ? ['Home', 'Admin', 'Route', 'Statistics', 'Privacy']
+      : ['Home', 'Route', 'Statistics', 'Privacy']);
     expect(!!(fixture.nativeElement as HTMLElement).querySelector('button.logout')).toBe(admin !== null);
   });
 

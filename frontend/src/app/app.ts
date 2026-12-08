@@ -27,6 +27,7 @@ import { Session } from './core/session';
           >
         }
         <a routerLink="/route" routerLinkActive="active" ariaCurrentWhenActive="page">Route</a>
+        <a routerLink="/statistics" routerLinkActive="active" ariaCurrentWhenActive="page">Statistics</a>
         <a routerLink="/privacy" routerLinkActive="active" ariaCurrentWhenActive="page">Privacy</a>
       </nav>
       @if (session.me()) {

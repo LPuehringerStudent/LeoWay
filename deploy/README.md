@@ -196,7 +196,7 @@ unavailable.
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
-| `LEOWAY_SMTP_HOST` | SMTP server | none |
+| `LEOWAY_SMTP_HOST` | SMTP server | `localhost` (sending fails as unavailable) |
 | `LEOWAY_SMTP_PORT` | port | `587` |
 | `LEOWAY_SMTP_USERNAME` | login | none |
 | `LEOWAY_SMTP_PASSWORD` | password, a secret | none |

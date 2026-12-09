@@ -101,7 +101,7 @@
         <app-route-editor
           [route]="editState.route"
           (saved)="saved($event)"
-          (cancelled)="closeEditor()"
+          (cancelled)="closeEditor(true)"
           (previewChange)="preview.set($event)"
         />
       }
@@ -110,7 +110,7 @@
           <h3 id="saved-title">
             Saved routes <span>{{ routes().length }}</span>
           </h3>
-          <button class="add-route" type="button" (click)="edit(null)">
+          <button class="add-route" type="button" (click)="edit(null, $event.currentTarget)">
             <span aria-hidden="true">+</span> New route
           </button>
         </div>
@@ -122,7 +122,7 @@
             <h4>No saved routes</h4>
             <p>Create a route with your home stop, school stop and walking times.</p>
             @if (!editor()) {
-              <button class="add-route" type="button" (click)="edit(null)">
+              <button class="add-route" type="button" (click)="edit(null, $event.currentTarget)">
                 Create a route <span aria-hidden="true">→</span>
               </button>
             }
@@ -178,7 +178,7 @@
             <div class="route-actions">
               <button
                 type="button"
-                (click)="edit(route)"
+                (click)="edit(route, $event.currentTarget)"
                 [attr.aria-label]="'Edit route from ' + stop(route.homeStopId)?.name"
               >
                 Edit route <span aria-hidden="true">↗</span></button

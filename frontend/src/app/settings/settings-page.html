@@ -9,7 +9,7 @@
   <div class="settings-grid">
     <section class="card" aria-labelledby="account-heading">
       <h2 id="account-heading">Account</h2>
-      <dl>
+      <dl class="board account-details">
         <div><dt>WebUntis username</dt><dd>{{ status()?.username ?? me.username }}</dd></div>
         <div>
           <dt>WebUntis</dt>
@@ -22,7 +22,7 @@
         <div>
           <dt>Last timetable sync</dt>
           @if (status()?.syncedAt; as syncedAt) {
-            <dd><time [attr.datetime]="syncedAt">{{ syncTime(syncedAt) }} (Vienna time)</time></dd>
+            <dd><time class="digits" [attr.datetime]="syncedAt">{{ syncTime(syncedAt) }}</time> <span>Vienna time</span></dd>
           } @else {
             <dd>—</dd>
           }
@@ -49,7 +49,6 @@
 
       <section class="card delete-card" aria-labelledby="delete-heading">
         <h2 id="delete-heading">Delete account</h2>
-        <p>This permanently removes your WebUntis key, cached timetable, saved routes, alert channels, lateness entries, appeals and warnings. Recorded public transport delays stay.</p>
         <button type="button" class="btn danger" [disabled]="busy()" (click)="openConfirmation()">Delete account…</button>
       </section>
     }
@@ -57,7 +56,10 @@
   <dialog #confirmation aria-labelledby="confirm-heading" aria-describedby="confirm-description"
     (cancel)="cancelConfirmation($event)">
     <h2 id="confirm-heading">Delete your account?</h2>
-    <p id="confirm-description">Your account and saved information will be permanently deleted.</p>
+    <p id="confirm-description">
+      This permanently removes your WebUntis key, cached timetable, saved routes, alert channels,
+      lateness entries, appeals and warnings. Recorded public transport delays stay.
+    </p>
     @if (deleteError()) { <p class="error" role="alert">{{ deleteError() }}</p> }
     <form class="actions" method="dialog">
       <button class="btn btn--secondary" autofocus [disabled]="busy()">Cancel</button>
@@ -68,5 +70,5 @@
   </dialog>
 } @else {
   <p>Log in to manage your account.</p>
-  <a class="btn" routerLink="/connect">Log in with WebUntis</a>
+  <a class="btn btn--amber" routerLink="/connect">Log in with WebUntis</a>
 }

@@ -1,0 +1,38 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+:host p {
+  margin: 0;
+}
+.appeal__preview {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px solid var(--border, #ccc);
+  padding-top: 0.75rem;
+}
+.appeal__preview h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.appeal__preview input,
+.appeal__preview textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+}
+.appeal__hint {
+  font-size: 0.85rem;
+}
+.appeal__link {
+  overflow-wrap: anywhere;
+}
+.appeal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

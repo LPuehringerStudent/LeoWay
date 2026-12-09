@@ -1,0 +1,63 @@
+@let e = entry();
+@if (e.appeal; as a) {
+  <p class="appeal__status">
+    Link sent, valid until <time [attr.datetime]="a.expiresAt">{{ until(a.expiresAt) }}</time>
+  </p>
+  <button type="button" class="btn btn--secondary" [disabled]="busy()" (click)="revoke(a.id)">Revoke link</button>
+}
+@if (e.appealable) {
+  <button #draftButton type="button" class="btn" [disabled]="busy()" (click)="create()">
+    {{ e.appeal ? 'Draft again' : 'Confirm and draft email' }}
+  </button>
+} @else {
+  <p class="muted">The recorded delay doesn't explain this lateness.</p>
+}
+@if (error(); as msg) {
+  <p class="error" role="alert">{{ msg }}</p>
+}
+@if (draft(); as d) {
+  <section
+    #preview
+    class="appeal__preview"
+    tabindex="-1"
+    aria-labelledby="appeal-title-{{ e.id }}"
+    (keydown.escape)="cancel()"
+  >
+    <h3 id="appeal-title-{{ e.id }}">Email to your form teacher</h3>
+    @if (replaced()) {
+      <p class="muted">The previous link stops working as soon as you use this new one.</p>
+    }
+    <label for="appeal-to-{{ e.id }}">To</label>
+    <input
+      id="appeal-to-{{ e.id }}"
+      type="email"
+      autocomplete="off"
+      placeholder="form teacher's address"
+      [value]="to()"
+      (input)="to.set($any($event.target).value)"
+    />
+    <p class="muted appeal__hint">Typed here only. LeoWay does not send or store this address.</p>
+    <label for="appeal-subject-{{ e.id }}">Subject</label>
+    <input
+      id="appeal-subject-{{ e.id }}"
+      type="text"
+      [value]="subject()"
+      (input)="subject.set($any($event.target).value)"
+    />
+    <label for="appeal-body-{{ e.id }}">Message</label>
+    <textarea
+      id="appeal-body-{{ e.id }}"
+      rows="10"
+      [value]="body()"
+      (input)="body.set($any($event.target).value)"
+    ></textarea>
+    <p class="appeal__link">
+      Verify link: <code>{{ d.verifyUrl }}</code><br />
+      Valid until <time [attr.datetime]="d.expiresAt">{{ until(d.expiresAt) }}</time>.
+    </p>
+    <div class="appeal__actions">
+      <button type="button" class="btn" [disabled]="!plausible(to())" (click)="openMail()">Open in mail app</button>
+      <button type="button" class="btn btn--secondary" (click)="cancel()">Cancel</button>
+    </div>
+  </section>
+}

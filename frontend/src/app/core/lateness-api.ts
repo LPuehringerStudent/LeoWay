@@ -23,6 +23,25 @@ export interface LatenessEntry {
   minutesLate: number;
   /** null: no recorded connection matches; nothing is guessed. */
   connection: LatenessConnection | null;
+  /** The recorded delay explains the lateness, so an appeal can be drafted (#136). */
+  appealable: boolean;
+  /** The active appeal link for this entry, if any. */
+  appeal: ActiveAppeal | null;
+}
+
+export interface ActiveAppeal {
+  id: number;
+  createdAt: string;
+  expiresAt: string;
+}
+
+/** `POST /api/me/lateness/{entryId}/appeal`: the link and the email text to edit (#136). */
+export interface AppealDraft {
+  id: number;
+  expiresAt: string;
+  verifyUrl: string;
+  subject: string;
+  body: string;
 }
 
 export interface LatenessList {
@@ -38,5 +57,14 @@ export class LatenessApi {
 
   list(): Observable<LatenessList> {
     return this.api.get<LatenessList>('/api/me/lateness');
+  }
+
+  /** Drafts an appeal; a second call for the same entry revokes the old link on the server (409: not appealable). */
+  createAppeal(entryId: number): Observable<AppealDraft> {
+    return this.api.post<AppealDraft>(`/api/me/lateness/${entryId}/appeal`, {});
+  }
+
+  revokeAppeal(id: number): Observable<void> {
+    return this.api.delete(`/api/me/appeals/${id}`);
   }
 }

@@ -39,6 +39,7 @@
                   <strong [class.late]="c.cancelled || (c.delayMinutes ?? 0) > 0">{{ delayText(c) }}</strong>
                   <app-time-source [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
                 </p>
+                <app-appeal-draft [entry]="e" (changed)="reload()" />
               } @else {
                 <p class="muted">No recorded connection found for this morning.</p>
               }

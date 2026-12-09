@@ -42,6 +42,48 @@
               } @else {
                 <p class="muted">No recorded connection found for this morning.</p>
               }
+              @if (e.appealable || e.appeal) {
+                <div class="appeal">
+                  @if (editor(); as ed) {
+                    @if (ed.entryId === e.id) {
+                      <form class="appeal__form" (submit)="$event.preventDefault()"
+                            [attr.aria-label]="'Appeal email for ' + day(e.date)">
+                        <label [for]="'to-' + e.id">Form teacher's email address</label>
+                        <input [id]="'to-' + e.id" name="to" type="email" autocomplete="off" spellcheck="false"
+                               placeholder="teacher@example.com" [(ngModel)]="ed.to"
+                               [attr.aria-describedby]="'to-help-' + e.id" />
+                        <p [id]="'to-help-' + e.id" class="muted">Only used for the email; LeoWay doesn't store it.</p>
+                        <label [for]="'subject-' + e.id">Subject</label>
+                        <input [id]="'subject-' + e.id" name="subject" type="text" [(ngModel)]="ed.subject" />
+                        <label [for]="'body-' + e.id">Email</label>
+                        <textarea [id]="'body-' + e.id" name="body" rows="14" [(ngModel)]="ed.body"></textarea>
+                        <div class="appeal__actions">
+                          <a class="btn" [href]="mailtoLink(ed)">Open in mail app</a>
+                          <button type="button" class="btn btn--secondary" (click)="closeEditor()">Close</button>
+                        </div>
+                      </form>
+                    }
+                  }
+                  @if (e.appeal; as a) {
+                    <p class="muted">
+                      Verification link active until {{ date(a.expiresAt) }}.
+                      <button type="button" class="link" (click)="revoke(e)" [disabled]="busy() === e.id">
+                        Withdraw link
+                      </button>
+                    </p>
+                  }
+                  @if (e.appealable && editor()?.entryId !== e.id) {
+                    <button type="button" class="btn" (click)="draftAppeal(e)" [disabled]="busy() === e.id">
+                      {{ busy() === e.id ? 'Preparing…' : e.appeal ? 'Draft again with a new link' : 'Draft appeal' }}
+                    </button>
+                  }
+                  @if (appealError(); as err) {
+                    @if (err.entryId === e.id) {
+                      <p class="error" role="alert">{{ err.text }}</p>
+                    }
+                  }
+                </div>
+              }
             </li>
           }
         </ul>

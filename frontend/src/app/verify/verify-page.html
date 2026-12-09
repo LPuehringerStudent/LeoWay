@@ -1,0 +1,42 @@
+<h1>Recorded delay</h1>
+@switch (state().kind) {
+  @case ('loading') {
+    <p role="status" class="muted">Checking the link…</p>
+  }
+  @case ('invalid') {
+    <p class="card error" role="alert">Link not valid</p>
+    <p class="muted">The link is unknown, was changed, has expired or was withdrawn by the student.</p>
+  }
+  @case ('error') {
+    <p class="error" role="alert">The link could not be checked. Please try again later.</p>
+  }
+  @case ('ready') {
+    @if (state(); as s) {
+      @if (s.kind === 'ready') {
+        <section class="card verify" aria-labelledby="verify-day">
+          <h2 id="verify-day">{{ day(s.delay.plannedAt) }}</h2>
+          <dl>
+            <dt>Line</dt>
+            <dd>{{ s.delay.line }}</dd>
+            <dt>Stop</dt>
+            <dd>{{ s.delay.stopName }} ({{ s.delay.atSchool ? 'arrival near the school' : 'departure' }})</dd>
+            <dt>Planned</dt>
+            <dd><time [attr.datetime]="s.delay.plannedAt">{{ clock(s.delay.plannedAt) }}</time></dd>
+            <dt>Expected with delay</dt>
+            <dd><time [attr.datetime]="s.delay.actualAt">{{ clock(s.delay.actualAt) }}</time></dd>
+            <dt>Delay</dt>
+            <dd><strong class="late">{{ s.delay.delayMinutes }} min</strong></dd>
+            <dt>Source</dt>
+            <dd>{{ feedName(s.delay.feed) }}{{ s.delay.source === 'PREDICTION' ? '' : ' (timetable only)' }}</dd>
+            <dt>Recorded at</dt>
+            <dd><time [attr.datetime]="s.delay.recordedAt">{{ clock(s.delay.recordedAt) }}</time></dd>
+          </dl>
+        </section>
+        <p class="muted">
+          LeoWay recorded this delay from the public transport feed at the time shown. It shows what the source
+          reported, not that the student was on the vehicle. The student's lateness itself is in WebUntis.
+        </p>
+      }
+    }
+  }
+}

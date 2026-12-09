@@ -1,0 +1,19 @@
+.verify h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+.verify dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+.verify dt {
+  color: var(--muted);
+}
+.verify dd {
+  margin: 0;
+}
+.late {
+  color: var(--late);
+}

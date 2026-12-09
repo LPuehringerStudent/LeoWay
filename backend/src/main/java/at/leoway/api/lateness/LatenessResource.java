@@ -1,5 +1,7 @@
 package at.leoway.api.lateness;
 
+import at.leoway.api.appeals.AppealService;
+import at.leoway.api.domain.DelayAppeal;
 import at.leoway.api.domain.DelayRecord;
 import at.leoway.api.domain.LatenessEntry;
 import at.leoway.api.domain.SavedRoute;
@@ -11,13 +13,16 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.NotFoundException;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
@@ -46,16 +51,27 @@ public class LatenessResource {
     public record Connection(String line, String stopId, boolean atSchool, OffsetDateTime plannedAt,
             Integer delayMinutes, LeaveBy.Source source, boolean cancelled) {}
 
-    /** @param connection null if no recorded connection matches (nothing is guessed) */
+    /** The entry's live appeal (#136): drafted, not revoked, not expired. */
+    @Schema(name = "LatenessAppeal")
+    public record Appeal(long id, OffsetDateTime createdAt, OffsetDateTime expiresAt) {}
+
+    /**
+     * @param connection null if no recorded connection matches (nothing is guessed)
+     * @param appealable the recorded delay explains this lateness, so an appeal can be drafted (F07)
+     * @param appeal the live appeal for this entry, or null
+     */
     @Schema(name = "LatenessEntry")
     public record Entry(long id, LocalDate date, OffsetDateTime lessonStart, OffsetDateTime arrivedAt,
-            int minutesLate, Connection connection) {}
+            int minutesLate, Connection connection, boolean appealable, Appeal appeal) {}
 
     @Schema(name = "LatenessList")
     public record Result(int days, boolean hasRoute, List<Entry> entries) {}
 
     @Inject
     CurrentStudent current;
+
+    @Inject
+    AppealService appeals;
 
     private Clock clock = Clock.systemUTC();
 
@@ -90,21 +106,47 @@ public class LatenessResource {
         return entry(e, route(current.id()));
     }
 
-    private static SavedRoute route(long studentId) {
+    @POST
+    @Path("/{id}/appeal")
+    @Operation(summary = "Draft a delay appeal for one of my lateness entries (F07)",
+            description = "Creates a new verification link and returns the email draft. Drafting again revokes the "
+                    + "entry's previous link, so each entry has at most one working link.")
+    @APIResponse(responseCode = "200", description = "The draft with the new verification link")
+    @APIResponse(responseCode = "404", description = "No such entry of this student")
+    @APIResponse(responseCode = "409", description = "No recorded delay explains this lateness entry")
+    public AppealService.Draft appeal(@PathParam("id") long entryId) {
+        LatenessEntry e = LatenessEntry.findById(entryId);
+        // Another student's entry and a missing one look the same (S02).
+        if (e == null || e.studentId != current.id()) throw new NotFoundException();
+        return appeals.draft(e);
+    }
+
+    /** The student's first saved route, the one lateness entries are matched against; null if there is none. */
+    public static SavedRoute route(long studentId) {
         return SavedRoute.<SavedRoute>find("studentId = ?1 order by id", studentId).firstResult();
     }
 
-    private static Entry entry(LatenessEntry e, SavedRoute route) {
-        int minutes = (int) Math.max(0, Duration.between(e.startAt, e.endAt).toMinutes());
-        Connection connection = null;
-        if (route != null) {
-            List<DelayRecord> rows = DelayRecord.<DelayRecord>find(
-                    "serviceDate = ?1 and stopId in ?2", e.lessonDate,
-                    List.of(route.homeStopId, route.schoolStopId)).list();
-            connection = LatenessMatch.match(rows, route.homeStopId, route.schoolStopId, route.walkToSchoolMinutes,
-                    e.startAt).map(LatenessResource::connection).orElse(null);
-        }
-        return new Entry(e.id, e.lessonDate, vienna(e.startAt), vienna(e.endAt), minutes, connection);
+    /** The connection that morning for {@code e}, as in the list; empty without a route or a recorded trip. */
+    public static Optional<LatenessMatch.Match> match(LatenessEntry e, SavedRoute route) {
+        if (route == null) return Optional.empty();
+        List<DelayRecord> rows = DelayRecord.<DelayRecord>find(
+                "serviceDate = ?1 and stopId in ?2", e.lessonDate,
+                List.of(route.homeStopId, route.schoolStopId)).list();
+        return LatenessMatch.match(rows, route.homeStopId, route.schoolStopId, route.walkToSchoolMinutes, e.startAt);
+    }
+
+    public static int minutesLate(LatenessEntry e) {
+        return (int) Math.max(0, Duration.between(e.startAt, e.endAt).toMinutes());
+    }
+
+    private Entry entry(LatenessEntry e, SavedRoute route) {
+        int minutes = minutesLate(e);
+        Optional<LatenessMatch.Match> match = match(e, route);
+        DelayAppeal live = appeals.live(e.id);
+        return new Entry(e.id, e.lessonDate, vienna(e.startAt), vienna(e.endAt), minutes,
+                match.map(LatenessResource::connection).orElse(null),
+                match.filter(m -> AppealRules.appealable(minutes, m.row())).isPresent(),
+                live == null ? null : new Appeal(live.id, vienna(live.createdAt), vienna(live.expiresAt)));
     }
 
     private static Connection connection(LatenessMatch.Match m) {
@@ -114,7 +156,7 @@ public class LatenessResource {
                 r.reportedDelay == null ? LeaveBy.Source.TIMETABLE : LeaveBy.Source.PREDICTION, cancelled);
     }
 
-    private static OffsetDateTime vienna(java.time.Instant t) {
+    public static OffsetDateTime vienna(Instant t) {
         return t.atZone(LeaveBy.VIENNA).toOffsetDateTime();
     }
 }

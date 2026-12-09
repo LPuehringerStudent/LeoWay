@@ -125,8 +125,8 @@ public class LatenessResource {
     @Path("/{id}/appeal")
     @Operation(summary = "Draft a delay appeal for a lateness entry",
             description = "Revokes the entry's previous appeal and returns a new verification link with the email draft. "
-                    + "The link is shown only in this response.",
-            tags = "Appeals")
+                    + "The link is shown only in this response.")
+    @Tag(name = "Appeals")
     @APIResponse(responseCode = "201", description = "The new appeal and its email draft",
             content = @Content(mediaType = MediaType.APPLICATION_JSON,
                     schema = @Schema(implementation = AppealResource.Draft.class)))

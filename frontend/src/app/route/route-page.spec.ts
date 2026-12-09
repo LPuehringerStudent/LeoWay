@@ -167,4 +167,57 @@ describe('RoutePage', () => {
     expect(page.querySelectorAll('.saved-route').length).toBe(0);
     http.verify();
   });
+
+  it('moves focus into the editor when it opens and back to its button on Cancel', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
+    TestBed.overrideComponent(RoutePage, {
+      remove: { imports: [RouteMap, AlertsCard] },
+      add: { imports: [MapStub, AlertsStub] },
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(RoutePage);
+    fixture.detectChanges();
+    http.expectOne('/api/session').flush({ username: 'student', admin: false });
+    await vi.waitFor(() => {
+      http
+        .expectOne('/api/me/webuntis')
+        .flush({ connected: true, username: 'student', available: true });
+      http.expectOne('/api/me/routes').flush([
+        {
+          id: 1,
+          homeStopId: '111',
+          schoolStopId: '222',
+          walkToStopMinutes: 4,
+          walkToSchoolMinutes: 6,
+          bufferMinutes: 10,
+        },
+      ]);
+    });
+    const page = fixture.nativeElement as HTMLElement;
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(page.querySelector('.route-actions button')).not.toBeNull();
+    });
+    // No focus is moved when the page loads.
+    expect(document.activeElement?.id).not.toBe('editor-title');
+
+    const editButton = page.querySelector('.route-actions button') as HTMLButtonElement;
+    editButton.focus();
+    editButton.click();
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe('editor-title'));
+
+    const cancel = [...page.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Cancel');
+    cancel!.click();
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(document.activeElement).toBe(editButton));
+    expect(page.querySelector('#editor-title')).toBeNull();
+
+    const newRoute = page.querySelector('.saved-heading .add-route') as HTMLButtonElement;
+    newRoute.click();
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe('editor-title'));
+  });
 });

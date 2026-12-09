@@ -28,8 +28,10 @@ describe('SettingsPage', () => {
     page.querySelector<HTMLButtonElement>('.delete-card button')!.click();
     expect(dialog.open).toBe(true);
     http.expectNone('/api/me');
+    expect(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(true);
     dialog.querySelector<HTMLButtonElement>('button[type="button"]')!.click();
     const deletion = http.expectOne({ method: 'DELETE', url: '/api/me' });
+    expect(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))).toBe(false);
     deletion.flush(null, { status: 204, statusText: 'No Content' });
     await vi.waitFor(() => http.expectOne('/api/session/logout').flush(null));
     await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith('/', { replaceUrl: true }));

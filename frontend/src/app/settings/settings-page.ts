@@ -81,6 +81,10 @@ export class SettingsPage implements OnInit {
     this.confirmation()?.nativeElement.showModal();
   }
 
+  protected cancelConfirmation(event: Event) {
+    if (this.busy()) event.preventDefault();
+  }
+
   protected async deleteAccount() {
     if (this.busy() || !this.confirmation()?.nativeElement.open) return;
     this.busy.set(true);

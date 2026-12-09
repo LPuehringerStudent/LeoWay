@@ -10,7 +10,7 @@
     <section class="card" aria-labelledby="account-heading">
       <h2 id="account-heading">Account</h2>
       <dl>
-        <div><dt>Username</dt><dd>{{ me.username }}</dd></div>
+        <div><dt>WebUntis username</dt><dd>{{ status()?.username ?? me.username }}</dd></div>
         <div>
           <dt>WebUntis</dt>
           @if (status(); as connection) {
@@ -55,7 +55,7 @@
     }
   </div>
   <dialog #confirmation aria-labelledby="confirm-heading" aria-describedby="confirm-description"
-    (cancel)="busy() && $event.preventDefault()">
+    (cancel)="cancelConfirmation($event)">
     <h2 id="confirm-heading">Delete your account?</h2>
     <p id="confirm-description">Your account and saved information will be permanently deleted.</p>
     @if (deleteError()) { <p class="error" role="alert">{{ deleteError() }}</p> }

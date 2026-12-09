@@ -23,7 +23,7 @@ public class DelayStatsService {
 
     @Schema(name = "DelayStatisticsSummary")
     public record Summary(long recordedRuns, long measuredRuns, long lateRuns, Double latePercent,
-                          Double averageDelay, Double p90Delay) {}
+                          Double averageDelay, Double p90Delay, Double typicalLateDelay) {}
 
     @Schema(name = "WeekdayDelayStatistics")
     public record Weekday(int day, Summary summary) {}
@@ -53,7 +53,8 @@ public class DelayStatsService {
     private static final String QUERY = RUNS + """
             SELECT line, stop_id, planned_time, weekday, count(*), count(delay),
                    count(*) FILTER (WHERE delay > ?3), avg(delay),
-                   percentile_cont(0.9) WITHIN GROUP (ORDER BY delay)
+                   percentile_cont(0.9) WITHIN GROUP (ORDER BY delay),
+                   percentile_cont(0.5) WITHIN GROUP (ORDER BY delay) FILTER (WHERE delay > ?3)
               FROM runs
              GROUP BY GROUPING SETS ((line, stop_id, planned_time), (line, stop_id, planned_time, weekday))
              ORDER BY line, stop_id, planned_time, weekday NULLS FIRST
@@ -63,7 +64,8 @@ public class DelayStatsService {
     private static final String SLOT_QUERY = RUNS + """
             SELECT count(*), count(delay), count(*) FILTER (WHERE delay > ?3), avg(delay),
                    percentile_cont(0.9) WITHIN GROUP (ORDER BY delay),
-                   percentile_cont(0.8) WITHIN GROUP (ORDER BY delay)
+                   percentile_cont(0.8) WITHIN GROUP (ORDER BY delay),
+                   percentile_cont(0.5) WITHIN GROUP (ORDER BY delay) FILTER (WHERE delay > ?3)
               FROM runs
              WHERE planned_time = ?6 %s
             """;
@@ -96,7 +98,7 @@ public class DelayStatsService {
             long measured = ((Number) row[5]).longValue();
             long late = ((Number) row[6]).longValue();
             Summary summary = new Summary(recorded, measured, late,
-                    measured == 0 ? null : 100.0 * late / measured, decimal(row[7]), decimal(row[8]));
+                    measured == 0 ? null : 100.0 * late / measured, decimal(row[7]), decimal(row[8]), decimal(row[9]));
             if (row[3] == null) {
                 grouped.put(slot, new Connection(slot.line(), slot.stopId(), slot.plannedTime(), summary, new ArrayList<>()));
             } else {
@@ -142,7 +144,7 @@ public class DelayStatsService {
         long measured = ((Number) row[1]).longValue();
         long late = ((Number) row[2]).longValue();
         return new SlotHistory(new Summary(recorded, measured, late, measured == 0 ? null : 100.0 * late / measured,
-                decimal(row[3]), decimal(row[4])), decimal(row[5]));
+                decimal(row[3]), decimal(row[4]), decimal(row[6])), decimal(row[5]));
     }
 
     private static Double decimal(Object value) {

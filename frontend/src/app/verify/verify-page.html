@@ -1,0 +1,56 @@
+@switch (state().kind) {
+  @case ('loading') {
+    <h1>Verify delay</h1>
+    <p role="status" class="muted">Checking the link…</p>
+  }
+  @case ('valid') {
+    @if (state(); as s) {
+      @if (s.kind === 'valid') {
+        <h1>Verify delay</h1>
+        <section class="card" aria-labelledby="recorded-title">
+          <h2 id="recorded-title">Recorded delay</h2>
+          <dl class="record">
+            <div><dt>Line</dt><dd>{{ s.delay.line }}</dd></div>
+            <div><dt>Stop</dt><dd>{{ s.delay.stopName }}</dd></div>
+            <div>
+              <dt>Planned</dt>
+              <dd><time [attr.datetime]="s.delay.plannedAt">{{ clock(s.delay.plannedAt) }}</time></dd>
+            </div>
+            <div>
+              <dt>Actual</dt>
+              <dd>
+                @if (s.delay.cancelled) {
+                  Cancelled
+                } @else if (s.delay.actualAt; as actual) {
+                  <time [attr.datetime]="actual">{{ clock(actual) }}</time>
+                } @else {
+                  No live data recorded
+                }
+              </dd>
+            </div>
+            @if (!s.delay.cancelled && s.delay.delayMinutes !== null) {
+              <div><dt>Delay</dt><dd>{{ s.delay.delayMinutes }} min</dd></div>
+            }
+            <div><dt>Source</dt><dd>{{ sourceText(s.delay.source) }}</dd></div>
+            <div>
+              <dt>Recorded at</dt>
+              <dd><time [attr.datetime]="s.delay.recordedAt">{{ recorded(s.delay.recordedAt) }}</time></dd>
+            </div>
+          </dl>
+          <p class="muted">
+            LeoWay recorded this delay automatically from the public real-time feed. The record cannot be changed
+            after collection.
+          </p>
+        </section>
+      }
+    }
+  }
+  @case ('invalid') {
+    <h1>Link not valid</h1>
+    <p>This link is unknown, expired or was revoked by the student.</p>
+  }
+  @case ('error') {
+    <h1>Verify delay</h1>
+    <p class="error" role="alert">Could not check the link, please try again later.</p>
+  }
+}

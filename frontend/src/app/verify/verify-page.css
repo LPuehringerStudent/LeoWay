@@ -1,0 +1,22 @@
+.card h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+.record {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 0.75rem;
+}
+.record div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+.record dt {
+  min-width: 7rem;
+  font-weight: 600;
+}
+.record dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

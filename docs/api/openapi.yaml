@@ -13,6 +13,20 @@ components:
           $ref: "#/components/schemas/Instant"
         brokenAt:
           $ref: "#/components/schemas/Instant"
+    AppealDraft:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        verifyUrl:
+          type: string
+        expiresAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        subject:
+          type: string
+        body:
+          type: string
     ConnectionStatistics:
       type: object
       properties:
@@ -161,6 +175,16 @@ components:
       enum:
       - STOP
       - ADDRESS
+    LatenessAppeal:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        createdAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        expiresAt:
+          $ref: "#/components/schemas/OffsetDateTime"
     LatenessConnection:
       type: object
       properties:
@@ -196,6 +220,10 @@ components:
           format: int32
         connection:
           $ref: "#/components/schemas/LatenessConnection"
+        appealable:
+          type: boolean
+        appeal:
+          $ref: "#/components/schemas/LatenessAppeal"
     LatenessList:
       type: object
       properties:
@@ -571,6 +599,30 @@ components:
         longitude:
           type: number
           format: double
+    VerifiedDelay:
+      type: object
+      properties:
+        line:
+          type: string
+        stopId:
+          type: string
+        stopName:
+          type: string
+        atSchool:
+          type: boolean
+        plannedAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        actualAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        delayMinutes:
+          type: integer
+          format: int32
+        feed:
+          type: string
+        source:
+          $ref: "#/components/schemas/Source"
+        recordedAt:
+          $ref: "#/components/schemas/OffsetDateTime"
     WalkEstimate:
       type: object
       properties:
@@ -664,6 +716,40 @@ components:
           enum:
           - UP
           - DOWN
+tags:
+- name: Account
+  description: The logged-in student's own account.
+- name: Alerts
+  description: Where the student gets alerts (F04). Targets are never returned.
+- name: Appeals
+  description: Delay appeals to the form teacher with a verification link (F07).
+- name: Connection statistics
+- name: Health
+  description: Health checks for monitoring.
+- name: Lateness
+  description: "My lateness entries matched with recorded delays (base for F07, F12)."
+- name: Leave-by
+  description: When the student has to leave home (F02).
+- name: Places
+  description: Stops and addresses for the route editor. Addresses are never stored
+    (L02).
+- name: Risk
+  description: Risk level and buffer suggestion for the next connection (F11).
+- name: Routes
+  description: The student's saved routes. Other students' routes always look missing
+    (404).
+- name: Session
+  description: "Login: POST /j_security_check with j_username and j_password (the\
+    \ WebUntis access key)."
+- name: Stops
+  description: Public-transport stops from the configured planner (MOTIS or Linz AG).
+    Stops only; addresses are in Places.
+- name: Way home
+  description: Connections home after the last lesson (F05).
+- name: WebUntis
+  description: The logged-in student's WebUntis connection (F01).
+- name: MicroProfile Health
+  description: Check the health of the application
 paths:
   /api/admin/feeds:
     get:
@@ -686,6 +772,27 @@ paths:
       security:
       - SecurityScheme:
         - admin
+  /api/appeals/verify/{token}:
+    get:
+      summary: Check a delay appeal's verification link
+      description: Public. Shows only the recorded delay the appeal points to.
+      tags:
+      - Appeals
+      parameters:
+      - name: token
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: The recorded delay
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifiedDelay"
+        "404":
+          description: "Link not valid: unknown, changed, expired or revoked"
   /api/health/feeds:
     get:
       summary: Report whether every configured feed is OK
@@ -888,6 +995,32 @@ paths:
       security:
       - SecurityScheme:
         - student
+  /api/me/appeals/{id}:
+    delete:
+      summary: Revoke one of my appeals
+      description: Its verification link shows "Link not valid" from now on. Revoking
+        twice is fine.
+      tags:
+      - Appeals
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "204":
+          description: Revoked
+        "404":
+          description: No such appeal of this student
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
   /api/me/lateness:
     get:
       summary: "My lateness entries of the last 30 days, newest first"
@@ -930,6 +1063,39 @@ paths:
                 $ref: "#/components/schemas/LatenessEntry"
         "404":
           description: No such entry of this student
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/me/lateness/{id}/appeal:
+    post:
+      summary: Draft a delay appeal for one of my lateness entries (F07)
+      description: "Creates a new verification link and returns the email draft. Drafting\
+        \ again revokes the entry's previous link, so each entry has at most one working\
+        \ link."
+      tags:
+      - Lateness
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The draft with the new verification link
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AppealDraft"
+        "404":
+          description: No such entry of this student
+        "409":
+          description: No recorded delay explains this lateness entry
         "401":
           description: Not Authorized
         "403":
@@ -1685,38 +1851,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthResponse"
-tags:
-- name: Account
-  description: The logged-in student's own account.
-- name: Alerts
-  description: Where the student gets alerts (F04). Targets are never returned.
-- name: Connection statistics
-- name: Health
-  description: Health checks for monitoring.
-- name: Lateness
-  description: "My lateness entries matched with recorded delays (base for F07, F12)."
-- name: Leave-by
-  description: When the student has to leave home (F02).
-- name: Places
-  description: Stops and addresses for the route editor. Addresses are never stored
-    (L02).
-- name: Risk
-  description: Risk level and buffer suggestion for the next connection (F11).
-- name: Routes
-  description: The student's saved routes. Other students' routes always look missing
-    (404).
-- name: Session
-  description: "Login: POST /j_security_check with j_username and j_password (the\
-    \ WebUntis access key)."
-- name: Stops
-  description: Public-transport stops from the configured planner (MOTIS or Linz AG).
-    Stops only; addresses are in Places.
-- name: Way home
-  description: Connections home after the last lesson (F05).
-- name: WebUntis
-  description: The logged-in student's WebUntis connection (F01).
-- name: MicroProfile Health
-  description: Check the health of the application
 info:
   title: LeoWay API
   version: 0.1.0

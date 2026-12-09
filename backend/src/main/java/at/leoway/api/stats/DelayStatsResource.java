@@ -4,6 +4,7 @@ import at.leoway.api.Errors;
 import at.leoway.api.leaveby.LeaveBy;
 import at.leoway.api.stats.DelayStatsService.Connection;
 import at.leoway.api.stats.DelayStatsService.Summary;
+import at.leoway.api.stops.WatchedStops;
 import io.quarkus.security.Authenticated;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
@@ -66,9 +67,9 @@ public class DelayStatsResource {
         }
         List<Connection> connections = service.connections(start, end, stop, now);
         Map<String, Stop> stops = new LinkedHashMap<>();
-        watchedStops.forEach(id -> stops.put(id, new Stop(id, stopName(id))));
-        connections.forEach(c -> stops.putIfAbsent(c.stopId(), new Stop(c.stopId(), stopName(c.stopId()))));
-        if (stop != null) stops.putIfAbsent(stop, new Stop(stop, stopName(stop)));
+        watchedStops.forEach(id -> stops.put(id, new Stop(id, WatchedStops.name(id))));
+        connections.forEach(c -> stops.putIfAbsent(c.stopId(), new Stop(c.stopId(), WatchedStops.name(c.stopId()))));
+        if (stop != null) stops.putIfAbsent(stop, new Stop(stop, WatchedStops.name(stop)));
         return new Report(start, end, stop, service.lateAfterMinutes(), List.copyOf(stops.values()), connections);
     }
 
@@ -93,7 +94,7 @@ public class DelayStatsResource {
 
     private static void append(StringBuilder csv, Report report, Connection c, String weekday, Summary s) {
         csv.append(report.from()).append(',').append(report.to()).append(',')
-                .append(cell(c.stopId())).append(',').append(cell(stopName(c.stopId()))).append(',')
+                .append(cell(c.stopId())).append(',').append(cell(WatchedStops.name(c.stopId()))).append(',')
                 .append(cell(c.line())).append(',').append(c.plannedTime()).append(',').append(weekday).append(',')
                 .append(report.lateAfterMinutes()).append(',').append(s.recordedRuns()).append(',')
                 .append(s.measuredRuns()).append(',').append(s.lateRuns()).append(',')
@@ -119,13 +120,5 @@ public class DelayStatsResource {
             // Use the same error for every invalid date.
         }
         throw Errors.badRequest("Enter dates in YYYY-MM-DD format.");
-    }
-
-    private static String stopName(String id) {
-        return switch (id) {
-            case "60501780" -> "Limesstraße";
-            case "60500120" -> "Meixnerkreuzung";
-            default -> id;
-        };
     }
 }

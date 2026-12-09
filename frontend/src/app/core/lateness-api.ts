@@ -15,6 +15,13 @@ export interface LatenessConnection {
   cancelled: boolean;
 }
 
+/** The entry's live appeal (#136): drafted, not revoked, not expired. */
+export interface LatenessAppeal {
+  id: number;
+  createdAt: string;
+  expiresAt: string;
+}
+
 export interface LatenessEntry {
   id: number;
   date: string;
@@ -23,6 +30,18 @@ export interface LatenessEntry {
   minutesLate: number;
   /** null: no recorded connection matches; nothing is guessed. */
   connection: LatenessConnection | null;
+  /** The recorded delay explains this lateness, so an appeal can be drafted (F07). */
+  appealable: boolean;
+  appeal: LatenessAppeal | null;
+}
+
+/** An appeal email draft (#136). The verification link is only shown now; LeoWay keeps a hash. */
+export interface AppealDraft {
+  id: number;
+  verifyUrl: string;
+  expiresAt: string;
+  subject: string;
+  body: string;
 }
 
 export interface LatenessList {
@@ -31,12 +50,21 @@ export interface LatenessList {
   entries: LatenessEntry[];
 }
 
-/** `GET /api/me/lateness` (#121): own lateness entries of the last 30 days, newest first. */
+/** `GET /api/me/lateness` (#121): own lateness entries of the last 30 days, newest first; appeals (#136). */
 @Injectable({ providedIn: 'root' })
 export class LatenessApi {
   private readonly api = inject(ApiClient);
 
   list(): Observable<LatenessList> {
     return this.api.get<LatenessList>('/api/me/lateness');
+  }
+
+  /** New verification link and email draft; revokes the entry's previous link. */
+  draftAppeal(entryId: number): Observable<AppealDraft> {
+    return this.api.post<AppealDraft>(`/api/me/lateness/${entryId}/appeal`, null);
+  }
+
+  revokeAppeal(appealId: number): Observable<void> {
+    return this.api.delete(`/api/me/appeals/${appealId}`);
   }
 }

@@ -52,7 +52,7 @@ final class AppealDraft {
     }
 
     private static String trackRecord(String connection, AppealRules.History h) {
-        long percent = Math.round(100.0 * h.lateRuns() / h.measuredRuns());
+        int percent = AppealRules.latePercent(h.lateRuns(), h.measuredRuns());
         return "My connection that morning is late very often: " + connection + ". Between "
                 + DATE.format(h.from()) + " and " + DATE.format(h.to()) + " LeoWay recorded it " + h.measuredRuns()
                 + " times, and it was more than " + h.lateAfterMinutes() + " min late " + h.lateRuns() + " times ("

@@ -83,7 +83,7 @@ public class VerifyResource {
                 : LatenessResource.vienna(r.plannedAt.plusSeconds(60L * r.reportedDelay));
         History history = a.historyFrom == null ? null : new History(a.historyFrom, a.historyTo,
                 a.historyMeasuredRuns, a.historyLateRuns,
-                (int) Math.round(100.0 * a.historyLateRuns / Math.max(1, a.historyMeasuredRuns)),
+                AppealRules.latePercent(a.historyLateRuns, a.historyMeasuredRuns),
                 a.historyLateAfterMinutes);
         return new Verified(AppealRules.Kind.valueOf(a.kind), r.line, r.stopId, WatchedStops.name(r.stopId),
                 a.atSchool, LatenessResource.vienna(r.plannedAt), actual, r.reportedDelay, cancelled, r.source,

@@ -94,9 +94,16 @@ describe('VerifyPage (#136)', () => {
       }),
     );
     expect(text).toContain('Departure that is often late');
+    expect(text).toContain('Delay that morning');
     expect(text).toContain(
       'From 9 October 2026 to 7 December 2026 LeoWay recorded line 19 at 07:52 14 times. It was more than 3 min late 7 times (50 %).',
     );
+  });
+
+  it('says "no live data" for a delay without a reading', async () => {
+    const text = await render(of({ ...base, basis: 'DELAY', delayMinutes: null, actualAt: null }));
+    expect(text).toContain('Delay no live data');
+    expect(text).not.toContain('Expected with delay');
   });
 
   it('prints the page', async () => {

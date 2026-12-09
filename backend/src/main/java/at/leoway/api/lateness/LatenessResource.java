@@ -96,7 +96,8 @@ public class LatenessResource {
                 "studentId = ?1 and lessonDate >= ?2 order by lessonDate desc, startAt desc",
                 id, today.minusDays(DAYS)).list();
         SavedRoute route = route(id);
-        return new Result(DAYS, route != null, entries.stream().map(e -> entry(e, route)).toList());
+        AppealEvidence.Memo memo = new AppealEvidence.Memo();
+        return new Result(DAYS, route != null, entries.stream().map(e -> entry(e, route, memo)).toList());
     }
 
     @GET
@@ -108,7 +109,7 @@ public class LatenessResource {
         LatenessEntry e = LatenessEntry.findById(entryId);
         // Another student's entry and a missing one look the same (S02).
         if (e == null || e.studentId != current.id()) throw new NotFoundException();
-        return entry(e, route(current.id()));
+        return entry(e, route(current.id()), new AppealEvidence.Memo());
     }
 
     @POST
@@ -145,11 +146,13 @@ public class LatenessResource {
         return (int) Math.max(0, Duration.between(e.startAt, e.endAt).toMinutes());
     }
 
-    private Entry entry(LatenessEntry e, SavedRoute route) {
+    private Entry entry(LatenessEntry e, SavedRoute route, AppealEvidence.Memo memo) {
         int minutes = minutesLate(e);
         Optional<LatenessMatch.Match> match = match(e, route);
-        AppealRules.Kind basis = match.flatMap(m -> evidence.of(e, m)).map(AppealRules.Evidence::kind).orElse(null);
         DelayAppeal live = appeals.live(e.id);
+        // A live appeal already stores its basis, so only entries without one run the evidence check.
+        AppealRules.Kind basis = live != null ? AppealRules.Kind.valueOf(live.kind)
+                : match.flatMap(m -> evidence.of(e, m, memo)).map(AppealRules.Evidence::kind).orElse(null);
         return new Entry(e.id, e.lessonDate, vienna(e.startAt), vienna(e.endAt), minutes,
                 match.map(LatenessResource::connection).orElse(null),
                 basis != null, basis,

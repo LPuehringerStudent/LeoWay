@@ -77,4 +77,11 @@ class AppealRulesTest {
             throw new AssertionError("history read although the delay is enough");
         });
     }
+
+    @Test
+    void latePercentRoundsAndSurvivesNoRuns() {
+        assertEquals(50, AppealRules.latePercent(7, 14));
+        assertEquals(33, AppealRules.latePercent(1, 3));
+        assertEquals(0, AppealRules.latePercent(0, 0));
+    }
 }

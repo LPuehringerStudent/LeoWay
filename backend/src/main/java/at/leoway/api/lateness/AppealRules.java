@@ -41,6 +41,14 @@ public final class AppealRules {
     public record History(LocalDate from, LocalDate to, long measuredRuns, long lateRuns, int lateAfterMinutes,
             Double p90Delay) {}
 
+    /**
+     * Share of late runs in percent, rounded. A track record only exists with at least {@link DelayRisk#MIN_RUNS}
+     * measured runs, so {@code measuredRuns} is never 0 there; the guard only keeps a damaged row from dividing by 0.
+     */
+    public static int latePercent(long lateRuns, long measuredRuns) {
+        return (int) Math.round(100.0 * lateRuns / Math.max(1, measuredRuns));
+    }
+
     /** @param history only for {@link Kind#TRACK_RECORD} */
     public record Evidence(Kind kind, History history) {}
 

@@ -41,7 +41,7 @@
                 <dt>Expected with delay</dt>
                 <dd><time [attr.datetime]="actual">{{ clock(actual) }}</time></dd>
               }
-              <dt>Delay</dt>
+              <dt>{{ s.delay.basis === 'TRACK_RECORD' ? 'Delay that morning' : 'Delay' }}</dt>
               <dd>
                 @if (s.delay.delayMinutes === null) {
                   no live data

@@ -12,10 +12,10 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * The path of a typical morning trip between two stops, for the route map (#141): every leg with its line and the
@@ -30,12 +30,12 @@ public class MotisShapes {
     private static final int MAX_CACHED = 500;
     /** More points than any leg in Upper Austria needs; protects the map from a broken answer. */
     static final int MAX_POINTS = 5000;
-    private static final Set<String> WALKING = Set.of("WALK", "BIKE", "RENTAL", "CAR", "CAR_PARKING", "CAR_DROPOFF");
+    public record Place(String name, double latitude, double longitude) {}
 
     /** @param points [latitude, longitude] pairs along the leg */
-    public record Leg(String mode, String line, String from, String to, Instant departure, Instant arrival,
+    public record Leg(String mode, String line, Place from, Place to, Instant departure, Instant arrival,
             List<double[]> points) {
-        public boolean walking() { return WALKING.contains(mode); }
+        public boolean walking() { return "WALK".equals(mode); }
     }
 
     private record Key(String from, String to, LocalDate day) {}
@@ -62,9 +62,15 @@ public class MotisShapes {
         List<String> toIds = stops.natives(stops.resolve(to), day);
         Instant arriveBy = day.atTime(ARRIVE_BY).atZone(LeaveBy.VIENNA).toInstant();
         List<Leg> legs = List.of();
-        for (int i = 0; i < Math.min(fromIds.size(), toIds.size()) && legs.isEmpty(); i++) {
-            legs = parse(client.get("/api/v6/plan", Map.of("fromPlace", fromIds.get(i), "toPlace", toIds.get(i),
-                    "time", arriveBy.toString(), "arriveBy", "true", "numItineraries", "1")));
+        for (String fromId : fromIds) {
+            for (String toId : toIds) {
+                if (!year(fromId).equals(year(toId))) continue;
+                legs = parse(client.get("/api/v6/plan", Map.of("fromPlace", fromId, "toPlace", toId,
+                        "time", arriveBy.toString(), "arriveBy", "true", "numItineraries", "4",
+                        "detailedLegs", "true", "useRoutedTransfers", "true")), arriveBy);
+                if (!legs.isEmpty()) break;
+            }
+            if (!legs.isEmpty()) break;
         }
         synchronized (this) {
             if (cache.size() >= MAX_CACHED) cache.remove(cache.keySet().iterator().next());
@@ -81,30 +87,42 @@ public class MotisShapes {
         return day;
     }
 
-    /** The legs of the itinerary that arrives last (the latest one that is still on time). */
-    static List<Leg> parse(JsonNode body) throws IOException {
+    private static String year(String nativeId) {
+        return nativeId.substring(nativeId.indexOf('-') + 1, nativeId.indexOf('_'));
+    }
+
+    /** Latest departure that arrives in time. When departures tie, prefer the earlier arrival. */
+    static List<Leg> parse(JsonNode body, Instant arriveBy) throws IOException {
         if (!body.path("itineraries").isArray()) throw new IOException("Invalid MOTIS plan response");
-        JsonNode best = null;
+        List<List<Leg>> candidates = new ArrayList<>();
         for (JsonNode itinerary : body.path("itineraries")) {
-            if (!itinerary.path("legs").isArray() || itinerary.path("legs").isEmpty()) continue;
-            if (best == null || itinerary.path("endTime").asText().compareTo(best.path("endTime").asText()) > 0) {
-                best = itinerary;
+            List<Leg> legs = parseLegs(itinerary.path("legs"));
+            if (legs.stream().anyMatch(l -> !l.walking()) && !legs.getLast().arrival().isAfter(arriveBy)) {
+                candidates.add(legs);
             }
         }
-        if (best == null) return List.of();
+        return candidates.stream().max(Comparator.<List<Leg>, Instant>comparing(legs -> legs.getFirst().departure())
+                .thenComparing(legs -> legs.getLast().arrival(), Comparator.reverseOrder())).orElse(List.of());
+    }
+
+    private static List<Leg> parseLegs(JsonNode nodes) throws IOException {
         List<Leg> legs = new ArrayList<>();
-        for (JsonNode leg : best.path("legs")) {
+        for (JsonNode leg : nodes) {
+            if (leg.path("cancelled").asBoolean() || leg.path("from").path("cancelled").asBoolean()
+                    || leg.path("to").path("cancelled").asBoolean()) return List.of();
             String mode = leg.path("mode").asText();
             if (mode.isBlank()) throw new IOException("Missing MOTIS leg mode");
             String line = leg.path("routeShortName").asText();
-            if (line.isBlank() && !WALKING.contains(mode)) line = leg.path("displayName").asText(mode);
+            if (line.isBlank() && !"WALK".equals(mode)) line = leg.path("displayName").asText(mode);
+            Place from = place(leg.path("from"));
+            Place to = place(leg.path("to"));
+            if ("WALK".equals(mode) && from.equals(to)) continue;
             List<double[]> points = decode(leg.path("legGeometry"));
-            if (points.size() < 2) points = ends(leg);
-            legs.add(new Leg(mode, line, leg.path("from").path("name").asText(), leg.path("to").path("name").asText(),
-                    instant(leg, "scheduledStartTime"), instant(leg, "scheduledEndTime"), List.copyOf(points)));
+            // A partial path would make a straight segment look like a real journey.
+            if (points.size() < 2) return List.of();
+            legs.add(new Leg(mode, line, from, to, instant(leg, "scheduledStartTime"),
+                    instant(leg, "scheduledEndTime"), List.copyOf(points)));
         }
-        // A walk inside one station (same start and end) only clutters the map.
-        legs.removeIf(l -> l.walking() && l.points.size() == 2 && java.util.Arrays.equals(l.points.get(0), l.points.get(1)));
         return List.copyOf(legs);
     }
 
@@ -125,7 +143,7 @@ public class MotisShapes {
                 int shift = 0;
                 int b;
                 do {
-                    if (index >= encoded.length() || shift > 60) throw new IOException("Invalid MOTIS polyline");
+                    if (index >= encoded.length() || shift > 35) throw new IOException("Invalid MOTIS polyline");
                     b = encoded.charAt(index++) - 63;
                     if (b < 0 || b > 63) throw new IOException("Invalid MOTIS polyline");
                     result |= (long) (b & 0x1f) << shift;
@@ -144,14 +162,11 @@ public class MotisShapes {
         return points;
     }
 
-    private static List<double[]> ends(JsonNode leg) {
-        List<double[]> points = new ArrayList<>();
-        for (JsonNode place : List.of(leg.path("from"), leg.path("to"))) {
-            if (place.path("lat").isNumber() && place.path("lon").isNumber()) {
-                points.add(new double[] {place.path("lat").asDouble(), place.path("lon").asDouble()});
-            }
-        }
-        return points;
+    private static Place place(JsonNode node) throws IOException {
+        double lat = node.path("lat").asDouble(Double.NaN);
+        double lon = node.path("lon").asDouble(Double.NaN);
+        if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) throw new IOException("Invalid MOTIS stop coordinates");
+        return new Place(node.path("name").asText(), lat, lon);
     }
 
     private static Instant instant(JsonNode node, String field) throws IOException {

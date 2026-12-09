@@ -2,6 +2,7 @@ package at.leoway.api.me;
 
 import at.leoway.api.Errors;
 import at.leoway.api.domain.SavedRoute;
+import at.leoway.api.motis.MotisShapes;
 import at.leoway.api.security.CurrentStudent;
 import at.leoway.api.security.Roles;
 import jakarta.annotation.security.RolesAllowed;
@@ -19,10 +20,12 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -62,6 +65,12 @@ public class RouteResource {
     @Inject
     CurrentStudent current;
 
+    @Inject
+    MotisShapes shapes;
+
+    @Schema(name = "SavedRouteTripShape")
+    public record TripShape(List<MotisShapes.Leg> legs) {}
+
     @GET
     @Operation(summary = "List the student's saved routes")
     public List<Route> list() {
@@ -75,6 +84,25 @@ public class RouteResource {
     public Route get(@PathParam("id") long id) {
         SavedRoute route = SavedRoute.findById(id);
         return Route.of(current.owned(route, route == null ? null : route.studentId));
+    }
+
+    @GET
+    @Path("/{id}/trip-shape")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Show the path of a typical morning trip for a saved route",
+            description = "MOTIS legs for a weekday arrival by 07:55 in Vienna. An empty list means no path is available.")
+    @APIResponse(responseCode = "200", description = "Trip legs, or an empty list for the stop overview")
+    @APIResponse(responseCode = "404", description = "No such route for this student")
+    public TripShape tripShape(@PathParam("id") long id) {
+        Route route = get(id);
+        try {
+            return new TripShape(shapes.trip(route.homeStopId(), route.schoolStopId()));
+        } catch (IOException e) {
+            return new TripShape(List.of());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return new TripShape(List.of());
+        }
     }
 
     @POST

@@ -37,9 +37,10 @@ class MotisShapesTest {
     }
 
     @Test void recordedPlanGivesRidesAlongTheStreets() throws Exception {
-        List<MotisShapes.Leg> legs = MotisShapes.parse(JSON.readTree(FakeMotis.fixture("recorded/plan-hbf-limesstrasse-arrive-0755.json")));
+        List<MotisShapes.Leg> legs = MotisShapes.parse(JSON.readTree(FakeMotis.fixture("recorded/plan-hbf-limesstrasse-arrive-0755.json")), Instant.parse("2026-12-04T06:55:00Z"));
         List<MotisShapes.Leg> rides = legs.stream().filter(l -> !l.walking()).toList();
-        assertFalse(rides.isEmpty());
+        assertEquals(List.of("3", "19"), rides.stream().map(MotisShapes.Leg::line).toList());
+        assertEquals("Leonding Meixnerkreuzung", rides.getLast().from().name());
         for (MotisShapes.Leg ride : rides) {
             assertFalse(ride.line().isBlank());
             assertTrue(ride.points().size() > 2, "a ride follows the street, not a straight line");
@@ -51,7 +52,7 @@ class MotisShapesTest {
     }
 
     @Test void noItinerariesIsEmptyAndGarbageIsAnError() throws Exception {
-        assertEquals(List.of(), MotisShapes.parse(JSON.readTree("{\"itineraries\":[]}")));
-        assertThrows(IOException.class, () -> MotisShapes.parse(JSON.readTree("{}")));
+        assertEquals(List.of(), MotisShapes.parse(JSON.readTree("{\"itineraries\":[]}"), Instant.EPOCH));
+        assertThrows(IOException.class, () -> MotisShapes.parse(JSON.readTree("{}"), Instant.EPOCH));
     }
 }

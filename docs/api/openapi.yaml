@@ -89,6 +89,9 @@ components:
         p90Delay:
           type: number
           format: double
+        typicalLateDelay:
+          type: number
+          format: double
     DelayWarning:
       type: object
       properties:
@@ -1657,7 +1660,8 @@ paths:
       summary: Rank recorded departures by late share
       description: "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional\
         \ stop ID and line. Missing delays and cancellations are excluded from delay\
-        \ metrics."
+        \ metrics. Typical late delay is the median among late runs. Optional sort:\
+        \ line, stop, time, late or delay, prefixed with - for descending."
       tags:
       - Connection statistics
       parameters:
@@ -1666,6 +1670,10 @@ paths:
         schema:
           type: string
       - name: line
+        in: query
+        schema:
+          type: string
+      - name: sort
         in: query
         schema:
           type: string
@@ -1703,6 +1711,10 @@ paths:
         schema:
           type: string
       - name: line
+        in: query
+        schema:
+          type: string
+      - name: sort
         in: query
         schema:
           type: string

@@ -17,6 +17,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -52,11 +53,12 @@ public class DelayStatsResource {
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Rank recorded departures by late share",
             description = "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional stop ID and line. "
-                    + "Missing delays and cancellations are excluded from delay metrics.")
+                    + "Missing delays and cancellations are excluded from delay metrics. Typical late delay is the "
+                    + "median among late runs. Optional sort: line, stop, time, late or delay, prefixed with - for descending.")
     @APIResponse(responseCode = "200", description = "Ranked statistics and weekday breakdowns")
     @APIResponse(responseCode = "400", description = "Invalid date range, stop ID or line")
     public Report list(@QueryParam("from") String from, @QueryParam("to") String to, @QueryParam("stop") String stop,
-                       @QueryParam("line") String line) {
+                       @QueryParam("line") String line, @QueryParam("sort") String sort) {
         var now = clock.instant();
         LocalDate today = now.atZone(LeaveBy.VIENNA).toLocalDate();
         LocalDate end = date(to, today);
@@ -79,10 +81,11 @@ public class DelayStatsResource {
         var lines = new TreeSet<String>();
         connections.stream().map(Connection::line).filter(name -> !name.isBlank()).forEach(lines::add);
         if (line != null) lines.add(line);
-        List<Connection> selected = line == null ? connections
-                : connections.stream().filter(c -> line.equals(c.line())).toList();
+        var selected = connections.stream().filter(c -> line == null || line.equals(c.line()));
+        Comparator<Connection> order = sortOrder(sort);
+        if (order != null) selected = selected.sorted(order);
         return new Report(start, end, stop, line, service.lateAfterMinutes(),
-                List.copyOf(stops.values()), List.copyOf(lines), selected);
+                List.copyOf(stops.values()), List.copyOf(lines), selected.toList());
     }
 
     @GET
@@ -93,10 +96,11 @@ public class DelayStatsResource {
     @APIResponse(responseCode = "200", description = "CSV download; ISO weekday 1 is Monday, blank is the overall figure")
     @APIResponse(responseCode = "400", description = "Invalid date range, stop ID or line")
     public Response csv(@QueryParam("from") String from, @QueryParam("to") String to, @QueryParam("stop") String stop,
-                        @QueryParam("line") String line) {
-        Report report = list(from, to, stop, line);
+                        @QueryParam("line") String line, @QueryParam("sort") String sort) {
+        Report report = list(from, to, stop, line, sort);
         StringBuilder csv = new StringBuilder("from,to,stop_id,stop,line,planned_time,iso_weekday,late_after_minutes,"
-                + "recorded_runs,measured_runs,late_runs,late_percent,average_delay_minutes,p90_delay_minutes\r\n");
+                + "recorded_runs,measured_runs,late_runs,late_percent,average_delay_minutes,p90_delay_minutes,"
+                + "typical_late_delay_minutes\r\n");
         for (Connection c : report.connections()) {
             append(csv, report, c, "", c.summary());
             c.weekdays().forEach(day -> append(csv, report, c, Integer.toString(day.day()), day.summary()));
@@ -112,7 +116,24 @@ public class DelayStatsResource {
                 .append(report.lateAfterMinutes()).append(',').append(s.recordedRuns()).append(',')
                 .append(s.measuredRuns()).append(',').append(s.lateRuns()).append(',')
                 .append(number(s.latePercent())).append(',').append(number(s.averageDelay())).append(',')
-                .append(number(s.p90Delay())).append("\r\n");
+                .append(number(s.p90Delay())).append(',').append(number(s.typicalLateDelay())).append("\r\n");
+    }
+
+    private static Comparator<Connection> sortOrder(String sort) {
+        if (sort == null) return null;
+        boolean descending = sort.startsWith("-");
+        String column = descending ? sort.substring(1) : sort;
+        Comparator<String> text = descending ? Comparator.reverseOrder() : Comparator.naturalOrder();
+        Comparator<Double> number = Comparator.nullsLast(descending ? Comparator.<Double>reverseOrder()
+                : Comparator.<Double>naturalOrder());
+        return switch (column) {
+            case "line" -> Comparator.comparing(Connection::line, text);
+            case "stop" -> Comparator.comparing(c -> WatchedStops.name(c.stopId()), text);
+            case "time" -> Comparator.comparing(Connection::plannedTime, text);
+            case "late" -> Comparator.comparing(c -> c.summary().latePercent(), number);
+            case "delay" -> Comparator.comparing(c -> c.summary().typicalLateDelay(), number);
+            default -> throw Errors.badRequest("Choose a valid sort column.");
+        };
     }
 
     private static String cell(String value) {

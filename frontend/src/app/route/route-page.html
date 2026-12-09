@@ -1,7 +1,7 @@
 @if (!loading() && !session.me()) {
-<app-guest-panel id="route" kicker="Route and alerts" title="Your way to school, set once"
+<app-guest-panel id="route" kicker="Route" title="Your route to school"
   lead="Pick your home stop, or search your street, and LeoWay suggests the stops near it with walking times."
-  [points]="['Stops first, then streets: the address is never saved', 'Walking times suggested from OpenStreetMap', 'Real tram and bus path on the map', 'Alerts to Discord or email when your connection runs late']">
+  [points]="['Stops first, then streets: the address is never saved', 'Walking times suggested from OpenStreetMap', 'Tram and bus paths on the map']">
   <div class="route-example" aria-hidden="true">
     <div class="route-example__fields">
       <span class="route-example__field"><small>Home stop</small>Linz/Donau Hauptbahnhof</span>
@@ -14,14 +14,13 @@
       <span class="line-badge">4</span>
       <span class="route-example__path"><b>Hauptbahnhof</b><i></i><b>Meixnerkreuzung</b><i class="walk"></i><b>Limesstraße</b></span>
     </div>
-    <p class="route-example__alert"><b>Alerts</b> Discord ✓ · Email ✓</p>
   </div>
 </app-guest-panel>
 } @else {
 <div class="page-intro">
   <div>
     <p class="eyebrow">Commute settings</p>
-    <h1>Route and alerts</h1>
+    <h1>Route</h1>
     <p class="lead">Choose your stops and set your walking times.</p>
   </div>
   <span class="school-badge"><span aria-hidden="true">↗</span> HTL Leonding</span>
@@ -43,9 +42,6 @@
         WebUntis no longer accepts your access key. Log in again to reconnect.
       </p>
       <a class="btn" routerLink="/connect">Log in again</a>
-      <button type="button" class="btn btn--secondary" (click)="disconnect()">
-        Disconnect WebUntis
-      </button>
     } @else if (s.connected) {
       <p>
         Connected as <strong>{{ s.username }}</strong>
@@ -60,14 +56,10 @@
           WebUntis cannot be reached right now; the timetable will update later.
         </p>
       }
-      <button type="button" class="btn btn--secondary" (click)="disconnect()">
-        Disconnect WebUntis
-      </button>
     } @else {
       <p>WebUntis <strong>not connected</strong>. Log in again to reconnect.</p>
       <a class="btn" routerLink="/connect">Connect WebUntis</a>
     }
-    <button type="button" class="btn btn--secondary" (click)="logout()">Log out</button>
   } @else {
     <p class="error" role="alert">
       Your WebUntis connection could not be loaded. Please try again later.
@@ -226,7 +218,7 @@
       </div>
     </aside>
   </div>
-  <app-alerts-card />
+  <a routerLink="/settings">Manage your account and alerts in Settings</a>
 }
 
 }

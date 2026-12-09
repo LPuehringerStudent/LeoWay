@@ -11,7 +11,7 @@ import { ConnectPage } from './connect/connect-page';
 class AdminStub {}
 
 describe('Admin navigation', () => {
-  it.each([true, false, null])('shows Admin between Home and Route only for an admin (%s)', admin => {
+  it.each([true, false, null])('shows Admin and Settings for the right sessions (%s)', admin => {
     TestBed.configureTestingModule({ providers: [
       provideRouter([]),
       { provide: ApiHealth, useValue: { status: of('Ready') } },
@@ -20,9 +20,10 @@ describe('Admin navigation', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(a => a.textContent?.trim());
-    expect(links).toEqual(admin
-      ? ['Home', 'Admin', 'Route', 'Statistics', 'Privacy']
-      : ['Home', 'Route', 'Statistics', 'Privacy']);
+    expect(links).toEqual([
+      'Home', ...(admin ? ['Admin'] : []), 'Route', 'Statistics',
+      ...(admin !== null ? ['Settings'] : []), 'Privacy',
+    ]);
     expect(!!(fixture.nativeElement as HTMLElement).querySelector('button.logout')).toBe(admin !== null);
   });
 

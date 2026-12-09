@@ -7,6 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import at.leoway.api.domain.DeletedAccount;
+import at.leoway.api.domain.AlertChannel;
+import at.leoway.api.domain.DelayAppeal;
+import at.leoway.api.domain.DelayRecord;
+import at.leoway.api.domain.DelayWarning;
+import at.leoway.api.domain.FirstLessonCache;
+import at.leoway.api.domain.LastLessonCache;
 import at.leoway.api.domain.LatenessEntry;
 import at.leoway.api.domain.SavedRoute;
 import at.leoway.api.domain.Student;
@@ -26,6 +32,8 @@ class OwnershipTest {
     long annaRoute;
     long benRoute;
     long benId;
+    long benLateness;
+    Long sharedDelay;
 
     @BeforeEach
     void seed() {
@@ -48,6 +56,7 @@ class OwnershipTest {
             late.startAt = Instant.parse("2026-11-04T07:00:00Z");
             late.endAt = Instant.parse("2026-11-04T07:10:00Z");
             late.persist();
+            benLateness = late.id;
         });
     }
 
@@ -56,6 +65,7 @@ class OwnershipTest {
         QuarkusTransaction.requiringNew().run(() -> {
             Student.delete("username in ('anna', 'ben')");
             DeletedAccount.deleteById(benId);
+            if (sharedDelay != null) DelayRecord.deleteById(sharedDelay);
         });
     }
 
@@ -104,6 +114,7 @@ class OwnershipTest {
     @Test
     @TestSecurity(user = "ben", roles = Roles.STUDENT)
     void deletingTheAccountRemovesPrivateData() {
+        QuarkusTransaction.requiringNew().run(this::addPrivateData);
         given().get("/api/me").then().statusCode(200).body("username", equalTo("ben"));
         given().delete("/api/me").then().statusCode(204);
 
@@ -112,10 +123,71 @@ class OwnershipTest {
             assertEquals(0, WebUntisCredential.count("studentId", benId));
             assertEquals(0, SavedRoute.count("studentId", benId));
             assertEquals(0, LatenessEntry.count("studentId", benId));
+            assertEquals(0, AlertChannel.count("studentId", benId));
+            assertEquals(0, DelayAppeal.count("studentId", benId));
+            assertEquals(0, DelayWarning.count("studentId", benId));
+            assertEquals(0, FirstLessonCache.count("studentId", benId));
+            assertEquals(0, LastLessonCache.count("studentId", benId));
+            assertNotNull(DelayRecord.findById(sharedDelay));
+            assertNotNull(SavedRoute.findById(annaRoute));
             DeletedAccount gone = DeletedAccount.findById(benId);
             assertNotNull(gone, "kept for backup restores (#55)");
         });
         given().get("/api/me").then().statusCode(403);
+    }
+
+    private void addPrivateData() {
+        Instant time = Instant.parse("2026-11-04T07:00:00Z");
+        DelayRecord delay = new DelayRecord();
+        delay.source = "ownership-test";
+        delay.tripId = "shared-trip";
+        delay.line = "3";
+        delay.stopId = "1";
+        delay.serviceDate = LocalDate.of(2026, 11, 4);
+        delay.plannedAt = time;
+        delay.collectedAt = time;
+        delay.persist();
+        sharedDelay = delay.id;
+
+        DelayAppeal appeal = new DelayAppeal();
+        appeal.studentId = benId;
+        appeal.latenessEntryId = benLateness;
+        appeal.delayRecordId = sharedDelay;
+        appeal.tokenHash = new byte[32];
+        appeal.createdAt = time;
+        appeal.expiresAt = time.plusSeconds(60);
+        appeal.persist();
+
+        DelayWarning warning = new DelayWarning();
+        warning.studentId = benId;
+        warning.lessonStart = time;
+        warning.atSchool = time.plusSeconds(600);
+        warning.line = delay.line;
+        warning.tripId = delay.tripId;
+        warning.plannedDeparture = time;
+        warning.minutesLate = 10;
+        warning.sentAt = time;
+        warning.persist();
+
+        for (AlertChannel.Kind kind : AlertChannel.Kind.values()) {
+            AlertChannel channel = new AlertChannel();
+            channel.studentId = benId;
+            channel.kind = kind;
+            channel.encryptedTarget = new byte[] {1};
+            channel.keyVersion = 1;
+            channel.persist();
+        }
+
+        FirstLessonCache first = new FirstLessonCache();
+        first.studentId = benId;
+        first.syncedAt = time;
+        first.persist();
+
+        LastLessonCache last = new LastLessonCache();
+        last.studentId = benId;
+        last.lessonDate = delay.serviceDate;
+        last.syncedAt = time;
+        last.persist();
     }
 
     private static Student student(String username) {

@@ -66,93 +66,101 @@ import { Session } from './core/session';
     .bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1rem;
-      background: var(--night);
-      color: var(--on-night);
+      gap: var(--space-2) var(--space-4);
+      padding: var(--space-3) var(--space-5);
+      background: var(--surface);
+      border-bottom: var(--rule-w) solid var(--rule);
+      /* Signal stripe: amber under the black rule, like the band on Linz AG stop signs. */
+      box-shadow: 0 6px 0 var(--amber);
+      margin-bottom: 6px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      color: inherit;
+      gap: var(--space-2);
+      color: var(--text);
       font-family: var(--display);
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
       text-decoration: none;
+      min-height: 2.75rem;
     }
     .brand__mark {
       display: grid;
       place-items: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      border-radius: 0.35rem;
-      background: var(--amber);
-      color: var(--night);
-      font-size: 1.05rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--night);
+      color: var(--amber);
+      font-size: 1.15rem;
     }
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.15rem;
+      gap: var(--space-1);
       margin-left: auto;
     }
     nav a,
     .logout {
-      color: var(--on-night);
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: 0 var(--space-3);
+      color: var(--text);
       text-decoration: none;
-      padding: 0.45rem 0.55rem;
-      border-radius: 0.35rem;
-      border-bottom: 2px solid transparent;
+      border-bottom: var(--rule-w) solid transparent;
+      margin-bottom: calc(-1 * var(--space-3) - var(--rule-w));
+      padding-bottom: var(--space-3);
+      padding-top: var(--space-3);
     }
-    nav a:hover,
-    .logout:hover {
-      background: var(--night-line);
+    nav a:hover {
+      border-bottom-color: var(--line);
+    }
+    nav a.active {
+      border-bottom-color: var(--rule);
+      font-weight: 650;
     }
     .logout {
       font: inherit;
       background: transparent;
-      border: 1px solid var(--night-line);
+      border: 0;
+      color: var(--muted);
       cursor: pointer;
+      margin-bottom: 0;
+      padding: 0 var(--space-3);
+    }
+    .logout:hover {
+      color: var(--text);
+      text-decoration: underline;
     }
     .logout:disabled {
       cursor: progress;
-      color: var(--on-night-muted);
-    }
-    nav a.active {
-      border-bottom-color: var(--amber);
-      font-weight: 600;
     }
     main {
       width: 100%;
-      max-width: 32rem;
+      max-width: 78rem;
       margin: 0 auto;
-      padding: 0.9rem 1rem 1.5rem;
+      padding: var(--space-6) var(--space-5) var(--space-8);
       flex: 1;
-    }
-    main:has(app-admin-feeds-page) {
-      max-width: 54rem;
-      padding-top: 1.5rem;
-    }
-    main:has(app-route-page) {
-      max-width: 74rem;
-      padding-top: 1.5rem;
     }
     main:focus {
       outline: none;
     }
     .foot {
       width: 100%;
-      max-width: 32rem;
+      max-width: 78rem;
       margin: 0 auto;
-      padding: 0 1rem 1.25rem;
+      padding: var(--space-4) var(--space-5) var(--space-5);
+      /* The rule stays inside the content edges, like the cards above it. */
+      background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--space-5)) 1px no-repeat;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: var(--step--1);
       display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-1) var(--space-4);
     }
     .foot p {
       margin: 0;
@@ -160,31 +168,46 @@ import { Session } from './core/session';
     .skip {
       position: absolute;
       left: -999px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
     .skip:focus {
-      left: 0.5rem;
-      top: 0.5rem;
+      left: var(--space-2);
+      top: var(--space-2);
       z-index: 1;
       background: var(--surface);
       color: var(--text);
-      padding: 0.5rem;
+      padding: var(--space-2);
     }
-    @media (max-width: 480px) {
-      /* Reserve phone menu rows so session updates do not shift the page. */
+    @media (max-width: 560px) {
       .bar {
+        padding: var(--space-3) var(--space-4) 0;
         display: grid;
         grid-template-columns: 1fr auto;
-        grid-template-rows: minmax(2.5rem, auto) auto;
-      }
-      nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        justify-content: space-around;
-        margin-left: 0;
       }
       .logout {
         grid-column: 2;
         grid-row: 1;
+        min-height: 2.75rem;
+      }
+      nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-left: calc(-1 * var(--space-3));
+        gap: 0;
+      }
+      nav a {
+        margin-bottom: calc(-1 * var(--rule-w));
+        padding-top: var(--space-2);
+        padding-bottom: var(--space-2);
+      }
+      main {
+        padding: var(--space-5) var(--space-4) var(--space-6);
+      }
+      .foot {
+        padding: var(--space-4);
+        background-size: calc(100% - 2 * var(--space-4)) 1px;
       }
     }
   `,

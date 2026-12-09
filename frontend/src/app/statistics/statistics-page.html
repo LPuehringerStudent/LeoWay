@@ -1,11 +1,26 @@
+@if (needsLogin()) {
+  <app-guest-panel id="stats" kicker="Statistics" title="Which bus is late most often"
+    lead="Every departure at the school stops is recorded, so you can see which morning connection to avoid."
+    [points]="['Rank connections by how often they were late', 'Filter by date, stop and line', 'Download the same figures as CSV']"
+    exampleLabel="Example: recorded by LeoWay, weekday mornings, 12 Nov – 9 Dec 2026">
+    <ol class="stats-example" aria-label="Example ranking">
+      @for (c of exampleStats; track c.line + c.time) {
+        <li class="stats-example__row">
+          <span class="line-badge line-badge--ink" aria-hidden="true">{{ c.line }}</span>
+          <span class="stats-example__what"><b>Line {{ c.line }} {{ c.time }}</b><small>{{ c.stop }} · {{ c.runs }} mornings</small></span>
+          <span class="stats-example__bar" aria-hidden="true"><i [style.width.%]="c.late"></i></span>
+          <span class="stats-example__pct"><b>{{ c.late }}%</b><small>Ø +{{ c.avg }} min</small></span>
+        </li>
+      }
+    </ol>
+  </app-guest-panel>
+} @else {
 <h1>Statistics</h1>
 <p class="lead">
   Recorded departures near school. Source: <a href="https://www.linzag.at/">Linz AG</a>.
 </p>
 
-@if (needsLogin()) {
-  <p class="card">Connect WebUntis to view statistics. <a routerLink="/connect">Log in</a></p>
-} @else {
+
   @if (report(); as result) {
     <form class="card filters" (submit)="$event.preventDefault(); load({ from: from.value, to: to.value, stop: stop.value || null, line: line.value || null })">
       <label>From <input #from type="date" [value]="result.from" required /></label>

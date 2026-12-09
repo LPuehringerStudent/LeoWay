@@ -1,11 +1,22 @@
-<h1>Recorded delay</h1>
+@if (state().kind !== 'invalid') {
+  <h1>Recorded delay</h1>
+}
 @switch (state().kind) {
   @case ('loading') {
     <p role="status" class="muted">Checking the link…</p>
   }
   @case ('invalid') {
-    <p class="card error" role="alert">Link not valid</p>
-    <p class="muted">The link is unknown, was changed, has expired or was withdrawn by the student.</p>
+    <app-guest-panel id="verify" kicker="Recorded delay" title="This link doesn't work anymore"
+      lead="The link is unknown, was changed, has expired or was withdrawn by the student. Ask the student for the current email."
+      [points]="['Links work for 30 days', 'A new draft by the student replaces the old link', 'The link only ever shows one recorded delay, no student data']"
+      action="" exampleLabel="Example: what a valid link shows">
+      <p guest-after class="card error verify-invalid" role="alert">Link not valid</p>
+      <div class="verify-example board" aria-hidden="true">
+        <p class="verify-example__day">Thursday 3 December 2026</p>
+        <div class="verify-example__row"><span class="line-badge">19</span><span class="digits">07:21</span><span class="delay delay--very-late">+8 min</span></div>
+        <p class="verify-example__meta">Limesstraße, departure · Linz AG live data · recorded 07:24</p>
+      </div>
+    </app-guest-panel>
   }
   @case ('error') {
     <p class="error" role="alert">The link could not be checked. Please try again later.</p>

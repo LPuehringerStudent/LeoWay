@@ -1,9 +1,13 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { FeedHealth, FeedState } from '../core/feed-health';
+import { FeedHealth } from '../core/feed-health';
+import { feedText } from './feed-text';
 import { clock, LeaveByResult } from '../core/leave-by-api';
 import { RiskLevel, RiskResult } from '../core/risk-api';
+import { DepartureBoard } from '../shared/departure-board';
+import { GuestHome } from './guest-home';
+import { DotMatrix } from '../shared/dot-matrix';
 import { TimeSourceLabel } from '../shared/time-source';
 import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
 
@@ -16,7 +20,7 @@ export const REFRESH_MS = 60_000;
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, TimeSourceLabel],
+  imports: [RouterLink, TimeSourceLabel, DotMatrix, GuestHome, DepartureBoard],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -26,6 +30,38 @@ export class HomePage implements OnInit {
   protected readonly feed = toSignal(inject(FeedHealth).linzAg);
   protected readonly dayLabel = dayLabel;
   protected readonly clock = clock;
+
+  /**
+   * The morning as points on one line, from leaving home to the first lesson, placed by time. Null if a time is
+   * missing or out of order. Decorative: the board says the same in text.
+   */
+  protected morning(l: LeaveByResult, date: string, start: string) {
+    const at = (label: string, iso: string | null | undefined) => ({
+      label,
+      t: iso ? Date.parse(iso) : NaN,
+      time: iso ? clock(iso) : '',
+    });
+    const points = [
+      at('Leave home', l.leaveAt),
+      at('Departure', l.connection?.departure),
+      at('At school', l.atSchool),
+      l.lessonStart ? at('Lesson', l.lessonStart) : { label: 'Lesson', t: Date.parse(`${date}T${start}`), time: start.slice(0, 5) },
+    ];
+    const lesson = points[3].t;
+    const first = points[0].t;
+    const span = lesson - first;
+    if (points.some((p) => Number.isNaN(p.t)) || !(span > 0)) return null;
+    return points.map((p) => ({
+      label: p.label,
+      time: p.time,
+      at: Math.min(100, Math.max(0, ((p.t - first) / span) * 100)),
+    }));
+  }
+
+  /** "3 > 11" → ["3", "11"], for the line badges. */
+  protected lines(line: string): string[] {
+    return line.split('>').map((n) => n.trim()).filter(Boolean);
+  }
   private readonly destroyRef = inject(DestroyRef);
   /** True while the suggested buffer is being saved (F11). */
   protected readonly accepting = signal(false);
@@ -96,14 +132,5 @@ export class HomePage implements OnInit {
     return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   }
 
-  protected feedText(state: FeedState | undefined): string {
-    switch (state) {
-      case 'OK': return 'Working';
-      case 'STALE': return 'No update for over five minutes';
-      case 'DOWN': return 'Not available right now';
-      case 'UNKNOWN': return 'Starting up';
-      case 'OFFLINE': return 'LeoWay server not reachable';
-      default: return 'Checking';
-    }
-  }
+  protected readonly feedText = feedText;
 }

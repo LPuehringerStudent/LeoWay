@@ -1,3 +1,4 @@
+import { GuestPanel } from '../shared/guest-panel';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -15,7 +16,7 @@ import { RECONNECT_REQUIRED } from '../core/session-errors';
 /** Own saved routes and WebUntis connection for students, including admins with student access. */
 @Component({
   selector: 'app-route-page',
-  imports: [RouterLink, RouteEditor, RouteMap, AlertsCard],
+  imports: [GuestPanel, RouterLink, RouteEditor, RouteMap, AlertsCard],
   templateUrl: './route-page.html',
   styleUrls: ['../connect/connect-page.css', './route-page.css'],
 })

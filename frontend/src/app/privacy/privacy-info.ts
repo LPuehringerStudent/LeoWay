@@ -7,11 +7,16 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   templateUrl: './privacy-info.html',
   styles: `
-    :host { display: block; }
-    h2 { font-size: 1.05rem; margin: 1.1rem 0 0.35rem; }
-    h2:first-child { margin-top: 0; }
-    p, li { margin: 0.3rem 0; }
-    ul { padding-left: 1.2rem; }
+    /* Set in columns on wide screens; every section starts with a rule, like a timetable notice. */
+    :host { display: block; columns: 2 24rem; column-gap: var(--space-7); }
+    h2 {
+      font-size: var(--step-2); margin: var(--space-6) 0 var(--space-2); padding-top: var(--space-3);
+      border-top: var(--rule-w) solid var(--rule); break-after: avoid;
+    }
+    h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+    p, li { margin: var(--space-2) 0; break-inside: avoid; max-width: 62ch; }
+    ul { padding-left: 1.2rem; margin: 0; }
+    li::marker { color: var(--muted); }
   `,
 })
 export class PrivacyInfo {}

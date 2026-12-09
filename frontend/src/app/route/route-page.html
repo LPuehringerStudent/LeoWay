@@ -193,7 +193,7 @@
       </section>
     </div>
     <aside class="route-visual" aria-label="Route preview">
-      <app-route-map [home]="mapHome()" [school]="mapSchool()" />
+      <app-route-map [home]="mapHome()" [school]="mapSchool()" [route]="editor() ? null : activeRoute()" />
       <div class="journey-note">
         <span aria-hidden="true">◷</span>
         <div>

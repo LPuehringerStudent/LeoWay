@@ -290,6 +290,28 @@ components:
       - NO_LESSON
       - NOT_CONNECTED
       - NEEDS_RECONNECT
+    Leg:
+      type: object
+      properties:
+        mode:
+          type: string
+        line:
+          type: string
+        from:
+          $ref: "#/components/schemas/Place"
+        to:
+          $ref: "#/components/schemas/Place"
+        departure:
+          $ref: "#/components/schemas/Instant"
+        arrival:
+          $ref: "#/components/schemas/Instant"
+        points:
+          type: array
+          items:
+            type: array
+            items:
+              type: number
+              format: double
     Level:
       type: string
       enum:
@@ -338,6 +360,17 @@ components:
       examples:
       - 2022-03-10T12:15:50-04:00
     Place:
+      type: object
+      properties:
+        name:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+    Place1:
       type: object
       properties:
         kind:
@@ -506,6 +539,13 @@ components:
           maximum: 30
           minimum: 0
           default: 10
+    SavedRouteTripShape:
+      type: object
+      properties:
+        legs:
+          type: array
+          items:
+            $ref: "#/components/schemas/Leg"
     Session:
       type: object
       properties:
@@ -1329,6 +1369,36 @@ paths:
       security:
       - SecurityScheme:
         - student
+  /api/me/routes/{id}/trip-shape:
+    get:
+      summary: Show the path of a typical morning trip for a saved route
+      description: MOTIS legs for a weekday arrival by 07:55 in Vienna. An empty list
+        means no path is available.
+      tags:
+      - Routes
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: "Trip legs, or an empty list for the stop overview"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedRouteTripShape"
+        "404":
+          description: No such route for this student
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
   /api/me/way-home:
     get:
       summary: Next connections home after today's last lesson
@@ -1458,7 +1528,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Place"
+                  $ref: "#/components/schemas/Place1"
         "400":
           description: "q is missing, shorter than 2 or longer than 60 characters"
           content:

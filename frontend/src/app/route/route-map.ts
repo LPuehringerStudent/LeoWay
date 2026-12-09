@@ -15,7 +15,8 @@ import { RoutesApi, SavedRoute, TripLeg } from '../core/routes-api';
 import { Stop } from '../core/stops-api';
 
 let mapStyles: Promise<void> | undefined;
-const rideColors = ['var(--amber)', 'var(--on-night)', 'var(--late-on-night)'];
+// No red here: on this page red means late.
+const rideColors = ['var(--amber)', 'var(--on-night)'];
 const walkColor = 'var(--on-night-muted)';
 
 function loadMapStyles(): Promise<void> {

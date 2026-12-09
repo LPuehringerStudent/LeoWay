@@ -22,7 +22,8 @@
   border-color: var(--night-line);
 }
 .map-canvas .leaflet-control-zoom a:hover,
-.map-canvas .leaflet-control-zoom a:focus-visible { background: var(--on-amber); color: var(--amber); }
+.map-canvas .leaflet-control-zoom a:focus-visible { background: var(--amber); color: var(--on-amber); }
+.map-canvas .leaflet-control-zoom a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .map-canvas .leaflet-control-zoom a.leaflet-disabled { color: var(--on-night-muted); }
 .map-canvas .leaflet-control-attribution { background: var(--night); color: var(--on-night-muted); }
 .map-canvas .leaflet-control-attribution a { color: var(--on-night); text-decoration: underline; }

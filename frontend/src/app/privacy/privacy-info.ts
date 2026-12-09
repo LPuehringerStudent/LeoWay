@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 /** The privacy text (L01–L03), used on the Privacy page and before connecting WebUntis. */
 @Component({
   selector: 'app-privacy-info',
+  imports: [RouterLink],
   templateUrl: './privacy-info.html',
   styles: `
     /* Set in columns on wide screens; every section starts with a rule, like a timetable notice. */

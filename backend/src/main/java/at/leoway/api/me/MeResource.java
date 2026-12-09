@@ -38,12 +38,14 @@ public class MeResource {
     }
 
     /**
-     * Deletes the account. The foreign keys cascade to the WebUntis key, routes and lateness
-     * entries (L02, L03). Delay records are not personal data and stay. The id is kept in {@code deleted_account},
+     * Deletes the account and its private data through foreign-key cascades (L02, L03).
+     * Public transit delay records stay. The id is kept in {@code deleted_account},
      * so a backup restore deletes the account again (#55, A13).
      */
     @DELETE
-    @Operation(summary = "Delete the account and all private data", description = "Removes the WebUntis key, saved routes and lateness entries (L02, L03).")
+    @Operation(summary = "Delete the account and all private data",
+            description = "Removes the WebUntis key, cached timetable, saved routes, alert channels, lateness entries, "
+                    + "appeals and warnings. Recorded public transport delays stay (L02, L03).")
     @APIResponse(responseCode = "204", description = "Deleted")
     @APIResponse(responseCode = "401", description = "Not logged in")
     @APIResponse(responseCode = "403", description = "No student account")

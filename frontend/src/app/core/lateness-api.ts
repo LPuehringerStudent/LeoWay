@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiClient } from './api-client';
+import { AppealBasis } from './verify-api';
 
 /** The connection that morning with its last recorded delay (#121). Times are Vienna time with their offset. */
 export interface LatenessConnection {
@@ -30,8 +31,10 @@ export interface LatenessEntry {
   minutesLate: number;
   /** null: no recorded connection matches; nothing is guessed. */
   connection: LatenessConnection | null;
-  /** The recorded delay explains this lateness, so an appeal can be drafted (F07). */
+  /** A delay, a cancellation or the departure's track record explains this lateness (F07, #10). */
   appealable: boolean;
+  /** What an appeal would rest on; null if not appealable. */
+  appealBasis: AppealBasis | null;
   appeal: LatenessAppeal | null;
 }
 

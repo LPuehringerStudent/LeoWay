@@ -1,106 +1,130 @@
 @if (needsLogin()) {
-  <app-guest-panel id="stats" kicker="Statistics" title="Which bus is late most often"
-    lead="Every departure at the school stops is recorded, so you can see which morning connection to avoid."
-    [points]="['Rank connections by how often they were late', 'Filter by date, stop and line', 'Download the same figures as CSV']"
+  <app-guest-panel id="stats" kicker="Statistics" title="Connection delays"
+    lead="Compare recorded delays for buses and trams near school."
+    [points]="['See how often a connection is late', 'Filter by date, stop and line', 'Download the results as CSV']"
     exampleLabel="Example: recorded by LeoWay, weekday mornings, 12 Nov – 9 Dec 2026">
+    <p guest-after class="muted">Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
     <ol class="stats-example" aria-label="Example ranking">
       @for (c of exampleStats; track c.line + c.time) {
         <li class="stats-example__row">
           <span class="line-badge line-badge--ink" aria-hidden="true">{{ c.line }}</span>
           <span class="stats-example__what"><b>Line {{ c.line }} {{ c.time }}</b><small>{{ c.stop }} · {{ c.runs }} mornings</small></span>
           <span class="stats-example__bar" aria-hidden="true"><i [style.width.%]="c.late"></i></span>
-          <span class="stats-example__pct"><b>{{ c.late }}%</b><small>Ø +{{ c.avg }} min</small></span>
+          <span class="stats-example__pct"><b>{{ c.late }}%</b><small>Avg {{ c.avg }} min</small></span>
         </li>
       }
     </ol>
   </app-guest-panel>
 } @else {
-<h1>Statistics</h1>
-<p class="lead">
-  Recorded departures near school. Source: <a href="https://www.linzag.at/">Linz AG</a>.
-</p>
-
-
-  @if (report(); as result) {
-    <form class="card filters" (submit)="$event.preventDefault(); load({ from: from.value, to: to.value, stop: stop.value || null, line: line.value || null })">
-      <label>From <input #from type="date" [value]="result.from" required /></label>
-      <label>To <input #to type="date" [value]="result.to" required /></label>
-      <div class="field">
-        <label for="stats-stop">Stop</label>
-        <select #stop id="stats-stop">
-          <option value="" [selected]="result.stop === null">All stops</option>
-          @for (option of result.stops; track option.id) {
-            <option [value]="option.id" [selected]="option.id === result.stop">{{ option.name }}</option>
-          }
-        </select>
-      </div>
-      <div class="field">
-        <label for="stats-line">Line</label>
-        <select #line id="stats-line">
-          <option value="" [selected]="result.line === null">All lines</option>
-          @for (option of result.lines; track option) {
-            <option [value]="option" [selected]="option === result.line">{{ option }}</option>
-          }
-        </select>
-      </div>
-      <button class="btn" type="submit" [disabled]="loading()">Apply</button>
-    </form>
-  }
-
-  @if (loading()) {
-    <p role="status">Loading statistics…</p>
-  }
-  @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
-    @if (!report()) {
-      <button class="btn" type="button" (click)="retry()">Try again</button>
-    }
-  }
-
-  @if (report(); as result) {
-    <section aria-labelledby="results-heading" [attr.aria-busy]="loading()">
-      <div class="results-heading">
-        <h2 id="results-heading">Connections by late share</h2>
-        <a [href]="api.csvUrl(result)">Download CSV</a>
-      </div>
-      <p class="muted note">Late means more than {{ result.lateAfterMinutes }} minutes after the planned departure.
-        Delay figures use runs with a reported delay and exclude cancelled runs.</p>
-
-      @if (!result.connections.length) {
-        <p class="card">No recorded departures match these filters.</p>
-      }
-
-      <ol class="connections">
-        @for (connection of result.connections; track connection.stopId + '/' + connection.line + '/' + connection.plannedTime) {
-          <li class="card">
-            <h3>Line {{ connection.line }} · {{ connection.plannedTime }}</h3>
-            <p>{{ stopName(result, connection.stopId) }}</p>
-            <ng-container [ngTemplateOutlet]="figure" [ngTemplateOutletContext]="{ $implicit: connection.summary }" />
-            <details>
-              <summary>Weekday breakdown<span class="visually-hidden"> for line {{ connection.line }} at {{ connection.plannedTime }}, {{ stopName(result, connection.stopId) }}</span></summary>
-              <ul class="weekdays">
-                @for (weekday of connection.weekdays; track weekday.day) {
-                  <li>
-                    <h4>{{ days[weekday.day - 1] }}</h4>
-                    <ng-container [ngTemplateOutlet]="figure" [ngTemplateOutletContext]="{ $implicit: weekday.summary }" />
-                  </li>
-                }
-              </ul>
-            </details>
-          </li>
-        }
-      </ol>
-    </section>
-  }
+  <header class="stats-intro">
+    <h1>Statistics</h1>
+    <p class="lead">Recorded public transport delays. Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
+  </header>
 }
 
-<ng-template #figure let-stats>
-  @if (stats.latePercent !== null) {
-    <p class="rate"><strong>{{ stats.latePercent | number:'1.0-1' }}%</strong> late</p>
-    <div class="track" aria-hidden="true"><div class="bar" [style.width.%]="stats.latePercent"></div></div>
-    <p>Average {{ stats.averageDelay | number:'1.0-1' }} min · 90th percentile {{ stats.p90Delay | number:'1.0-1' }} min</p>
-  } @else {
-    <p>No usable delay data.</p>
-  }
-  <p class="muted">Based on {{ stats.recordedRuns }} recorded runs ({{ stats.measuredRuns }} with usable delay data)</p>
-</ng-template>
+@if (!needsLogin() && (report() || error())) {
+  <section class="card filters" aria-label="Filter connections">
+    <label>From <input #from type="date" [value]="filters().from" (change)="change({ from: from.value })" /></label>
+    <label>To <input #to type="date" [value]="filters().to" (change)="change({ to: to.value })" /></label>
+    <label for="stats-stop">Stop
+      <select #stop id="stats-stop" (change)="change({ stop: stop.value || null, line: null })">
+        <option value="" [selected]="!filters().stop">All stops</option>
+        @for (option of report()?.stops; track option.id) {
+          <option [value]="option.id" [selected]="option.id === filters().stop">{{ option.name }}</option>
+        }
+      </select>
+    </label>
+    <label for="stats-line">Line
+      <select #line id="stats-line" (change)="change({ line: line.value || null })">
+        <option value="" [selected]="!filters().line">All lines</option>
+        @for (option of report()?.lines; track option) {
+          <option [value]="option" [selected]="option === filters().line">{{ option }}</option>
+        }
+      </select>
+    </label>
+  </section>
+}
+
+@if (loading()) { <p role="status">Loading statistics…</p> }
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  @if (report()) { <p class="muted">Showing the last successful results.</p> }
+  <div class="result-actions">
+    <button class="btn btn--secondary" type="button" (click)="retry()">Try again</button>
+    <a routerLink="/statistics">Reset filters</a>
+  </div>
+}
+
+@if (report(); as result) {
+  <section aria-labelledby="results-heading" [attr.aria-busy]="loading()">
+    <div class="results-heading">
+      <h2 id="results-heading">Connections</h2>
+      @if (!loading()) { <a [href]="csv()">Download CSV</a> }
+    </div>
+    <p class="muted note">Late means more than {{ result.lateAfterMinutes }} minutes after the planned time.
+      The percentages exclude cancelled runs and runs with no reported delay.</p>
+
+    @if (selected(); as current) {
+      <div class="stats-layout">
+        <div class="card connection-table">
+          <table aria-label="Recorded connections">
+            <thead>
+              <tr>
+                @for (column of columns; track column.key) {
+                  <th scope="col" [attr.aria-sort]="sortDirection(column.key)">
+                    <button type="button" (click)="sortBy(column.key)">
+                      {{ column.label }}
+                      <span aria-hidden="true">{{ sortDirection(column.key) === 'descending' ? '↓' : sortDirection(column.key) ? '↑' : '↕' }}</span>
+                    </button>
+                  </th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (connection of result.connections; track key(connection)) {
+                <tr [class.selected]="current === connection">
+                  <td>
+                    <button type="button" class="line-button line-badge line-badge--ink" (click)="selected.set(connection)"
+                      [attr.aria-pressed]="current === connection"
+                      [attr.aria-label]="'Show line ' + connection.line + ' at ' + connection.plannedTime + ', ' + stopName(result, connection.stopId)">
+                      {{ connection.line }}
+                    </button>
+                  </td>
+                  <td>{{ stopName(result, connection.stopId) }}</td>
+                  <td>{{ connection.plannedTime }}</td>
+                  <td>{{ connection.summary.latePercent === null ? '—' : (connection.summary.latePercent | number:'1.0-1') + '%' }}</td>
+                  <td>{{ connection.summary.typicalLateDelay === null ? '—' : (connection.summary.typicalLateDelay | number:'1.0-1') + ' min' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <section class="card connection-detail" aria-labelledby="selected-heading" aria-live="polite">
+          <h3 id="selected-heading">Line {{ current.line }} at {{ current.plannedTime }}</h3>
+          <p class="muted">{{ stopName(result, current.stopId) }}</p>
+          <p class="headline">{{ headline(current) }}</p>
+          <p class="muted">Based on {{ current.summary.recordedRuns }} recorded runs
+            ({{ current.summary.measuredRuns }} with usable delay data).</p>
+          <dl class="figures">
+            <div><dt>Average delay</dt><dd>{{ current.summary.averageDelay === null ? '—' : (current.summary.averageDelay | number:'1.0-1') + ' min' }}</dd></div>
+            <div><dt>90th percentile</dt><dd>{{ current.summary.p90Delay === null ? '—' : (current.summary.p90Delay | number:'1.0-1') + ' min' }}</dd></div>
+            <div><dt>Late runs</dt><dd>{{ current.summary.lateRuns }}</dd></div>
+          </dl>
+          <h4>Late runs by weekday</h4>
+          <ul class="weekdays">
+            @for (weekday of weekdays(); track weekday.day) {
+              <li>
+                <span>{{ weekday.day }}</span>
+                <span class="track" aria-hidden="true"><span [style.width.%]="weekday.percent ?? 0"></span></span>
+                <span>{{ weekday.fewRuns ? 'Few runs' : weekday.percent === null ? 'No data' : (weekday.percent | number:'1.0-1') + '%' }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    } @else {
+      <p class="card">No recorded departures match these filters. Try more dates, all stops or all lines.</p>
+    }
+  </section>
+}

@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 
 /**
  * A delay appeal (#136, F07): one lateness entry, the delay record behind it and a verification token. Only the
@@ -32,6 +33,26 @@ public class DelayAppeal extends PanacheEntityBase {
     /** The record is the arrival at the school stop; false: the departure from the home stop. */
     @Column(name = "at_school", nullable = false)
     public boolean atSchool;
+
+    /** DELAY, CANCELLED or TRACK_RECORD (AppealRules.Kind). */
+    @Column(nullable = false)
+    public String kind = "DELAY";
+
+    /** The departure's history for TRACK_RECORD, as drafted; all null otherwise. */
+    @Column(name = "history_from")
+    public LocalDate historyFrom;
+
+    @Column(name = "history_to")
+    public LocalDate historyTo;
+
+    @Column(name = "history_measured_runs")
+    public Integer historyMeasuredRuns;
+
+    @Column(name = "history_late_runs")
+    public Integer historyLateRuns;
+
+    @Column(name = "history_late_after_minutes")
+    public Integer historyLateAfterMinutes;
 
     @Column(name = "token_hash", nullable = false)
     public byte[] tokenHash;

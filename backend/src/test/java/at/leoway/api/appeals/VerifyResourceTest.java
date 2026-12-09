@@ -77,8 +77,11 @@ class VerifyResourceTest {
                 .body("feed", equalTo("linz-ag"))
                 .body("source", equalTo("PREDICTION"))
                 .body("recordedAt", equalTo("2026-12-02T07:58:00+01:00"))
-                .body("keySet()", containsInAnyOrder("line", "stopId", "stopName", "atSchool", "plannedAt",
-                        "actualAt", "delayMinutes", "feed", "source", "recordedAt"));
+                .body("basis", equalTo("DELAY"))
+                .body("cancelled", equalTo(false))
+                .body("history", nullValue())
+                .body("keySet()", containsInAnyOrder("basis", "line", "stopId", "stopName", "atSchool", "plannedAt",
+                        "actualAt", "delayMinutes", "cancelled", "feed", "source", "recordedAt", "history"));
     }
 
     @Test

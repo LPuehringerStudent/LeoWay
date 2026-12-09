@@ -8,10 +8,11 @@ import { AdminFeedsPage } from './admin/feeds/admin-feeds-page';
 import { LatenessPage } from './lateness/lateness-page';
 import { StatisticsPage } from './statistics/statistics-page';
 import { VerifyPage } from './verify/verify-page';
+import { SettingsPage } from './settings/settings-page';
 
 export const routes: Routes = [
   { path: '', component: HomePage, pathMatch: 'full', title: 'LeoWay' },
-  { path: 'route', component: RoutePage, title: 'Route and alerts' },
+  { path: 'route', component: RoutePage, title: 'Route · LeoWay' },
   { path: 'connect', component: ConnectPage, title: 'Connect WebUntis' },
   { path: 'privacy', component: PrivacyPage, title: 'Privacy' },
   { path: 'admin/feeds', component: AdminFeedsPage, title: 'Feed status · LeoWay' },
@@ -19,6 +20,7 @@ export const routes: Routes = [
   { path: 'disruptions', component: PlaceholderPage, title: 'Report disruption' },
   { path: 'lateness', component: LatenessPage, title: 'My lateness · LeoWay' },
   { path: 'statistics', component: StatisticsPage, title: 'Statistics · LeoWay' },
+  { path: 'settings', component: SettingsPage, title: 'Settings · LeoWay' },
   { path: 'verify/:token', component: VerifyPage, title: 'Recorded delay · LeoWay' },
   { path: '**', redirectTo: '' },
 ];

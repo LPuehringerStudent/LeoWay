@@ -23,7 +23,7 @@ public class DelayStatsService {
 
     @Schema(name = "DelayStatisticsSummary")
     public record Summary(long recordedRuns, long measuredRuns, long lateRuns, Double latePercent,
-                          Double averageDelay, Double p90Delay) {}
+                          Double averageDelay, Double p90Delay, Double typicalLateDelay) {}
 
     @Schema(name = "WeekdayDelayStatistics")
     public record Weekday(int day, Summary summary) {}
@@ -53,7 +53,8 @@ public class DelayStatsService {
     private static final String QUERY = RUNS + """
             SELECT line, stop_id, planned_time, weekday, count(*), count(delay),
                    count(*) FILTER (WHERE delay > ?3), avg(delay),
-                   percentile_cont(0.9) WITHIN GROUP (ORDER BY delay)
+                   percentile_cont(0.9) WITHIN GROUP (ORDER BY delay),
+                   percentile_cont(0.5) WITHIN GROUP (ORDER BY delay) FILTER (WHERE delay > ?3)
               FROM runs
              GROUP BY GROUPING SETS ((line, stop_id, planned_time), (line, stop_id, planned_time, weekday))
              ORDER BY line, stop_id, planned_time, weekday NULLS FIRST
@@ -63,9 +64,10 @@ public class DelayStatsService {
     private static final String SLOT_QUERY = RUNS + """
             SELECT count(*), count(delay), count(*) FILTER (WHERE delay > ?3), avg(delay),
                    percentile_cont(0.9) WITHIN GROUP (ORDER BY delay),
-                   percentile_cont(0.8) WITHIN GROUP (ORDER BY delay)
+                   percentile_cont(0.8) WITHIN GROUP (ORDER BY delay),
+                   percentile_cont(0.5) WITHIN GROUP (ORDER BY delay) FILTER (WHERE delay > ?3)
               FROM runs
-             WHERE planned_time = ?6 AND weekday = ?7
+             WHERE planned_time = ?6 %s
             """;
 
     /**
@@ -96,7 +98,7 @@ public class DelayStatsService {
             long measured = ((Number) row[5]).longValue();
             long late = ((Number) row[6]).longValue();
             Summary summary = new Summary(recorded, measured, late,
-                    measured == 0 ? null : 100.0 * late / measured, decimal(row[7]), decimal(row[8]));
+                    measured == 0 ? null : 100.0 * late / measured, decimal(row[7]), decimal(row[8]), decimal(row[9]));
             if (row[3] == null) {
                 grouped.put(slot, new Connection(slot.line(), slot.stopId(), slot.plannedTime(), summary, new ArrayList<>()));
             } else {
@@ -117,21 +119,32 @@ public class DelayStatsService {
      */
     public SlotHistory slot(String line, String stopId, String plannedTime, int weekday, LocalDate from, LocalDate to,
                             Instant now) {
+        return slot(line, stopId, plannedTime, (Integer) weekday, from, to, now);
+    }
+
+    /** Like {@link #slot(String, String, String, int, LocalDate, LocalDate, Instant)}, over every weekday. */
+    public SlotHistory slot(String line, String stopId, String plannedTime, LocalDate from, LocalDate to, Instant now) {
+        return slot(line, stopId, plannedTime, null, from, to, now);
+    }
+
+    private SlotHistory slot(String line, String stopId, String plannedTime, Integer weekday, LocalDate from,
+                             LocalDate to, Instant now) {
         Instant end = to.plusDays(1).atStartOfDay(LeaveBy.VIENNA).toInstant();
-        Object[] row = (Object[]) database.createNativeQuery(SLOT_QUERY.formatted("AND stop_id = ?4 AND line = ?5"))
+        var query = database.createNativeQuery(SLOT_QUERY.formatted("AND stop_id = ?4 AND line = ?5",
+                        weekday == null ? "" : "AND weekday = ?7"))
                 .setParameter(1, from.atStartOfDay(LeaveBy.VIENNA).toInstant())
                 .setParameter(2, end.isBefore(now) ? end : now)
                 .setParameter(3, lateAfterMinutes)
                 .setParameter(4, stopId)
                 .setParameter(5, line)
-                .setParameter(6, plannedTime)
-                .setParameter(7, weekday)
-                .getSingleResult();
+                .setParameter(6, plannedTime);
+        if (weekday != null) query.setParameter(7, weekday);
+        Object[] row = (Object[]) query.getSingleResult();
         long recorded = ((Number) row[0]).longValue();
         long measured = ((Number) row[1]).longValue();
         long late = ((Number) row[2]).longValue();
         return new SlotHistory(new Summary(recorded, measured, late, measured == 0 ? null : 100.0 * late / measured,
-                decimal(row[3]), decimal(row[4])), decimal(row[5]));
+                decimal(row[3]), decimal(row[4]), decimal(row[6])), decimal(row[5]));
     }
 
     private static Double decimal(Object value) {

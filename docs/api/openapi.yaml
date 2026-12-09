@@ -89,6 +89,9 @@ components:
         p90Delay:
           type: number
           format: double
+        typicalLateDelay:
+          type: number
+          format: double
     DelayWarning:
       type: object
       properties:
@@ -217,6 +220,12 @@ components:
     Kind1:
       type: string
       enum:
+      - DELAY
+      - CANCELLED
+      - TRACK_RECORD
+    Kind2:
+      type: string
+      enum:
       - STOP
       - ADDRESS
     LatenessAppeal:
@@ -266,6 +275,8 @@ components:
           $ref: "#/components/schemas/LatenessConnection"
         appealable:
           type: boolean
+        appealBasis:
+          $ref: "#/components/schemas/Kind1"
         appeal:
           $ref: "#/components/schemas/LatenessAppeal"
     LatenessList:
@@ -418,7 +429,7 @@ components:
       type: object
       properties:
         kind:
-          $ref: "#/components/schemas/Kind1"
+          $ref: "#/components/schemas/Kind2"
         id:
           type: string
         name:
@@ -646,6 +657,8 @@ components:
     VerifiedDelay:
       type: object
       properties:
+        basis:
+          $ref: "#/components/schemas/Kind1"
         line:
           type: string
         stopId:
@@ -661,12 +674,35 @@ components:
         delayMinutes:
           type: integer
           format: int32
+        cancelled:
+          type: boolean
         feed:
           type: string
         source:
           $ref: "#/components/schemas/Source"
         recordedAt:
           $ref: "#/components/schemas/OffsetDateTime"
+        history:
+          $ref: "#/components/schemas/VerifiedHistory"
+    VerifiedHistory:
+      type: object
+      properties:
+        from:
+          $ref: "#/components/schemas/LocalDate"
+        to:
+          $ref: "#/components/schemas/LocalDate"
+        measuredRuns:
+          type: integer
+          format: int32
+        lateRuns:
+          type: integer
+          format: int32
+        latePercent:
+          type: integer
+          format: int32
+        lateAfterMinutes:
+          type: integer
+          format: int32
     WalkEstimate:
       type: object
       properties:
@@ -821,7 +857,8 @@ paths:
   /api/appeals/verify/{token}:
     get:
       summary: Check a delay appeal's verification link
-      description: Public. Shows only the recorded delay the appeal points to.
+      description: "Public. Shows only the recorded connection the appeal points to,\
+        \ and for a track-record appeal the departure's history."
       tags:
       - Appeals
       parameters:
@@ -888,8 +925,9 @@ paths:
         - student
     delete:
       summary: Delete the account and all private data
-      description: "Removes the WebUntis key, saved routes and lateness entries (L02,\
-        \ L03)."
+      description: "Removes the WebUntis key, cached timetable, saved routes, alert\
+        \ channels, lateness entries, appeals and warnings. Recorded public transport\
+        \ delays stay (L02, L03)."
       tags:
       - Account
       responses:
@@ -1156,7 +1194,8 @@ paths:
         "404":
           description: No such entry of this student
         "409":
-          description: No recorded delay explains this lateness entry
+          description: "Nothing explains this lateness entry, or another draft for\
+            \ it was made at the same moment"
         "401":
           description: Not Authorized
         "403":
@@ -1656,7 +1695,8 @@ paths:
       summary: Rank recorded departures by late share
       description: "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional\
         \ stop ID and line. Missing delays and cancellations are excluded from delay\
-        \ metrics."
+        \ metrics. Typical late delay is the median among late runs. Optional sort:\
+        \ line, stop, time, late or delay, prefixed with - for descending."
       tags:
       - Connection statistics
       parameters:
@@ -1665,6 +1705,10 @@ paths:
         schema:
           type: string
       - name: line
+        in: query
+        schema:
+          type: string
+      - name: sort
         in: query
         schema:
           type: string
@@ -1702,6 +1746,10 @@ paths:
         schema:
           type: string
       - name: line
+        in: query
+        schema:
+          type: string
+      - name: sort
         in: query
         schema:
           type: string

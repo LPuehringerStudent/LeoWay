@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { clock } from '../core/leave-by-api';
 import { AppealDraft, LatenessApi, LatenessConnection, LatenessEntry, LatenessList } from '../core/lateness-api';
+import { AppealBasis } from '../core/verify-api';
 import { TimeSourceLabel } from '../shared/time-source';
 
 type State =
@@ -124,6 +125,17 @@ export class LatenessPage implements OnInit {
   /** "6 January" from an ISO time. */
   protected date(t: string): string {
     return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/Vienna' });
+  }
+
+  protected basisText(basis: AppealBasis): string {
+    switch (basis) {
+      case 'CANCELLED':
+        return 'Your connection was reported cancelled.';
+      case 'TRACK_RECORD':
+        return 'Your connection is late so often that its record can back your appeal.';
+      default:
+        return 'The recorded delay explains your lateness.';
+    }
   }
 
   protected delayText(c: LatenessConnection): string {

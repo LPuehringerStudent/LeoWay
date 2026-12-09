@@ -39,6 +39,7 @@ describe('LatenessPage (#121)', () => {
             minutesLate: 3,
             connection: null,
             appealable: false,
+            appealBasis: null,
             appeal: null,
           },
           {
@@ -57,6 +58,7 @@ describe('LatenessPage (#121)', () => {
               cancelled: false,
             },
             appealable: false,
+            appealBasis: null,
             appeal: null,
           },
         ],
@@ -95,6 +97,7 @@ describe('LatenessPage (#121)', () => {
               cancelled: false,
             },
             appealable: false,
+            appealBasis: null,
             appeal: null,
           },
         ],
@@ -137,6 +140,7 @@ describe('LatenessPage (#121)', () => {
             cancelled: false,
           },
           appealable: true,
+          appealBasis: 'DELAY',
           appeal: null,
         },
         {
@@ -147,6 +151,7 @@ describe('LatenessPage (#121)', () => {
           minutesLate: 30,
           connection: null,
           appealable: false,
+            appealBasis: null,
           appeal: null,
         },
       ],
@@ -162,6 +167,7 @@ describe('LatenessPage (#121)', () => {
       expect(items[1].querySelector('button')).toBeNull();
       const draft = items[0].querySelector('button') as HTMLButtonElement;
       expect(draft.textContent).toContain('Draft appeal');
+      expect(items[0].textContent).toContain('The recorded delay explains your lateness.');
       draft.click();
       await fixture.whenStable();
       fixture.detectChanges();

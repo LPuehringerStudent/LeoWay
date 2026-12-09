@@ -59,6 +59,7 @@ class DelayStatsResourceTest {
                 .body("connections[1].summary.latePercent", equalTo(50.0f))
                 .body("connections[1].summary.averageDelay", equalTo(5.0f))
                 .body("connections[1].summary.p90Delay", equalTo(6.6f))
+                .body("connections[1].summary.typicalLateDelay", equalTo(7.0f))
                 .body("connections[1].weekdays.day", contains(1, 2, 3, 4))
                 .body("connections[1].weekdays[1].summary.latePercent", equalTo(0.0f))
                 .body("connections[1].weekdays[2].summary.latePercent", nullValue());
@@ -70,10 +71,20 @@ class DelayStatsResourceTest {
                 .queryParam("stop", "60501780").get(API + "/csv").then().statusCode(200)
                 .header("Content-Disposition", containsString("connection-statistics.csv"))
                 .contentType(containsString("text/csv")).extract().asString();
-        assertTrue(csv.contains("2026-11-30,2026-12-01,\"60501780\",\"Limesstraße\",\"19\",07:31,,3,2,2,1,50.0,5.0,6.6"));
+        assertTrue(csv.contains("2026-11-30,2026-12-01,\"60501780\",\"Limesstraße\",\"19\",07:31,,3,2,2,1,50.0,5.0,6.6,7.0"));
         assertTrue(csv.contains("07:31,1,3,1,1,1,100.0,7.0,7.0"));
         assertFalse(csv.contains("60500120"));
         assertFalse(csv.contains("stats-test-"));
+    }
+
+    @Test
+    void sortOrderMatchesInTheReportAndCsv() {
+        given().queryParam("sort", "late").get(API).then().statusCode(200)
+                .body("connections.line", contains("19", "3"));
+        String csv = given().queryParam("sort", "late").get(API + "/csv")
+                .then().statusCode(200).extract().asString();
+        assertTrue(csv.indexOf("\"19\",07:31") < csv.indexOf("\"3\",07:39"));
+        given().queryParam("sort", "unknown").get(API).then().statusCode(400);
     }
 
     @Test

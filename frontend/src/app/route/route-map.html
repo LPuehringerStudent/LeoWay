@@ -1,0 +1,63 @@
+<section class="map-shell board" aria-labelledby="route-map-heading">
+  <header class="map-heading">
+    <h3 id="route-map-heading">Route map</h3>
+    <span class="map-mode">{{ trip().length ? 'Trip path' : 'Stop overview' }}</span>
+  </header>
+
+  <div class="map-layout">
+    <div
+      class="map-canvas"
+      #canvas
+      role="region"
+      aria-label="Interactive route map. Use arrow keys to pan, plus and minus to zoom."
+    ></div>
+
+    @if (trip().length) {
+      <section class="trip-legend" aria-labelledby="trip-steps-heading">
+        <h4 id="trip-steps-heading">Typical weekday trip</h4>
+        <ol>
+          @for (step of trip(); track $index) {
+            <li>
+              <span class="leg-swatch" [class.walk]="step.leg.mode === 'WALK'"
+                [style.border-color]="step.color" aria-hidden="true"></span>
+              <div>
+                <strong>{{ step.label }}</strong>
+                <span>{{ step.leg.from.name }} → {{ step.leg.to.name }}</span>
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+    } @else {
+      <div class="map-caption">
+        <dl aria-label="Selected stops">
+          <div>
+            <dt><span class="stop-mark" aria-hidden="true">A</span> Home stop</dt>
+            <dd>{{ home()?.name ?? 'Choose a stop' }}</dd>
+          </div>
+          <div>
+            <dt><span class="stop-mark school" aria-hidden="true">B</span> School stop</dt>
+            <dd>{{ school()?.name ?? 'Choose a stop' }}</dd>
+          </div>
+        </dl>
+        @if (home() && school()) {
+          <p>
+            {{ mapped()
+              ? 'The dashed line connects your stops. It is not the bus route.'
+              : 'Stop positions are not available yet. You can still save this route.' }}
+          </p>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+@if (unavailable()) {
+  <p class="map-notice" role="status">
+    The map is unavailable right now. You can still choose stops and save your route.
+  </p>
+}
+<p class="map-help">
+  Map tiles from OpenStreetMap. Stop locations from the configured transport data source.
+  OpenStreetMap receives your IP address and the requested map area.
+</p>

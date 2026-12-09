@@ -1,0 +1,85 @@
+:host { display: block; min-width: 0; container-type: inline-size; }
+.map-shell { padding: 0; border-top: var(--rule-w) solid var(--amber); }
+.map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--night-line);
+}
+.map-heading h3 { font-size: var(--step-2); }
+.map-mode {
+  color: var(--on-night-muted);
+  border: 1px solid var(--night-line);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--step--1);
+}
+.map-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+.map-canvas {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  min-height: clamp(20rem, 42vw, 32rem);
+  background: var(--night-2);
+}
+.map-caption, .trip-legend {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--night-line);
+  overflow-wrap: anywhere;
+}
+.map-caption dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+.map-caption dt, .map-caption p, .trip-legend li div span {
+  color: var(--on-night-muted);
+  font-size: var(--step--1);
+}
+.map-caption dd { margin: 0; font-weight: 600; }
+.map-caption p { margin-block-start: var(--space-3); }
+.stop-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--on-night);
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  font: 700 1rem var(--display);
+}
+.stop-mark.school { background: var(--amber); color: var(--on-amber); }
+.trip-legend h4 { margin: 0; font: 700 var(--step-1)/1.1 var(--display); }
+.trip-legend ol {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trip-legend li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--night-line);
+}
+.trip-legend li div { display: grid; }
+.leg-swatch { align-self: start; border-top: 3px solid; margin-top: 0.65rem; }
+.leg-swatch.walk { border-top-style: dotted; }
+.map-help { color: var(--muted); font-size: var(--step--1); margin-top: var(--space-2); }
+.map-notice {
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  background: var(--amber);
+  color: var(--on-amber);
+}
+@container (min-width: 36rem) {
+  .map-layout { grid-template-columns: minmax(0, 1fr) minmax(11rem, 30%); }
+  .trip-legend, .map-caption { border-top: 0; border-left: 1px solid var(--night-line); }
+  .map-caption dl { grid-template-columns: 1fr; }
+}

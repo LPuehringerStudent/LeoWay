@@ -1,7 +1,45 @@
 @import './leaflet/leaflet.css';
 
-.commute-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 3px 12px #102b4740; background: var(--night); color: white; font: 700 14px var(--display); }
-.commute-pin b { transform: rotate(45deg); }
-.commute-pin--b span { background: var(--amber); color: var(--night); }
-.leaflet-top.leaflet-right { top: 3.25rem; }
-.leaflet-container { font-family: inherit; }
+.map-canvas.leaflet-container {
+  background: var(--night-2);
+  font-family: var(--body);
+}
+.map-canvas .route-basemap {
+  filter: grayscale(1) invert(1) brightness(0.9) contrast(0.95);
+}
+.map-canvas .leaflet-control-zoom {
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.map-canvas .leaflet-control-zoom a {
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 2.75rem;
+  background: var(--night);
+  color: var(--on-night);
+  border-radius: var(--radius);
+  border-color: var(--night-line);
+}
+.map-canvas .leaflet-control-zoom a:hover,
+.map-canvas .leaflet-control-zoom a:focus-visible { background: var(--amber); color: var(--on-amber); }
+.map-canvas .leaflet-control-zoom a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.map-canvas .leaflet-control-zoom a.leaflet-disabled { color: var(--on-night-muted); }
+.map-canvas .leaflet-control-attribution { background: var(--night); color: var(--on-night-muted); }
+.map-canvas .leaflet-control-attribution a { color: var(--on-night); text-decoration: underline; }
+.map-canvas .trip-ride, .map-canvas .trip-walk, .map-canvas .trip-preview {
+  filter: drop-shadow(0 1px 2px var(--night));
+}
+.commute-pin span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 24%, transparent);
+  background: var(--night);
+  color: var(--on-night);
+  font: 700 1rem var(--display);
+}
+.commute-pin--b span { background: var(--amber); color: var(--on-amber); }

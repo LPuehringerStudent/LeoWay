@@ -66,6 +66,7 @@ describe('RouteMap', () => {
     });
     fixture.detectChanges();
     const text = fixture.nativeElement.querySelector('.trip-legend').textContent;
+    expect(fixture.nativeElement.querySelector('.map-mode').textContent).toContain('Trip path');
     expect(text).toContain('Tram 3');
     expect(text).toContain('Walk');
     expect(text).toContain('Bus 19');
@@ -80,6 +81,8 @@ describe('RouteMap', () => {
       request.flush({ legs: [] }, { status, statusText: status === 200 ? 'OK' : 'Unavailable' });
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('The dashed line connects your stops');
+      expect(fixture.nativeElement.querySelector('.map-caption dl').textContent).toContain(home.name);
+      expect(fixture.nativeElement.querySelector('.map-caption dl').textContent).toContain(school.name);
       expect(fixture.nativeElement.querySelector('.trip-legend')).toBeNull();
     },
   );
@@ -90,5 +93,15 @@ describe('RouteMap', () => {
     fixture.detectChanges();
     expect(request.cancelled).toBe(true);
     expect(fixture.nativeElement.textContent).toContain('Stop overview');
+  });
+
+  it('shows which stop still needs to be selected', () => {
+    const fixture = TestBed.createComponent(RouteMap);
+    fixture.componentRef.setInput('home', home);
+    fixture.detectChanges();
+    const stops = fixture.nativeElement.querySelector('.map-caption dl');
+    expect(stops.textContent).toContain(home.name);
+    expect(stops.textContent).toContain('School stop');
+    expect(stops.textContent).toContain('Choose a stop');
   });
 });

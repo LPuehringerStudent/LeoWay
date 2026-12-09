@@ -20,6 +20,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
@@ -43,18 +44,19 @@ public class DelayStatsResource {
     @Schema(name = "StatisticsStop")
     public record Stop(String id, String name) {}
     @Schema(name = "ConnectionStatisticsReport")
-    public record Report(LocalDate from, LocalDate to, String stop, int lateAfterMinutes,
-                         List<Stop> stops, List<Connection> connections) {}
+    public record Report(LocalDate from, LocalDate to, String stop, String line, int lateAfterMinutes,
+                         List<Stop> stops, List<String> lines, List<Connection> connections) {}
 
     @GET
     @Authenticated
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Rank recorded departures by late share",
-            description = "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional recorder stop ID. "
+            description = "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional stop ID and line. "
                     + "Missing delays and cancellations are excluded from delay metrics.")
     @APIResponse(responseCode = "200", description = "Ranked statistics and weekday breakdowns")
-    @APIResponse(responseCode = "400", description = "Invalid dates, date range or stop ID")
-    public Report list(@QueryParam("from") String from, @QueryParam("to") String to, @QueryParam("stop") String stop) {
+    @APIResponse(responseCode = "400", description = "Invalid date range, stop ID or line")
+    public Report list(@QueryParam("from") String from, @QueryParam("to") String to, @QueryParam("stop") String stop,
+                       @QueryParam("line") String line) {
         var now = clock.instant();
         LocalDate today = now.atZone(LeaveBy.VIENNA).toLocalDate();
         LocalDate end = date(to, today);
@@ -65,12 +67,22 @@ public class DelayStatsResource {
         if (stop != null && !stop.matches("[0-9A-Za-z:._-]{1,60}")) {
             throw Errors.badRequest("Choose a valid stop.");
         }
+        if (line != null && (line.isBlank() || line.length() > 60 || line.chars().anyMatch(Character::isISOControl))) {
+            throw Errors.badRequest("Choose a valid line.");
+        }
         List<Connection> connections = service.connections(start, end, stop, now);
         Map<String, Stop> stops = new LinkedHashMap<>();
         watchedStops.forEach(id -> stops.put(id, new Stop(id, WatchedStops.name(id))));
         connections.forEach(c -> stops.putIfAbsent(c.stopId(), new Stop(c.stopId(), WatchedStops.name(c.stopId()))));
         if (stop != null) stops.putIfAbsent(stop, new Stop(stop, WatchedStops.name(stop)));
-        return new Report(start, end, stop, service.lateAfterMinutes(), List.copyOf(stops.values()), connections);
+        // Keep the other lines and the selected line available, even when it has no runs in this period.
+        var lines = new TreeSet<String>();
+        connections.stream().map(Connection::line).filter(name -> !name.isBlank()).forEach(lines::add);
+        if (line != null) lines.add(line);
+        List<Connection> selected = line == null ? connections
+                : connections.stream().filter(c -> line.equals(c.line())).toList();
+        return new Report(start, end, stop, line, service.lateAfterMinutes(),
+                List.copyOf(stops.values()), List.copyOf(lines), selected);
     }
 
     @GET
@@ -79,9 +91,10 @@ public class DelayStatsResource {
     @Produces("text/csv")
     @Operation(summary = "Download the same ranked statistics and weekday breakdowns as CSV")
     @APIResponse(responseCode = "200", description = "CSV download; ISO weekday 1 is Monday, blank is the overall figure")
-    @APIResponse(responseCode = "400", description = "Invalid dates, date range or stop ID")
-    public Response csv(@QueryParam("from") String from, @QueryParam("to") String to, @QueryParam("stop") String stop) {
-        Report report = list(from, to, stop);
+    @APIResponse(responseCode = "400", description = "Invalid date range, stop ID or line")
+    public Response csv(@QueryParam("from") String from, @QueryParam("to") String to, @QueryParam("stop") String stop,
+                        @QueryParam("line") String line) {
+        Report report = list(from, to, stop, line);
         StringBuilder csv = new StringBuilder("from,to,stop_id,stop,line,planned_time,iso_weekday,late_after_minutes,"
                 + "recorded_runs,measured_runs,late_runs,late_percent,average_delay_minutes,p90_delay_minutes\r\n");
         for (Connection c : report.connections()) {

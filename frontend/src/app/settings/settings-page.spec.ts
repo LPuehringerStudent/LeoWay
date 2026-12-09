@@ -16,12 +16,25 @@ describe('SettingsPage', () => {
     fixture.detectChanges();
     http.expectOne('/api/session').flush({ username: 'student', admin: false });
     await vi.waitFor(() => {
-      http.expectOne('/api/me/webuntis').flush({ connected: false });
+      http.expectOne('/api/me/webuntis').flush({
+        connected: false,
+        syncedAt: '2026-12-09T05:30:00Z',
+      });
+    });
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      http.expectOne('/api/me/alerts').flush([]);
     });
     fixture.detectChanges();
 
     const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('#webhook')).not.toBeNull();
+    expect(page.querySelector('#email')).not.toBeNull();
+    expect(page.textContent).toContain('Last timetable sync');
     const dialog = page.querySelector('dialog')!;
+    const description = page.querySelector('#' + dialog.getAttribute('aria-describedby'))!;
+    expect(description.textContent).toContain('lateness entries, appeals and warnings');
+    expect(description.textContent).toContain('Recorded public transport delays stay.');
     // The test DOM does not implement native modal behavior.
     dialog.showModal = () => { dialog.open = true; };
     dialog.close = () => { dialog.open = false; };

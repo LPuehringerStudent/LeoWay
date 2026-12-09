@@ -12,7 +12,7 @@ import { SettingsPage } from './settings/settings-page';
 
 export const routes: Routes = [
   { path: '', component: HomePage, pathMatch: 'full', title: 'LeoWay' },
-  { path: 'route', component: RoutePage, title: 'Route and alerts' },
+  { path: 'route', component: RoutePage, title: 'Route · LeoWay' },
   { path: 'connect', component: ConnectPage, title: 'Connect WebUntis' },
   { path: 'privacy', component: PrivacyPage, title: 'Privacy' },
   { path: 'admin/feeds', component: AdminFeedsPage, title: 'Feed status · LeoWay' },

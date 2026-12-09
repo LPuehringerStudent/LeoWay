@@ -41,11 +41,7 @@
     </section>
 
     @if (!noStudentAccount()) {
-      <section class="card" aria-labelledby="channels-heading">
-        <h2 id="channels-heading">Alert channels</h2>
-        <p>Manage Discord and email alerts on the Route page.</p>
-        <a class="btn btn--secondary" routerLink="/route">Manage alerts on Route</a>
-      </section>
+      <app-alerts-card />
 
       <section class="card delete-card" aria-labelledby="delete-heading">
         <h2 id="delete-heading">Delete account</h2>

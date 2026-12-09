@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiClient } from '../core/api-client';
 import { Session } from '../core/session';
 import { WebUntisApi, WebUntisStatus } from '../core/webuntis-api';
+import { AlertsCard } from './alerts-card';
 
 const syncFormat = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium',
@@ -14,7 +15,7 @@ const syncFormat = new Intl.DateTimeFormat('en-GB', {
 
 @Component({
   selector: 'app-settings-page',
-  imports: [RouterLink],
+  imports: [RouterLink, AlertsCard],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.css',
 })

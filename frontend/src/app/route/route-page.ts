@@ -9,14 +9,13 @@ import { RoutesApi, SavedRoute } from '../core/routes-api';
 import { Stop, StopsApi } from '../core/stops-api';
 import { RouteEditor, RoutePreview } from './route-editor';
 import { RouteMap } from './route-map';
-import { AlertsCard } from './alerts-card';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RECONNECT_REQUIRED } from '../core/session-errors';
 
 /** Own saved routes and WebUntis connection for students, including admins with student access. */
 @Component({
   selector: 'app-route-page',
-  imports: [GuestPanel, RouterLink, RouteEditor, RouteMap, AlertsCard],
+  imports: [GuestPanel, RouterLink, RouteEditor, RouteMap],
   templateUrl: './route-page.html',
   styleUrls: ['../connect/connect-page.css', './route-page.css'],
 })

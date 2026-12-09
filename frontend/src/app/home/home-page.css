@@ -45,6 +45,15 @@
 .way-home__ride { font-weight: 600; }
 .way-home__leave { color: var(--muted); }
 
+/* Delay risk (F11) */
+.risk__summary { font-weight: 600; }
+.risk__level { padding: 0.05rem 0.4rem; border-radius: 0.25rem; }
+.risk__level--high { background: var(--late); color: #fff; }
+.risk__level--medium { background: #fff1d6; color: #6b4500; }
+.risk__level--low { background: #e3f3e8; color: var(--ok); }
+.risk__advice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.risk__advice p { margin: 0; }
+
 /* Live data */
 .feed { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
 .feed__dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--muted); flex: none; }

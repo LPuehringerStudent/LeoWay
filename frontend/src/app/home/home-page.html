@@ -97,6 +97,41 @@
       }
     </section>
 
+    @if (h.risk; as r) {
+      @if (r.status === 'OK' || r.status === 'NOT_ENOUGH_HISTORY') {
+        <section class="card risk" aria-labelledby="risk-heading">
+          <h2 id="risk-heading">Delay risk</h2>
+          <p class="risk__summary">
+            Line {{ r.connection }} at <time [attr.datetime]="r.plannedDeparture">{{ clock(r.plannedDeparture!) }}</time>
+            · {{ weekday(r.weekday) }}@if (r.status === 'OK') {&ngsp;·
+              <span [class]="'risk__level risk__level--' + r.level!.toLowerCase()">{{ riskLevel(r.level) }}</span>
+            }
+          </p>
+          @if (r.status === 'NOT_ENOUGH_HISTORY') {
+            <p>Not enough history yet: {{ r.history?.runs ?? 0 }} of 10 recorded mornings. No buffer is suggested.</p>
+          } @else {
+            @if (r.leaveEarlierMinutes! > 0) {
+              <div class="risk__advice">
+                <p id="risk-advice"><strong>Leave {{ r.leaveEarlierMinutes }} min earlier</strong>
+                  ({{ r.suggestedBuffer }} min buffer instead of {{ r.currentBuffer }})</p>
+                <button type="button" class="btn" aria-describedby="risk-advice" [disabled]="accepting()"
+                  (click)="useBuffer(r)">{{ accepting() ? 'Saving…' : 'Use buffer' }}</button>
+              </div>
+              @if (acceptError(); as e) {
+                <p class="error" role="alert">{{ e }}</p>
+              }
+            } @else if (r.level === 'LOW') {
+              <p>No extra buffer needed.</p>
+            } @else {
+              <p>Your {{ r.currentBuffer }} min buffer already covers it.</p>
+            }
+            <p class="muted">Based on averages of {{ r.history!.runs }} recorded mornings:
+              {{ r.history!.lateRuns }} were more than {{ r.history!.lateAfterMinutes }} min late.</p>
+          }
+        </section>
+      }
+    }
+
     @if (h.wayHome; as w) {
       @if (w.status === 'OK' || w.status === 'NO_CONNECTION') {
         <section class="card way-home" aria-labelledby="way-home-heading">

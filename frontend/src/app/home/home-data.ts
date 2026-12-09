@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { LeaveByApi, LeaveByResult } from '../core/leave-by-api';
+import { RiskApi, RiskResult } from '../core/risk-api';
 import { RoutesApi, SavedRoute } from '../core/routes-api';
 import { Session } from '../core/session';
 import { WayHomeApi, WayHomeResult } from '../core/way-home-api';
@@ -24,6 +25,8 @@ export type HomeData =
       loadedAt: Date;
       /** Connections home after the last lesson (F05); null if they could not be loaded. */
       wayHome?: WayHomeResult | null;
+      /** Risk and buffer suggestion for the next connection (F11); null if it could not be loaded. */
+      risk?: RiskResult | null;
       /** True if the refresh failed and leaveBy is the last good result (see keepLastLeaveBy). */
       outdated?: boolean;
     };
@@ -35,6 +38,7 @@ export class HomeDataService {
   private readonly routesApi = inject(RoutesApi);
   private readonly leaveByApi = inject(LeaveByApi);
   private readonly wayHomeApi = inject(WayHomeApi);
+  private readonly riskApi = inject(RiskApi);
 
   async load(): Promise<HomeData> {
     const me = await this.session.refresh();
@@ -44,11 +48,12 @@ export class HomeDataService {
       if (error instanceof HttpErrorResponse && error.status === 403) reconnectRequired = true;
       return null;
     };
-    const [webUntis, routes, leaveBy, wayHome] = await Promise.all([
+    const [webUntis, routes, leaveBy, wayHome, risk] = await Promise.all([
       firstValueFrom(this.webUntis.status()).catch(unavailable),
       firstValueFrom(this.routesApi.list()).catch(unavailable),
       firstValueFrom(this.leaveByApi.get()).catch(unavailable),
       firstValueFrom(this.wayHomeApi.get()).catch(unavailable),
+      firstValueFrom(this.riskApi.get()).catch(unavailable),
     ]);
     return {
       kind: 'student',
@@ -57,9 +62,15 @@ export class HomeDataService {
       routes,
       leaveBy,
       wayHome,
+      risk,
       loadedAt: new Date(),
       ...(reconnectRequired ? { reconnectRequired: true } : {}),
     };
+  }
+
+  /** Uses the suggested buffer on the route (F11); Home reloads afterwards so the leave-by time moves. */
+  async acceptBuffer(risk: RiskResult): Promise<void> {
+    await firstValueFrom(this.riskApi.acceptBuffer(risk.routeId!, risk.date!));
   }
 }
 

@@ -17,6 +17,7 @@ describe('HomeDataService', () => {
       http.expectOne('/api/me/routes').flush(null, { status: 403, statusText: 'Forbidden' });
       http.expectOne('/api/me/leave-by').flush(null, { status: 403, statusText: 'Forbidden' });
       http.expectOne('/api/me/way-home').flush(null, { status: 403, statusText: 'Forbidden' });
+      http.expectOne('/api/me/risk').flush(null, { status: 403, statusText: 'Forbidden' });
     });
     expect(await result).toEqual({
       kind: 'student',
@@ -25,6 +26,7 @@ describe('HomeDataService', () => {
       routes: null,
       leaveBy: null,
       wayHome: null,
+      risk: null,
       loadedAt: expect.any(Date),
       reconnectRequired: true,
     });
@@ -43,6 +45,7 @@ describe('HomeDataService', () => {
       http.expectOne('/api/me/routes').flush([]);
       http.expectOne('/api/me/leave-by').flush(null, { status: 404, statusText: 'Not Found' });
       http.expectOne('/api/me/way-home').flush(null, { status: 404, statusText: 'Not Found' });
+      http.expectOne('/api/me/risk').flush(null, { status: 404, statusText: 'Not Found' });
     });
     expect(await result).toEqual({
       kind: 'student',
@@ -51,6 +54,7 @@ describe('HomeDataService', () => {
       routes: [],
       leaveBy: null,
       wayHome: null,
+      risk: null,
       loadedAt: expect.any(Date),
     });
     expect(TestBed.inject(Session).me()?.admin).toBe(true);
@@ -79,11 +83,13 @@ describe('HomeDataService', () => {
       endsEarly: false,
       connections: [],
     });
+    http.expectOne('/api/me/risk').flush({ status: 'NO_LESSON', routeId: 1 });
 
     const data = await result;
     expect(data.kind === 'student' && data.leaveBy).toBeNull();
     expect(data.kind === 'student' && data.routes).toEqual([]);
     expect(data.kind === 'student' && data.wayHome?.status).toBe('TOO_EARLY');
+    expect(data.kind === 'student' && data.risk?.status).toBe('NO_LESSON');
     http.verify();
   });
 });

@@ -65,7 +65,7 @@ public class DelayStatsService {
                    percentile_cont(0.9) WITHIN GROUP (ORDER BY delay),
                    percentile_cont(0.8) WITHIN GROUP (ORDER BY delay)
               FROM runs
-             WHERE planned_time = ?6 AND weekday = ?7
+             WHERE planned_time = ?6 %s
             """;
 
     /**
@@ -117,16 +117,27 @@ public class DelayStatsService {
      */
     public SlotHistory slot(String line, String stopId, String plannedTime, int weekday, LocalDate from, LocalDate to,
                             Instant now) {
+        return slot(line, stopId, plannedTime, (Integer) weekday, from, to, now);
+    }
+
+    /** Like {@link #slot(String, String, String, int, LocalDate, LocalDate, Instant)}, over every weekday. */
+    public SlotHistory slot(String line, String stopId, String plannedTime, LocalDate from, LocalDate to, Instant now) {
+        return slot(line, stopId, plannedTime, null, from, to, now);
+    }
+
+    private SlotHistory slot(String line, String stopId, String plannedTime, Integer weekday, LocalDate from,
+                             LocalDate to, Instant now) {
         Instant end = to.plusDays(1).atStartOfDay(LeaveBy.VIENNA).toInstant();
-        Object[] row = (Object[]) database.createNativeQuery(SLOT_QUERY.formatted("AND stop_id = ?4 AND line = ?5"))
+        var query = database.createNativeQuery(SLOT_QUERY.formatted("AND stop_id = ?4 AND line = ?5",
+                        weekday == null ? "" : "AND weekday = ?7"))
                 .setParameter(1, from.atStartOfDay(LeaveBy.VIENNA).toInstant())
                 .setParameter(2, end.isBefore(now) ? end : now)
                 .setParameter(3, lateAfterMinutes)
                 .setParameter(4, stopId)
                 .setParameter(5, line)
-                .setParameter(6, plannedTime)
-                .setParameter(7, weekday)
-                .getSingleResult();
+                .setParameter(6, plannedTime);
+        if (weekday != null) query.setParameter(7, weekday);
+        Object[] row = (Object[]) query.getSingleResult();
         long recorded = ((Number) row[0]).longValue();
         long measured = ((Number) row[1]).longValue();
         long late = ((Number) row[2]).longValue();

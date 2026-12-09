@@ -179,6 +179,12 @@ components:
     Kind1:
       type: string
       enum:
+      - DELAY
+      - CANCELLED
+      - TRACK_RECORD
+    Kind2:
+      type: string
+      enum:
       - STOP
       - ADDRESS
     LatenessAppeal:
@@ -228,6 +234,8 @@ components:
           $ref: "#/components/schemas/LatenessConnection"
         appealable:
           type: boolean
+        appealBasis:
+          $ref: "#/components/schemas/Kind1"
         appeal:
           $ref: "#/components/schemas/LatenessAppeal"
     LatenessList:
@@ -380,7 +388,7 @@ components:
       type: object
       properties:
         kind:
-          $ref: "#/components/schemas/Kind1"
+          $ref: "#/components/schemas/Kind2"
         id:
           type: string
         name:
@@ -608,6 +616,8 @@ components:
     VerifiedDelay:
       type: object
       properties:
+        basis:
+          $ref: "#/components/schemas/Kind1"
         line:
           type: string
         stopId:
@@ -623,12 +633,35 @@ components:
         delayMinutes:
           type: integer
           format: int32
+        cancelled:
+          type: boolean
         feed:
           type: string
         source:
           $ref: "#/components/schemas/Source"
         recordedAt:
           $ref: "#/components/schemas/OffsetDateTime"
+        history:
+          $ref: "#/components/schemas/VerifiedHistory"
+    VerifiedHistory:
+      type: object
+      properties:
+        from:
+          $ref: "#/components/schemas/LocalDate"
+        to:
+          $ref: "#/components/schemas/LocalDate"
+        measuredRuns:
+          type: integer
+          format: int32
+        lateRuns:
+          type: integer
+          format: int32
+        latePercent:
+          type: integer
+          format: int32
+        lateAfterMinutes:
+          type: integer
+          format: int32
     WalkEstimate:
       type: object
       properties:
@@ -781,7 +814,8 @@ paths:
   /api/appeals/verify/{token}:
     get:
       summary: Check a delay appeal's verification link
-      description: Public. Shows only the recorded delay the appeal points to.
+      description: "Public. Shows only the recorded connection the appeal points to,\
+        \ and for a track-record appeal the departure's history."
       tags:
       - Appeals
       parameters:
@@ -1101,7 +1135,8 @@ paths:
         "404":
           description: No such entry of this student
         "409":
-          description: No recorded delay explains this lateness entry
+          description: "Nothing explains this lateness entry, or another draft for\
+            \ it was made at the same moment"
         "401":
           description: Not Authorized
         "403":

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { clock } from '../core/leave-by-api';
@@ -20,6 +20,15 @@ export class VerifyPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   protected readonly state = signal<State>({ kind: 'loading' });
   protected readonly clock = clock;
+  protected readonly heading = computed(() => {
+    const s = this.state();
+    if (s.kind !== 'ready') return 'Recorded delay';
+    return s.delay.basis === 'CANCELLED'
+      ? 'Recorded cancellation'
+      : s.delay.basis === 'TRACK_RECORD'
+        ? 'Departure that is often late'
+        : 'Recorded delay';
+  });
 
   async ngOnInit() {
     try {
@@ -39,6 +48,16 @@ export class VerifyPage implements OnInit {
       year: 'numeric',
       timeZone: 'Europe/Vienna',
     });
+  }
+
+  /** "9 October 2026" from 2026-10-09. */
+  protected date(d: string): string {
+    return new Date(`${d}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  /** A printout counts as proof for form teachers (#10). */
+  protected print() {
+    window.print();
   }
 
   protected feedName(feed: string): string {

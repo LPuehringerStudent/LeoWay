@@ -1,4 +1,4 @@
-<h1>Recorded delay</h1>
+<h1>{{ heading() }}</h1>
 @switch (state().kind) {
   @case ('loading') {
     <p role="status" class="muted">Checking the link…</p>
@@ -22,20 +22,44 @@
             <dd>{{ s.delay.stopName }} ({{ s.delay.atSchool ? 'arrival near the school' : 'departure' }})</dd>
             <dt>Planned</dt>
             <dd><time [attr.datetime]="s.delay.plannedAt">{{ clock(s.delay.plannedAt) }}</time></dd>
-            <dt>Expected with delay</dt>
-            <dd><time [attr.datetime]="s.delay.actualAt">{{ clock(s.delay.actualAt) }}</time></dd>
-            <dt>Delay</dt>
-            <dd><strong class="late">{{ s.delay.delayMinutes }} min</strong></dd>
+            @if (s.delay.cancelled) {
+              <dt>Status</dt>
+              <dd><strong class="late">Cancelled</strong></dd>
+            } @else {
+              @if (s.delay.actualAt; as actual) {
+                <dt>Expected with delay</dt>
+                <dd><time [attr.datetime]="actual">{{ clock(actual) }}</time></dd>
+              }
+              <dt>Delay</dt>
+              <dd>
+                @if (s.delay.delayMinutes === null) {
+                  no live data
+                } @else {
+                  <strong [class.late]="s.delay.delayMinutes > 0">{{ s.delay.delayMinutes }} min</strong>
+                }
+              </dd>
+            }
             <dt>Source</dt>
             <dd>{{ feedName(s.delay.feed) }}{{ s.delay.source === 'PREDICTION' ? '' : ' (timetable only)' }}</dd>
             <dt>Recorded at</dt>
             <dd><time [attr.datetime]="s.delay.recordedAt">{{ clock(s.delay.recordedAt) }}</time></dd>
           </dl>
         </section>
+        @if (s.delay.history; as h) {
+          <section class="card verify" aria-labelledby="verify-history">
+            <h2 id="verify-history">How often this departure is late</h2>
+            <p>
+              From {{ date(h.from) }} to {{ date(h.to) }} LeoWay recorded line {{ s.delay.line }} at
+              {{ clock(s.delay.plannedAt) }} {{ h.measuredRuns }} times. It was more than {{ h.lateAfterMinutes }} min
+              late <strong class="late">{{ h.lateRuns }} times ({{ h.latePercent }} %)</strong>.
+            </p>
+          </section>
+        }
         <p class="muted">
-          LeoWay recorded this delay from the public transport feed at the time shown. It shows what the source
+          LeoWay recorded this from the public transport feed at the time shown. It shows what the source
           reported, not that the student was on the vehicle. The student's lateness itself is in WebUntis.
         </p>
+        <p class="no-print"><button type="button" class="btn btn--secondary" (click)="print()">Print</button></p>
       }
     }
   }

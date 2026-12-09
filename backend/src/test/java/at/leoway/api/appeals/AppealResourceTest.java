@@ -24,6 +24,9 @@ import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,6 +49,8 @@ class AppealResourceTest {
     long unmatched;
     long otherEntry;
     long otherAppeal;
+    long cancelled;
+    long alwaysLate;
 
     @BeforeEach
     void seed() {
@@ -62,6 +67,15 @@ class AppealResourceTest {
             // 4.12.: nothing recorded.
             unmatched = entry(mia, DAY.plusDays(2), "07:00", "07:05");
             otherEntry = entry(other, DAY, "07:00", "07:13");
+            // 7.12.: the 06:52 was cancelled, 25 min late.
+            cancelled = entry(mia, DAY.plusDays(5), "07:00", "07:25");
+            record("appeal-test-c", DAY.plusDays(5), "06:52", null, "06:50", "CANCELLED");
+            // 8.12.: 20 min late; the 06:52 was only 2 min late that day, but in November it was late 5 of 12 times.
+            alwaysLate = entry(mia, DAY.plusDays(6), "07:00", "07:20");
+            record("appeal-test-a", DAY.plusDays(6), "06:52", 2, "06:50", null);
+            for (int i = 0; i < 12; i++) {
+                record("appeal-test-h" + i, LocalDate.of(2026, 11, 2 + i), "06:52", i < 5 ? 8 : 1, "06:50", null);
+            }
             long row = record("appeal-test-19", DAY, "06:52", 11, "06:58");
             record("appeal-test-19b", DAY.plusDays(1), "06:52", 4, "06:58");
             DelayAppeal a = new DelayAppeal();
@@ -110,6 +124,10 @@ class AppealResourceTest {
     }
 
     static long record(String trip, LocalDate day, String plannedZ, int delay, String collectedZ) {
+        return record(trip, day, plannedZ, (Integer) delay, collectedZ, null);
+    }
+
+    static long record(String trip, LocalDate day, String plannedZ, Integer delay, String collectedZ, String status) {
         DelayRecord r = new DelayRecord();
         r.source = "linz-ag";
         r.tripId = trip;
@@ -120,6 +138,7 @@ class AppealResourceTest {
         r.plannedAt = Instant.parse(day + "T" + plannedZ + ":00Z");
         r.reportedDelay = delay;
         r.collectedAt = Instant.parse(day + "T" + collectedZ + ":00Z");
+        r.tripStatus = status;
         r.persist();
         return r.id;
     }
@@ -157,6 +176,7 @@ class AppealResourceTest {
 
         given().get("/api/me/lateness/" + matched).then().statusCode(200)
                 .body("appealable", equalTo(true))
+                .body("appealBasis", equalTo("DELAY"))
                 .body("appeal.id", equalTo(draft.getInt("id")));
     }
 
@@ -193,5 +213,89 @@ class AppealResourceTest {
         given().get("/api/appeals/verify/" + token(second.getString("verifyUrl"))).then().statusCode(404)
                 .body("errors[0]", equalTo("Link not valid"));
         given().get("/api/me/lateness/" + matched).then().statusCode(200).body("appeal", nullValue());
+    }
+
+    @Test
+    void cancelledTripsCanBeAppealed() {
+        given().get("/api/me/lateness/" + cancelled).then().statusCode(200)
+                .body("appealable", equalTo(true)).body("appealBasis", equalTo("CANCELLED"));
+        String url = given().post("/api/me/lateness/" + cancelled + "/appeal").then().statusCode(200)
+                .body("body", containsString("My connection that morning was cancelled: line 19, arrival at "
+                        + "Meixnerkreuzung planned at 07:52 (recorded by LeoWay at 07:50)."))
+                .body("body", containsString("You can check the recorded cancellation here"))
+                .extract().path("verifyUrl");
+        given().get("/api/appeals/verify/" + token(url)).then().statusCode(200)
+                .body("basis", equalTo("CANCELLED"))
+                .body("cancelled", equalTo(true))
+                .body("delayMinutes", nullValue())
+                .body("actualAt", nullValue())
+                .body("history", nullValue());
+    }
+
+    @Test
+    void aDepartureThatIsAlwaysLateCanBeAppealed() {
+        given().get("/api/me/lateness/" + alwaysLate).then().statusCode(200)
+                .body("appealable", equalTo(true)).body("appealBasis", equalTo("TRACK_RECORD"));
+        String url = given().post("/api/me/lateness/" + alwaysLate + "/appeal").then().statusCode(200)
+                .body("body", containsString("My connection that morning is late very often: line 19, arrival at "
+                        + "Meixnerkreuzung planned at 07:52. Between 9 October 2026 and 7 December 2026 LeoWay "
+                        + "recorded it 14 times, and it was more than 3 min late 7 times (50 %)."))
+                .body("body", containsString("You can check these figures here"))
+                .extract().path("verifyUrl");
+        given().get("/api/appeals/verify/" + token(url)).then().statusCode(200)
+                .body("basis", equalTo("TRACK_RECORD"))
+                .body("delayMinutes", equalTo(2))
+                .body("history.from", equalTo("2026-10-09"))
+                .body("history.to", equalTo("2026-12-07"))
+                .body("history.measuredRuns", equalTo(14))
+                .body("history.lateRuns", equalTo(7))
+                .body("history.latePercent", equalTo(50))
+                .body("history.lateAfterMinutes", equalTo(3));
+    }
+
+    @Test
+    void simultaneousDraftsGive409() throws Exception {
+        CountDownLatch inserted = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        // Another draft for the same entry, saved but not committed yet, like a request running at the same moment.
+        CompletableFuture<Void> other = CompletableFuture.runAsync(() -> QuarkusTransaction.requiringNew().run(() -> {
+            DelayAppeal a = new DelayAppeal();
+            a.studentId = mia;
+            a.latenessEntryId = matched;
+            a.delayRecordId = DelayRecord.<DelayRecord>find("tripId", "appeal-test-19").firstResult().id;
+            a.atSchool = true;
+            a.tokenHash = AppealTokens.hash(AppealTokens.create());
+            a.createdAt = NOW;
+            a.expiresAt = NOW.plus(Duration.ofDays(30));
+            a.persistAndFlush();
+            inserted.countDown();
+            try {
+                release.await(10, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }));
+        assertTrue(inserted.await(10, TimeUnit.SECONDS));
+        CompletableFuture<JsonPath> request = CompletableFuture.supplyAsync(() ->
+                given().post("/api/me/lateness/" + matched + "/appeal").then().extract().jsonPath());
+        Thread.sleep(500); // the request now waits for the other draft's row
+        release.countDown();
+        other.get(10, TimeUnit.SECONDS);
+        JsonPath answer = request.get(10, TimeUnit.SECONDS);
+        assertEquals("An appeal for this entry was drafted at the same moment. Reload the page.",
+                answer.getString("errors[0]"));
+        assertEquals(1L, QuarkusTransaction.requiringNew().call(() -> DelayAppeal.count("latenessEntryId", matched)));
+    }
+
+    @Test
+    void smallDelaysAreNoProof() {
+        QuarkusTransaction.requiringNew().run(() -> {
+            LatenessEntry e = LatenessEntry.findById(matched);
+            e.endAt = Instant.parse(DAY + "T07:04:00Z");
+            DelayRecord.delete("tripId = 'appeal-test-19' or tripId like 'appeal-test-h%'");
+            record("appeal-test-19s", DAY, "06:52", 2, "06:58");
+        });
+        given().get("/api/me/lateness/" + matched).then().statusCode(200).body("appealable", equalTo(false));
+        given().post("/api/me/lateness/" + matched + "/appeal").then().statusCode(409);
     }
 }

@@ -86,3 +86,10 @@ p { margin: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+
+/* Printouts, for example of an appeal's verification page (#10): content only, no navigation or buttons. */
+@media print {
+  .skip, .bar, .foot, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+}

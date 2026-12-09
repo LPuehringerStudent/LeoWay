@@ -8,6 +8,7 @@ export interface DelaySummary {
   latePercent: number | null;
   averageDelay: number | null;
   p90Delay: number | null;
+  typicalLateDelay: number | null;
 }
 
 export interface ConnectionStats {
@@ -18,14 +19,17 @@ export interface ConnectionStats {
   weekdays: { day: number; summary: DelaySummary }[];
 }
 
-export interface StatsFilter {
-  from: string;
-  to: string;
+export interface StatsQuery {
+  from?: string;
+  to?: string;
   stop: string | null;
   line: string | null;
+  sort?: string;
 }
 
-export interface StatsReport extends StatsFilter {
+export interface StatsReport extends StatsQuery {
+  from: string;
+  to: string;
   lateAfterMinutes: number;
   stops: { id: string; name: string }[];
   lines: string[];
@@ -36,19 +40,22 @@ export interface StatsReport extends StatsFilter {
 export class ConnectionStatsApi {
   private readonly api = inject(ApiClient);
 
-  list(filter?: StatsFilter) {
+  list(filter?: StatsQuery) {
     return this.api.get<StatsReport>(`/api/stats/connections${this.query(filter)}`);
   }
 
-  csvUrl(filter: StatsFilter) {
+  csvUrl(filter: StatsQuery) {
     return this.api.url(`/api/stats/connections/csv${this.query(filter)}`);
   }
 
-  private query(filter?: StatsFilter) {
+  private query(filter?: StatsQuery) {
     if (!filter) return '';
-    const params = new URLSearchParams({ from: filter.from, to: filter.to });
+    const params = new URLSearchParams();
+    if (filter.from) params.set('from', filter.from);
+    if (filter.to) params.set('to', filter.to);
     if (filter.stop) params.set('stop', filter.stop);
     if (filter.line) params.set('line', filter.line);
-    return `?${params}`;
+    if (filter.sort) params.set('sort', filter.sort);
+    return params.size ? `?${params}` : '';
   }
 }

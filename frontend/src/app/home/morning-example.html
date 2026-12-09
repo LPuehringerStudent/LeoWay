@@ -1,0 +1,30 @@
+  <section class="morning-section" aria-labelledby="morning-heading">
+    <div class="section-head">
+      <span class="section-head__no" aria-hidden="true">01</span>
+      <h2 id="morning-heading">One school morning</h2>
+      <p>From the first lesson back to the minute you leave the house.</p>
+    </div>
+    <figure class="example morning-example">
+      <p class="example__tag">Example</p>
+      <div class="morning-example__sign board">
+        <p class="morning-example__label">First lesson 7:55</p>
+        <p class="morning-example__label">Leave by</p>
+        <span class="digits morning-example__leave"><app-dot-matrix text="07:21" /></span>
+      </div>
+      <ol class="morning">
+        @for (step of exampleMorning; track step.time) {
+          <li class="morning__step" [class.morning__step--up]="$odd" [class.morning__step--key]="step.key" [style.--at.%]="step.at">
+            <span class="morning__dot" aria-hidden="true"></span>
+            <span class="morning__time">{{ step.time }}</span>
+            <span class="morning__what">
+              @if (step.line) {<span class="line-badge line-badge--ink" aria-hidden="true">{{ step.line }}</span>&ngsp;}
+              {{ step.what }}
+            </span>
+            <span class="morning__where">{{ step.where }}</span>
+          </li>
+        }
+      </ol>
+      <figcaption class="morning-example__caption">Trip from our MOTIS planner for Friday 4 December 2026, arriving by
+        7:55. The walks (10 min to the stop, 3 min to the door) and the 5-minute buffer are example settings.</figcaption>
+    </figure>
+  </section>

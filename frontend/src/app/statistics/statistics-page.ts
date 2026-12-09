@@ -3,10 +3,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
-import { catchError, combineLatest, forkJoin, map, Observable, of, startWith, Subject, switchMap, tap } from 'rxjs';
+import { catchError, combineLatest, forkJoin, from, map, Observable, of, startWith, Subject, switchMap, tap } from 'rxjs';
 import { ConnectionStats, ConnectionStatsApi, StatsQuery, StatsReport } from '../core/connection-stats-api';
 import { RiskApi } from '../core/risk-api';
 import { RoutesApi } from '../core/routes-api';
+import { GuestPanel } from '../shared/guest-panel';
 
 const MIN_RUNS = 5;
 const COLUMNS = [
@@ -20,7 +21,7 @@ type Column = typeof COLUMNS[number]['key'];
 
 @Component({
   selector: 'app-statistics-page',
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, GuestPanel, RouterLink],
   templateUrl: './statistics-page.html',
   styleUrl: './statistics-page.css',
 })
@@ -32,10 +33,18 @@ export class StatisticsPage implements OnInit {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly reload = new Subject<void>();
+  private preferredTime?: string;
 
   protected readonly report = signal<StatsReport | null>(null);
   protected readonly loading = signal(true);
   protected readonly needsLogin = signal(false);
+  /** Public departure figures from the design preview (#153). */
+  protected readonly exampleStats = [
+    { line: '19', time: '07:21', stop: 'Limesstraße', runs: 7, late: 43, avg: 7.0 },
+    { line: '19', time: '07:20', stop: 'Meixnerkreuzung', runs: 7, late: 43, avg: 6.4 },
+    { line: '11', time: '07:36', stop: 'Limesstraße', runs: 7, late: 43, avg: 3.1 },
+    { line: '191', time: '07:42', stop: 'Meixnerkreuzung', runs: 5, late: 40, avg: 3.2 },
+  ];
   protected readonly error = signal('');
   protected readonly selected = signal<ConnectionStats | null>(null);
   protected readonly sort = signal('-late');
@@ -68,14 +77,15 @@ export class StatisticsPage implements OnInit {
       takeUntilDestroyed(this.destroyRef),
     ).subscribe(result => {
       if (result) {
-        const { report, preferredTime } = result;
+        const report = result;
         const current = this.selected();
         const selected = report.connections.find(row => current && this.key(row) === this.key(current))
-          ?? report.connections.find(row => row.plannedTime === preferredTime)
+          ?? report.connections.find(row => row.plannedTime === this.preferredTime)
           ?? report.connections[0]
           ?? null;
         this.report.set(report);
         this.selected.set(selected);
+        this.preferredTime = undefined;
         this.sort.set(report.sort ?? '-late');
       } else {
         this.report.set(null);
@@ -85,7 +95,7 @@ export class StatisticsPage implements OnInit {
     });
   }
 
-  private load(params: ParamMap): Observable<{ report: StatsReport; preferredTime?: string }> {
+  private load(params: ParamMap): Observable<StatsReport> {
     const query: StatsQuery = {
       from: params.get('from') || undefined,
       to: params.get('to') || undefined,
@@ -94,7 +104,7 @@ export class StatisticsPage implements OnInit {
       sort: params.get('sort') || undefined,
     };
     if (params.keys.length) {
-      return this.api.list(query).pipe(map(report => ({ report: { ...report, sort: query.sort } })));
+      return this.api.list(query).pipe(map(report => ({ ...report, sort: query.sort })));
     }
 
     return this.api.list().pipe(switchMap(all => forkJoin({
@@ -102,11 +112,17 @@ export class StatisticsPage implements OnInit {
       history: this.risk.get().pipe(map(result => result.history), catchError(() => of(null))),
     }).pipe(switchMap(({ saved, history }) => {
       const route = saved[0];
-      if (!route && !history) return of({ report: all });
+      if (!route && !history) return of(all);
       const stopId = history?.stopId ?? [route.homeStopId, route.schoolStopId]
         .find(id => all.connections.some(row => row.stopId === id)) ?? route.schoolStopId;
-      return this.api.list({ from: all.from, to: all.to, stop: stopId, line: history?.line ?? null })
-        .pipe(map(report => ({ report, preferredTime: history?.plannedTime })));
+      this.preferredTime = history?.plannedTime;
+      // The URL contains the applied filters, even when they came from the saved route.
+      // Navigation emits the next query and switchMap loads the filtered report.
+      return from(this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { from: all.from, to: all.to, stop: stopId, line: history?.line ?? '' },
+        replaceUrl: true,
+      })).pipe(map(() => all));
     }))));
   }
 

@@ -1,10 +1,25 @@
-<header class="stats-intro">
-  <h1>Statistics</h1>
-  <p class="lead">Recorded public transport delays. Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
-</header>
-
 @if (needsLogin()) {
-  <p class="card">Log in to view statistics. <a routerLink="/connect">Log in with WebUntis</a></p>
+  <app-guest-panel id="stats" kicker="Statistics" title="Connection delays"
+    lead="Compare recorded delays for buses and trams near school."
+    [points]="['See how often a connection is late', 'Filter by date, stop and line', 'Download the results as CSV']"
+    exampleLabel="Example: recorded by LeoWay, weekday mornings, 12 Nov – 9 Dec 2026">
+    <p guest-after class="muted">Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
+    <ol class="stats-example" aria-label="Example ranking">
+      @for (c of exampleStats; track c.line + c.time) {
+        <li class="stats-example__row">
+          <span class="line-badge line-badge--ink" aria-hidden="true">{{ c.line }}</span>
+          <span class="stats-example__what"><b>Line {{ c.line }} {{ c.time }}</b><small>{{ c.stop }} · {{ c.runs }} mornings</small></span>
+          <span class="stats-example__bar" aria-hidden="true"><i [style.width.%]="c.late"></i></span>
+          <span class="stats-example__pct"><b>{{ c.late }}%</b><small>Avg {{ c.avg }} min</small></span>
+        </li>
+      }
+    </ol>
+  </app-guest-panel>
+} @else {
+  <header class="stats-intro">
+    <h1>Statistics</h1>
+    <p class="lead">Recorded public transport delays. Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
+  </header>
 }
 
 @if (report(); as result) {
@@ -68,7 +83,7 @@
               @for (connection of result.connections; track key(connection)) {
                 <tr [class.selected]="current === connection">
                   <td>
-                    <button type="button" class="line-button" (click)="selected.set(connection)"
+                    <button type="button" class="line-button line-badge line-badge--ink" (click)="selected.set(connection)"
                       [attr.aria-pressed]="current === connection"
                       [attr.aria-label]="'Show line ' + connection.line + ' at ' + connection.plannedTime + ', ' + stopName(result, connection.stopId)">
                       {{ connection.line }}

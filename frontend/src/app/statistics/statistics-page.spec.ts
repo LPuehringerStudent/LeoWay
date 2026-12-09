@@ -37,14 +37,17 @@ it('preselects the stop, line and planned time of the student’s saved connecti
   http.expectOne(API).flush(report);
   http.expectOne('/api/me/routes').flush([{ homeStopId: STOP, schoolStopId: '60500120' }]);
   http.expectOne('/api/me/risk').flush({ history: { line: '41', stopId: STOP, plannedTime: '07:12' } });
-  http.expectOne(`${API}?${dates}&stop=${STOP}&line=41`).flush({
-    ...report, stop: STOP, line: '41', connections: [{ ...row, plannedTime: '07:07' }, row],
+  await vi.waitFor(() => {
+    http.expectOne(`${API}?${dates}&stop=${STOP}&line=41`).flush({
+      ...report, stop: STOP, line: '41', connections: [{ ...row, plannedTime: '07:07' }, row],
+    });
   });
   harness.detectChanges();
   expect(page.querySelector<HTMLSelectElement>('#stats-stop')?.value).toBe(STOP);
   expect(page.querySelector<HTMLSelectElement>('#stats-line')?.value).toBe('41');
   expect(page.textContent).toContain('Line 41 at 07:12');
   expect(page.textContent).toContain('about 1 in 4 runs, usually by 5 min');
+  expect(TestBed.inject(Router).url).toContain(`stop=${STOP}&line=41`);
   http.verify();
 });
 

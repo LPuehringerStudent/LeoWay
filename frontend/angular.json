@@ -37,6 +37,16 @@
                 "glob": "**/*",
                 "input": "node_modules/leaflet/dist/images",
                 "output": "assets/leaflet/images"
+              },
+              {
+                "glob": "barlow-condensed-latin{,-ext}-{600,700}-normal.woff2",
+                "input": "node_modules/@fontsource/barlow-condensed/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "barlow-latin{,-ext}-{400,500,600}-normal.woff2",
+                "input": "node_modules/@fontsource/barlow/files",
+                "output": "fonts"
               }
             ]
           },

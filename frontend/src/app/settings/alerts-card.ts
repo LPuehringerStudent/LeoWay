@@ -16,7 +16,7 @@ class ChannelState {
 }
 
 /**
- * Alert channels on Route and alerts (#62, #120, F04). Discord: the student pastes a webhook URL from their own
+ * Alert channels in Settings (#62, #120, F04). Discord: the student pastes a webhook URL from their own
  * channel. Email: they type an address. Both are secrets: they stay in the input until saved and are never shown
  * again. Each channel gets a test message when it is saved.
  */

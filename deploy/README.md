@@ -208,7 +208,7 @@ unencrypted SMTP can't be used.
 Set the values in `.env`, copy the compose file if it changed (`rsync` line above) and recreate the backend:
 `docker compose up -d --wait backend`.
 
-Send a test: log in to LeoWay, open **Route and alerts**, enter an email address under Email and press **Save and
+Send a test: log in to LeoWay, open **Settings**, enter an email address under Email and press **Save and
 send test email**. Check the inbox (and the spam folder). The address is only stored if the mail server accepts the
 test message.
 

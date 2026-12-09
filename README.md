@@ -88,8 +88,8 @@ The local setting does not change the production allowlist in `deploy/.env`.
 
 ### Route editor
 
-In **Route and alerts**, choose your home and school stops from the search suggestions, enter both walking
-times, and save. The form suggests a 10-minute buffer. Saved routes can be edited or deleted.
+On the **Route** page, choose your home and school stops from the search suggestions, enter both walking
+times, and save. The form suggests a 10-minute buffer. Saved routes can be edited or deleted. Alert channels (Telegram, Discord, email) are on **Settings**.
 Students and admins use this form for their own data; other students' private data remains protected.
 
 For a saved route, the map draws a typical weekday trip from MOTIS, with coloured lines, dotted walks and

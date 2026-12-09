@@ -6,7 +6,6 @@ import { provideRouter } from '@angular/router';
 import { Session } from '../core/session';
 import { RoutePage } from './route-page';
 import { RouteMap } from './route-map';
-import { AlertsCard } from './alerts-card';
 import { Stop } from '../core/stops-api';
 import { SavedRoute } from '../core/routes-api';
 
@@ -17,11 +16,8 @@ class MapStub {
   readonly route = input<SavedRoute | null>(null);
 }
 
-@Component({ selector: 'app-alerts-card', template: '<h2>Discord alerts</h2>' })
-class AlertsStub {}
-
 describe('RoutePage', () => {
-  it('loads the route editor and real Discord alerts card together for a student', async () => {
+  it('loads the route editor and links to alert settings for a student', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
@@ -39,17 +35,14 @@ describe('RoutePage', () => {
         .flush({ connected: true, available: true, username: 'student' });
       http.expectOne('/api/me/routes').flush([]);
     });
-    await vi.waitFor(() => {
-      fixture.detectChanges();
-      http.expectOne('/api/me/alerts').flush([]);
-    });
     const page = fixture.nativeElement as HTMLElement;
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(page.querySelector('#home-stop')).not.toBeNull();
-      expect(page.querySelector('#webhook')).not.toBeNull();
+      expect(page.querySelector('a[href="/settings"]')?.textContent).toContain('account and alerts');
     });
-    expect(page.textContent).toContain('Get alerts in a Discord channel');
+    expect(page.querySelector('app-alerts-card')).toBeNull();
+    http.expectNone('/api/me/alerts');
     http.verify();
   });
 
@@ -58,8 +51,8 @@ describe('RoutePage', () => {
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     TestBed.overrideComponent(RoutePage, {
-      remove: { imports: [RouteMap, AlertsCard] },
-      add: { imports: [MapStub, AlertsStub] },
+      remove: { imports: [RouteMap] },
+      add: { imports: [MapStub] },
     });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(RoutePage);
@@ -84,8 +77,8 @@ describe('RoutePage', () => {
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     TestBed.overrideComponent(RoutePage, {
-      remove: { imports: [RouteMap, AlertsCard] },
-      add: { imports: [MapStub, AlertsStub] },
+      remove: { imports: [RouteMap] },
+      add: { imports: [MapStub] },
     });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(RoutePage);
@@ -113,8 +106,8 @@ describe('RoutePage', () => {
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     TestBed.overrideComponent(RoutePage, {
-      remove: { imports: [RouteMap, AlertsCard] },
-      add: { imports: [MapStub, AlertsStub] },
+      remove: { imports: [RouteMap] },
+      add: { imports: [MapStub] },
     });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(RoutePage);
@@ -173,8 +166,8 @@ describe('RoutePage', () => {
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
     TestBed.overrideComponent(RoutePage, {
-      remove: { imports: [RouteMap, AlertsCard] },
-      add: { imports: [MapStub, AlertsStub] },
+      remove: { imports: [RouteMap] },
+      add: { imports: [MapStub] },
     });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(RoutePage);

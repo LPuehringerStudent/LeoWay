@@ -1,76 +1,125 @@
 /*
- * LeoWay look: quiet white cards on platform grey, one dark departure board per screen with amber digits
- * like the displays at Linz AG stops. Colours meet WCAG 2.1 AA contrast (U05).
- * No web fonts: system fonts only, so no visitor data goes to a font service.
+ * LeoWay look (spike/new-frontend)
+ * Subject:   LeoWay tells HTL Leonding students when to leave for school.
+ * Character: punctual, exact, a bit nerdy.
+ * Material:  transit signage and LED departure boards.
+ * Picks:     Swiss (grid, flush left, black rules, sans) · LED dot grid on the board only · plain top bar ·
+ *            dot-matrix departure time as the one moment.
+ * Signature: times in amber LED dots; lines as square line badges.
+ * Red means late, nothing else. No web fonts: system faces only, so no visitor data goes to a font service.
+ * Colours meet WCAG 2.1 AA (U05). Old token names are kept so every page follows.
  */
 :root {
-  --text: #13202e;
-  --muted: #4a5666;
-  --surface: #ffffff;
-  --page: #eef1f5;
-  --line: #d3d9e1;
-  --accent: #0b4f8a;
-  --accent-hover: #083b68;
-  --on-accent: #ffffff;
-  --night: #0e2a47;
-  --night-line: #2a4868;
-  --on-night: #e8eef5;
-  --on-night-muted: #b4c3d4;
-  --amber: #f2b134;
-  --late: #a61b1b;
-  --ok: #1d6b3a;
-  --prediction-bg: #e3effb;
-  --prediction-fg: #0b3f6e;
-  --timetable-bg: #eceef1;
-  --timetable-fg: #3a424d;
-  --focus: #c25e00;
-  /* DIN-style signage numerals that ship with Windows, macOS/iOS and Android. */
-  --display: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --radius: 0.75rem;
+  /* palette */
+  --page: oklch(97.5% 0.003 95);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(95% 0.004 95);
+  --text: oklch(19% 0.012 255);
+  --muted: oklch(44% 0.012 255);
+  --line: oklch(19% 0.012 255 / 0.16);
+  --rule: oklch(19% 0.012 255);
+  --accent: oklch(19% 0.012 255);
+  --accent-hover: oklch(32% 0.012 255);
+  --on-accent: oklch(99% 0 0);
+  --link: oklch(42% 0.14 255);
+  --night: oklch(17% 0.008 255);
+  --night-line: oklch(32% 0.01 255);
+  --on-night: oklch(95% 0.005 95);
+  --on-night-muted: oklch(78% 0.01 255);
+  --amber: oklch(82% 0.155 75);
+  --led: var(--amber);
+  --led-off: oklch(27% 0.012 255);
+  --late: oklch(52% 0.2 27);
+  --late-on-night: oklch(76% 0.13 27);
+  --ok: oklch(46% 0.12 150);
+  --prediction-bg: oklch(94% 0.03 250);
+  --prediction-fg: oklch(38% 0.12 255);
+  --timetable-bg: oklch(94% 0.004 255);
+  --timetable-fg: oklch(36% 0.012 255);
+  --focus: oklch(55% 0.2 255);
+
+  /* type: DIN-style signage face that ships with Windows, macOS/iOS and Android */
+  --display: Bahnschrift, 'DIN Alternate', 'DIN Next', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 2.8rem);
+
+  /* space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* shape and motion */
+  --radius: 0;
+  --radius-sm: 2px;
+  --rule-w: 3px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 160ms;
+  --dur-page: 600ms;
 }
 
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 400 var(--step-0)/1.5 var(--body);
   color: var(--text);
   background: var(--page);
-  line-height: 1.45;
 }
-a { color: var(--accent); }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-h1 { font-size: 1.5rem; line-height: 1.2; margin: 0.25rem 0 0.5rem; letter-spacing: -0.01em; }
-h2 { font-size: 1.05rem; margin: 0; }
-p { margin: 0; }
-.lead { margin: 0 0 0.75rem; color: var(--muted); }
-.muted { color: var(--muted); font-size: 0.875rem; }
-.error { color: var(--late); font-weight: 600; margin: 0.4rem 0 0; }
-.ok { color: var(--ok); font-weight: 600; margin: 0.4rem 0 0; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: var(--step-3); font-weight: 700; line-height: 1; margin: 0 0 var(--space-3); letter-spacing: -0.02em; }
+h2 { font-size: var(--step-1); font-weight: 700; line-height: 1.15; margin: 0; letter-spacing: -0.005em; }
+p { margin: 0; text-wrap: pretty; }
+.lead { margin: 0 0 var(--space-3); color: var(--muted); max-width: 60ch; }
+.muted { color: var(--muted); font-size: var(--step--1); }
+.error { color: var(--late); font-weight: 600; margin: var(--space-2) 0 0; }
+.ok { color: var(--ok); font-weight: 600; margin: var(--space-2) 0 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 
+/* A card is a section of the timetable: a black rule on top, no box shadow, square corners. */
 .card {
-  display: flex; flex-direction: column; gap: 0.4rem;
-  border: 1px solid var(--line); border-radius: var(--radius); padding: 0.85rem 1rem; background: var(--surface);
+  display: flex; flex-direction: column; gap: var(--space-2);
+  border: 0; border-top: var(--rule-w) solid var(--rule); border-radius: var(--radius);
+  padding: var(--space-4) var(--space-4) var(--space-5); background: var(--surface);
 }
 
 .btn {
-  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
-  min-height: 3rem; margin-top: 0.75rem; padding: 0.5rem 0.9rem;
-  border: 0; border-radius: 0.5rem; background: var(--accent); color: var(--on-accent);
-  font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 3rem; margin-top: var(--space-3); padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--accent); border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.btn:hover { background: var(--accent-hover); }
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:active { transform: translateY(1px); }
 .btn[disabled] { opacity: 0.7; cursor: progress; }
-.btn--secondary { background: var(--surface); color: var(--accent); border: 2px solid var(--accent); }
-.btn--secondary:hover { background: var(--prediction-bg); }
+.btn--secondary { background: transparent; color: var(--accent); }
+.btn--secondary:hover { background: var(--surface-2); border-color: var(--accent); }
 
-/* The departure board: the one dark, loud element on a screen. */
+/* The departure board: the one dark element on a screen, with the dot grid of an LED panel. */
 .board {
+  position: relative;
   border-radius: var(--radius);
-  padding: 1rem 1.1rem 1.1rem;
-  background: var(--night);
+  padding: var(--space-5) var(--space-5) var(--space-5);
+  background-color: var(--night);
+  background-image: radial-gradient(circle, oklch(100% 0 0 / 0.05) 1px, transparent 1.5px);
+  background-size: 8px 8px;
   color: var(--on-night);
 }
 .board a { color: var(--amber); }
@@ -82,7 +131,13 @@ p { margin: 0; }
   line-height: 1;
 }
 
+/* Line badge, like the square line numbers on Linz AG signs. */
+.line-badge {
+  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; padding: 0 0.3em;
+  background: var(--on-night); color: var(--night);
+  font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-

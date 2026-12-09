@@ -1,10 +1,17 @@
 @if (home(); as h) {
   @if (h.kind === 'guest') {
     <section class="board hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Know when to leave for school</h1>
-      <p class="hero__text">LeoWay reads your first lesson from WebUntis and works out when you have to leave, with
-        live delays from Linz AG.</p>
-      <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
+      <div class="hero__copy">
+        <h1 id="hero-heading">Know when to leave for school</h1>
+        <p class="hero__text">LeoWay reads your first lesson from WebUntis and works out when you have to leave, with
+          live delays from Linz AG.</p>
+        <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
+      </div>
+      <div class="hero__sign" aria-hidden="true">
+        <p class="board__label">Leave by</p>
+        <span class="digits digits--leave"><app-dot-matrix text="--:--" /></span>
+        <p class="hero__sign-note">waiting for your timetable</p>
+      </div>
     </section>
 
     <section class="card" aria-labelledby="need-heading">
@@ -24,7 +31,7 @@
 
         <p class="board__label">First lesson</p>
         <p class="board__lesson">
-          <time class="digits digits--big" [attr.datetime]="f.date + 'T' + f.start">{{ f.start.slice(0, 5) }}</time>
+          <time class="digits digits--big" [attr.datetime]="f.date + 'T' + f.start"><app-dot-matrix [text]="f.start.slice(0, 5)" /></time>
           <app-time-source source="timetable" />
         </p>
         @if (f.subject) {
@@ -37,12 +44,18 @@
           @let missing = leaveMissing(l, h.routes ? h.routes.length > 0 : undefined);
           @if (!missing && l?.leaveAt && l?.connection; as c) {
             <p class="board__time">
-              <time class="digits digits--leave" [attr.datetime]="l!.leaveAt">{{ clock(l!.leaveAt!) }}</time>
+              <time class="digits digits--leave" [attr.datetime]="l!.leaveAt"><app-dot-matrix [text]="clock(l!.leaveAt!)" /></time>
               <app-time-source [source]="l!.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
             </p>
             @if (leaveNote(l!); as note) {
               <p class="board__note" [class.board__note--late]="l!.status === 'LATE'">{{ note }}</p>
             }
+            <p class="board__lines" aria-hidden="true">
+              @for (n of lines(l!.connection!.line); track $index) {
+                @if ($index > 0) {<span class="board__change">›</span>}
+                <span class="line-badge">{{ n }}</span>
+              }
+            </p>
             <p class="board__ride">
               Line {{ l!.connection!.line }} at <time [attr.datetime]="l!.connection!.departure">{{ clock(l!.connection!.departure) }}</time>@if (l!.connection!.departure !== l!.connection!.plannedDeparture) {&ngsp;<span class="board__planned">(planned {{ clock(l!.connection!.plannedDeparture) }})</span>}, at school <time [attr.datetime]="l!.atSchool">{{ clock(l!.atSchool!) }}</time>
             </p>

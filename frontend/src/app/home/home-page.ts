@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { FeedHealth, FeedState } from '../core/feed-health';
 import { clock, LeaveByResult } from '../core/leave-by-api';
 import { RiskLevel, RiskResult } from '../core/risk-api';
+import { DotMatrix } from '../shared/dot-matrix';
 import { TimeSourceLabel } from '../shared/time-source';
 import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
 
@@ -16,7 +17,7 @@ export const REFRESH_MS = 60_000;
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, TimeSourceLabel],
+  imports: [RouterLink, TimeSourceLabel, DotMatrix],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -26,6 +27,10 @@ export class HomePage implements OnInit {
   protected readonly feed = toSignal(inject(FeedHealth).linzAg);
   protected readonly dayLabel = dayLabel;
   protected readonly clock = clock;
+  /** "3 > 11" → ["3", "11"], for the line badges. */
+  protected lines(line: string): string[] {
+    return line.split('>').map((n) => n.trim()).filter(Boolean);
+  }
   private readonly destroyRef = inject(DestroyRef);
   /** True while the suggested buffer is being saved (F11). */
   protected readonly accepting = signal(false);

@@ -44,6 +44,8 @@ export class RoutePage implements OnInit {
   protected readonly deleteId = signal<number | null>(null);
   protected readonly deleting = signal(false);
   private editorKey = 0;
+  /** The button that opened the editor; focus goes back to it when the editor closes (keyboard users). */
+  private editorOpener: HTMLElement | null = null;
   protected readonly mapHome = computed(() =>
     this.editor() ? (this.preview()?.home ?? null) : this.stop(this.activeRoute()?.homeStopId),
   );
@@ -93,17 +95,30 @@ export class RoutePage implements OnInit {
     return id ? (this.stops.get(id) ?? { id, name: `Stop ${id}` }) : null;
   }
 
-  protected edit(route: SavedRoute | null) {
+  /** `opener` is the button the student used; then focus moves into the editor, which renders above the list. */
+  protected edit(route: SavedRoute | null, opener?: EventTarget | null) {
     this.preview.set(null);
     this.editor.set({ key: ++this.editorKey, route });
     this.notice.set('');
     this.deleteId.set(null);
     if (route) this.activeId.set(route.id);
+    if (opener instanceof HTMLElement) {
+      this.editorOpener = opener;
+      setTimeout(() => document.getElementById('editor-title')?.focus());
+    }
   }
 
-  protected closeEditor() {
+  /** `returnFocus`: after Cancel or Save, focus goes back to the button that opened the editor. */
+  protected closeEditor(returnFocus = false) {
     this.editor.set(null);
     this.preview.set(null);
+    const opener = this.editorOpener;
+    this.editorOpener = null;
+    if (returnFocus && opener) setTimeout(() => (opener.isConnected ? opener : this.addRouteButton())?.focus());
+  }
+
+  private addRouteButton(): HTMLElement | null {
+    return document.querySelector<HTMLElement>('.saved-heading .add-route');
   }
 
   protected saved(route: SavedRoute) {
@@ -112,7 +127,7 @@ export class RoutePage implements OnInit {
       editing ? routes.map((r) => (r.id === route.id ? route : r)) : [...routes, route],
     );
     this.activeId.set(route.id);
-    this.closeEditor();
+    this.closeEditor(true);
     this.notice.set(editing ? 'Your route has been updated.' : 'Your route has been saved.');
   }
 

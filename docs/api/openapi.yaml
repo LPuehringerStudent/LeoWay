@@ -290,6 +290,12 @@ components:
       - NO_LESSON
       - NOT_CONNECTED
       - NEEDS_RECONNECT
+    Level:
+      type: string
+      enum:
+      - LOW
+      - MEDIUM
+      - HIGH
     LocalDate:
       type: string
       format: date
@@ -368,6 +374,85 @@ components:
       properties:
         webUntisReachable:
           type: boolean
+    RiskBufferAccepted:
+      type: object
+      properties:
+        routeId:
+          type: integer
+          format: int64
+        bufferMinutes:
+          type: integer
+          format: int32
+    RiskHistory:
+      type: object
+      properties:
+        line:
+          type: string
+        stopId:
+          type: string
+        plannedTime:
+          type: string
+        from:
+          $ref: "#/components/schemas/LocalDate"
+        to:
+          $ref: "#/components/schemas/LocalDate"
+        runs:
+          type: integer
+          format: int64
+        lateRuns:
+          type: integer
+          format: int64
+        latePercent:
+          type: number
+          format: double
+        lateAfterMinutes:
+          type: integer
+          format: int32
+        p80Delay:
+          type: number
+          format: double
+    RiskResult:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/RiskStatus"
+        routeId:
+          type: integer
+          format: int64
+        date:
+          $ref: "#/components/schemas/LocalDate"
+        weekday:
+          type: integer
+          format: int32
+        connection:
+          type: string
+        plannedDeparture:
+          $ref: "#/components/schemas/OffsetDateTime"
+        level:
+          $ref: "#/components/schemas/Level"
+        suggestedBuffer:
+          type: integer
+          format: int32
+        currentBuffer:
+          type: integer
+          format: int32
+        leaveEarlierMinutes:
+          type: integer
+          format: int32
+        history:
+          $ref: "#/components/schemas/RiskHistory"
+    RiskStatus:
+      description: |-
+        OK: enough history; see level and suggestedBuffer.
+        NOT_ENOUGH_HISTORY: fewer than 10 recorded runs of this departure on this weekday; nothing is suggested.
+        NO_ROUTE, NO_LESSON (none stored for that date), NO_CONNECTION: nothing to assess.
+      type: string
+      enum:
+      - OK
+      - NOT_ENOUGH_HISTORY
+      - NO_ROUTE
+      - NO_LESSON
+      - NO_CONNECTION
     Route:
       type: object
       properties:
@@ -608,6 +693,8 @@ tags:
 - name: Places
   description: Stops and addresses for the route editor. Addresses are never stored
     (L02).
+- name: Risk
+  description: Risk level and buffer suggestion for the next connection (F11).
 - name: Routes
   description: The student's saved routes. Other students' routes always look missing
     (404).
@@ -1003,6 +1090,103 @@ paths:
         "503":
           description: WebUntis or the connection source can't be reached; Retry-After
             (seconds) if the source is only busy
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/me/risk:
+    get:
+      summary: Risk level and suggested buffer for the next first lesson's connection
+      description: "Uses the student's first saved route unless routeId is given,\
+        \ and the stored next first lesson; date (YYYY-MM-DD) checks that it is on\
+        \ that day. History: the same departure on the same weekday over the last\
+        \ 26 weeks. Late means more than 3 minutes. LOW below 10 % late, MEDIUM below\
+        \ 30 %, HIGH from 30 %. Buffer: 80th-percentile delay rounded up, 0 for LOW."
+      tags:
+      - Risk
+      parameters:
+      - description: "Day of the lesson, YYYY-MM-DD; default the next one"
+        name: date
+        in: query
+        schema:
+          type: string
+      - description: Saved route; default the first one
+        name: routeId
+        in: query
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The result; see status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskResult"
+        "400":
+          description: Invalid date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "404":
+          description: routeId is not one of the student's routes
+        "503":
+          description: The connection source can't be reached; Retry-After (seconds)
+            if it is only busy
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - student
+  /api/me/risk/buffer:
+    post:
+      summary: Use the suggested buffer on the route
+      description: "Assesses again like GET and stores the suggested buffer on the\
+        \ route, so the leave-by time moves earlier. The buffer is never lowered."
+      tags:
+      - Risk
+      parameters:
+      - description: "Day of the lesson, YYYY-MM-DD; default the next one"
+        name: date
+        in: query
+        schema:
+          type: string
+      - description: Saved route; default the first one
+        name: routeId
+        in: query
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskBufferAccepted"
+        "400":
+          description: Invalid date
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "404":
+          description: routeId is not one of the student's routes
+        "409":
+          description: "Nothing to accept: not enough history, or the route's buffer\
+            \ already covers the suggestion"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Errors"
+        "503":
+          description: The connection source can't be reached
         "401":
           description: Not Authorized
         "403":

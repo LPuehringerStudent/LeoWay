@@ -1,5 +1,7 @@
 package at.leoway.api.lateness;
 
+import at.leoway.api.appeal.AppealRule;
+import at.leoway.api.domain.DelayAppeal;
 import at.leoway.api.domain.DelayRecord;
 import at.leoway.api.domain.LatenessEntry;
 import at.leoway.api.domain.SavedRoute;
@@ -15,9 +17,13 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
@@ -46,10 +52,18 @@ public class LatenessResource {
     public record Connection(String line, String stopId, boolean atSchool, OffsetDateTime plannedAt,
             Integer delayMinutes, LeaveBy.Source source, boolean cancelled) {}
 
-    /** @param connection null if no recorded connection matches (nothing is guessed) */
+    /** The active (not revoked, not expired) delay appeal of an entry (#136). The link itself is never shown again. */
+    @Schema(name = "LatenessAppeal")
+    public record Appeal(long id, OffsetDateTime createdAt, OffsetDateTime expiresAt) {}
+
+    /**
+     * @param connection null if no recorded connection matches (nothing is guessed)
+     * @param appealable a recorded delay explains the lateness, so a delay appeal can be drafted (#136)
+     * @param appeal the active delay appeal, or null
+     */
     @Schema(name = "LatenessEntry")
     public record Entry(long id, LocalDate date, OffsetDateTime lessonStart, OffsetDateTime arrivedAt,
-            int minutesLate, Connection connection) {}
+            int minutesLate, Connection connection, boolean appealable, Appeal appeal) {}
 
     @Schema(name = "LatenessList")
     public record Result(int days, boolean hasRoute, List<Entry> entries) {}
@@ -75,7 +89,13 @@ public class LatenessResource {
                 "studentId = ?1 and lessonDate >= ?2 order by lessonDate desc, startAt desc",
                 id, today.minusDays(DAYS)).list();
         SavedRoute route = route(id);
-        return new Result(DAYS, route != null, entries.stream().map(e -> entry(e, route)).toList());
+        Instant now = clock.instant();
+        Map<Long, DelayAppeal> appeals = new HashMap<>();
+        // Oldest first, so the newest active appeal of an entry wins.
+        DelayAppeal.<DelayAppeal>find("studentId = ?1 and revokedAt is null and expiresAt > ?2 order by id", id, now)
+                .stream().forEach(a -> appeals.put(a.latenessEntryId, a));
+        return new Result(DAYS, route != null,
+                entries.stream().map(e -> entry(e, route, appeals.get(e.id))).toList());
     }
 
     @GET
@@ -87,34 +107,52 @@ public class LatenessResource {
         LatenessEntry e = LatenessEntry.findById(entryId);
         // Another student's entry and a missing one look the same (S02).
         if (e == null || e.studentId != current.id()) throw new NotFoundException();
-        return entry(e, route(current.id()));
+        DelayAppeal appeal = DelayAppeal.<DelayAppeal>find(
+                "studentId = ?1 and latenessEntryId = ?2 and revokedAt is null and expiresAt > ?3 order by id desc",
+                e.studentId, e.id, clock.instant()).firstResult();
+        return entry(e, route(current.id()), appeal);
     }
 
-    private static SavedRoute route(long studentId) {
+    public static SavedRoute route(long studentId) {
         return SavedRoute.<SavedRoute>find("studentId = ?1 order by id", studentId).firstResult();
     }
 
-    private static Entry entry(LatenessEntry e, SavedRoute route) {
-        int minutes = (int) Math.max(0, Duration.between(e.startAt, e.endAt).toMinutes());
-        Connection connection = null;
-        if (route != null) {
-            List<DelayRecord> rows = DelayRecord.<DelayRecord>find(
-                    "serviceDate = ?1 and stopId in ?2", e.lessonDate,
-                    List.of(route.homeStopId, route.schoolStopId)).list();
-            connection = LatenessMatch.match(rows, route.homeStopId, route.schoolStopId, route.walkToSchoolMinutes,
-                    e.startAt).map(LatenessResource::connection).orElse(null);
-        }
-        return new Entry(e.id, e.lessonDate, vienna(e.startAt), vienna(e.endAt), minutes, connection);
+    /** The recorded connection of an entry, if any; {@code route} may be null. */
+    public static Optional<LatenessMatch.Match> match(LatenessEntry e, SavedRoute route) {
+        if (route == null) return Optional.empty();
+        List<DelayRecord> rows = DelayRecord.<DelayRecord>find(
+                "serviceDate = ?1 and stopId in ?2", e.lessonDate,
+                List.of(route.homeStopId, route.schoolStopId)).list();
+        return LatenessMatch.match(rows, route.homeStopId, route.schoolStopId, route.walkToSchoolMinutes, e.startAt);
+    }
+
+    public static int minutesLate(LatenessEntry e) {
+        return (int) Math.max(0, Duration.between(e.startAt, e.endAt).toMinutes());
+    }
+
+    public static boolean cancelled(DelayRecord r) {
+        return r.tripStatus != null && r.tripStatus.toUpperCase(java.util.Locale.ROOT).contains("CANCEL");
+    }
+
+    private static Entry entry(LatenessEntry e, SavedRoute route, DelayAppeal appeal) {
+        int minutes = minutesLate(e);
+        Optional<LatenessMatch.Match> match = match(e, route);
+        Connection connection = match.map(LatenessResource::connection).orElse(null);
+        boolean appealable = match.isPresent() && AppealRule.appealable(true, connection.cancelled(),
+                connection.delayMinutes(), minutes);
+        Appeal active = appeal == null ? null
+                : new Appeal(appeal.id, vienna(appeal.createdAt), vienna(appeal.expiresAt));
+        return new Entry(e.id, e.lessonDate, vienna(e.startAt), vienna(e.endAt), minutes, connection, appealable,
+                active);
     }
 
     private static Connection connection(LatenessMatch.Match m) {
         DelayRecord r = m.row();
-        boolean cancelled = r.tripStatus != null && r.tripStatus.toUpperCase(java.util.Locale.ROOT).contains("CANCEL");
         return new Connection(r.line, r.stopId, m.atSchool(), vienna(r.plannedAt), r.reportedDelay,
-                r.reportedDelay == null ? LeaveBy.Source.TIMETABLE : LeaveBy.Source.PREDICTION, cancelled);
+                r.reportedDelay == null ? LeaveBy.Source.TIMETABLE : LeaveBy.Source.PREDICTION, cancelled(r));
     }
 
-    private static OffsetDateTime vienna(java.time.Instant t) {
+    public static OffsetDateTime vienna(java.time.Instant t) {
         return t.atZone(LeaveBy.VIENNA).toOffsetDateTime();
     }
 }

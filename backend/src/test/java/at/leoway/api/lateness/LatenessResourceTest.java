@@ -3,6 +3,8 @@ package at.leoway.api.lateness;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
+import at.leoway.api.appeal.AppealTokens;
+import at.leoway.api.domain.DelayAppeal;
 import at.leoway.api.domain.DelayRecord;
 import at.leoway.api.domain.LatenessEntry;
 import at.leoway.api.domain.SavedRoute;
@@ -116,7 +118,11 @@ class LatenessResourceTest {
                 .body("entries[1].connection.plannedAt", equalTo("2026-12-02T07:52:00+01:00"))
                 .body("entries[1].connection.delayMinutes", equalTo(7))
                 .body("entries[1].connection.source", equalTo("PREDICTION"))
-                .body("entries[0].connection", nullValue());
+                .body("entries[1].appealable", equalTo(true))
+                .body("entries[1].appeal", nullValue())
+                .body("entries[0].connection", nullValue())
+                .body("entries[0].appealable", equalTo(false))
+                .body("entries[0].appeal", nullValue());
     }
 
     @Test
@@ -141,5 +147,34 @@ class LatenessResourceTest {
         given().get("/api/me/lateness/" + matched).then().statusCode(200)
                 .body("connection.delayMinutes", nullValue())
                 .body("connection.source", equalTo("TIMETABLE"));
+    }
+
+    @Test
+    void showsTheActiveAppealOnly() {
+        Instant now = Instant.parse("2026-12-07T10:00:00Z");
+        QuarkusTransaction.requiringNew().run(() -> {
+            long rec = DelayRecord.<DelayRecord>find("tripId", "late-test-19").firstResult().id;
+            appeal(rec, "revoked", now.minusSeconds(3600), now.plusSeconds(3600), now.minusSeconds(60));
+            appeal(rec, "expired", now.minusSeconds(7200), now.minusSeconds(1), null);
+            appeal(rec, "active", now.minusSeconds(600), now.plus(java.time.Duration.ofDays(30)), null);
+        });
+        given().get("/api/me/lateness/" + matched).then().statusCode(200)
+                .body("appeal.createdAt", equalTo("2026-12-07T10:50:00+01:00"))
+                .body("appeal.expiresAt", equalTo("2027-01-06T11:00:00+01:00"));
+        given().get("/api/me/lateness").then().statusCode(200)
+                .body("entries[1].appeal.id", notNullValue())
+                .body("entries[0].appeal", nullValue());
+    }
+
+    private void appeal(long record, String token, Instant created, Instant expires, Instant revoked) {
+        DelayAppeal a = new DelayAppeal();
+        a.studentId = lena;
+        a.latenessEntryId = matched;
+        a.delayRecordId = record;
+        a.tokenHash = AppealTokens.hash(token);
+        a.createdAt = created;
+        a.expiresAt = expires;
+        a.revokedAt = revoked;
+        a.persist();
     }
 }

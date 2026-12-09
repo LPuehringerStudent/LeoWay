@@ -1,0 +1,80 @@
+<div class="guest-home">
+  <!-- 1. The live thing: real departures at the school stops. -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__copy">
+      <h1 id="hero-heading">Know when to leave for school</h1>
+      <p class="lead">LeoWay reads your first lesson from WebUntis, watches the buses and trams to HTL Leonding live
+        and tells you the minute to leave home.</p>
+      <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
+      <p class="hero__note">For HTL Leonding students. You log in with a WebUntis access key, never your password.</p>
+    </div>
+    <app-departure-board class="hero__board" title="Live at the school stops" [perStop]="5" />
+  </section>
+
+  <!-- 2. Worked example: one real trip from our planner, labelled as an example. -->
+  <app-morning-example />
+
+  <!-- 3. How it works, each step with the piece of UI it produces. -->
+  <app-how-it-works />
+
+  <!-- 4. Trust: from the privacy page, set large. -->
+  <section class="trust" aria-labelledby="trust-heading">
+    <div class="section-head">
+      <span class="section-head__no" aria-hidden="true">03</span>
+      <h2 id="trust-heading">What LeoWay reads, and what it never keeps</h2>
+    </div>
+    <div class="trust__lists">
+      <div>
+        <h3>Reads from WebUntis</h3>
+        <ul class="trust__list trust__list--reads">
+          <li>Your timetable and the school's period times</li>
+          <li>Cancelled and changed lessons</li>
+          <li>Date and time of lateness entries, to match them with delays</li>
+          <li>Exam dates, for exam warnings. Never grades</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Never stores</h3>
+        <ul class="trust__list trust__list--never">
+          <li>Your WebUntis password: you use a revocable access key</li>
+          <li>Absence reasons, notes or excuses</li>
+          <li>Your home address or GPS location</li>
+          <li>Messages, homework or grades</li>
+        </ul>
+      </div>
+    </div>
+    <p class="trust__key">Your access key is stored encrypted and never written to logs.
+      <a routerLink="/privacy">Read the full privacy notes</a></p>
+  </section>
+
+  <!-- 5. Data sources and the closing action. -->
+  <section class="sources" aria-labelledby="sources-heading">
+    <div class="section-head">
+      <span class="section-head__no" aria-hidden="true">04</span>
+      <h2 id="sources-heading">Open data behind it</h2>
+    </div>
+    <ul class="sources__list">
+      <li>
+        <h3><a href="https://www.linzag.at/">Linz AG</a></h3>
+        <p>Live departures and delays at Limesstraße and Meixnerkreuzung.</p>
+        <p class="feed" role="status">
+          <span [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()" aria-hidden="true"></span>
+          {{ feedText(feed()) }}
+        </p>
+      </li>
+      <li>
+        <h3><a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich</a></h3>
+        <p>Timetables of every bus, tram and train, planned on our own server. Data source: Mobilitätsverbünde
+          Österreich OG.</p>
+      </li>
+      <li>
+        <h3><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></h3>
+        <p>Streets and footpaths for walking times, and the route map. © OpenStreetMap contributors.</p>
+      </li>
+    </ul>
+    <div class="closing board">
+      <p class="closing__text">Your first lesson is already in WebUntis.</p>
+      <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
+    </div>
+  </section>
+</div>

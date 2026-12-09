@@ -82,6 +82,7 @@ import { Session } from './core/session';
       font-size: 1.35rem;
       letter-spacing: -0.01em;
       text-decoration: none;
+      min-height: 2.75rem;
     }
     .brand__mark {
       display: grid;
@@ -136,20 +137,17 @@ import { Session } from './core/session';
     }
     main {
       width: 100%;
-      max-width: 64rem;
+      max-width: 78rem;
       margin: 0 auto;
-      padding: var(--space-6) var(--space-5) var(--space-7);
+      padding: var(--space-6) var(--space-5) var(--space-8);
       flex: 1;
-    }
-    main:has(app-route-page) {
-      max-width: 74rem;
     }
     main:focus {
       outline: none;
     }
     .foot {
       width: 100%;
-      max-width: 64rem;
+      max-width: 78rem;
       margin: 0 auto;
       padding: var(--space-4) var(--space-5) var(--space-5);
       /* The rule stays inside the content edges, like the cards above it. */
@@ -167,6 +165,9 @@ import { Session } from './core/session';
     .skip {
       position: absolute;
       left: -999px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
     }
     .skip:focus {
       left: var(--space-2);

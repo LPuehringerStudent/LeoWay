@@ -1,74 +1,15 @@
-/* Swiss grid: the board is the big block on the left, the timetable sections stack on the right. */
-:host {
-  display: grid;
-  gap: var(--space-5);
-  align-items: start;
+/* Student: the board is the big block on the left, the timetable sections stack on the right. */
+:host { display: block; }
+.student { display: grid; gap: var(--space-5); align-items: start; }
+.student__main, .student__side { display: grid; gap: var(--space-5); min-width: 0; }
+@media (min-width: 900px) {
+  .student { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-6); }
 }
-@media (min-width: 860px) {
-  :host {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: var(--space-6);
-  }
-  :host > .board {
-    grid-column: 1;
-    grid-row: 1 / span 6;
-    position: sticky;
-    top: var(--space-5);
-  }
-  :host > .card {
-    grid-column: 2;
-  }
-}
-
-/* Guest */
-.hero {
-  display: grid;
-  gap: var(--space-6);
-  padding: var(--space-6) var(--space-5);
-}
-.hero h1 {
-  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
-  line-height: 0.98;
-  color: var(--on-night);
-  margin: 0 0 var(--space-4);
-  max-width: 12ch;
-}
-.hero__text {
-  color: var(--on-night-muted);
-  max-width: 38ch;
-}
-.hero__sign {
-  border-top: 1px solid var(--night-line);
-  padding-top: var(--space-4);
-}
-.hero__sign .digits--leave {
-  font-size: clamp(3rem, 2rem + 4vw, 5rem);
-  margin-top: var(--space-2);
-  display: block;
-}
-.hero__sign-note {
-  margin-top: var(--space-3);
-  color: var(--on-night-muted);
-  font-size: var(--step--1);
-}
-.btn--amber {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--night);
-  margin-top: var(--space-5);
-}
-.btn--amber:hover {
-  background: oklch(87% 0.14 80);
-  border-color: oklch(87% 0.14 80);
-}
-.plain {
-  margin: var(--space-1) 0 var(--space-2);
-  padding-left: 1.1rem;
-}
+.plain { margin: var(--space-1) 0 var(--space-2); padding-left: 1.1rem; }
 
 /* Student board */
 .board--loading {
-  min-height: 22rem;
+  min-height: 32rem;
 }
 .board__day {
   font-size: var(--step-2);
@@ -336,12 +277,12 @@
   from { transform: scaleX(0); }
 }
 @media (max-width: 420px) {
-  .strip__label { display: none; }
-  .strip { height: 6rem; }
+  .strip__label { font-size: 0.75rem; }
+  .strip__time { font-size: 0.95rem; }
 }
 
 /* Sections are numbered like timetable pages: big, quiet numerals (hidden from screen readers). */
-:host { counter-reset: section; }
+.student__side { counter-reset: section; }
 .card {
   position: relative;
   counter-increment: section;
@@ -361,7 +302,6 @@
 }
 .card h2 { font-size: var(--step-2); }
 
-/* Guest hero gets more room on wide screens. */
-@media (min-width: 860px) {
-  .hero { padding: var(--space-7) var(--space-6); min-height: 34rem; align-content: space-between; }
-}
+
+
+

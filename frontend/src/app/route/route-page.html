@@ -1,3 +1,23 @@
+@if (!loading() && !session.me()) {
+<app-guest-panel id="route" kicker="Route and alerts" title="Your way to school, set once"
+  lead="Pick your home stop, or search your street, and LeoWay suggests the stops near it with walking times."
+  [points]="['Stops first, then streets: the address is never saved', 'Walking times suggested from OpenStreetMap', 'Real tram and bus path on the map', 'Alerts to Discord or email when your connection runs late']">
+  <div class="route-example" aria-hidden="true">
+    <div class="route-example__fields">
+      <span class="route-example__field"><small>Home stop</small>Linz/Donau Hauptbahnhof</span>
+      <span class="route-example__field"><small>School stop</small>Leonding Limesstraße</span>
+      <span class="route-example__field route-example__field--num"><small>Walk to stop</small>10 min</span>
+      <span class="route-example__field route-example__field--num"><small>Walk to school</small>3 min</span>
+      <span class="route-example__field route-example__field--num"><small>Buffer</small>5 min</span>
+    </div>
+    <div class="route-example__trip board">
+      <span class="line-badge">4</span>
+      <span class="route-example__path"><b>Hauptbahnhof</b><i></i><b>Meixnerkreuzung</b><i class="walk"></i><b>Limesstraße</b></span>
+    </div>
+    <p class="route-example__alert"><b>Alerts</b> Discord ✓ · Email ✓</p>
+  </div>
+</app-guest-panel>
+} @else {
 <div class="page-intro">
   <div>
     <p class="eyebrow">Commute settings</p>
@@ -207,4 +227,6 @@
     </aside>
   </div>
   <app-alerts-card />
+}
+
 }

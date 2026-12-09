@@ -1,9 +1,12 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { FeedHealth, FeedState } from '../core/feed-health';
+import { FeedHealth } from '../core/feed-health';
+import { feedText } from './feed-text';
 import { clock, LeaveByResult } from '../core/leave-by-api';
 import { RiskLevel, RiskResult } from '../core/risk-api';
+import { DepartureBoard } from '../shared/departure-board';
+import { GuestHome } from './guest-home';
 import { DotMatrix } from '../shared/dot-matrix';
 import { TimeSourceLabel } from '../shared/time-source';
 import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
@@ -17,7 +20,7 @@ export const REFRESH_MS = 60_000;
  */
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, TimeSourceLabel, DotMatrix],
+  imports: [RouterLink, TimeSourceLabel, DotMatrix, GuestHome, DepartureBoard],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -27,12 +30,6 @@ export class HomePage implements OnInit {
   protected readonly feed = toSignal(inject(FeedHealth).linzAg);
   protected readonly dayLabel = dayLabel;
   protected readonly clock = clock;
-  protected readonly guestStops = [
-    { label: 'Leave home', at: 0 },
-    { label: 'Departure', at: 30 },
-    { label: 'At school', at: 75 },
-    { label: 'Lesson', at: 100 },
-  ];
 
   /**
    * The morning as points on one line, from leaving home to the first lesson, placed by time. Null if a time is
@@ -135,14 +132,5 @@ export class HomePage implements OnInit {
     return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   }
 
-  protected feedText(state: FeedState | undefined): string {
-    switch (state) {
-      case 'OK': return 'Working';
-      case 'STALE': return 'No update for over five minutes';
-      case 'DOWN': return 'Not available right now';
-      case 'UNKNOWN': return 'Starting up';
-      case 'OFFLINE': return 'LeoWay server not reachable';
-      default: return 'Checking';
-    }
-  }
+  protected readonly feedText = feedText;
 }

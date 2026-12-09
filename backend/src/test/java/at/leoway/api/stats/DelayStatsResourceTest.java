@@ -50,6 +50,7 @@ class DelayStatsResourceTest {
         given().get(API).then().statusCode(200)
                 .body("from", equalTo("2026-11-10")).body("to", equalTo("2026-12-07"))
                 .body("lateAfterMinutes", equalTo(3))
+                .body("line", nullValue()).body("lines", contains("19", "3"))
                 .body("connections.line", contains("3", "19"))
                 .body("connections[1].plannedTime", equalTo("07:31"))
                 .body("connections[1].summary.recordedRuns", equalTo(4))
@@ -76,6 +77,25 @@ class DelayStatsResourceTest {
     }
 
     @Test
+    void lineFilterIsSharedByTheReportAndCsv() {
+        var dates = given().queryParam("from", "2026-11-30").queryParam("to", "2026-12-01");
+        given().spec(dates).queryParam("line", "19").get(API).then().statusCode(200)
+                .body("line", equalTo("19")).body("lines", contains("19", "3"))
+                .body("connections.line", contains("19"))
+                .body("connections[0].summary.latePercent", equalTo(50.0f));
+        String csv = given().spec(dates).queryParam("line", "19").get(API + "/csv")
+                .then().statusCode(200).extract().asString();
+        assertTrue(csv.contains("\"19\",07:31,,3,2,2,1,50.0,5.0,6.6"));
+        assertFalse(csv.contains("\"3\",07:39"));
+
+        given().spec(dates).queryParam("line", "19").queryParam("stop", "60500120").get(API)
+                .then().statusCode(200).body("connections", empty())
+                .body("line", equalTo("19")).body("lines", contains("19", "3"));
+        assertEquals(1, given().spec(dates).queryParam("line", "19").queryParam("stop", "60500120")
+                .get(API + "/csv").then().statusCode(200).extract().asString().lines().count());
+    }
+
+    @Test
     void handlesEmptyPeriodsAndRejectsBadFilters() {
         given().queryParam("from", "2026-03-01").queryParam("to", "2026-03-01").get(API)
                 .then().statusCode(200).body("connections", empty());
@@ -83,6 +103,7 @@ class DelayStatsResourceTest {
         given().queryParam("from", "2026-12-02").queryParam("to", "2026-12-01").get(API + "/csv")
                 .then().statusCode(400);
         given().queryParam("stop", "invalid stop").get(API).then().statusCode(400);
+        given().queryParam("line", "x".repeat(61)).get(API).then().statusCode(400);
     }
 
     @Test

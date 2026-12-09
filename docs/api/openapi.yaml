@@ -51,6 +51,8 @@ components:
           $ref: "#/components/schemas/LocalDate"
         stop:
           type: string
+        line:
+          type: string
         lateAfterMinutes:
           type: integer
           format: int32
@@ -58,6 +60,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/StatisticsStop"
+        lines:
+          type: array
+          items:
+            type: string
         connections:
           type: array
           items:
@@ -1594,12 +1600,16 @@ paths:
     get:
       summary: Rank recorded departures by late share
       description: "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional\
-        \ recorder stop ID. Missing delays and cancellations are excluded from delay\
+        \ stop ID and line. Missing delays and cancellations are excluded from delay\
         \ metrics."
       tags:
       - Connection statistics
       parameters:
       - name: from
+        in: query
+        schema:
+          type: string
+      - name: line
         in: query
         schema:
           type: string
@@ -1619,7 +1629,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ConnectionStatisticsReport"
         "400":
-          description: "Invalid dates, date range or stop ID"
+          description: "Invalid date range, stop ID or line"
         "401":
           description: Not Authorized
         "403":
@@ -1633,6 +1643,10 @@ paths:
       - Connection statistics
       parameters:
       - name: from
+        in: query
+        schema:
+          type: string
+      - name: line
         in: query
         schema:
           type: string
@@ -1651,7 +1665,7 @@ paths:
           content:
             text/csv: {}
         "400":
-          description: "Invalid dates, date range or stop ID"
+          description: "Invalid date range, stop ID or line"
         "401":
           description: Not Authorized
         "403":

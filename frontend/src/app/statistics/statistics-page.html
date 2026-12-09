@@ -7,7 +7,7 @@
   <p class="card">Connect WebUntis to view statistics. <a routerLink="/connect">Log in</a></p>
 } @else {
   @if (report(); as result) {
-    <form class="card filters" (submit)="$event.preventDefault(); load({ from: from.value, to: to.value, stop: stop.value || null })">
+    <form class="card filters" (submit)="$event.preventDefault(); load({ from: from.value, to: to.value, stop: stop.value || null, line: line.value || null })">
       <label>From <input #from type="date" [value]="result.from" required /></label>
       <label>To <input #to type="date" [value]="result.to" required /></label>
       <div class="field">
@@ -16,6 +16,15 @@
           <option value="" [selected]="result.stop === null">All stops</option>
           @for (option of result.stops; track option.id) {
             <option [value]="option.id" [selected]="option.id === result.stop">{{ option.name }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="stats-line">Line</label>
+        <select #line id="stats-line">
+          <option value="" [selected]="result.line === null">All lines</option>
+          @for (option of result.lines; track option) {
+            <option [value]="option" [selected]="option === result.line">{{ option }}</option>
           }
         </select>
       </div>
@@ -43,7 +52,7 @@
         Delay figures use runs with a reported delay and exclude cancelled runs.</p>
 
       @if (!result.connections.length) {
-        <p class="card">No recorded departures for this period and stop.</p>
+        <p class="card">No recorded departures match these filters.</p>
       }
 
       <ol class="connections">

@@ -68,6 +68,9 @@ import { Session } from './core/session';
       padding: var(--space-3) var(--space-5);
       background: var(--surface);
       border-bottom: var(--rule-w) solid var(--rule);
+      /* Signal stripe: amber under the black rule, like the band on Linz AG stop signs. */
+      box-shadow: 0 6px 0 var(--amber);
+      margin-bottom: 6px;
     }
     .brand {
       display: flex;
@@ -83,8 +86,8 @@ import { Session } from './core/session';
     .brand__mark {
       display: grid;
       place-items: center;
-      width: 2rem;
-      height: 2rem;
+      width: 2.25rem;
+      height: 2.25rem;
       background: var(--night);
       color: var(--amber);
       font-size: 1.15rem;
@@ -179,8 +182,14 @@ import { Session } from './core/session';
         display: grid;
         grid-template-columns: 1fr auto;
       }
+      .logout {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 2.75rem;
+      }
       nav {
         grid-column: 1 / -1;
+        grid-row: 2;
         margin-left: calc(-1 * var(--space-3));
         gap: 0;
       }

@@ -72,7 +72,8 @@ body {
   margin: 0;
   font: 400 var(--step-0)/1.5 var(--body);
   color: var(--text);
-  background: var(--page);
+  /* Square-dot grid, the paper of a timetable sheet. */
+  background: var(--page) radial-gradient(circle, oklch(19% 0.012 255 / 0.09) 1px, transparent 1.4px) 0 0 / 24px 24px;
 }
 a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }

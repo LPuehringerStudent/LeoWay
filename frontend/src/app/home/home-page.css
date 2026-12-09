@@ -267,3 +267,101 @@
 .feed__dot--offline {
   background: var(--late);
 }
+
+/* Morning strip: the way to school as one line, stops placed by time (the screen's second moment). */
+.strip {
+  position: relative;
+  flex-basis: 100%;
+  height: 8rem;
+  margin: var(--space-4) 0 var(--space-2);
+  margin-inline: 0.5rem 2.5rem;
+}
+.strip__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 2px);
+  height: 4px;
+  background: var(--amber);
+  transform-origin: left;
+  animation: strip-draw 900ms var(--ease-out) both;
+}
+.strip--empty .strip__track {
+  background: repeating-linear-gradient(90deg, var(--night-line) 0 10px, transparent 10px 16px);
+}
+.strip__stop {
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+  transform: translateX(-0.5rem);
+  white-space: nowrap;
+}
+.strip__stop--end {
+  justify-items: end;
+  transform: translateX(calc(-100% + 0.5rem));
+}
+.strip__dot {
+  width: 1rem;
+  height: 1rem;
+  background: var(--night);
+  border: 3px solid var(--amber);
+}
+.strip--empty .strip__dot {
+  border-color: var(--night-line);
+}
+.strip__stop--end .strip__dot {
+  background: var(--amber);
+}
+.strip__time {
+  margin-top: var(--space-1);
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-night);
+}
+.strip__label {
+  font-size: 0.8rem;
+  color: var(--on-night-muted);
+}
+.strip__stop--up {
+  top: auto;
+  bottom: calc(50% - 0.5rem);
+}
+.strip__stop--up .strip__dot { order: 3; }
+.strip__stop--up .strip__time { order: 2; margin: 0 0 var(--space-1); }
+.strip__stop--up .strip__label { order: 1; }
+@keyframes strip-draw {
+  from { transform: scaleX(0); }
+}
+@media (max-width: 420px) {
+  .strip__label { display: none; }
+  .strip { height: 6rem; }
+}
+
+/* Sections are numbered like timetable pages: big, quiet numerals (hidden from screen readers). */
+:host { counter-reset: section; }
+.card {
+  position: relative;
+  counter-increment: section;
+  padding-right: 4.5rem;
+}
+.card::after {
+  content: counter(section, decimal-leading-zero) / '';
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-4);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--line);
+}
+.card h2 { font-size: var(--step-2); }
+
+/* Guest hero gets more room on wide screens. */
+@media (min-width: 860px) {
+  .hero { padding: var(--space-7) var(--space-6); min-height: 34rem; align-content: space-between; }
+}

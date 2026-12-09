@@ -11,6 +11,16 @@
         <p class="board__label">Leave by</p>
         <span class="digits digits--leave"><app-dot-matrix text="--:--" /></span>
         <p class="hero__sign-note">waiting for your timetable</p>
+        <div class="strip strip--empty">
+          <div class="strip__track"></div>
+          @for (p of guestStops; track p.label) {
+            <div class="strip__stop" [class.strip__stop--end]="$last" [class.strip__stop--up]="$odd" [style.left.%]="p.at">
+              <span class="strip__dot"></span>
+              <span class="strip__time">--:--</span>
+              <span class="strip__label">{{ p.label }}</span>
+            </div>
+          }
+        </div>
       </div>
     </section>
 
@@ -47,6 +57,18 @@
               <time class="digits digits--leave" [attr.datetime]="l!.leaveAt"><app-dot-matrix [text]="clock(l!.leaveAt!)" /></time>
               <app-time-source [source]="l!.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
             </p>
+            @if (morning(l!, f.date, f.start); as m) {
+              <div class="strip" aria-hidden="true">
+                <div class="strip__track"></div>
+                @for (p of m; track p.label) {
+                  <div class="strip__stop" [class.strip__stop--end]="$last" [class.strip__stop--up]="$odd" [style.left.%]="p.at">
+                    <span class="strip__dot"></span>
+                    <span class="strip__time">{{ p.time }}</span>
+                    <span class="strip__label">{{ p.label }}</span>
+                  </div>
+                }
+              </div>
+            }
             @if (leaveNote(l!); as note) {
               <p class="board__note" [class.board__note--late]="l!.status === 'LATE'">{{ note }}</p>
             }

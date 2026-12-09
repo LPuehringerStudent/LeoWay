@@ -291,3 +291,9 @@ p { margin: 0; text-wrap: pretty; }
 .section-head h2 { font-size: var(--step-3); line-height: 0.95; }
 .section-head p { color: var(--muted); font-size: var(--step-1); grid-column: 2; margin-top: var(--space-2); }
 
+/* Printouts, for example of an appeal's verification page (#10): content only, no navigation or buttons. */
+@media print {
+  .skip, .bar, .foot, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+}

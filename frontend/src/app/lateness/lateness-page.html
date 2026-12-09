@@ -87,6 +87,9 @@
                       </button>
                     </p>
                   }
+                  @if (e.appealBasis && editor()?.entryId !== e.id) {
+                    <p class="muted">{{ basisText(e.appealBasis) }}</p>
+                  }
                   @if (e.appealable && editor()?.entryId !== e.id) {
                     <button type="button" class="btn" (click)="draftAppeal(e)" [disabled]="busy() === e.id">
                       {{ busy() === e.id ? 'Preparing…' : e.appeal ? 'Draft again with a new link' : 'Draft appeal' }}

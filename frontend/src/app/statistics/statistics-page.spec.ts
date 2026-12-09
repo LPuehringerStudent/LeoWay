@@ -119,3 +119,28 @@ it.each([400, 503])('keeps filters and the last results editable after HTTP %s',
   expect(page.querySelector('[role="alert"]')).toBeNull();
   http.verify();
 });
+
+it('shows the 400 message above the earlier rows and selected filters, not the login prompt', async () => {
+  const { http, harness, page } = await open(`/statistics?${dates}&line=41`);
+  http.expectOne(`${API}?${dates}&line=41`).flush({ ...report, line: '41', connections: [row] });
+  harness.detectChanges();
+  const line = page.querySelector<HTMLSelectElement>('#stats-line')!;
+  expect(line.value).toBe('41');
+
+  const from = page.querySelector<HTMLInputElement>('input[type="date"]')!;
+  from.value = '2026-12-09';
+  from.dispatchEvent(new Event('change'));
+  await vi.waitFor(() => {
+    http.expectOne(`${API}?from=2026-12-09&to=2026-12-07&line=41`)
+      .flush(null, { status: 400, statusText: 'Bad Request' });
+  });
+  harness.detectChanges();
+  expect(page.querySelector('[role="alert"]')?.textContent)
+    .toContain('Check the filter values and choose a period of 1 to 366 days.');
+  expect(page.querySelector('tbody')?.textContent).toContain('41');
+  expect(page.querySelector<HTMLSelectElement>('#stats-line')?.value).toBe('41');
+  expect(page.querySelector('input[type="date"]')).toBe(from);
+  expect(from.value).toBe('2026-12-09');
+  expect(page.textContent).not.toMatch(/log in|sign in/i);
+  http.verify();
+});

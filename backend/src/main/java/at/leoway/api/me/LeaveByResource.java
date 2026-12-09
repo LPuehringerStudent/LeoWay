@@ -178,7 +178,8 @@ public class LeaveByResource {
                 w.exam, alternative);
     }
 
-    private SavedRoute route(long studentId, Long routeId) {
+    /** The given route, or the student's first one if routeId is null. Shared with the risk endpoint (#138). */
+    static SavedRoute route(long studentId, Long routeId) {
         if (routeId == null) {
             return SavedRoute.<SavedRoute>find("studentId = ?1 order by id", studentId).firstResult();
         }
@@ -211,11 +212,11 @@ public class LeaveByResource {
                 null);
     }
 
-    private static OffsetDateTime vienna(Instant t) {
+    static OffsetDateTime vienna(Instant t) {
         return t.atZone(LeaveBy.VIENNA).toOffsetDateTime();
     }
 
-    private static WebApplicationException unavailable(Duration retryAfter) {
+    static WebApplicationException unavailable(Duration retryAfter) {
         Response.ResponseBuilder res = Response.status(503);
         if (retryAfter != null) res.header("Retry-After", Math.max(1, (retryAfter.toMillis() + 999) / 1000));
         return new WebApplicationException(res.build());

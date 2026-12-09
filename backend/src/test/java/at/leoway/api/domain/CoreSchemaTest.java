@@ -170,6 +170,15 @@ class CoreSchemaTest {
 
     @Test
     @TestTransaction
+    void truncateTriggerOnDelayRecordStillExists() {
+        Number count = (Number) em.createNativeQuery(
+                "select count(*) from pg_trigger where tgname = 'delay_record_no_truncate' and not tgisinternal")
+                .getSingleResult();
+        assertEquals(1, count.intValue());
+    }
+
+    @Test
+    @TestTransaction
     void delayRecordCanStillBeDeletedForRetention() {
         DelayRecord record = delayRecord("bay A", COLLECTED, 0);
         record.persistAndFlush();

@@ -16,5 +16,8 @@ CREATE TABLE delay_appeal (
     CHECK (expires_at > created_at)
 );
 CREATE INDEX delay_appeal_student_entry ON delay_appeal (student_id, lateness_entry_id);
--- Cascading deletes of delay records and lateness entries look appeals up by these columns.
+-- Makes "at most one active appeal per entry" true even for concurrent requests. Drafting a new appeal revokes all
+-- unrevoked ones of the entry first (also expired ones), so this never blocks a legitimate draft.
+CREATE UNIQUE INDEX delay_appeal_one_unrevoked ON delay_appeal (lateness_entry_id) WHERE revoked_at IS NULL;
+-- Cascading deletes of delay records look appeals up by this column; the one above serves lateness entries.
 CREATE INDEX delay_appeal_delay_record ON delay_appeal (delay_record_id);

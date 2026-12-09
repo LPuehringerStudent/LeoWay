@@ -6,9 +6,12 @@ import at.leoway.api.lateness.LatenessMatch;
 import at.leoway.api.lateness.LatenessResource;
 import at.leoway.api.security.CurrentStudent;
 import at.leoway.api.security.Roles;
+import io.quarkus.runtime.StartupEvent;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
+import jakarta.persistence.LockModeType;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.NotFoundException;
@@ -54,6 +57,14 @@ public class AppealResource {
     @ConfigProperty(name = "leoway.appeals.lifetime")
     Duration lifetime;
 
+    /** Links in emails must be absolute: refuse to start with a blank or relative base URL instead of sending dead links. */
+    void checkBaseUrl(@Observes StartupEvent event) {
+        if (publicBaseUrl == null || !publicBaseUrl.matches("https?://[^\\s/]+.*")) {
+            throw new IllegalStateException(
+                    "leoway.public-base-url (LEOWAY_PUBLIC_BASE_URL) must be an absolute http(s) URL");
+        }
+    }
+
     private Clock clock = Clock.systemUTC();
 
     void useClock(Clock c) {
@@ -68,7 +79,8 @@ public class AppealResource {
     @Transactional
     public Response create(long entryId) {
         long studentId = current.id();
-        LatenessEntry entry = LatenessEntry.findById(entryId);
+        // The row lock serialises concurrent drafts for one entry, so only one active appeal can exist.
+        LatenessEntry entry = LatenessEntry.findById(entryId, LockModeType.PESSIMISTIC_WRITE);
         // Another student's entry and a missing one look the same (S02).
         if (entry == null || entry.studentId != studentId) throw new NotFoundException();
         LatenessMatch.Match match = LatenessResource.match(entry, LatenessResource.route(studentId)).orElse(null);

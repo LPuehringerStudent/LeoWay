@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
 import { FeedHealth, FeedState } from '../core/feed-health';
 import { LeaveByResult } from '../core/leave-by-api';
+import { RiskResult } from '../core/risk-api';
 import { SavedRoute } from '../core/routes-api';
 import { WayHomeResult } from '../core/way-home-api';
 import { WebUntisStatus } from '../core/webuntis-api';
@@ -390,6 +391,110 @@ describe('HomePage way home (F05)', () => {
       TestBed.resetTestingModule();
       const { page } = await render(withWayHome(w));
       expect(page.querySelector('.way-home')).toBeNull();
+    }
+  });
+});
+
+describe('HomePage delay risk (F11)', () => {
+  /** RiskResourceTest's high-risk case: 4 of 12 Thursdays late, 80th percentile 6.8 min. */
+  const risk = (over: Partial<RiskResult> = {}): RiskResult => ({
+    status: 'OK',
+    routeId: 1,
+    date: '2026-11-19',
+    weekday: 4,
+    connection: '3 > 19',
+    plannedDeparture: '2026-11-19T07:39:00+01:00',
+    level: 'HIGH',
+    suggestedBuffer: 7,
+    currentBuffer: 5,
+    leaveEarlierMinutes: 2,
+    history: {
+      line: '3', stopId: 'a', plannedTime: '07:39', from: '2026-05-21', to: '2026-11-18',
+      runs: 12, lateRuns: 4, latePercent: 33.3, lateAfterMinutes: 3, p80Delay: 6.8,
+    },
+    ...over,
+  });
+  const withRisk = (r: RiskResult | null): HomeData => ({
+    ...(student(lesson(), [ROUTE], leave()) as Extract<HomeData, { kind: 'student' }>),
+    risk: r,
+  });
+
+  it('shows the risk level and offers the buffer, then reloads', async () => {
+    const data = withRisk(risk());
+    const load = vi.fn(() => Promise.resolve(data));
+    const acceptBuffer = vi.fn(() => Promise.resolve());
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: HomeDataService, useValue: { load, acceptBuffer } },
+        { provide: FeedHealth, useValue: { linzAg: new Subject<FeedState>() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const card = (fixture.nativeElement as HTMLElement).querySelector('.risk')!;
+    const text = card.textContent!.replace(/\s+/g, ' ');
+    expect(text).toContain('Line 3 > 19 at 07:39 · Thursday · High risk');
+    expect(text).toContain('Leave 2 min earlier (7 min buffer instead of 5)');
+    expect(text).toContain('Based on averages of 12 recorded mornings: 4 were more than 3 min late');
+    const button = card.querySelector('button')!;
+    expect(button.textContent).toContain('Use buffer');
+    button.click();
+    await fixture.whenStable();
+    expect(acceptBuffer).toHaveBeenCalledWith(data.kind === 'student' ? data.risk : null);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it('says when the buffer could not be saved', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        {
+          provide: HomeDataService,
+          useValue: { load: () => Promise.resolve(withRisk(risk())), acceptBuffer: () => Promise.reject(new Error()) },
+        },
+        { provide: FeedHealth, useValue: { linzAg: new Subject<FeedState>() } },
+      ],
+    });
+    const fixture = TestBed.createComponent(HomePage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.risk button')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.risk [role="alert"]')?.textContent)
+      .toContain('could not be saved');
+  });
+
+  it('suggests nothing when the buffer covers it or the risk is low', async () => {
+    const { page } = await render(withRisk(risk({ level: 'MEDIUM', suggestedBuffer: 4, leaveEarlierMinutes: 0 })));
+    expect(page.querySelector('.risk')?.textContent).toContain('Your 5 min buffer already covers it');
+    expect(page.querySelector('.risk button')).toBeNull();
+    TestBed.resetTestingModule();
+    const low = await render(withRisk(risk({ level: 'LOW', suggestedBuffer: 0, leaveEarlierMinutes: 0 })));
+    expect(low.text()).toContain('Low risk');
+    expect(low.text()).toContain('No extra buffer needed');
+    expect(low.page.querySelector('.risk button')).toBeNull();
+  });
+
+  it('says when there is not enough history yet and suggests nothing', async () => {
+    const { page, text } = await render(withRisk(risk({
+      status: 'NOT_ENOUGH_HISTORY', level: null, suggestedBuffer: null, leaveEarlierMinutes: null,
+      history: { ...risk().history!, runs: 6, lateRuns: 1 },
+    })));
+    expect(text()).toContain('Not enough history yet: 6 of 10 recorded mornings');
+    expect(text()).not.toContain('risk ·');
+    expect(page.querySelector('.risk button')).toBeNull();
+  });
+
+  it('shows no card without a connection to assess', async () => {
+    for (const r of [risk({ status: 'NO_LESSON' }), null]) {
+      TestBed.resetTestingModule();
+      const { page } = await render(withRisk(r));
+      expect(page.querySelector('.risk')).toBeNull();
     }
   });
 });

@@ -1,7 +1,7 @@
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 import { catchError, combineLatest, forkJoin, from, map, Observable, of, startWith, Subject, switchMap, tap } from 'rxjs';
 import { ConnectionStats, ConnectionStatsApi, StatsQuery, StatsReport } from '../core/connection-stats-api';
@@ -13,7 +13,7 @@ const MIN_RUNS = 5;
 const COLUMNS = [
   { key: 'line', label: 'Line' },
   { key: 'stop', label: 'Stop' },
-  { key: 'time', label: 'Time' },
+  { key: 'time', label: 'Planned' },
   { key: 'late', label: 'Late %' },
   { key: 'delay', label: 'Typical delay' },
 ] as const;
@@ -36,6 +36,19 @@ export class StatisticsPage implements OnInit {
   private preferredTime?: string;
 
   protected readonly report = signal<StatsReport | null>(null);
+  private readonly params = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap,
+  });
+  protected readonly filters = computed(() => {
+    const report = this.report();
+    const params = this.params();
+    return {
+      from: params.get('from') || report?.from || '',
+      to: params.get('to') || report?.to || '',
+      stop: params.get('stop') ?? report?.stop ?? '',
+      line: params.get('line') ?? report?.line ?? '',
+    };
+  });
   protected readonly loading = signal(true);
   protected readonly needsLogin = signal(false);
   /** Public departure figures from the design preview (#153). */
@@ -54,10 +67,15 @@ export class StatisticsPage implements OnInit {
     return report ? this.api.csvUrl(report) : '';
   });
   protected readonly weekdays = computed(() =>
-    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => ({
-      day,
-      percent: this.selected()?.weekdays.find(item => item.day === index + 1)?.summary.latePercent ?? null,
-    })),
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => {
+      const summary = this.selected()?.weekdays.find(item => item.day === index + 1)?.summary;
+      const measuredRuns = summary?.measuredRuns ?? 0;
+      return {
+        day,
+        percent: measuredRuns >= MIN_RUNS ? summary?.latePercent ?? null : null,
+        fewRuns: measuredRuns > 0 && measuredRuns < MIN_RUNS,
+      };
+    }),
   );
 
   ngOnInit() {
@@ -87,7 +105,7 @@ export class StatisticsPage implements OnInit {
         this.selected.set(selected);
         this.preferredTime = undefined;
         this.sort.set(report.sort ?? '-late');
-      } else {
+      } else if (this.needsLogin()) {
         this.report.set(null);
         this.selected.set(null);
       }
@@ -131,10 +149,8 @@ export class StatisticsPage implements OnInit {
   }
 
   protected change(filters: Partial<StatsQuery>) {
-    const report = this.report();
-    if (!report) return;
     const pending = this.route.snapshot.queryParams;
-    const { from, to, stop, line, sort } = { ...report, ...pending, ...filters };
+    const { from, to, stop, line, sort } = { ...this.report(), ...pending, ...filters };
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { from, to, stop: stop ?? '', line: line ?? '', sort },

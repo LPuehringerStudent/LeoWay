@@ -22,23 +22,23 @@
   </header>
 }
 
-@if (report(); as result) {
+@if (!needsLogin() && (report() || error())) {
   <section class="card filters" aria-label="Filter connections">
-    <label>From <input #from type="date" [value]="result.from" (change)="change({ from: from.value })" /></label>
-    <label>To <input #to type="date" [value]="result.to" (change)="change({ to: to.value })" /></label>
+    <label>From <input #from type="date" [value]="filters().from" (change)="change({ from: from.value })" /></label>
+    <label>To <input #to type="date" [value]="filters().to" (change)="change({ to: to.value })" /></label>
     <label for="stats-stop">Stop
       <select #stop id="stats-stop" (change)="change({ stop: stop.value || null, line: null })">
-        <option value="" [selected]="result.stop === null">All stops</option>
-        @for (option of result.stops; track option.id) {
-          <option [value]="option.id" [selected]="option.id === result.stop">{{ option.name }}</option>
+        <option value="" [selected]="!filters().stop">All stops</option>
+        @for (option of report()?.stops; track option.id) {
+          <option [value]="option.id" [selected]="option.id === filters().stop">{{ option.name }}</option>
         }
       </select>
     </label>
     <label for="stats-line">Line
       <select #line id="stats-line" (change)="change({ line: line.value || null })">
-        <option value="" [selected]="result.line === null">All lines</option>
-        @for (option of result.lines; track option) {
-          <option [value]="option" [selected]="option === result.line">{{ option }}</option>
+        <option value="" [selected]="!filters().line">All lines</option>
+        @for (option of report()?.lines; track option) {
+          <option [value]="option" [selected]="option === filters().line">{{ option }}</option>
         }
       </select>
     </label>
@@ -48,6 +48,7 @@
 @if (loading()) { <p role="status">Loading statistics…</p> }
 @if (error()) {
   <p class="error" role="alert">{{ error() }}</p>
+  @if (report()) { <p class="muted">Showing the last successful results.</p> }
   <div class="result-actions">
     <button class="btn btn--secondary" type="button" (click)="retry()">Try again</button>
     <a routerLink="/statistics">Reset filters</a>
@@ -116,7 +117,7 @@
               <li>
                 <span>{{ weekday.day }}</span>
                 <span class="track" aria-hidden="true"><span [style.width.%]="weekday.percent ?? 0"></span></span>
-                <span>{{ weekday.percent === null ? 'No data' : (weekday.percent | number:'1.0-1') + '%' }}</span>
+                <span>{{ weekday.fewRuns ? 'Few runs' : weekday.percent === null ? 'No data' : (weekday.percent | number:'1.0-1') + '%' }}</span>
               </li>
             }
           </ul>

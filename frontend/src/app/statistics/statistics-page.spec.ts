@@ -77,14 +77,45 @@ it('keeps sorting and filters in the URL and sends the same values to CSV', asyn
 
 it('explains empty and low-run statistics', async () => {
   const { http, harness, page } = await open('/statistics?line=41');
+  const sparse = { ...row.summary, recordedRuns: 3, measuredRuns: 3 };
   http.expectOne(`${API}?line=41`).flush({ ...report, line: '41', connections: [{
-    ...row, summary: { ...row.summary, recordedRuns: 3, measuredRuns: 3 },
+    ...row, summary: sparse, weekdays: [{ day: 1, summary: sparse }, { day: 2, summary: row.summary }],
   }] });
   harness.detectChanges();
   expect(page.textContent).toContain('Only 3 recorded runs, too few to tell.');
+  expect([...page.querySelectorAll('.weekdays li')].slice(0, 3).map(item =>
+    item.lastElementChild?.textContent?.trim())).toEqual(['Few runs', '25%', 'No data']);
   await harness.navigateByUrl('/statistics?line=19');
   http.expectOne(`${API}?line=19`).flush({ ...report, line: '19', connections: [] });
   harness.detectChanges();
   expect(page.textContent).toContain('No recorded departures match these filters.');
+  http.verify();
+});
+
+it.each([400, 503])('keeps filters and the last results editable after HTTP %s', async status => {
+  const { http, harness, page } = await open(`/statistics?${dates}`);
+  http.expectOne(`${API}?${dates}`).flush(report);
+  harness.detectChanges();
+
+  const from = page.querySelector<HTMLInputElement>('input[type="date"]')!;
+  from.value = '2026-12-09';
+  from.dispatchEvent(new Event('change'));
+  await vi.waitFor(() => {
+    http.expectOne(`${API}?from=2026-12-09&to=2026-12-07`)
+      .flush(null, { status, statusText: 'Request failed' });
+  });
+  harness.detectChanges();
+  expect(page.querySelector('[role="alert"]')).not.toBeNull();
+  expect(page.querySelector('input[type="date"]')).toBe(from);
+  expect(page.querySelector('tbody')?.textContent).toContain('41');
+  expect(from.value).toBe('2026-12-09');
+
+  from.value = '2026-12-01';
+  from.dispatchEvent(new Event('change'));
+  await vi.waitFor(() => {
+    http.expectOne(`${API}?from=2026-12-01&to=2026-12-07`).flush({ ...report, from: '2026-12-01' });
+  });
+  harness.detectChanges();
+  expect(page.querySelector('[role="alert"]')).toBeNull();
   http.verify();
 });

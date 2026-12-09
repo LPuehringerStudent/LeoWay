@@ -8,11 +8,13 @@ import { RoutePage } from './route-page';
 import { RouteMap } from './route-map';
 import { AlertsCard } from './alerts-card';
 import { Stop } from '../core/stops-api';
+import { SavedRoute } from '../core/routes-api';
 
 @Component({ selector: 'app-route-map', template: '' })
 class MapStub {
   readonly home = input<Stop | null>(null);
   readonly school = input<Stop | null>(null);
+  readonly route = input<SavedRoute | null>(null);
 }
 
 @Component({ selector: 'app-alerts-card', template: '<h2>Discord alerts</h2>' })

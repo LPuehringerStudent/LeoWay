@@ -11,9 +11,12 @@ import {
   viewChild,
 } from '@angular/core';
 import type * as Leaflet from 'leaflet';
+import { RoutesApi, SavedRoute, TripLeg } from '../core/routes-api';
 import { Stop } from '../core/stops-api';
 
 let mapStyles: Promise<void> | undefined;
+const rideColors = ['#12549a', '#8d2b63', '#22633d', '#984000', '#5b3e9a'];
+const walkColor = '#394451';
 
 function loadMapStyles(): Promise<void> {
   if (!mapStyles) {
@@ -39,38 +42,61 @@ function loadMapStyles(): Promise<void> {
   template: `
     <div class="map-shell">
       <div class="map-heading">
-        <span class="map-label">YOUR COMMUTE</span><span class="map-mode">Stop overview</span>
+        <span class="map-mode">{{ trip().length ? 'Trip path' : 'Stop overview' }}</span>
       </div>
       <div
         class="map-canvas"
         #canvas
         role="region"
-        aria-label="Interactive map of your selected stops. Use arrow keys to pan, plus and minus to zoom."
+        aria-label="Interactive route map. Use arrow keys to pan, plus and minus to zoom."
       ></div>
-      <div class="map-caption">
-        <span class="caption-mark" aria-hidden="true">↗</span>
-        <div>
-          <strong>{{ home() && school() ? 'Selected stops' : 'Stop map' }}</strong>
-          <p>
-            {{
-              home() && school()
-                ? mapped()
-                  ? 'The dashed line connects your stops. It is not the bus route.'
-                  : 'Stop positions are not available yet. You can still save this route.'
-                : 'Select your stops to see them on the map.'
-            }}
-          </p>
+      @if (!trip().length) {
+        <div class="map-caption">
+          <span class="caption-mark" aria-hidden="true">↗</span>
+          <div>
+            <strong>{{ home() && school() ? 'Selected stops' : 'Stop map' }}</strong>
+            <p>
+              {{
+                home() && school()
+                  ? mapped()
+                    ? 'The dashed line connects your stops. It is not the bus route.'
+                    : 'Stop positions are not available yet. You can still save this route.'
+                  : 'Select your stops to see them on the map.'
+              }}
+            </p>
+          </div>
         </div>
-      </div>
+      }
     </div>
+    @if (trip().length) {
+      <section class="trip-legend" aria-label="Trip steps">
+        <h3>Typical weekday trip</h3>
+        <ol>
+          @for (step of trip(); track $index) {
+            <li>
+              <span
+                class="leg-swatch"
+                [class.walk]="step.leg.mode === 'WALK'"
+                [style.border-color]="step.color"
+                aria-hidden="true"
+              ></span>
+              <div>
+                <strong>{{ step.label }}</strong>
+                <span>{{ step.leg.from.name }} → {{ step.leg.to.name }}</span>
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+    }
     @if (unavailable()) {
       <p class="map-notice" role="status">
         The map is unavailable right now. You can still choose stops and save your route.
       </p>
     }
     <p class="map-help">
-      Map tiles from OpenStreetMap. Stop locations from the configured transport data source. OpenStreetMap receives your IP address
-      and the requested map area.
+      Map tiles from OpenStreetMap. Stop locations from the configured transport data source.
+      OpenStreetMap receives your IP address and the requested map area.
     </p>
   `,
   styles: `
@@ -97,12 +123,11 @@ function loadMapStyles(): Promise<void> {
       left: 1rem;
       right: 1rem;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       gap: 0.5rem;
       pointer-events: none;
     }
-    .map-label,
     .map-mode {
       background: #ffffffed;
       box-shadow: 0 2px 8px #102b4710;
@@ -110,11 +135,6 @@ function loadMapStyles(): Promise<void> {
       border-radius: 0.4rem;
       padding: 0.45rem 0.65rem;
       color: var(--text);
-    }
-    .map-label {
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      font-weight: 750;
     }
     .map-mode {
       font-size: 0.7rem;
@@ -167,6 +187,41 @@ function loadMapStyles(): Promise<void> {
       border-radius: 0.4rem;
       font-size: 0.8rem;
     }
+    .trip-legend {
+      padding: 0.8rem 0.2rem 0;
+    }
+    .trip-legend h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .trip-legend ol {
+      display: grid;
+      gap: 0.45rem;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .trip-legend li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .trip-legend li div {
+      display: grid;
+      overflow-wrap: anywhere;
+    }
+    .trip-legend li div span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .leg-swatch {
+      flex: 0 0 1.5rem;
+      border-top: 4px solid;
+      margin-top: 0.55rem;
+    }
+    .leg-swatch.walk {
+      border-top-style: dotted;
+    }
     @media (max-width: 700px) {
       .map-canvas {
         height: 23rem;
@@ -185,10 +240,24 @@ function loadMapStyles(): Promise<void> {
 export class RouteMap {
   readonly home = input<Stop | null>(null);
   readonly school = input<Stop | null>(null);
+  readonly route = input<SavedRoute | null>(null);
+  private readonly routesApi = inject(RoutesApi);
   private readonly canvas = viewChild.required<ElementRef<HTMLElement>>('canvas');
   private readonly destroyRef = inject(DestroyRef);
   protected readonly unavailable = signal(false);
   private readonly ready = signal(false);
+  private readonly legs = signal<TripLeg[]>([]);
+  protected readonly trip = computed(() => {
+    const colors = new Map<string, string>();
+    return this.legs().map((leg) => {
+      const walk = leg.mode === 'WALK';
+      const mode = leg.mode.toLowerCase().replaceAll('_', ' ');
+      const label = walk ? 'Walk' : `${mode[0].toUpperCase()}${mode.slice(1)} ${leg.line}`;
+      if (!walk && !colors.has(label))
+        colors.set(label, rideColors[colors.size % rideColors.length]);
+      return { leg, label, color: walk ? walkColor : colors.get(label)! };
+    });
+  });
   protected readonly mapped = computed(() =>
     [this.home(), this.school()].every(
       (stop) => typeof stop?.latitude === 'number' && typeof stop.longitude === 'number',
@@ -200,10 +269,21 @@ export class RouteMap {
   private destroyed = false;
 
   constructor() {
+    effect((onCleanup) => {
+      const route = this.route();
+      this.legs.set([]);
+      if (!route) return;
+      const request = this.routesApi.tripShape(route.id).subscribe({
+        next: ({ legs }) => this.legs.set(legs.every((leg) => leg.points.length >= 2) ? legs : []),
+        error: () => this.legs.set([]),
+      });
+      onCleanup(() => request.unsubscribe());
+    });
     effect(() => {
       const home = this.home();
       const school = this.school();
-      if (this.ready()) this.draw(home, school);
+      const trip = this.trip();
+      if (this.ready()) this.draw(home, school, trip);
     });
     afterNextRender(() => void this.mount());
     this.destroyRef.onDestroy(() => {
@@ -242,7 +322,7 @@ export class RouteMap {
     }
   }
 
-  private draw(home: Stop | null, school: Stop | null) {
+  private draw(home: Stop | null, school: Stop | null, trip: ReturnType<typeof this.trip>) {
     const L = this.leaflet;
     if (!L || !this.layer || !this.map) return;
     this.layer.clearLayers();
@@ -269,10 +349,38 @@ export class RouteMap {
         .bindPopup(text)
         .addTo(this.layer);
     }
-    if (points.length === 2)
+    if (trip.length) {
+      let riding = false;
+      for (const { leg, color, label } of trip) {
+        const walk = leg.mode === 'WALK';
+        L.polyline(leg.points, {
+          color,
+          weight: 5,
+          dashArray: walk ? '1 8' : undefined,
+          className: walk ? 'trip-walk' : 'trip-ride',
+        }).addTo(this.layer);
+        points.push(...leg.points);
+        if (walk) continue;
+        if (riding) {
+          const text = document.createElement('span');
+          text.textContent = `Change at ${leg.from.name} for ${label}`;
+          L.circleMarker([leg.from.latitude, leg.from.longitude], {
+            color,
+            radius: 7,
+            weight: 3,
+            fillColor: '#fff',
+            fillOpacity: 1,
+          })
+            .bindTooltip(text)
+            .addTo(this.layer);
+        }
+        riding = true;
+      }
+    } else if (points.length === 2) {
       L.polyline(points, { color: '#0e2a47', weight: 4, dashArray: '6 10', opacity: 0.75 }).addTo(
         this.layer,
       );
+    }
     if (points.length)
       this.map.fitBounds(L.latLngBounds(points), {
         paddingTopLeft: [55, 85],

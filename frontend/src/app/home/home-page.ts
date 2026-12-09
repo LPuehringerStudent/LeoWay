@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { FeedHealth, FeedState } from '../core/feed-health';
 import { clock, LeaveByResult } from '../core/leave-by-api';
+import { RiskLevel, RiskResult } from '../core/risk-api';
 import { TimeSourceLabel } from '../shared/time-source';
 import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
 
@@ -26,6 +27,9 @@ export class HomePage implements OnInit {
   protected readonly dayLabel = dayLabel;
   protected readonly clock = clock;
   private readonly destroyRef = inject(DestroyRef);
+  /** True while the suggested buffer is being saved (F11). */
+  protected readonly accepting = signal(false);
+  protected readonly acceptError = signal<string | null>(null);
 
   async ngOnInit() {
     const timer = setInterval(() => {
@@ -58,6 +62,34 @@ export class HomePage implements OnInit {
       case 'NO_CONNECTION': return 'No connection found';
       default: return 'Not available';
     }
+  }
+
+  /** Stores the suggested buffer on the route, then reloads so the leave-by time moves earlier (F11). */
+  protected async useBuffer(risk: RiskResult) {
+    this.accepting.set(true);
+    this.acceptError.set(null);
+    try {
+      await this.data.acceptBuffer(risk);
+      await this.reload();
+    } catch {
+      this.acceptError.set('The buffer could not be saved. Try again in a moment.');
+    } finally {
+      this.accepting.set(false);
+    }
+  }
+
+  protected riskLevel(level: RiskLevel | null): string {
+    switch (level) {
+      case 'HIGH': return 'High risk';
+      case 'MEDIUM': return 'Medium risk';
+      default: return 'Low risk';
+    }
+  }
+
+  /** "Monday" for ISO weekday 1. */
+  protected weekday(day: number | null): string {
+    const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    return day ? names[day - 1] : '';
   }
 
   protected timeOfDay(d: Date): string {

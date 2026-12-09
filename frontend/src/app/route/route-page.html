@@ -23,9 +23,6 @@
         WebUntis no longer accepts your access key. Log in again to reconnect.
       </p>
       <a class="btn" routerLink="/connect">Log in again</a>
-      <button type="button" class="btn btn--secondary" (click)="disconnect()">
-        Disconnect WebUntis
-      </button>
     } @else if (s.connected) {
       <p>
         Connected as <strong>{{ s.username }}</strong>
@@ -40,14 +37,11 @@
           WebUntis cannot be reached right now; the timetable will update later.
         </p>
       }
-      <button type="button" class="btn btn--secondary" (click)="disconnect()">
-        Disconnect WebUntis
-      </button>
     } @else {
       <p>WebUntis <strong>not connected</strong>. Log in again to reconnect.</p>
       <a class="btn" routerLink="/connect">Connect WebUntis</a>
     }
-    <button type="button" class="btn btn--secondary" (click)="logout()">Log out</button>
+    <a routerLink="/settings">Manage your account in Settings</a>
   } @else {
     <p class="error" role="alert">
       Your WebUntis connection could not be loaded. Please try again later.

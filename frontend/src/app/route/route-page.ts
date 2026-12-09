@@ -1,6 +1,6 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { Session } from '../core/session';
 import { WebUntisApi, WebUntisStatus } from '../core/webuntis-api';
@@ -22,7 +22,6 @@ import { RECONNECT_REQUIRED } from '../core/session-errors';
 export class RoutePage implements OnInit {
   protected readonly session = inject(Session);
   private readonly webUntis = inject(WebUntisApi);
-  private readonly router = inject(Router);
   private readonly routesApi = inject(RoutesApi);
   protected readonly stops = inject(StopsApi);
   private readonly destroyRef = inject(DestroyRef);
@@ -147,19 +146,6 @@ export class RoutePage implements OnInit {
     } finally {
       this.deleting.set(false);
     }
-  }
-
-  protected async disconnect() {
-    await firstValueFrom(this.webUntis.disconnect());
-    this.status.set(await firstValueFrom(this.webUntis.status()));
-  }
-
-  protected async logout() {
-    await this.session.logout();
-    await this.router.navigateByUrl('/connect', {
-      replaceUrl: true,
-      state: { returningUser: true },
-    });
   }
 
   protected dayLabel(date: string): string {

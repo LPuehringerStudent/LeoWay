@@ -1,0 +1,72 @@
+<header class="settings-intro">
+  <h1>Settings</h1>
+  <p class="lead">Manage your account and alerts.</p>
+</header>
+
+@if (loading()) {
+  <p role="status">Loading settings…</p>
+} @else if (session.me(); as me) {
+  <div class="settings-grid">
+    <section class="card" aria-labelledby="account-heading">
+      <h2 id="account-heading">Account</h2>
+      <dl>
+        <div><dt>Username</dt><dd>{{ me.username }}</dd></div>
+        <div>
+          <dt>WebUntis</dt>
+          @if (status(); as connection) {
+            <dd>{{ connection.needsReconnect ? 'Reconnect needed' : connection.connected ? 'Connected' : 'Not connected' }}</dd>
+          } @else {
+            <dd>{{ noStudentAccount() ? 'No student account' : 'Status unavailable' }}</dd>
+          }
+        </div>
+        <div>
+          <dt>Last timetable sync</dt>
+          @if (status()?.syncedAt; as syncedAt) {
+            <dd><time [attr.datetime]="syncedAt">{{ syncTime(syncedAt) }} (Vienna time)</time></dd>
+          } @else {
+            <dd>—</dd>
+          }
+        </div>
+      </dl>
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+      <div class="actions">
+        @if (status()?.connected) {
+          <button type="button" class="btn btn--secondary" [disabled]="busy()" (click)="disconnect()">Disconnect WebUntis</button>
+        }
+        @if (status()?.connected === false || status()?.needsReconnect) {
+          <a class="btn btn--secondary" routerLink="/connect">Reconnect WebUntis</a>
+        }
+        <button type="button" class="btn btn--secondary" [disabled]="busy()" (click)="logout()">Log out</button>
+      </div>
+    </section>
+
+    @if (!noStudentAccount()) {
+      <section class="card" aria-labelledby="channels-heading">
+        <h2 id="channels-heading">Alert channels</h2>
+        <p>Manage Discord and email alerts on the Route page.</p>
+        <a class="btn btn--secondary" routerLink="/route">Manage alerts on Route</a>
+      </section>
+
+      <section class="card delete-card" aria-labelledby="delete-heading">
+        <h2 id="delete-heading">Delete account</h2>
+        <p>This permanently removes your WebUntis key, cached timetable, saved routes, alert channels, lateness entries, appeals and warnings. Recorded public transport delays stay.</p>
+        <button type="button" class="btn danger" [disabled]="busy()" (click)="openConfirmation()">Delete account…</button>
+      </section>
+    }
+  </div>
+  <dialog #confirmation aria-labelledby="confirm-heading" aria-describedby="confirm-description"
+    (cancel)="busy() && $event.preventDefault()">
+    <h2 id="confirm-heading">Delete your account?</h2>
+    <p id="confirm-description">Your account and saved information will be permanently deleted.</p>
+    @if (deleteError()) { <p class="error" role="alert">{{ deleteError() }}</p> }
+    <form class="actions" method="dialog">
+      <button class="btn btn--secondary" autofocus [disabled]="busy()">Cancel</button>
+      <button type="button" class="btn danger" [disabled]="busy()" (click)="deleteAccount()">
+        {{ busy() ? 'Deleting…' : 'Delete permanently' }}
+      </button>
+    </form>
+  </dialog>
+} @else {
+  <p>Log in to manage your account.</p>
+  <a class="btn" routerLink="/connect">Log in with WebUntis</a>
+}

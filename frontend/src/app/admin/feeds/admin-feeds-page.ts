@@ -1,13 +1,13 @@
+import { GuestPanel } from '../../shared/guest-panel';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { catchError, exhaustMap, filter, map, merge, of, Subject, timer } from 'rxjs';
 import { AdminFeed, AdminFeedsApi } from '../../core/admin-feeds-api';
 
 @Component({
   selector: 'app-admin-feeds-page',
-  imports: [RouterLink],
+  imports: [GuestPanel],
   templateUrl: './admin-feeds-page.html',
   styleUrl: './admin-feeds-page.css',
 })

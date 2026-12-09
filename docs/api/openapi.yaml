@@ -121,6 +121,44 @@ components:
           $ref: "#/components/schemas/OffsetDateTime"
         inTime:
           type: boolean
+    Departure:
+      type: object
+      properties:
+        line:
+          type: string
+        bay:
+          type: string
+        planned:
+          $ref: "#/components/schemas/OffsetDateTime"
+        expected:
+          $ref: "#/components/schemas/OffsetDateTime"
+        delayMinutes:
+          type: integer
+          format: int32
+        cancelled:
+          type: boolean
+    DepartureBoard:
+      type: object
+      properties:
+        updatedAt:
+          $ref: "#/components/schemas/OffsetDateTime"
+        live:
+          type: boolean
+        stops:
+          type: array
+          items:
+            $ref: "#/components/schemas/DepartureStop"
+    DepartureStop:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        departures:
+          type: array
+          items:
+            $ref: "#/components/schemas/Departure"
     DiscordInput:
       type: object
       required:
@@ -763,6 +801,8 @@ tags:
 - name: Appeals
   description: Delay appeals to the form teacher with a verification link (F07).
 - name: Connection statistics
+- name: Departures
+  description: Live departures at the stops LeoWay watches (public).
 - name: Health
   description: Health checks for monitoring.
 - name: Lateness
@@ -833,6 +873,21 @@ paths:
                 $ref: "#/components/schemas/VerifiedDelay"
         "404":
           description: "Link not valid: unknown, changed, expired or revoked"
+  /api/departures:
+    get:
+      summary: Next departures at the watched stops
+      description: "Up to six departures per stop in the next 90 minutes, soonest\
+        \ expected first, from the Linz AG feed LeoWay already records. Times in Vienna\
+        \ time. Public, no login."
+      tags:
+      - Departures
+      responses:
+        "200":
+          description: The board; stops without departures have an empty list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DepartureBoard"
   /api/health/feeds:
     get:
       summary: Report whether every configured feed is OK

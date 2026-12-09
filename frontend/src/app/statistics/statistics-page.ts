@@ -1,13 +1,13 @@
+import { GuestPanel } from '../shared/guest-panel';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ConnectionStatsApi, StatsFilter, StatsReport } from '../core/connection-stats-api';
 
 @Component({
   selector: 'app-statistics-page',
-  imports: [DecimalPipe, NgTemplateOutlet, RouterLink],
+  imports: [GuestPanel, DecimalPipe, NgTemplateOutlet],
   templateUrl: './statistics-page.html',
   styleUrl: './statistics-page.css',
 })
@@ -16,6 +16,13 @@ export class StatisticsPage implements OnInit {
   protected readonly report = signal<StatsReport | null>(null);
   protected readonly loading = signal(true);
   protected readonly needsLogin = signal(false);
+  /** Real figures from production (read 2026-12-09), shown labelled as an example before login. */
+  protected readonly exampleStats = [
+    { line: '19', time: '07:21', stop: 'Limesstraße', runs: 7, late: 43, avg: 7.0 },
+    { line: '19', time: '07:20', stop: 'Meixnerkreuzung', runs: 7, late: 43, avg: 6.4 },
+    { line: '11', time: '07:36', stop: 'Limesstraße', runs: 7, late: 43, avg: 3.1 },
+    { line: '191', time: '07:42', stop: 'Meixnerkreuzung', runs: 5, late: 40, avg: 3.2 },
+  ];
   protected readonly error = signal('');
   protected readonly days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   private requested?: StatsFilter;

@@ -1,21 +1,9 @@
 @if (home(); as h) {
   @if (h.kind === 'guest') {
-    <section class="board hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Know when to leave for school</h1>
-      <p class="hero__text">LeoWay reads your first lesson from WebUntis and works out when you have to leave, with
-        live delays from Linz AG.</p>
-      <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
-    </section>
-
-    <section class="card" aria-labelledby="need-heading">
-      <h2 id="need-heading">What you need</h2>
-      <ul class="plain">
-        <li>Your WebUntis username</li>
-        <li>An access key from your WebUntis profile. LeoWay shows you where to find it.</li>
-      </ul>
-      <a routerLink="/privacy">What LeoWay reads from WebUntis</a>
-    </section>
+    <app-guest-home />
   } @else {
+    <div class="student">
+    <div class="student__main">
     <section class="board" aria-labelledby="today-heading">
       @let s = h.webUntis;
       @if (s?.connected && s?.available && s?.firstLesson; as f) {
@@ -24,7 +12,7 @@
 
         <p class="board__label">First lesson</p>
         <p class="board__lesson">
-          <time class="digits digits--big" [attr.datetime]="f.date + 'T' + f.start">{{ f.start.slice(0, 5) }}</time>
+          <time class="digits digits--big" [attr.datetime]="f.date + 'T' + f.start"><app-dot-matrix [text]="f.start.slice(0, 5)" /></time>
           <app-time-source source="timetable" />
         </p>
         @if (f.subject) {
@@ -37,12 +25,30 @@
           @let missing = leaveMissing(l, h.routes ? h.routes.length > 0 : undefined);
           @if (!missing && l?.leaveAt && l?.connection; as c) {
             <p class="board__time">
-              <time class="digits digits--leave" [attr.datetime]="l!.leaveAt">{{ clock(l!.leaveAt!) }}</time>
+              <time class="digits digits--leave" [attr.datetime]="l!.leaveAt"><app-dot-matrix [text]="clock(l!.leaveAt!)" /></time>
               <app-time-source [source]="l!.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
             </p>
+            @if (morning(l!, f.date, f.start); as m) {
+              <div class="strip" aria-hidden="true">
+                <div class="strip__track"></div>
+                @for (p of m; track p.label) {
+                  <div class="strip__stop" [class.strip__stop--end]="$last" [class.strip__stop--up]="$odd" [style.left.%]="p.at">
+                    <span class="strip__dot"></span>
+                    <span class="strip__time">{{ p.time }}</span>
+                    <span class="strip__label">{{ p.label }}</span>
+                  </div>
+                }
+              </div>
+            }
             @if (leaveNote(l!); as note) {
               <p class="board__note" [class.board__note--late]="l!.status === 'LATE'">{{ note }}</p>
             }
+            <p class="board__lines" aria-hidden="true">
+              @for (n of lines(l!.connection!.line); track $index) {
+                @if ($index > 0) {<span class="board__change">›</span>}
+                <span class="line-badge">{{ n }}</span>
+              }
+            </p>
             <p class="board__ride">
               Line {{ l!.connection!.line }} at <time [attr.datetime]="l!.connection!.departure">{{ clock(l!.connection!.departure) }}</time>@if (l!.connection!.departure !== l!.connection!.plannedDeparture) {&ngsp;<span class="board__planned">(planned {{ clock(l!.connection!.plannedDeparture) }})</span>}, at school <time [attr.datetime]="l!.atSchool">{{ clock(l!.atSchool!) }}</time>
             </p>
@@ -97,6 +103,9 @@
       }
     </section>
 
+    <app-departure-board [compact]="true" [perStop]="3" title="Live at the school stops" />
+    </div>
+    <div class="student__side">
     @if (h.risk; as r) {
       @if (r.status === 'OK' || r.status === 'NOT_ENOUGH_HISTORY') {
         <section class="card risk" aria-labelledby="risk-heading">
@@ -177,16 +186,19 @@
       }
       <p><a routerLink="/lateness">My lateness and recorded delays</a></p>
     </section>
+    <section class="card" aria-labelledby="live-heading">
+      <h2 id="live-heading">Live bus and tram data</h2>
+      <p class="feed" role="status">
+        <span [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()" aria-hidden="true"></span>
+        {{ feedText(feed()) }}
+      </p>
+      <p class="muted">Linz AG departures at Limesstraße and Meixnerkreuzung, checked every 30 seconds.</p>
+    </section>
+    </div>
+    </div>
   }
 
-  <section class="card" aria-labelledby="live-heading">
-    <h2 id="live-heading">Live bus and tram data</h2>
-    <p class="feed" role="status">
-      <span [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()" aria-hidden="true"></span>
-      {{ feedText(feed()) }}
-    </p>
-    <p class="muted">Linz AG departures at Limesstraße and Meixnerkreuzung, checked every 30 seconds.</p>
-  </section>
+
 } @else {
   <!-- About the size of the student board, so little moves when the data arrives (CLS, U01). The feed card
        only comes with the data for the same reason. -->

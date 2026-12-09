@@ -2,7 +2,7 @@
 
 **Product:** LeoWay, a commute assistant for HTL Leonding
 **Product Owner:** Behrang (@BehrangEl11, [#11](https://github.com/LPuehringerStudent/LeoWay/issues/11))
-**Last updated:** 2026-11-26 (Sprint 3 planning)
+**Last updated:** 2026-12-09 (Sprint 3, items added during the sprint)
 **Priorities** are also set as `priority: high/medium/low` labels on the GitHub issues.
 
 Items with an issue number are tracked on GitHub ([Sprint1](https://github.com/users/LPuehringerStudent/projects/14),
@@ -58,8 +58,8 @@ system specification and are not broken down yet. F01–F12 and A01–A14 refer 
 | PB-42 | – | User Story | As a student, I want to prepare a delay appeal for my form teacher in three taps (F07, U02) | High | To Do | Backlog | A07 standard and non-standard cases pass. |
 | PB-43 | – | User Story | As a form teacher, I want to handle appeals in a portal (F08, optional) | Low | To Do | Backlog | A08 passes, if built. |
 | PB-44 | – | User Story | As a student, I want to report a disruption that LeoWay does not know about yet (F10) | Medium | To Do | Backlog | A10 standard and non-standard cases pass. |
-| PB-45 | – | User Story | As a student, I want a risk level and buffer suggestion for my route (F11) | Medium | To Do | Backlog | A11: the model beats both baselines on later dates, or the stronger baseline is kept. |
-| PB-46 | – | User Story | As a student, I want statistics on how late my connection usually is (F12) | Medium | To Do | Backlog | A12 standard and non-standard cases pass. |
+| PB-45 | [#138](https://github.com/LPuehringerStudent/LeoWay/issues/138) | User Story | As a student, I want a risk level and buffer suggestion for my route (F11) | Medium | Done | Sprint 3 | A11: the model beats both baselines on later dates, or the stronger baseline is kept. |
+| PB-46 | [#137](https://github.com/LPuehringerStudent/LeoWay/issues/137), [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) | User Story | As a student, I want statistics on how late my connection usually is (F12) | Medium | In Progress | Sprint 3 | A12 standard and non-standard cases pass. |
 | PB-47 | [#120](https://github.com/LPuehringerStudent/LeoWay/issues/120) | User Story | As a student, I want push and email alerts as well as Discord (F04) | Medium | To Do | Sprint 3 | One message per chosen channel within 60 seconds (A04). |
 | PB-48 | – | Technical Improvement | Load, phone-width, keyboard and browser checks before release (A14) | High | To Do | Backlog | Load targets met; results recorded. |
 | PB-49 | [#69](https://github.com/LPuehringerStudent/LeoWay/issues/69) | Bug Fix | Recorder stores one departure under two trip ids when `AVMSTripID` is missing | High | Done | Sprint 2 | A departure that loses and regains `AVMSTripID` keeps one trip id; one day on production adds no split departures. Existing rows stay (S04). |
@@ -71,3 +71,6 @@ system specification and are not broken down yet. F01–F12 and A01–A14 refer 
 | PB-55 | – | Technical Improvement | Typical train delay from ÖBB train runs (#93 follow-up 4, base for F11) | Low | To Do | Backlog | Weekly import; typical delay per train shown or used for the buffer. |
 | PB-56 | [#126](https://github.com/LPuehringerStudent/LeoWay/issues/126) | User Story | As a student, I want to search my address, not only stops, with stops listed first (review feedback) | Medium | To Do | Sprint 3 | Stops ranked first; an address saves a stop only, no address stored (L02). |
 | PB-57 | [#127](https://github.com/LPuehringerStudent/LeoWay/issues/127) | User Story | As a student, I want LeoWay to estimate my walking times (review feedback) | Medium | To Do | Sprint 3 | Walks suggested from MOTIS; student can change them; checked on production. |
+| PB-58 | [#153](https://github.com/LPuehringerStudent/LeoWay/issues/153) | Technical Improvement | New frontend design: departure-board look, public live departures when logged out | Medium | To Do | Sprint 3 | All pages in the new design; 360 px, keyboard, Lighthouse ≥ 90. |
+| PB-59 | [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) | User Story | As a student, I want statistics I can read at a glance: my own connection first, in plain words (F12) | Medium | To Do | Sprint 3 | Own connection preselected; table, weekday chart; CSV matches. |
+| PB-60 | [#155](https://github.com/LPuehringerStudent/LeoWay/issues/155) | User Story | As a student, I want one settings page for my account and alerts, where I can delete my account (L02, L03) | High | To Do | Sprint 3 | Account deleted from the UI on production; privacy text matches. |

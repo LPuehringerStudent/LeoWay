@@ -1,3 +1,4 @@
+import { GuestPanel } from '../shared/guest-panel';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -35,7 +36,7 @@ export function mailto(to: string, subject: string, body: string): string {
  */
 @Component({
   selector: 'app-lateness-page',
-  imports: [FormsModule, RouterLink, TimeSourceLabel],
+  imports: [GuestPanel, FormsModule, RouterLink, TimeSourceLabel],
   templateUrl: './lateness-page.html',
   styleUrl: './lateness-page.css',
 })

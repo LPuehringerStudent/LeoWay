@@ -1,0 +1,33 @@
+:host { display: block; }
+/* 3. How it works: a pipeline of five steps */
+.how__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); counter-reset: none; }
+.how__step { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); background: var(--surface); border-top: var(--rule-w) solid var(--rule); position: relative; }
+.how__step h3 { display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--step-1); white-space: nowrap; }
+.how__no { font-variant-numeric: tabular-nums; color: var(--muted); }
+.how__step > p { color: var(--muted); }
+.how__ui { margin-top: var(--space-2); min-height: 6.5rem; display: grid; align-content: center; gap: var(--space-2); font-size: var(--step--1); }
+.how__ui--form, .how__ui--lessons, .how__ui--message { padding: var(--space-3); background: var(--surface-2); }
+.how__field { display: grid; padding: var(--space-1) var(--space-2); background: var(--surface); border: 1px solid var(--line); font-family: var(--display); font-size: 1rem; }
+.how__field span { font-family: var(--body); font-size: 0.75rem; color: var(--muted); }
+.how__lesson { display: flex; gap: var(--space-2); align-items: baseline; padding: var(--space-1) var(--space-2); background: var(--surface); border-left: var(--rule-w) solid var(--text); }
+.how__lesson b { font-family: var(--display); font-size: 1.05rem; }
+.how__lesson em { margin-left: auto; font-style: normal; color: var(--muted); font-size: 0.8rem; }
+.how__lesson--off { border-left-color: var(--late); }
+.how__lesson--off b, .how__lesson--off { text-decoration: line-through; text-decoration-color: var(--late); }
+.how__lesson--off em { color: var(--late); text-decoration: none; }
+.how__ui--row { grid-template-columns: auto 1fr auto; align-items: center; padding: var(--space-3) var(--space-4); }
+.how__ui--row .digits { font-size: 1.7rem; }
+.how__ui--leave { padding: var(--space-3) var(--space-4); color: var(--on-night-muted); }
+.how__ui--leave .digits { font-size: 2.4rem; }
+.how__ui--message { border-left: 4px solid oklch(55% 0.17 275); line-height: 1.4; }
+.how__ui--message b { font-size: 0.85rem; }
+.how__note { margin-top: var(--space-4); color: var(--muted); font-size: var(--step--1); }
+@media (min-width: 700px) { .how__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) {
+  .how__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-5); }
+  .how__step:not(:last-child)::after {
+    content: '→' / ''; position: absolute; right: calc(-1 * var(--space-5)); top: 1.1rem; width: var(--space-5);
+    text-align: center; font-weight: 600; color: var(--muted);
+  }
+}
+

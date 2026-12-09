@@ -1,20 +1,22 @@
+@if (!denied()) {
 <div class="page-heading">
   <p class="eyebrow">Administration <span aria-hidden="true">/</span> Operations</p>
   <h1>Feed status</h1>
   <p class="lead">A clear view of the data behind every journey.</p>
 </div>
+}
 
 @if (denied()) {
-  <section class="card access-card" aria-labelledby="access-title">
-    <span class="access-icon" aria-hidden="true">↗</span>
-    <p class="eyebrow">Restricted area</p>
-    <h2 id="access-title">Not allowed</h2>
-    <p>Feed monitoring is available to LeoWay administrators.</p>
-    @if (loggedOut()) {
-      <a class="btn" routerLink="/connect">Log in with WebUntis</a>
-    }
-    <a class="back-link" routerLink="/">Back to Home <span aria-hidden="true">→</span></a>
-  </section>
+  <app-guest-panel id="admin" kicker="Not allowed" title="Feed status is for the LeoWay team"
+    lead="Administrators see here whether every transit data source is working. Student data is never shown here."
+    [points]="['Every feed with its state: OK, stale or down', 'When it last worked and the last error', 'Checked every 30 seconds']"
+    [action]="loggedOut() ? 'Log in with WebUntis' : 'Back to Home'" [link]="loggedOut() ? '/connect' : '/'">
+    <div class="feeds-example" aria-hidden="true">
+      <p class="feeds-example__sum board"><span class="digits">2</span> of 2 feeds OK</p>
+      <p class="feeds-example__row"><span class="feeds-example__lamp"></span><b>Departures feed</b><span>OK · 12 s ago</span></p>
+      <p class="feeds-example__row"><span class="feeds-example__lamp"></span><b>Timetable planner</b><span>OK · 1 min ago</span></p>
+    </div>
+  </app-guest-panel>
 } @else {
   <section class="board overview" aria-labelledby="overview-title" [class.overview--attention]="stale() + down() > 0 || error()">
     <div class="overview-top">

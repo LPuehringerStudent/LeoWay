@@ -1,11 +1,26 @@
-<h1>My lateness</h1>
+@if (state().kind !== 'login') {
+  <h1>My lateness</h1>
+}
 @switch (state().kind) {
   @case ('loading') {
     <p role="status" class="muted">Loading…</p>
   }
   @case ('login') {
-    <p>Log in with WebUntis to see your lateness entries.</p>
-    <p><a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a></p>
+    <app-guest-panel id="lateness" kicker="My lateness" title="Late because of the bus? Prove it"
+      lead="Log in with WebUntis to see your lateness entries, each next to the delay LeoWay recorded that morning."
+      [points]="['Your WebUntis lateness entries of the last 30 days', 'The trip you needed, with its recorded delay', 'An email draft with a link your form teacher can check']">
+      <div class="late-example" aria-hidden="true">
+        <p class="late-example__day"><b>Thursday 3 December</b> · lesson 7:55 · arrived 8:04</p>
+        <p class="late-example__late">9 min late</p>
+        <div class="late-example__trip board">
+          <span class="line-badge">19</span>
+          <span class="digits">07:21</span>
+          <span class="delay delay--very-late">+8</span>
+          <span class="late-example__src">recorded live at Limesstraße</span>
+        </div>
+        <p class="late-example__ok">The recorded delay explains it: appeal possible</p>
+      </div>
+    </app-guest-panel>
   }
   @case ('error') {
     <p class="error" role="alert">Your lateness entries could not be loaded. Please try again later.</p>

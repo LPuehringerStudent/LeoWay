@@ -1,3 +1,4 @@
+import { GuestPanel } from '../shared/guest-panel';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -14,6 +15,7 @@ type State = { kind: 'loading' } | { kind: 'ready'; delay: VerifiedDelay } | { k
   selector: 'app-verify-page',
   templateUrl: './verify-page.html',
   styleUrl: './verify-page.css',
+  imports: [GuestPanel],
 })
 export class VerifyPage implements OnInit {
   private readonly api = inject(VerifyApi);

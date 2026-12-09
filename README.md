@@ -92,8 +92,9 @@ In **Route and alerts**, choose your home and school stops from the search sugge
 times, and save. The form suggests a 10-minute buffer. Saved routes can be edited or deleted.
 Students and admins use this form for their own data; other students' private data remains protected.
 
-The map displays public stop positions and a dashed stop overview, not the actual bus journey or live travel
-times. Stop names and positions are resolved again after a reload; only ids and timing settings are saved.
+For a saved route, the map draws a typical weekday trip from MOTIS, with coloured lines, dotted walks and
+transfer markers. While editing a route or when a trip path is unavailable, the map shows a dashed stop
+overview when both stop positions are known. Stop names and positions are resolved again after a reload.
 Map tiles load from OpenStreetMap with attribution and normal browser caching. Production hosting must follow
 the [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/).
 

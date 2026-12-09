@@ -58,8 +58,8 @@ Sprint 3 takes new work directly (team decision): issues opened during the sprin
 | Route map shows the actual trip | Laurenz, David | Saved route map draws the tram/bus path; falls back to stop overview without MOTIS | S | [#141](https://github.com/LPuehringerStudent/LeoWay/issues/141) |
 | Statistics line filter | David | Line filter combined with date and stop; same line in page and CSV | S | [#148](https://github.com/LPuehringerStudent/LeoWay/issues/148) |
 | New frontend design (departure-board look) | Laurenz | All pages in the new design; public departures board logged out; 360 px, keyboard, Lighthouse ≥ 90 | M | [#153](https://github.com/LPuehringerStudent/LeoWay/issues/153) |
-| Statistics page rework | open | Own connection preselected, plain-language headline, sortable table, weekday chart; 360 px, keyboard, Lighthouse ≥ 90 | M | [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) |
-| Settings page: account, alert channels, delete account (L02, L03) | open | Account deletable from the UI on production; privacy text points to Settings; 360 px, keyboard, Lighthouse ≥ 90 | M | [#155](https://github.com/LPuehringerStudent/LeoWay/issues/155) |
+| Statistics page rework | David | Own connection preselected, plain-language headline, sortable table, weekday chart; 360 px, keyboard, Lighthouse ≥ 90 | M | [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) |
+| Settings page: account, alert channels, delete account (L02, L03) | David | Account deletable from the UI on production; privacy text points to Settings; 360 px, keyboard, Lighthouse ≥ 90 | M | [#155](https://github.com/LPuehringerStudent/LeoWay/issues/155) |
 
 Checks left from Sprint 2, done when the case comes up (no new issues):
 
@@ -99,9 +99,9 @@ Checks left from Sprint 2, done when the case comes up (no new issues):
 |-----|-------|
 | Laurenz | #117, #120, #94, #141, #153 |
 | Ayan | #119, #121 (matching), #136, #138 |
-| David | #118, #121 (page), #137, #141, #148 |
+| David | #118, #121 (page), #137, #141, #148, #154, #155 |
 | Behrang | #64, #10 |
-| open | #26, #126, #127, #154, #155 |
+| open | #26, #126, #127 |
 
 Not in this sprint (product backlog): F06 alert rules (PB-41), ÖBB train delays (#93 follow-up 4, base for F11),
 A14 release checks (PB-48, planned for the sprint before release).

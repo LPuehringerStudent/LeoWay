@@ -13,6 +13,62 @@ components:
           $ref: "#/components/schemas/Instant"
         brokenAt:
           $ref: "#/components/schemas/Instant"
+    ConnectionStatistics:
+      type: object
+      properties:
+        line:
+          type: string
+        stopId:
+          type: string
+        plannedTime:
+          type: string
+        summary:
+          $ref: "#/components/schemas/DelayStatisticsSummary"
+        weekdays:
+          type: array
+          items:
+            $ref: "#/components/schemas/WeekdayDelayStatistics"
+    ConnectionStatisticsReport:
+      type: object
+      properties:
+        from:
+          $ref: "#/components/schemas/LocalDate"
+        to:
+          $ref: "#/components/schemas/LocalDate"
+        stop:
+          type: string
+        lateAfterMinutes:
+          type: integer
+          format: int32
+        stops:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatisticsStop"
+        connections:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConnectionStatistics"
+    DelayStatisticsSummary:
+      type: object
+      properties:
+        recordedRuns:
+          type: integer
+          format: int64
+        measuredRuns:
+          type: integer
+          format: int64
+        lateRuns:
+          type: integer
+          format: int64
+        latePercent:
+          type: number
+          format: double
+        averageDelay:
+          type: number
+          format: double
+        p90Delay:
+          type: number
+          format: double
     DelayWarning:
       type: object
       properties:
@@ -355,6 +411,13 @@ components:
       - OK
       - STALE
       - DOWN
+    StatisticsStop:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
     Status:
       type: object
       properties:
@@ -442,6 +505,14 @@ components:
       - NO_ROUTE
       - NOT_CONNECTED
       - NEEDS_RECONNECT
+    WeekdayDelayStatistics:
+      type: object
+      properties:
+        day:
+          type: integer
+          format: int32
+        summary:
+          $ref: "#/components/schemas/DelayStatisticsSummary"
     HealthResponse:
       type: object
       properties:
@@ -1101,6 +1172,74 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Reachability"
+  /api/stats/connections:
+    get:
+      summary: Rank recorded departures by late share
+      description: "Inclusive Vienna dates (YYYY-MM-DD), default last 28 days. Optional\
+        \ recorder stop ID. Missing delays and cancellations are excluded from delay\
+        \ metrics."
+      tags:
+      - Connection statistics
+      parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+      - name: stop
+        in: query
+        schema:
+          type: string
+      - name: to
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Ranked statistics and weekday breakdowns
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConnectionStatisticsReport"
+        "400":
+          description: "Invalid dates, date range or stop ID"
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/stats/connections/csv:
+    get:
+      summary: Download the same ranked statistics and weekday breakdowns as CSV
+      tags:
+      - Connection statistics
+      parameters:
+      - name: from
+        in: query
+        schema:
+          type: string
+      - name: stop
+        in: query
+        schema:
+          type: string
+      - name: to
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: "CSV download; ISO weekday 1 is Monday, blank is the overall\
+            \ figure"
+          content:
+            text/csv: {}
+        "400":
+          description: "Invalid dates, date range or stop ID"
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
   /api/stops:
     get:
       summary: "Search stops by name, best matches first (at most 10)"
@@ -1299,6 +1438,7 @@ tags:
   description: The logged-in student's own account.
 - name: Alerts
   description: Where the student gets alerts (F04). Targets are never returned.
+- name: Connection statistics
 - name: Health
   description: Health checks for monitoring.
 - name: Lateness

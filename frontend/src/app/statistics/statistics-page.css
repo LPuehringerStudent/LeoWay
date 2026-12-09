@@ -1,0 +1,21 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-items: end;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.field, label { display: grid; gap: 0.25rem; min-width: 0; }
+input, select { font: inherit; width: 100%; min-width: 0; min-height: 2.75rem; }
+.filters .btn { margin: 0; min-height: 2.75rem; }
+.results-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+.note { margin: 0.4rem 0 0.75rem; }
+.connections, .weekdays { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+.weekdays { margin-top: 0.5rem; }
+.weekdays li { border-top: 1px solid var(--line); padding-top: 0.5rem; }
+h3, h4 { margin: 0; }
+.rate strong { font-size: 1.4rem; }
+.track { height: 0.65rem; border-radius: 0.5rem; overflow: hidden; background: var(--page); }
+.bar { height: 100%; background: var(--accent); }
+summary { color: var(--accent); cursor: pointer; }

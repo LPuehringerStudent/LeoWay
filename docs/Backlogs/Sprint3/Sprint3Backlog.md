@@ -46,6 +46,21 @@ M = several days. "Who" is the proposal for the planning meeting; assignees are 
 | Cancel the VAO Start contract | Laurenz | Written notice sent; VAO removed from spec and README after it takes effect | S | [#94](https://github.com/LPuehringerStudent/LeoWay/issues/94) |
 | Discord notifications for GitHub (from Sprint 2) | open | New issues and pull requests posted to the team Discord | S | [#26](https://github.com/LPuehringerStudent/LeoWay/issues/26) |
 
+## Epic 5: Added during the sprint
+
+Sprint 3 takes new work directly (team decision): issues opened during the sprint go onto this sprint.
+
+| Task | Who | Definition of Done | Size | Issue |
+|------|-----|--------------------|------|-------|
+| Delay appeal: email draft with verification link (F07) | Ayan | Draft opens from a lateness entry; link shows only the delay; withdrawn link invalid | M | [#136](https://github.com/LPuehringerStudent/LeoWay/issues/136) |
+| Connection statistics from recorded delays (F12) | David | Ranked connections from real data on production; CSV matches page; no student named | M | [#137](https://github.com/LPuehringerStudent/LeoWay/issues/137) |
+| Risk level and buffer suggestion on Home (F11, baseline) | Ayan | Risk and buffer shown with "based on N recorded mornings"; accepting moves leave-by time | M | [#138](https://github.com/LPuehringerStudent/LeoWay/issues/138) |
+| Route map shows the actual trip | Laurenz, David | Saved route map draws the tram/bus path; falls back to stop overview without MOTIS | S | [#141](https://github.com/LPuehringerStudent/LeoWay/issues/141) |
+| Statistics line filter | David | Line filter combined with date and stop; same line in page and CSV | S | [#148](https://github.com/LPuehringerStudent/LeoWay/issues/148) |
+| New frontend design (departure-board look) | Laurenz | All pages in the new design; public departures board logged out; 360 px, keyboard, Lighthouse ≥ 90 | M | [#153](https://github.com/LPuehringerStudent/LeoWay/issues/153) |
+| Statistics page rework | open | Own connection preselected, plain-language headline, sortable table, weekday chart; 360 px, keyboard, Lighthouse ≥ 90 | M | [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) |
+| Settings page: account, alert channels, delete account (L02, L03) | open | Account deletable from the UI on production; privacy text points to Settings; 360 px, keyboard, Lighthouse ≥ 90 | M | [#155](https://github.com/LPuehringerStudent/LeoWay/issues/155) |
+
 Checks left from Sprint 2, done when the case comes up (no new issues):
 
 - Delay warning (#63) seen on production: a route with buffer 0 on a school morning, the first real late bus, or a
@@ -77,15 +92,16 @@ Checks left from Sprint 2, done when the case comes up (no new issues):
 | Alerts | 3 | F04, F05, A04, A05 |
 | Towards delay appeals | 2 | F07 preparation, F12 data |
 | Operations | 2 | VAO, team notifications |
-| **TOTAL** | **11 tasks** | |
+| Added during the sprint | 8 | F07, F11, F12, new design, settings |
+| **TOTAL** | **19 tasks** | |
 
 | Who | Tasks |
 |-----|-------|
-| Laurenz | #117, #120, #94 |
-| Ayan | #119, #121 (matching) |
-| David | #118, #121 (page) |
+| Laurenz | #117, #120, #94, #141, #153 |
+| Ayan | #119, #121 (matching), #136, #138 |
+| David | #118, #121 (page), #137, #141, #148 |
 | Behrang | #64, #10 |
-| open | #26, #126, #127 |
+| open | #26, #126, #127, #154, #155 |
 
 Not in this sprint (product backlog): F06 alert rules (PB-41), ÖBB train delays (#93 follow-up 4, base for F11),
 A14 release checks (PB-48, planned for the sprint before release).

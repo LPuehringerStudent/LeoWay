@@ -22,11 +22,13 @@ export interface StatsFilter {
   from: string;
   to: string;
   stop: string | null;
+  line: string | null;
 }
 
 export interface StatsReport extends StatsFilter {
   lateAfterMinutes: number;
   stops: { id: string; name: string }[];
+  lines: string[];
   connections: ConnectionStats[];
 }
 
@@ -46,6 +48,7 @@ export class ConnectionStatsApi {
     if (!filter) return '';
     const params = new URLSearchParams({ from: filter.from, to: filter.to });
     if (filter.stop) params.set('stop', filter.stop);
+    if (filter.line) params.set('line', filter.line);
     return `?${params}`;
   }
 }

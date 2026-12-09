@@ -125,7 +125,7 @@ The same credits appear on the public Privacy page.
 
 ### Connection statistics
 
-Open **Statistics** while signed in. Choose a date range and a recorder stop, then apply the filters
+Open **Statistics** while signed in. Choose a date range, recorder stop and line, then apply the filters
 or download the same report as CSV. The default period is the last four weeks in Vienna time.
 
 The report uses Linz AG's latest recorded observation for each past departure. Cancelled departures

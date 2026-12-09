@@ -697,6 +697,40 @@ components:
           enum:
           - UP
           - DOWN
+tags:
+- name: Account
+  description: The logged-in student's own account.
+- name: Alerts
+  description: Where the student gets alerts (F04). Targets are never returned.
+- name: Appeals
+  description: "Delay appeals: email draft with a verification link for the form teacher."
+- name: Connection statistics
+- name: Health
+  description: Health checks for monitoring.
+- name: Lateness
+  description: "My lateness entries matched with recorded delays (base for F07, F12)."
+- name: Leave-by
+  description: When the student has to leave home (F02).
+- name: Places
+  description: Stops and addresses for the route editor. Addresses are never stored
+    (L02).
+- name: Risk
+  description: Risk level and buffer suggestion for the next connection (F11).
+- name: Routes
+  description: The student's saved routes. Other students' routes always look missing
+    (404).
+- name: Session
+  description: "Login: POST /j_security_check with j_username and j_password (the\
+    \ WebUntis access key)."
+- name: Stops
+  description: Public-transport stops from the configured planner (MOTIS or Linz AG).
+    Stops only; addresses are in Places.
+- name: Way home
+  description: Connections home after the last lesson (F05).
+- name: WebUntis
+  description: The logged-in student's WebUntis connection (F01).
+- name: MicroProfile Health
+  description: Check the health of the application
 paths:
   /api/admin/feeds:
     get:
@@ -1779,40 +1813,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthResponse"
-tags:
-- name: Account
-  description: The logged-in student's own account.
-- name: Alerts
-  description: Where the student gets alerts (F04). Targets are never returned.
-- name: Appeals
-  description: "Delay appeals: email draft with a verification link for the form teacher."
-- name: Connection statistics
-- name: Health
-  description: Health checks for monitoring.
-- name: Lateness
-  description: "My lateness entries matched with recorded delays (base for F07, F12)."
-- name: Leave-by
-  description: When the student has to leave home (F02).
-- name: Places
-  description: Stops and addresses for the route editor. Addresses are never stored
-    (L02).
-- name: Risk
-  description: Risk level and buffer suggestion for the next connection (F11).
-- name: Routes
-  description: The student's saved routes. Other students' routes always look missing
-    (404).
-- name: Session
-  description: "Login: POST /j_security_check with j_username and j_password (the\
-    \ WebUntis access key)."
-- name: Stops
-  description: Public-transport stops from the configured planner (MOTIS or Linz AG).
-    Stops only; addresses are in Places.
-- name: Way home
-  description: Connections home after the last lesson (F05).
-- name: WebUntis
-  description: The logged-in student's WebUntis connection (F01).
-- name: MicroProfile Health
-  description: Check the health of the application
 info:
   title: LeoWay API
   version: 0.1.0

@@ -15,8 +15,8 @@ import { RoutesApi, SavedRoute, TripLeg } from '../core/routes-api';
 import { Stop } from '../core/stops-api';
 
 let mapStyles: Promise<void> | undefined;
-const rideColors = ['#12549a', '#8d2b63', '#22633d', '#984000', '#5b3e9a'];
-const walkColor = '#394451';
+const rideColors = ['var(--amber)', 'var(--on-night)', 'var(--late-on-night)'];
+const walkColor = 'var(--on-night-muted)';
 
 function loadMapStyles(): Promise<void> {
   if (!mapStyles) {
@@ -305,6 +305,7 @@ export class RouteMap {
       }).setView([48.27, 14.28], 13);
       L.control.zoom({ position: 'topright' }).addTo(this.map);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        className: 'route-basemap',
         maxZoom: 19,
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -342,8 +343,8 @@ export class RouteMap {
         icon: L.divIcon({
           className: `commute-pin commute-pin--${label.toLowerCase()}`,
           html: `<span><b>${label}</b></span>`,
-          iconSize: [34, 42],
-          iconAnchor: [17, 40],
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
         }),
       })
         .bindPopup(text)
@@ -368,7 +369,7 @@ export class RouteMap {
             color,
             radius: 7,
             weight: 3,
-            fillColor: '#fff',
+            fillColor: 'var(--night)',
             fillOpacity: 1,
           })
             .bindTooltip(text)
@@ -377,9 +378,9 @@ export class RouteMap {
         riding = true;
       }
     } else if (points.length === 2) {
-      L.polyline(points, { color: '#0e2a47', weight: 4, dashArray: '6 10', opacity: 0.75 }).addTo(
-        this.layer,
-      );
+      L.polyline(points, {
+        color: 'var(--amber)', weight: 3, dashArray: '5 8', className: 'trip-preview',
+      }).addTo(this.layer);
     }
     if (points.length)
       this.map.fitBounds(L.latLngBounds(points), {

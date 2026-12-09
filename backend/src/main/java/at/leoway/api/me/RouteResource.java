@@ -29,12 +29,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
+import org.jboss.logging.Logger;
 
 /** The student's saved routes. Shows the ownership pattern every private resource follows (S02). */
 @Path("/me/routes")
 @RolesAllowed(Roles.STUDENT)
 @Tag(name = "Routes", description = "The student's saved routes. Other students' routes always look missing (404).")
 public class RouteResource {
+    private static final Logger LOG = Logger.getLogger(RouteResource.class);
     public record Route(long id, String homeStopId, String schoolStopId,
                         int walkToStopMinutes, int walkToSchoolMinutes, int bufferMinutes) {
         static Route of(SavedRoute r) {
@@ -98,6 +100,8 @@ public class RouteResource {
         try {
             return new TripShape(shapes.trip(route.homeStopId(), route.schoolStopId()));
         } catch (IOException e) {
+            // The map falls back to the stop overview; log it so a MOTIS outage doesn't go unnoticed.
+            LOG.warnf("Trip shape unavailable: %s", e.getMessage());
             return new TripShape(List.of());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();

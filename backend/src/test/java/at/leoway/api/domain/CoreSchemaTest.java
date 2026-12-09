@@ -162,7 +162,10 @@ class CoreSchemaTest {
     void delayRecordCannotBeTruncated() {
         PersistenceException failure = assertThrows(PersistenceException.class,
                 () -> em.createNativeQuery("TRUNCATE delay_record").executeUpdate());
-        assertTrue(rootMessage(failure).contains("cannot be truncated"), rootMessage(failure));
+        // Our trigger, or PostgreSQL's own refusal because delay_appeal references the table: either way it is blocked.
+        String message = rootMessage(failure);
+        assertTrue(message.contains("cannot be truncated") || message.contains("cannot truncate a table referenced"),
+                message);
     }
 
     @Test

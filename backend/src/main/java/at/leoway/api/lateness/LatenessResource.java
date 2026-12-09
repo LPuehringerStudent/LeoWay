@@ -1,5 +1,6 @@
 package at.leoway.api.lateness;
 
+import at.leoway.api.appeal.AppealResource;
 import at.leoway.api.appeal.AppealRule;
 import at.leoway.api.domain.DelayAppeal;
 import at.leoway.api.domain.DelayRecord;
@@ -12,9 +13,12 @@ import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -25,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.eclipse.microprofile.openapi.annotations.Operation;
+import org.eclipse.microprofile.openapi.annotations.media.Content;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
@@ -71,6 +76,9 @@ public class LatenessResource {
     @Inject
     CurrentStudent current;
 
+    @Inject
+    AppealResource appeals;
+
     private Clock clock = Clock.systemUTC();
 
     void useClock(Clock c) {
@@ -111,6 +119,23 @@ public class LatenessResource {
                 "studentId = ?1 and latenessEntryId = ?2 and revokedAt is null and expiresAt > ?3 order by id desc",
                 e.studentId, e.id, clock.instant()).firstResult();
         return entry(e, route(current.id()), appeal);
+    }
+
+    @POST
+    @Path("/{id}/appeal")
+    @Operation(summary = "Draft a delay appeal for a lateness entry",
+            description = "Revokes the entry's previous appeal and returns a new verification link with the email draft. "
+                    + "The link is shown only in this response.",
+            tags = "Appeals")
+    @APIResponse(responseCode = "201", description = "The new appeal and its email draft",
+            content = @Content(mediaType = MediaType.APPLICATION_JSON,
+                    schema = @Schema(implementation = AppealResource.Draft.class)))
+    @APIResponse(responseCode = "404", description = "No such entry of this student")
+    @APIResponse(responseCode = "409", description = "No recorded delay explains this entry",
+            content = @Content(mediaType = MediaType.APPLICATION_JSON,
+                    schema = @Schema(implementation = AppealResource.Message.class)))
+    public Response appeal(@PathParam("id") long entryId) {
+        return appeals.create(entryId);
     }
 
     public static SavedRoute route(long studentId) {

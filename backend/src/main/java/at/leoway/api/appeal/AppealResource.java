@@ -12,7 +12,6 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.NotFoundException;
-import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.WebApplicationException;
@@ -24,7 +23,6 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.eclipse.microprofile.openapi.annotations.Operation;
-import org.eclipse.microprofile.openapi.annotations.media.Content;
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
@@ -34,12 +32,12 @@ import org.eclipse.microprofile.openapi.annotations.tags.Tag;
  * delay. Only the student's own entries and appeals (S02); others look missing (404). The token is returned once,
  * inside the link, and never stored or logged: only its hash is kept.
  */
-@Path("/me")
+@Path("/me/appeals")
 @RolesAllowed(Roles.STUDENT)
 @ApplicationScoped
 @Tag(name = "Appeals", description = "Delay appeals: email draft with a verification link for the form teacher.")
 public class AppealResource {
-    static final String NOT_APPEALABLE = "No recorded delay explains this lateness entry.";
+    public static final String NOT_APPEALABLE = "No recorded delay explains this lateness entry.";
 
     @Schema(name = "AppealDraft")
     public record Draft(long id, OffsetDateTime expiresAt, String verifyUrl, String subject, String body) {}
@@ -62,17 +60,13 @@ public class AppealResource {
         clock = c;
     }
 
-    @POST
-    @Path("/lateness/{entryId}/appeal")
-    @Operation(summary = "Draft a delay appeal for a lateness entry",
-            description = "Revokes the entry's previous appeal and returns a new verification link with the email draft. "
-                    + "The link is shown only in this response.")
-    @APIResponse(responseCode = "201", description = "The new appeal and its email draft")
-    @APIResponse(responseCode = "404", description = "No such entry of this student")
-    @APIResponse(responseCode = "409", description = "No recorded delay explains this entry",
-            content = @Content(mediaType = MediaType.APPLICATION_JSON, schema = @Schema(implementation = Message.class)))
+    /**
+     * Drafts an appeal for an entry; served as {@code POST /api/me/lateness/{entryId}/appeal} by
+     * {@link LatenessResource}, because JAX-RS only looks for a method in the resource class with the longest
+     * matching path ({@code /me/lateness}).
+     */
     @Transactional
-    public Response create(@PathParam("entryId") long entryId) {
+    public Response create(long entryId) {
         long studentId = current.id();
         LatenessEntry entry = LatenessEntry.findById(entryId);
         // Another student's entry and a missing one look the same (S02).
@@ -108,7 +102,7 @@ public class AppealResource {
     }
 
     @DELETE
-    @Path("/appeals/{id}")
+    @Path("/{id}")
     @Operation(summary = "Revoke a delay appeal", description = "The link stops working. Revoking again is fine.")
     @APIResponse(responseCode = "204", description = "Revoked (or was already revoked)")
     @APIResponse(responseCode = "404", description = "No such appeal of this student")

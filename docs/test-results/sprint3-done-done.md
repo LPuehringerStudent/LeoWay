@@ -17,6 +17,8 @@ Checked on 2026-12-09 at https://leoway.lpuehringer.dev, backend revision 2e7f57
 | #138 risk and buffer | Pass, one wording issue |
 | #141 route map | Pass |
 | #63 delay warning | Pass, Discord message to be confirmed |
+| #153, #154, #155 (recheck 2026-12-10) | Pass |
+| #161 route map rework (recheck 2026-12-10) | **Fail**: old map stylesheet cached (fix open) |
 | 360 px, keyboard, Lighthouse | One keyboard failure (fix open) |
 
 ## #117, #118, #119: MOTIS journeys, credits, way home (pass)
@@ -101,18 +103,41 @@ the test mail.
 - Minor: Escape does nothing in the inline route editor (Cancel works).
 - Lighthouse accessibility, signed in: Home 100, Route 100, Lateness 100, Statistics 100.
 
-## Recheck on 2026-12-10: new design, logged out (#153)
+## Recheck on 2026-12-10: new design, statistics, Settings, route map (#153, #154, #155, #161)
 
 Production at revision `6e3b2a2` (#153, #154, #155, #161 deployed), all containers healthy, Linz AG feed `OK`.
-Not signed in, so only the logged-out pages were checked.
+Signed in with the project lead's WebUntis account (an admin, who also has routes and a timetable). Read only:
+nothing was saved or deleted.
 
-- Home shows the public departures board ("Live at the school stops", Limesstraße with live delays) and the
-  Connect WebUntis button. Statistics shows a logged-out preview with an example ranking.
-- 360 px: Home, Statistics, Privacy, Connect, Route and Settings have no horizontal scrolling (page width 360).
-- Keyboard: on each of these pages Tab reaches every link and button, and the focus is visible on all of them.
-- Lighthouse accessibility (Lighthouse 12, mobile and desktop): Home, Statistics, Privacy, Connect and Route 100.
-- Still open: the signed-in pages in the new design (#153), the statistics rework (#154), Settings with account
-  deletion (#155) and the route map rework (#161).
+| Issue | Result |
+| --- | --- |
+| #153 new design | Pass, logged out and signed in |
+| #154 statistics rework | Pass |
+| #155 Settings, delete account | Pass (dialog checked, account not deleted) |
+| #161 route map rework | **Fail on production**: bright map, white tram line hard to see (fix open) |
+
+- **#153:** logged out, Home shows the public departures board (live delays at Limesstraße) and Statistics a
+  preview with an example ranking. Signed in, Home, Route, Statistics, Lateness, Settings and Admin load in the new
+  design without API errors.
+- **#154:** the own connection is preselected (Meixnerkreuzung, line 4, kept in the URL), the table sorts by
+  every column (default: late share), and the date, stop and line filters and the CSV link are there.
+- **#155:** Settings shows the account (WebUntis user, last sync), the Discord and email alert channels and
+  "Delete account…". The dialog lists everything that is removed, puts the focus on Cancel, closes with Escape
+  and returns the focus to the button. No request was sent (`DELETE /api/me` was also blocked in the test browser).
+- **#161:** the map shows the real path (bus 33, walk, tram 4) with the trip steps beside it. **Bug:** production
+  serves the old `assets/map.css` (the light map from before #162), so the white tram 4 line is hard to see.
+  nginx sent `/assets/` files, which have no hash in their name, with `max-age=31536000, immutable`, so
+  Cloudflare (`cf-cache-status: HIT`) and browsers keep the old file for a year. The container has the new one.
+  With the new stylesheet the map is dark and all lines are clear. Fix: `/assets/` with `no-cache`, file renamed
+  once to `route-map.css` (branch `fix/161-map-css-cache`).
+- **360 px:** no horizontal scrolling on any page, logged out or signed in.
+- **Keyboard:** Tab reaches every link, button and field on every page; the focus is visible (date fields: 3 px
+  outline).
+- **Accessibility:** Lighthouse 12, logged out: Home, Statistics, Privacy, Connect and Route 100 (mobile and
+  desktop). Signed in, Lighthouse could not keep the session, so axe-core 4 ran in the signed-in browser instead:
+  no violations on Home, Route, Statistics, Lateness and Settings at 360 and 1350 px.
+- Session for the test: `scripts/session-cookie.mjs` (asks for the WebUntis user and key, stores only the session
+  cookie outside the repository).
 
 ## Changes on the server
 

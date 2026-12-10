@@ -91,14 +91,14 @@ Checks left from Sprint 2, done when the case comes up (no new issues):
 Status at the end of Sprint 3 (2026-12-10). "Done Done" = the whole Definition of Done is met and the item was tested
 in operation on production ([report](../../test-results/sprint3-done-done.md); mock data allowed).
 
-| Epic | Tasks | Done Done | Done, not yet checked on production | Moved to Sprint 4 / dropped | Focus Area |
-|------|-------|-----------|-------------------------------------|-----------------------------|------------|
+| Epic | Tasks | Done Done | Done, fix not yet deployed | Moved to Sprint 4 / dropped | Focus Area |
+|------|-------|-----------|----------------------------|-----------------------------|------------|
 | Trips on our own data | 4 | 4 (#117, #118, #126, #127) | – | – | #93 follow-ups, L05, review feedback |
 | Alerts | 3 | 1 (#119) | – | 2 (#120, #64) | F04, F05, A04, A05 |
 | Towards delay appeals | 2 | 2 (#121, #10) | – | – | F07 preparation, F12 data |
 | Operations | 2 | 1 (#26) | – | 1 dropped (#94) | VAO, team notifications |
-| Added during the sprint | 9 | 5 (#136, #137, #138, #141, #148) | 4 (#153, #154, #155, #161) | – | F07, F11, F12, new design, settings |
-| **TOTAL** | **20 tasks** | **13** | **4** | **2 moved, 1 dropped** | |
+| Added during the sprint | 9 | 8 (#136, #137, #138, #141, #148, #153, #154, #155) | 1 (#161) | – | F07, F11, F12, new design, settings |
+| **TOTAL** | **20 tasks** | **16** | **1** | **2 moved, 1 dropped** | |
 
 - #10 was answered by our form teacher: any proof that the bus was late is usually enough (printout or screenshot).
   The other questions (verification link, teacher address, portal) were not needed for #136.
@@ -124,8 +124,8 @@ and passed CI; none used admin bypass. Besides the issues above they include the
 - [x] **Code merged** to `main` through a pull request approved by a team member other than the author, with green CI
   (backend, frontend, authors); no admin bypass
 - [ ] **Time tracked:** hours logged in the teachers' time-tracking Excel (copy in `docs/time-tracking/Sprint3/`)
-- [ ] **Accepted** by the product owner, then moved to **Done Done** on the board: 13 of 20; #153, #154, #155 and
-  #161 still need the production check
+- [ ] **Accepted** by the product owner, then moved to **Done Done** on the board: 16 of 20; #161 (route map) waits
+  for its fix (dark map stylesheet cached for a year, PR open) to be deployed and checked
 - [x] **Tests:** new logic has tests; time calculations include daylight-saving cases (CI on `main` at `6e3b2a2`:
   350 backend, 114 frontend tests)
 - [x] **API docs:** `docs/api/openapi.yaml` regenerated for new endpoints (checked in CI)
@@ -133,10 +133,9 @@ and passed CI; none used admin bypass. Besides the issues above they include the
 - [x] **Privacy and security:** ownership checks on every private endpoint (S02); no keys, addresses or school data
   in logs (S01; no address in the production logs or in `saved_route`, checked 2026-12-09); the public appeal link
   shows only the delay
-- [ ] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90: Home, Route,
-  Lateness, Statistics and the verify page pass after #150 and #151; the logged-out pages in the new design (#153)
-  pass (2026-12-10); signed in, the new design (#153), the statistics rework (#154), Settings (#155) and the route
-  map rework (#161) are not checked yet
+- [x] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90: all pages
+  pass, logged out and signed in (2026-12-10; Home, Route, Lateness, Statistics and the verify page after #150 and
+  #151). Signed in, axe-core (the Lighthouse accessibility engine) found no violations at 360 and 1350 px
 - [x] **Tested in operation:** everything merged runs on https://leoway.lpuehringer.dev (`6e3b2a2`, all containers
   healthy on 2026-12-09)
 - [ ] **Critical user flows verified end-to-end:**

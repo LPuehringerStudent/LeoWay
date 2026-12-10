@@ -73,6 +73,7 @@ export class HomePage implements OnInit {
   /** True while the suggested buffer is being saved (F11). */
   protected readonly accepting = signal(false);
   protected readonly acceptError = signal<string | null>(null);
+  protected readonly alarmNotice = signal<string | null>(null);
 
   async ngOnInit() {
     const timer = setInterval(() => {
@@ -91,10 +92,26 @@ export class HomePage implements OnInit {
     try {
       const leaveAt = updated.kind === 'student' ? (updated.leaveBy?.leaveAt ?? null) : null;
 
-      await this.leaveByAlarm.sync(leaveAt);
+      const result = await this.leaveByAlarm.sync(leaveAt);
+      this.alarmNotice.set(
+        result === 'scheduledInexact'
+          ? 'Exact alarm access is off. Android will use a high-priority notification near your leave time.'
+          : result === 'notificationsDisabled'
+            ? 'Leave-time notifications are disabled. The alarm is saved, but Android may not show or sound its alert.'
+            : null,
+      );
     } catch (error) {
       console.error('Could not synchronize leave-by alarm:', error);
     }
+  }
+
+  protected async enableAlarmNotifications() {
+    await this.leaveByAlarm.requestNotifications();
+    await this.reload();
+  }
+
+  protected async openAlarmSettings() {
+    await this.leaveByAlarm.openExactAlarmSettings();
   }
 
   /** Short line under the leave-by time; null for a plain IN_TIME. */

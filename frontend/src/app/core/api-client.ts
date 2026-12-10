@@ -21,19 +21,19 @@ export class ApiClient {
   }
 
   get<T>(path: string, options: { timeout?: number } = {}): Observable<T> {
-    return this.http.get<T>(this.url(path), options);
+    return this.http.get<T>(this.url(path), { ...options, withCredentials: true });
   }
 
   post<T>(path: string, body: unknown): Observable<T> {
-    return this.http.post<T>(this.url(path), body);
+    return this.http.post<T>(this.url(path), body, { withCredentials: true });
   }
 
   put<T>(path: string, body: unknown): Observable<T> {
-    return this.http.put<T>(this.url(path), body);
+    return this.http.put<T>(this.url(path), body, { withCredentials: true });
   }
 
   delete(path: string): Observable<void> {
-    return this.http.delete<void>(this.url(path));
+    return this.http.delete<void>(this.url(path), { withCredentials: true });
   }
 
   /** Form-encoded POST, used for the Quarkus login endpoint. */
@@ -42,10 +42,11 @@ export class ApiClient {
     return this.http.post(this.url(path), body, {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       responseType: 'text',
+      withCredentials: true,
     });
   }
 
   getText(path: string, options: { timeout?: number } = {}): Observable<string> {
-    return this.http.get(this.url(path), { ...options, responseType: 'text' });
+    return this.http.get(this.url(path), { ...options, responseType: 'text', withCredentials: true });
   }
 }

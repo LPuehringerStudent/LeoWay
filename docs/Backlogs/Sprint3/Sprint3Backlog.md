@@ -1,6 +1,6 @@
 # Sprint Backlog — Sprint 3
 
-**Sprint Duration:** 3 weeks (2026-11-26 – 2026-12-17)
+**Sprint Duration:** 2 weeks (2026-11-26 – 2026-12-10)
 **Team Size:** 4 developers (Laurenz, Ayan, David, Behrang)
 **Product Owner:** Behrang (@BehrangEl11)
 **Board:** [Sprint3](https://github.com/users/LPuehringerStudent/projects/16)
@@ -29,8 +29,8 @@ M = several days. "Who" is the proposal for the planning meeting; assignees are 
 | Task | Who | Definition of Done | Size | Issue |
 |------|-----|--------------------|------|-------|
 | Way home after the last lesson | Ayan | A05 standard and non-standard pass; card on Home at 360 px, keyboard, Lighthouse ≥ 90 | M | [#119](https://github.com/LPuehringerStudent/LeoWay/issues/119) |
-| Email alerts | Laurenz | Test email arrives in a real inbox; delay warnings reach every chosen channel within 60 s (A04); address encrypted, never logged | M | [#120](https://github.com/LPuehringerStudent/LeoWay/issues/120) |
-| Android app with exact alarm (stretch, from Sprint 2) | Behrang | Alarm rings on a real phone and moves when the leave-by time changes (A04) | M | [#64](https://github.com/LPuehringerStudent/LeoWay/issues/64) |
+| ~~Email alerts~~ (code merged; moved to Sprint 4, no SMTP account yet) | Laurenz | Test email arrives in a real inbox; delay warnings reach every chosen channel within 60 s (A04); address encrypted, never logged | M | [#120](https://github.com/LPuehringerStudent/LeoWay/issues/120) |
+| ~~Android app with exact alarm (stretch, from Sprint 2)~~ (moved to Sprint 4) | Behrang | Alarm rings on a real phone and moves when the leave-by time changes (A04) | M | [#64](https://github.com/LPuehringerStudent/LeoWay/issues/64) |
 
 ## Epic 3: Towards delay appeals (Block C)
 
@@ -43,7 +43,7 @@ M = several days. "Who" is the proposal for the planning meeting; assignees are 
 
 | Task | Who | Definition of Done | Size | Issue |
 |------|-----|--------------------|------|-------|
-| Cancel the VAO Start contract | Laurenz | Written notice sent; VAO removed from spec and README after it takes effect | S | [#94](https://github.com/LPuehringerStudent/LeoWay/issues/94) |
+| ~~Cancel the VAO Start contract~~ (dropped: LeoWay no longer uses VAO) | Laurenz | Written notice sent; VAO removed from spec and README after it takes effect | S | [#94](https://github.com/LPuehringerStudent/LeoWay/issues/94) |
 | Discord notifications for GitHub (from Sprint 2) | open | New issues and pull requests posted to the team Discord | S | [#26](https://github.com/LPuehringerStudent/LeoWay/issues/26) |
 
 ## Epic 5: Added during the sprint
@@ -58,14 +58,16 @@ Sprint 3 takes new work directly (team decision): issues opened during the sprin
 | Route map shows the actual trip | Laurenz, David | Saved route map draws the tram/bus path; falls back to stop overview without MOTIS | S | [#141](https://github.com/LPuehringerStudent/LeoWay/issues/141) |
 | Statistics line filter | David | Line filter combined with date and stop; same line in page and CSV | S | [#148](https://github.com/LPuehringerStudent/LeoWay/issues/148) |
 | New frontend design (departure-board look) | Laurenz | All pages in the new design; public departures board logged out; 360 px, keyboard, Lighthouse ≥ 90 | M | [#153](https://github.com/LPuehringerStudent/LeoWay/issues/153) |
-| Statistics page rework | open | Own connection preselected, plain-language headline, sortable table, weekday chart; 360 px, keyboard, Lighthouse ≥ 90 | M | [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) |
-| Settings page: account, alert channels, delete account (L02, L03) | open | Account deletable from the UI on production; privacy text points to Settings; 360 px, keyboard, Lighthouse ≥ 90 | M | [#155](https://github.com/LPuehringerStudent/LeoWay/issues/155) |
+| Statistics page rework | David | Own connection preselected, plain-language headline, sortable table, weekday chart; 360 px, keyboard, Lighthouse ≥ 90 | M | [#154](https://github.com/LPuehringerStudent/LeoWay/issues/154) |
+| Settings page: account, alert channels, delete account (L02, L03) | David | Account deletable from the UI on production; privacy text points to Settings; 360 px, keyboard, Lighthouse ≥ 90 | M | [#155](https://github.com/LPuehringerStudent/LeoWay/issues/155) |
+| Route map UI rework | David | Route map easier to read and use; 360 px, keyboard | S | [#161](https://github.com/LPuehringerStudent/LeoWay/issues/161) |
 
 Checks left from Sprint 2, done when the case comes up (no new issues):
 
 - Delay warning (#63) seen on production: a route with buffer 0 on a school morning, the first real late bus, or a
-  mock delay (allowed since the Sprint 2 review)
-- Restore test on CT 104 (#55, A13), as run locally on 2026-11-23
+  mock delay (allowed since the Sprint 2 review). **Done 2026-12-09** with a mock delay; the Discord message is still
+  to be confirmed in the channel.
+- Restore test on CT 104 (#55, A13), as run locally on 2026-11-23. **Not done**, moved to Sprint 4.
 
 ---
 
@@ -86,48 +88,63 @@ Checks left from Sprint 2, done when the case comes up (no new issues):
 
 ## Summary
 
-| Epic | Tasks | Focus Area |
-|------|-------|------------|
-| Trips on our own data | 4 | #93 follow-ups, L05, review feedback |
-| Alerts | 3 | F04, F05, A04, A05 |
-| Towards delay appeals | 2 | F07 preparation, F12 data |
-| Operations | 2 | VAO, team notifications |
-| Added during the sprint | 8 | F07, F11, F12, new design, settings |
-| **TOTAL** | **19 tasks** | |
+Status at the end of Sprint 3 (2026-12-10). "Done Done" = the whole Definition of Done is met and the item was tested
+in operation on production ([report](../../test-results/sprint3-done-done.md); mock data allowed).
+
+| Epic | Tasks | Done Done | Done, not yet checked on production | Moved to Sprint 4 / dropped | Focus Area |
+|------|-------|-----------|-------------------------------------|-----------------------------|------------|
+| Trips on our own data | 4 | 4 (#117, #118, #126, #127) | – | – | #93 follow-ups, L05, review feedback |
+| Alerts | 3 | 1 (#119) | – | 2 (#120, #64) | F04, F05, A04, A05 |
+| Towards delay appeals | 2 | 2 (#121, #10) | – | – | F07 preparation, F12 data |
+| Operations | 2 | 1 (#26) | – | 1 dropped (#94) | VAO, team notifications |
+| Added during the sprint | 9 | 5 (#136, #137, #138, #141, #148) | 4 (#153, #154, #155, #161) | – | F07, F11, F12, new design, settings |
+| **TOTAL** | **20 tasks** | **13** | **4** | **2 moved, 1 dropped** | |
+
+- #10 was answered by our form teacher: any proof that the bus was late is usually enough (printout or screenshot).
+  The other questions (verification link, teacher address, portal) were not needed for #136.
+- #120 is merged and deployed (PRs #132, #133, #134, #139). It cannot be checked on production until the team has
+  an SMTP account.
+- #94 was dropped: trips and stop search run on our own MOTIS (#117), so LeoWay does not need VAO.
+
+29 pull requests were merged from 2026-11-26 to 2026-12-09. Each was approved by a team member other than the author
+and passed CI; none used admin bypass. Besides the issues above they include the Done Done fixes #150 (verify page at
+360 px) and #151 (keyboard focus on the Route page) and the test report #152.
 
 | Who | Tasks |
 |-----|-------|
-| Laurenz | #117, #120, #94, #141, #153 |
-| Ayan | #119, #121 (matching), #136, #138 |
-| David | #118, #121 (page), #137, #141, #148 |
-| Behrang | #64, #10 |
-| open | #26, #126, #127, #154, #155 |
-
-Not in this sprint (product backlog): F06 alert rules (PB-41), ÖBB train delays (#93 follow-up 4, base for F11),
-A14 release checks (PB-48, planned for the sprint before release).
+| Laurenz | #120 (code), #121, #126, #127, #153, Done Done check and fixes (#150, #151, #152) |
+| Ayan | #10, #26, #119, #136, #138 |
+| David | #117, #118, #137, #141, #148, #154, #155, #161 |
+| Behrang | #64 and #120 (SMTP account) moved to Sprint 4; Sprint 2 review feedback (#123) |
 
 ---
 
 ## Definition of Done (Sprint 3)
 
-Same as Sprint 2:
-
-- [ ] **Code merged** to `main` through a pull request approved by a team member other than the author, with green CI
+- [x] **Code merged** to `main` through a pull request approved by a team member other than the author, with green CI
   (backend, frontend, authors); no admin bypass
-- [ ] **Time tracked:** hours logged in the teachers' time-tracking Excel
-- [ ] **Accepted** by the product owner, then moved to **Done Done** on the board
-- [ ] **Tests:** new logic has tests; time calculations include daylight-saving cases
-- [ ] **API docs:** `docs/api/openapi.yaml` regenerated for new endpoints
-- [ ] **Database:** changes only through new Flyway migrations
-- [ ] **Privacy and security:** ownership checks on every private endpoint (S02); no keys, addresses or school data in logs (S01)
-- [ ] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90
-- [ ] **Tested in operation:** deployed and checked on production; mock data is allowed when the real case does not
-  happen on its own (for example a late bus)
+- [ ] **Time tracked:** hours logged in the teachers' time-tracking Excel (copy in `docs/time-tracking/Sprint3/`)
+- [ ] **Accepted** by the product owner, then moved to **Done Done** on the board: 13 of 20; #153, #154, #155 and
+  #161 still need the production check
+- [x] **Tests:** new logic has tests; time calculations include daylight-saving cases (CI on `main` at `6e3b2a2`:
+  350 backend, 114 frontend tests)
+- [x] **API docs:** `docs/api/openapi.yaml` regenerated for new endpoints (checked in CI)
+- [x] **Database:** changes only through new Flyway migrations (V10–V14)
+- [x] **Privacy and security:** ownership checks on every private endpoint (S02); no keys, addresses or school data
+  in logs (S01; no address in the production logs or in `saved_route`, checked 2026-12-09); the public appeal link
+  shows only the delay
+- [ ] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90: Home, Route,
+  Lateness, Statistics and the verify page pass after #150 and #151; the new design (#153), the statistics rework
+  (#154), Settings (#155) and the route map rework (#161) are not checked yet
+- [x] **Tested in operation:** everything merged runs on https://leoway.lpuehringer.dev (`6e3b2a2`, all containers
+  healthy on 2026-12-09)
 - [ ] **Critical user flows verified end-to-end:**
-  - Save route → leave-by time from MOTIS on Home, same as before the switch
-  - Last lesson ends → way home on Home; lessons end early → next connection after the new end
-  - Delay warning → Discord and email, one message each
-  - Lateness entry in WebUntis → appears on My lateness with the recorded delay
+  - [x] Save route → leave-by time from MOTIS on Home; with MOTIS stopped, Linz AG answers (2026-12-09)
+  - [ ] Last lesson ends → way home on Home: the endpoint answers on MOTIS, but the check ran before the last lesson,
+    so no connection list was seen; early end is covered by tests (A05)
+  - [ ] Delay warning → Discord and email: warning on Home with a mock delay (2026-12-09); Discord message to be
+    confirmed; email blocked (no SMTP account)
+  - [x] Lateness entry in WebUntis → appears on My lateness with the recorded delay (entry of 2026-11-19)
 
 ---
 
@@ -139,3 +156,56 @@ Same as Sprint 2:
 4. **My lateness:** the student's lateness record next to the recorded delays, the base for appeals (F07).
 5. **Address search and walking times (review feedback):** addresses found with stops listed first, walking times
    suggested instead of typed in.
+
+Added during the sprint:
+
+6. **Delay appeals (F07):** an email draft for the form teacher with a verification link that shows only the delay.
+7. **Statistics and risk (F11, F12):** late connections from recorded delays with filters and CSV, and a risk level
+   with a buffer suggestion on Home.
+8. **New design and Settings:** all pages in the departure-board look, public departures when logged out, and an
+   account that students can delete themselves.
+
+---
+
+## Carried over to Sprint 4
+
+| Item | Why | Status |
+|------|-----|--------|
+| [#120](https://github.com/LPuehringerStudent/LeoWay/issues/120) Email alerts | Merged and deployed; no SMTP account on the server yet, so no test mail. | In Progress |
+| [#64](https://github.com/LPuehringerStudent/LeoWay/issues/64) Android app with exact alarm | Stretch goal, not started. | Sprint 4 |
+| [#55](https://github.com/LPuehringerStudent/LeoWay/issues/55) Restore test on CT 104 | Passed locally (2026-11-23); not yet run on production. | Done (check open) |
+| [#63](https://github.com/LPuehringerStudent/LeoWay/issues/63) Delay warning | Passed on production with a mock delay; Discord message still to be confirmed. | Done |
+
+Found during the Done Done check, no issues yet:
+
+- Risk card (#138) says "Leave 4 min earlier" even when the leave-by time does not move.
+- Statistics say "Based on 1 recorded runs" (singular missing).
+- The verify page shows the logged-in navigation to teachers who are not signed in.
+- Route cards briefly show the stop id before the stop name loads.
+- For the school address, the nearest listed stop was 10 minutes away, not the stop in the same street.
+
+## Decisions in Sprint 3
+
+- New work goes straight onto the running sprint (Epic 5).
+- Trip planning and stop search run on our own MOTIS, with Linz AG as fallback (#117); production uses
+  `LEOWAY_TRIPS_SOURCE=motis`. VAO is dropped (#94). The specification still describes VAO in L05 and in the
+  interfaces table.
+- Appeals: any proof that the bus was late is enough for our form teacher (#10). LeoWay drafts the email and adds a
+  verification link that shows only the delay; drafting again or withdrawing makes the old link invalid (#136).
+- Address search never stores the address: picking an address only suggests stops, and only the stop is saved
+  (#126, L02).
+- The whole frontend moves to the departure-board design, with public departures for visitors who are not logged
+  in (#153).
+- Students delete their account from Settings, using the existing `DELETE /api/me` (#155, L03).
+
+## Sprint review feedback (2026-12-10)
+
+_Added after the review._
+
+## Retrospective
+
+### What went well?
+
+### What could be improved?
+
+### What should we do differently in Sprint 4?

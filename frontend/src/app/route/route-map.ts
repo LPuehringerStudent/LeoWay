@@ -24,7 +24,9 @@ function loadMapStyles(): Promise<void> {
     mapStyles = new Promise<void>((resolve, reject) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = new URL('assets/map.css', document.baseURI).href;
+      // Not content-hashed: nginx serves /assets/ with no-cache. Renamed from map.css, which caches still held
+      // with a one-year immutable header (#161).
+      link.href = new URL('assets/route-map.css', document.baseURI).href;
       link.dataset['leowayMap'] = 'true';
       link.onload = () => resolve();
       link.onerror = () => {

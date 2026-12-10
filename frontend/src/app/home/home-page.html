@@ -43,6 +43,14 @@
             @if (leaveNote(l!); as note) {
               <p class="board__note" [class.board__note--late]="l!.status === 'LATE'">{{ note }}</p>
             }
+            @if (alarmNotice(); as notice) {
+              <p class="board__note" role="status">{{ notice }}</p>
+              @if (notice.startsWith('Exact alarm')) {
+                <button type="button" class="btn" (click)="openAlarmSettings()">Exact alarm settings</button>
+              } @else {
+                <button type="button" class="btn" (click)="enableAlarmNotifications()">Enable notifications</button>
+              }
+            }
             <p class="board__lines" aria-hidden="true">
               @for (n of lines(l!.connection!.line); track $index) {
                 @if ($index > 0) {<span class="board__change">›</span>}

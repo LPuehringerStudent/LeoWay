@@ -9,7 +9,8 @@ import { DepartureBoard } from '../shared/departure-board';
 import { GuestHome } from './guest-home';
 import { DotMatrix } from '../shared/dot-matrix';
 import { TimeSourceLabel } from '../shared/time-source';
-import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
+import { alarmTarget, dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
+import { LeaveByAlarm } from '../core/leave-by-alarm';
 
 /** How often Home reloads while it is open and visible (#61). */
 export const REFRESH_MS = 60_000;
@@ -30,6 +31,7 @@ export class HomePage implements OnInit {
   protected readonly feed = toSignal(inject(FeedHealth).linzAg);
   protected readonly dayLabel = dayLabel;
   protected readonly clock = clock;
+  private readonly leaveByAlarm = inject(LeaveByAlarm);
 
   /**
    * The morning as points on one line, from leaving home to the first lesson, placed by time. Null if a time is
@@ -45,7 +47,9 @@ export class HomePage implements OnInit {
       at('Leave home', l.leaveAt),
       at('Departure', l.connection?.departure),
       at('At school', l.atSchool),
-      l.lessonStart ? at('Lesson', l.lessonStart) : { label: 'Lesson', t: Date.parse(`${date}T${start}`), time: start.slice(0, 5) },
+      l.lessonStart
+        ? at('Lesson', l.lessonStart)
+        : { label: 'Lesson', t: Date.parse(`${date}T${start}`), time: start.slice(0, 5) },
     ];
     const lesson = points[3].t;
     const first = points[0].t;
@@ -60,12 +64,16 @@ export class HomePage implements OnInit {
 
   /** "3 > 11" → ["3", "11"], for the line badges. */
   protected lines(line: string): string[] {
-    return line.split('>').map((n) => n.trim()).filter(Boolean);
+    return line
+      .split('>')
+      .map((n) => n.trim())
+      .filter(Boolean);
   }
   private readonly destroyRef = inject(DestroyRef);
   /** True while the suggested buffer is being saved (F11). */
   protected readonly accepting = signal(false);
   protected readonly acceptError = signal<string | null>(null);
+  protected readonly alarmNotice = signal<string | null>(null);
 
   async ngOnInit() {
     const timer = setInterval(() => {
@@ -77,15 +85,45 @@ export class HomePage implements OnInit {
 
   private async reload() {
     const next = await this.data.load();
-    this.home.set(keepLastLeaveBy(this.home(), next));
+    const updated = keepLastLeaveBy(this.home(), next);
+
+    this.home.set(updated);
+
+    try {
+      const leaveAt = alarmTarget(updated);
+      if (leaveAt === undefined) return;
+
+      const result = await this.leaveByAlarm.sync(leaveAt);
+      this.alarmNotice.set(
+        result === 'scheduledInexact'
+          ? 'Exact alarm access is off. Android will use a high-priority notification near your leave time.'
+          : result === 'notificationsDisabled'
+            ? 'Leave-time notifications are disabled. The alarm is saved, but Android may not show or sound its alert.'
+            : null,
+      );
+    } catch (error) {
+      console.error('Could not synchronize leave-by alarm:', error);
+    }
+  }
+
+  protected async enableAlarmNotifications() {
+    await this.leaveByAlarm.requestNotifications();
+    await this.reload();
+  }
+
+  protected async openAlarmSettings() {
+    await this.leaveByAlarm.openExactAlarmSettings();
   }
 
   /** Short line under the leave-by time; null for a plain IN_TIME. */
   protected leaveNote(l: LeaveByResult): string | null {
     switch (l.status) {
-      case 'NO_BUFFER': return 'No buffer left: this gets you there just in time';
-      case 'LATE': return `No connection gets you there in time: ${l.minutesLate} min late`;
-      default: return null;
+      case 'NO_BUFFER':
+        return 'No buffer left: this gets you there just in time';
+      case 'LATE':
+        return `No connection gets you there in time: ${l.minutesLate} min late`;
+      default:
+        return null;
     }
   }
 
@@ -93,10 +131,16 @@ export class HomePage implements OnInit {
   protected leaveMissing(l: LeaveByResult | null, hasRoutes: boolean | undefined): string | null {
     if (!l) return 'Could not be calculated right now';
     switch (l.status) {
-      case 'IN_TIME': case 'NO_BUFFER': case 'LATE': return null;
-      case 'NO_ROUTE': return hasRoutes === false ? 'Needs a saved route' : 'Could not be calculated right now';
-      case 'NO_CONNECTION': return 'No connection found';
-      default: return 'Not available';
+      case 'IN_TIME':
+      case 'NO_BUFFER':
+      case 'LATE':
+        return null;
+      case 'NO_ROUTE':
+        return hasRoutes === false ? 'Needs a saved route' : 'Could not be calculated right now';
+      case 'NO_CONNECTION':
+        return 'No connection found';
+      default:
+        return 'Not available';
     }
   }
 
@@ -116,9 +160,12 @@ export class HomePage implements OnInit {
 
   protected riskLevel(level: RiskLevel | null): string {
     switch (level) {
-      case 'HIGH': return 'High risk';
-      case 'MEDIUM': return 'Medium risk';
-      default: return 'Low risk';
+      case 'HIGH':
+        return 'High risk';
+      case 'MEDIUM':
+        return 'Medium risk';
+      default:
+        return 'Low risk';
     }
   }
 

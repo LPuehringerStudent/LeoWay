@@ -8,7 +8,7 @@ import { SavedRoute } from '../core/routes-api';
 import { WayHomeResult } from '../core/way-home-api';
 import { WebUntisStatus } from '../core/webuntis-api';
 import { HomePage, REFRESH_MS } from './home-page';
-import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
+import { alarmTarget, dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
 
 const lesson = (over: Partial<WebUntisStatus> = {}): WebUntisStatus => ({
   connected: true,
@@ -302,6 +302,28 @@ describe('keepLastLeaveBy', () => {
     expect(page.querySelector('.digits--leave')?.textContent).toBe('07:17');
     expect(text()).toContain("Can't update right now, last update 20:05");
     expect(text()).not.toContain('No live data yet');
+  });
+});
+
+describe('alarmTarget (#64)', () => {
+  it('sets the alarm to the leave-by time, also to a kept outdated one', () => {
+    expect(alarmTarget(student(lesson(), [ROUTE], leave()))).toBe(leave().leaveAt);
+    const kept = keepLastLeaveBy(student(lesson(), [ROUTE], leave()), student(lesson(), [ROUTE], null),
+      new Date('2026-11-16T07:00:00+01:00'));
+    expect(alarmTarget(kept)).toBe(leave().leaveAt);
+  });
+
+  it('cancels it only when there is nothing to wake up for', () => {
+    for (const status of ['NO_LESSON', 'NO_ROUTE', 'NOT_CONNECTED'] as const) {
+      expect(alarmTarget(student(lesson(), [ROUTE], nothing(status)))).toBeNull();
+    }
+  });
+
+  it('leaves it alone on errors, offline or a missing connection', () => {
+    expect(alarmTarget({ kind: 'guest' })).toBeUndefined();
+    expect(alarmTarget(student(lesson(), [ROUTE], null))).toBeUndefined();
+    expect(alarmTarget(student(lesson(), [ROUTE], nothing('NO_CONNECTION')))).toBeUndefined();
+    expect(alarmTarget(student(lesson(), [ROUTE], nothing('NEEDS_RECONNECT')))).toBeUndefined();
   });
 });
 

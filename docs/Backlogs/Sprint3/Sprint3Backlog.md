@@ -30,7 +30,7 @@ M = several days. "Who" is the proposal for the planning meeting; assignees are 
 |------|-----|--------------------|------|-------|
 | Way home after the last lesson | Ayan | A05 standard and non-standard pass; card on Home at 360 px, keyboard, Lighthouse ≥ 90 | M | [#119](https://github.com/LPuehringerStudent/LeoWay/issues/119) |
 | ~~Email alerts~~ (code merged; moved to Sprint 4, no SMTP account yet) | Laurenz | Test email arrives in a real inbox; delay warnings reach every chosen channel within 60 s (A04); address encrypted, never logged | M | [#120](https://github.com/LPuehringerStudent/LeoWay/issues/120) |
-| ~~Android app with exact alarm (stretch, from Sprint 2)~~ (moved to Sprint 4) | Behrang | Alarm rings on a real phone and moves when the leave-by time changes (A04) | M | [#64](https://github.com/LPuehringerStudent/LeoWay/issues/64) |
+| Android app with exact alarm (stretch, from Sprint 2) | Behrang, Laurenz | Alarm rings on a real phone and moves when the leave-by time changes (A04) | M | [#64](https://github.com/LPuehringerStudent/LeoWay/issues/64) |
 
 ## Epic 3: Towards delay appeals (Block C)
 
@@ -65,8 +65,7 @@ Sprint 3 takes new work directly (team decision): issues opened during the sprin
 Checks left from Sprint 2, done when the case comes up (no new issues):
 
 - Delay warning (#63) seen on production: a route with buffer 0 on a school morning, the first real late bus, or a
-  mock delay (allowed since the Sprint 2 review). **Done 2026-12-09** with a mock delay; the Discord message is still
-  to be confirmed in the channel.
+  mock delay (allowed since the Sprint 2 review). **Done 2026-12-09** with a mock delay; the Discord message arrived in the channel (09:44).
 - Restore test on CT 104 (#55, A13), as run locally on 2026-11-23. **Not done**, moved to Sprint 4.
 
 ---
@@ -91,14 +90,14 @@ Checks left from Sprint 2, done when the case comes up (no new issues):
 Status at the end of Sprint 3 (2026-12-10). "Done Done" = the whole Definition of Done is met and the item was tested
 in operation on production ([report](../../test-results/sprint3-done-done.md); mock data allowed).
 
-| Epic | Tasks | Done Done | Done, not yet checked on production | Moved to Sprint 4 / dropped | Focus Area |
-|------|-------|-----------|-------------------------------------|-----------------------------|------------|
+| Epic | Tasks | Done Done | Done, not yet tested in operation | Moved to Sprint 4 / dropped | Focus Area |
+|------|-------|-----------|----------------------------|-----------------------------|------------|
 | Trips on our own data | 4 | 4 (#117, #118, #126, #127) | – | – | #93 follow-ups, L05, review feedback |
-| Alerts | 3 | 1 (#119) | – | 2 (#120, #64) | F04, F05, A04, A05 |
+| Alerts | 3 | 2 (#119, #64) | – | 1 (#120) | F04, F05, A04, A05 |
 | Towards delay appeals | 2 | 2 (#121, #10) | – | – | F07 preparation, F12 data |
 | Operations | 2 | 1 (#26) | – | 1 dropped (#94) | VAO, team notifications |
-| Added during the sprint | 9 | 5 (#136, #137, #138, #141, #148) | 4 (#153, #154, #155, #161) | – | F07, F11, F12, new design, settings |
-| **TOTAL** | **20 tasks** | **13** | **4** | **2 moved, 1 dropped** | |
+| Added during the sprint | 9 | 9 (#136, #137, #138, #141, #148, #153, #154, #155, #161) | – | – | F07, F11, F12, new design, settings |
+| **TOTAL** | **20 tasks** | **18** | **–** | **1 moved, 1 dropped** | |
 
 - #10 was answered by our form teacher: any proof that the bus was late is usually enough (printout or screenshot).
   The other questions (verification link, teacher address, portal) were not needed for #136.
@@ -106,16 +105,16 @@ in operation on production ([report](../../test-results/sprint3-done-done.md); m
   an SMTP account.
 - #94 was dropped: trips and stop search run on our own MOTIS (#117), so LeoWay does not need VAO.
 
-29 pull requests were merged from 2026-11-26 to 2026-12-09. Each was approved by a team member other than the author
-and passed CI; none used admin bypass. Besides the issues above they include the Done Done fixes #150 (verify page at
-360 px) and #151 (keyboard focus on the Route page) and the test report #152.
+31 pull requests were merged from 2026-11-26 to 2026-12-10. Each was approved by a team member other than the author
+and passed CI; none used an admin bypass. Besides the issues above they include the Done Done fixes #150 (verify page at
+360 px), #151 (keyboard focus on the Route page) and #165 (route map stylesheet cache), and the test report #152.
 
 | Who | Tasks |
 |-----|-------|
 | Laurenz | #120 (code), #121, #126, #127, #153, Done Done check and fixes (#150, #151, #152) |
 | Ayan | #10, #26, #119, #136, #138 |
 | David | #117, #118, #137, #141, #148, #154, #155, #161 |
-| Behrang | #64 and #120 (SMTP account) moved to Sprint 4; Sprint 2 review feedback (#123) |
+| Behrang | #64 (with Laurenz: test fix and phone test); #120 (SMTP account) moved to Sprint 4; Sprint 2 review feedback (#123) |
 
 ---
 
@@ -124,8 +123,8 @@ and passed CI; none used admin bypass. Besides the issues above they include the
 - [x] **Code merged** to `main` through a pull request approved by a team member other than the author, with green CI
   (backend, frontend, authors); no admin bypass
 - [ ] **Time tracked:** hours logged in the teachers' time-tracking Excel (copy in `docs/time-tracking/Sprint3/`)
-- [ ] **Accepted** by the product owner, then moved to **Done Done** on the board: 13 of 20; #153, #154, #155 and
-  #161 still need the production check
+- [x] **Accepted** by the product owner, then moved to **Done Done** on the board: 18 of 20 (#120 moved to Sprint 4,
+  #94 dropped)
 - [x] **Tests:** new logic has tests; time calculations include daylight-saving cases (CI on `main` at `6e3b2a2`:
   350 backend, 114 frontend tests)
 - [x] **API docs:** `docs/api/openapi.yaml` regenerated for new endpoints (checked in CI)
@@ -133,17 +132,18 @@ and passed CI; none used admin bypass. Besides the issues above they include the
 - [x] **Privacy and security:** ownership checks on every private endpoint (S02); no keys, addresses or school data
   in logs (S01; no address in the production logs or in `saved_route`, checked 2026-12-09); the public appeal link
   shows only the delay
-- [ ] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90: Home, Route,
-  Lateness, Statistics and the verify page pass after #150 and #151; the new design (#153), the statistics rework
-  (#154), Settings (#155) and the route map rework (#161) are not checked yet
-- [x] **Tested in operation:** everything merged runs on https://leoway.lpuehringer.dev (`6e3b2a2`, all containers
-  healthy on 2026-12-09)
+- [x] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90: all pages
+  pass, logged out and signed in (2026-12-10; Home, Route, Lateness, Statistics and the verify page after #150 and
+  #151). Signed in, axe-core (the Lighthouse accessibility engine) found no violations at 360 and 1350 px
+- [x] **Tested in operation:** everything merged runs on https://leoway.lpuehringer.dev (`b6f3999`, all containers
+  healthy on 2026-12-10); the Android app (#64) was tested on a real phone against production
 - [ ] **Critical user flows verified end-to-end:**
   - [x] Save route → leave-by time from MOTIS on Home; with MOTIS stopped, Linz AG answers (2026-12-09)
   - [ ] Last lesson ends → way home on Home: the endpoint answers on MOTIS, but the check ran before the last lesson,
     so no connection list was seen; early end is covered by tests (A05)
-  - [ ] Delay warning → Discord and email: warning on Home with a mock delay (2026-12-09); Discord message to be
-    confirmed; email blocked (no SMTP account)
+  - [ ] Delay warning → Discord and email: warning on Home with a mock delay and the Discord message (2026-12-09);
+    email blocked (no SMTP account, #120)
+  - [x] Leave-by time on Home → phone alarm set, moved and cancelled on logout (#64, Android 14, 2026-12-10)
   - [x] Lateness entry in WebUntis → appears on My lateness with the recorded delay (entry of 2026-11-19)
 
 ---
@@ -172,9 +172,8 @@ Added during the sprint:
 | Item | Why | Status |
 |------|-----|--------|
 | [#120](https://github.com/LPuehringerStudent/LeoWay/issues/120) Email alerts | Merged and deployed; no SMTP account on the server yet, so no test mail. | In Progress |
-| [#64](https://github.com/LPuehringerStudent/LeoWay/issues/64) Android app with exact alarm | Stretch goal, not started. | Sprint 4 |
 | [#55](https://github.com/LPuehringerStudent/LeoWay/issues/55) Restore test on CT 104 | Passed locally (2026-11-23); not yet run on production. | Done (check open) |
-| [#63](https://github.com/LPuehringerStudent/LeoWay/issues/63) Delay warning | Passed on production with a mock delay; Discord message still to be confirmed. | Done |
+| [#63](https://github.com/LPuehringerStudent/LeoWay/issues/63) Delay warning | Passed on production with a mock delay; Discord message arrived (2026-12-09). | Done |
 
 Found during the Done Done check, no issues yet:
 
@@ -183,6 +182,8 @@ Found during the Done Done check, no issues yet:
 - The verify page shows the logged-in navigation to teachers who are not signed in.
 - Route cards briefly show the stop id before the stop name loads.
 - For the school address, the nearest listed stop was 10 minutes away, not the stop in the same street.
+- Empty Linz AG stop answers during an outage are cached for a day, so routes with old stop ids lose their map pins
+  until the backend restarts (seen 2026-12-10).
 
 ## Decisions in Sprint 3
 

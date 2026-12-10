@@ -1,28 +1,15 @@
+import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { IS_NATIVE_PLATFORM, LEO_ALARM, LeaveByAlarm } from './leave-by-alarm';
 
-const mocks = vi.hoisted(() => ({
+const mocks = {
   isNativePlatform: vi.fn(),
   getStatus: vi.fn(),
   setAlarm: vi.fn(),
   cancelAlarm: vi.fn(),
   openExactAlarmSettings: vi.fn(),
   requestNotifications: vi.fn(),
-}));
-
-vi.mock('@capacitor/core', () => ({
-  Capacitor: {
-    isNativePlatform: mocks.isNativePlatform,
-  },
-  registerPlugin: () => ({
-    getStatus: mocks.getStatus,
-    setAlarm: mocks.setAlarm,
-    cancelAlarm: mocks.cancelAlarm,
-    openExactAlarmSettings: mocks.openExactAlarmSettings,
-    requestNotifications: mocks.requestNotifications,
-  }),
-}));
-
-import { LeaveByAlarm } from './leave-by-alarm';
+};
 
 describe('LeaveByAlarm', () => {
   let service: LeaveByAlarm;
@@ -30,7 +17,22 @@ describe('LeaveByAlarm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    service = new LeaveByAlarm();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: IS_NATIVE_PLATFORM, useValue: () => mocks.isNativePlatform() },
+        {
+          provide: LEO_ALARM,
+          useValue: {
+            getStatus: mocks.getStatus,
+            setAlarm: mocks.setAlarm,
+            cancelAlarm: mocks.cancelAlarm,
+            openExactAlarmSettings: mocks.openExactAlarmSettings,
+            requestNotifications: mocks.requestNotifications,
+          },
+        },
+      ],
+    });
+    service = TestBed.inject(LeaveByAlarm);
 
     mocks.isNativePlatform.mockReturnValue(true);
 

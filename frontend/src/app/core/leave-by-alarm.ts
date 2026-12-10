@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable, InjectionToken } from '@angular/core';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 interface AlarmStatus {
@@ -12,7 +12,7 @@ interface AlarmResult {
   result: string;
 }
 
-interface LeoAlarmPlugin {
+export interface LeoAlarmPlugin {
   getStatus(): Promise<AlarmStatus>;
 
   setAlarm(options: { time: number; version: number; mode: 'alarmClock' }): Promise<AlarmResult>;
@@ -23,10 +23,34 @@ interface LeoAlarmPlugin {
   requestNotifications(): Promise<void>;
 }
 
-const LeoAlarm = registerPlugin<LeoAlarmPlugin>('LeoAlarm');
+/** Native alarm plugin (Android). A token, so unit tests can swap it without mocking `@capacitor/core`. */
+export const LEO_ALARM = new InjectionToken<LeoAlarmPlugin>('LeoAlarm', {
+  providedIn: 'root',
+  factory: () => {
+    // registerPlugin returns a Proxy that turns any property into a native call. Angular's injector probes values
+    // for ngOnDestroy, which would call the plugin, so only these methods are exposed.
+    const plugin = registerPlugin<LeoAlarmPlugin>('LeoAlarm');
+    return {
+      getStatus: () => plugin.getStatus(),
+      setAlarm: (options) => plugin.setAlarm(options),
+      cancelAlarm: (options) => plugin.cancelAlarm(options),
+      openExactAlarmSettings: () => plugin.openExactAlarmSettings(),
+      requestNotifications: () => plugin.requestNotifications(),
+    };
+  },
+});
+
+/** True inside the Capacitor app, false in the browser. */
+export const IS_NATIVE_PLATFORM = new InjectionToken<() => boolean>('IsNativePlatform', {
+  providedIn: 'root',
+  factory: () => () => Capacitor.isNativePlatform(),
+});
 
 @Injectable({ providedIn: 'root' })
 export class LeaveByAlarm {
+  private readonly plugin = inject(LEO_ALARM);
+  private readonly isNative = inject(IS_NATIVE_PLATFORM);
+
   private pendingSync: Promise<string | null> = Promise.resolve(null);
 
   sync(leaveAt: string | null): Promise<string | null> {
@@ -38,9 +62,9 @@ export class LeaveByAlarm {
   }
 
   private async syncInternal(leaveAt: string | null): Promise<string | null> {
-    if (!Capacitor.isNativePlatform()) return null;
+    if (!this.isNative()) return null;
 
-    const status = await LeoAlarm.getStatus();
+    const status = await this.plugin.getStatus();
 
     const parsedTime = leaveAt ? Date.parse(leaveAt) : 0;
     const time = Number.isFinite(parsedTime) && parsedTime > Date.now() ? parsedTime : 0;
@@ -53,8 +77,8 @@ export class LeaveByAlarm {
 
     const result =
       time === 0
-        ? await LeoAlarm.cancelAlarm({ version })
-        : await LeoAlarm.setAlarm({
+        ? await this.plugin.cancelAlarm({ version })
+        : await this.plugin.setAlarm({
             time,
             version,
             mode: 'alarmClock',
@@ -67,10 +91,10 @@ export class LeaveByAlarm {
   }
 
   requestNotifications(): Promise<void> {
-    return LeoAlarm.requestNotifications();
+    return this.plugin.requestNotifications();
   }
 
   openExactAlarmSettings(): Promise<void> {
-    return LeoAlarm.openExactAlarmSettings();
+    return this.plugin.openExactAlarmSettings();
   }
 }

@@ -16,9 +16,10 @@ Checked on 2026-12-09 at https://leoway.lpuehringer.dev, backend revision 2e7f57
 | #137, #148 statistics and line filter | Pass |
 | #138 risk and buffer | Pass, one wording issue |
 | #141 route map | Pass |
-| #63 delay warning | Pass, Discord message to be confirmed |
+| #63 delay warning | Pass, Discord message arrived |
 | #153, #154, #155 (recheck 2026-12-10) | Pass |
-| #161 route map rework (recheck 2026-12-10) | **Fail**: old map stylesheet cached (fix open) |
+| #161 route map rework (recheck 2026-12-10) | Pass after #165 and a backend restart |
+| #64 Android alarm (2026-12-10) | Pass on a real phone |
 | 360 px, keyboard, Lighthouse | One keyboard failure (fix open) |
 
 ## #117, #118, #119: MOTIS journeys, credits, way home (pass)
@@ -138,6 +139,37 @@ nothing was saved or deleted.
   no violations on Home, Route, Statistics, Lateness and Settings at 360 and 1350 px.
 - Session for the test: `scripts/session-cookie.mjs` (asks for the WebUntis user and key, stores only the session
   cookie outside the repository).
+
+## #161 after the fix, #63 Discord (2026-12-10)
+
+- #165 deployed (`b6f3999`, auto-deploy 09:18): `/assets/route-map.css` comes with `Cache-Control: no-cache`, and the
+  map is dark.
+- **Found:** right after the deploy, Linz AG answered with errors for a few minutes (503, timeouts, 302). Stop
+  lookups during that time came back empty, and `LinzAgStops` keeps every answer for a day
+  (`leoway.stops.cache-ttl=P1D`), empty ones too. Routes with old numeric stop ids then showed "Stop 60500221" and
+  no pins ("No global id for legacy stop"). A backend restart (by the project lead) cleared the cache; afterwards
+  all three saved routes showed names, both pins and the trip path (bus 33 → walk → tram 4, bus 25 → walk → bus 71)
+  at 1350 and 360 px. Not fixed yet: empty answers should be kept for minutes, not a day.
+- #63: the delay warning from the mock delay on 2026-12-09 arrived in the Discord channel at 09:44 ("33 > 4 at 10:58
+  is 20 min late … Take 33 > 360 > 3 at 11:05 instead").
+
+## #64: Android alarm on a real phone (2026-12-10)
+
+Samsung Galaxy A55, Android 14 (API 34), debug APK from PR #164 (`ng build -c production,capacitor`,
+`npx cap sync android`, `./gradlew assembleDebug`), against production.
+
+| Check | Result |
+| --- | --- |
+| App reaches the API (native HTTP, no CORS) | Pass: `/api/health/ready` 200, login POST answered |
+| Signed in, Home sets the alarm by itself | Pass: leave-by 06:53, alarm armed for Fri 06:53 |
+| Alarm moves when the time changes (A04) | Pass: moved 10:13:55 → 10:14:40, one exact alarm clock, fired 56 ms late, never at the old time |
+| Older version ignored | Pass |
+| Alarm notification | Pass: "Leave now", category alarm, high importance, full-screen intent, alarm sound (`USAGE_ALARM`) |
+| Logout cancels the alarm | Pass: no alarm left in AlarmManager |
+| Errors keep the alarm | Unit tests (`alarmTarget`); found on the phone before the fix: the alarm was cancelled one minute after it was set |
+
+Not tested: reboot with an armed alarm (passed in the spike, #15), the full-screen view on the lock screen, other
+Android versions, Doze (cannot be forced while the screen is on).
 
 ## Changes on the server
 

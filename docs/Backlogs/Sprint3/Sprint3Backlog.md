@@ -134,8 +134,9 @@ and passed CI; none used admin bypass. Besides the issues above they include the
   in logs (S01; no address in the production logs or in `saved_route`, checked 2026-12-09); the public appeal link
   shows only the delay
 - [ ] **Frontend:** 360 px without horizontal scrolling, keyboard only, Lighthouse accessibility ≥ 90: Home, Route,
-  Lateness, Statistics and the verify page pass after #150 and #151; the new design (#153), the statistics rework
-  (#154), Settings (#155) and the route map rework (#161) are not checked yet
+  Lateness, Statistics and the verify page pass after #150 and #151; the logged-out pages in the new design (#153)
+  pass (2026-12-10); signed in, the new design (#153), the statistics rework (#154), Settings (#155) and the route
+  map rework (#161) are not checked yet
 - [x] **Tested in operation:** everything merged runs on https://leoway.lpuehringer.dev (`6e3b2a2`, all containers
   healthy on 2026-12-09)
 - [ ] **Critical user flows verified end-to-end:**

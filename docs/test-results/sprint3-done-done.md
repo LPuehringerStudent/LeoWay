@@ -101,6 +101,19 @@ the test mail.
 - Minor: Escape does nothing in the inline route editor (Cancel works).
 - Lighthouse accessibility, signed in: Home 100, Route 100, Lateness 100, Statistics 100.
 
+## Recheck on 2026-12-10: new design, logged out (#153)
+
+Production at revision `6e3b2a2` (#153, #154, #155, #161 deployed), all containers healthy, Linz AG feed `OK`.
+Not signed in, so only the logged-out pages were checked.
+
+- Home shows the public departures board ("Live at the school stops", Limesstraße with live delays) and the
+  Connect WebUntis button. Statistics shows a logged-out preview with an example ranking.
+- 360 px: Home, Statistics, Privacy, Connect, Route and Settings have no horizontal scrolling (page width 360).
+- Keyboard: on each of these pages Tab reaches every link and button, and the focus is visible on all of them.
+- Lighthouse accessibility (Lighthouse 12, mobile and desktop): Home, Statistics, Privacy, Connect and Route 100.
+- Still open: the signed-in pages in the new design (#153), the statistics rework (#154), Settings with account
+  deletion (#155) and the route map rework (#161).
+
 ## Changes on the server
 
 - `deploy/docker-compose.yml` replaced with the version from main (the server copy from 19 November did not pass

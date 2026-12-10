@@ -17,23 +17,24 @@ admin bypass.
 | Search addresses, stops first | Street search lists stops first, then addresses; only the stop is saved, never the address (#126, L02) |
 | Done Done = tested in operation | Every item checked on production, with mock data where needed (late bus for #63, risk history for #138); see the test report |
 
-## Demo (about 12 minutes)
+## Demo (about 10 minutes)
 
-Each person shows what they built. Use the production site; Laurenz's account has routes and a timetable.
+Laurenz presents for the team (one presenter keeps the demo short). Production site, Laurenz's account (it has routes
+and a timetable).
 
-| # | Who | Show | Issues |
+| # | Show | Issues | Built by |
 | --- | --- | --- | --- |
-| 1 | Laurenz | Logged out: Home with the live departures board in the new design; Connect WebUntis | #153 |
-| 2 | David | Privacy page: data sources credited (MVO, Linz AG, OpenStreetMap) | #118 |
-| 3 | Laurenz | Log in. Home: leave-by time calculated on our own MOTIS | #117 |
-| 4 | Ayan | Home: risk level and buffer suggestion; way home card (only shown around the last lesson, otherwise explain) | #138, #119 |
-| 5 | Laurenz | Route: search a street, stops first, pick one, walking time suggested | #126, #127 |
-| 6 | David | Route map: real trip path on the dark map, trip steps beside it | #141, #161 |
-| 7 | Laurenz, Ayan | My lateness: entry next to the recorded delay; draft the appeal email, open the verification link in a private window (shows only the delay) | #121, #136 |
-| 8 | David | Statistics: own connection preselected, sort, line filter, CSV | #137, #148, #154 |
-| 9 | David | Settings: alert channels; open "Delete account…" and **cancel** | #155 |
-| 10 | Behrang | Android app on the phone: leave-by alarm set from Home, alarm notification | #64 |
-| 11 | Ayan | Discord: delay warning message (#63) and GitHub notifications in the team channel | #63, #26 |
+| 1 | Logged out: Home with the live departures board in the new design | #153 | Laurenz |
+| 2 | Privacy page: data sources credited (MVO, Linz AG, OpenStreetMap) | #118 | David |
+| 3 | Log in. Home: leave-by time from our own MOTIS, risk level and buffer suggestion | #117, #138 | David, Ayan |
+| 4 | Route: search a street, stops first, walking time suggested; route map with the real trip path | #126, #127, #141, #161 | Laurenz, David |
+| 5 | My lateness: entry next to the recorded delay; draft the appeal email, open the verification link in a private window | #121, #136 | Laurenz, David, Ayan |
+| 6 | Statistics: own connection preselected, sort, line filter, CSV | #137, #148, #154 | David |
+| 7 | Settings: alert channels; open "Delete account…" and **cancel** | #155 | David |
+| 8 | Android app on the phone: alarm set to the leave-by time | #64 | Behrang, Laurenz |
+| 9 | Discord: delay warning message (mock delay) and GitHub notifications | #63, #26 | Ayan |
+
+Way home after the last lesson (#119, Ayan) only shows around the last lesson; mention it, don't demo it.
 
 ## Before the review (checklist)
 

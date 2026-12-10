@@ -107,3 +107,17 @@ export function keepLastLeaveBy(
   if (Date.parse(prev.leaveBy.lessonStart) <= now.getTime()) return next;
   return { ...next, leaveBy: prev.leaveBy, loadedAt: prev.loadedAt, outdated: true };
 }
+
+/**
+ * What the phone alarm (#64) should be after a Home load: a leave-by time to set or move it, null to cancel it,
+ * or undefined to leave it alone. Errors are undefined, never null: a phone that is offline in the morning, or a
+ * server or Linz AG outage, must not delete the student's alarm. Logging out cancels it (Session.logout).
+ */
+export function alarmTarget(data: HomeData): string | null | undefined {
+  if (data.kind !== 'student' || data.leaveBy === null) return undefined;
+  const l = data.leaveBy;
+  if (l.leaveAt) return l.leaveAt;
+  // Only answers that really mean "nothing to wake up for" cancel; a missing connection or a stale WebUntis key
+  // keeps the last alarm.
+  return l.status === 'NO_LESSON' || l.status === 'NO_ROUTE' || l.status === 'NOT_CONNECTED' ? null : undefined;
+}

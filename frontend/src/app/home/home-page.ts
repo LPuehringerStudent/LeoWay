@@ -9,7 +9,7 @@ import { DepartureBoard } from '../shared/departure-board';
 import { GuestHome } from './guest-home';
 import { DotMatrix } from '../shared/dot-matrix';
 import { TimeSourceLabel } from '../shared/time-source';
-import { dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
+import { alarmTarget, dayLabel, HomeData, HomeDataService, keepLastLeaveBy } from './home-data';
 import { LeaveByAlarm } from '../core/leave-by-alarm';
 
 /** How often Home reloads while it is open and visible (#61). */
@@ -90,7 +90,8 @@ export class HomePage implements OnInit {
     this.home.set(updated);
 
     try {
-      const leaveAt = updated.kind === 'student' ? (updated.leaveBy?.leaveAt ?? null) : null;
+      const leaveAt = alarmTarget(updated);
+      if (leaveAt === undefined) return;
 
       const result = await this.leaveByAlarm.sync(leaveAt);
       this.alarmNotice.set(

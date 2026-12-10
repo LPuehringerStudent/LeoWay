@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ApiClient } from './api-client';
+import { LeaveByAlarm } from './leave-by-alarm';
 
 export interface Me {
   username: string;
@@ -17,6 +18,7 @@ export type LoginResult = 'ok' | 'rejected' | 'unavailable';
 @Injectable({ providedIn: 'root' })
 export class Session {
   private readonly api = inject(ApiClient);
+  private readonly alarm = inject(LeaveByAlarm);
   /** undefined while unknown, null when logged out. */
   readonly me = signal<Me | null | undefined>(undefined);
   private revision = 0;
@@ -58,5 +60,7 @@ export class Session {
     await firstValueFrom(this.api.post('/api/session/logout', {})).catch(() => undefined);
     this.revision++;
     this.me.set(null);
+    // No alarm for a student who logged out (#64). The browser has none; errors must not block the logout.
+    await this.alarm.sync(null).catch(() => undefined);
   }
 }

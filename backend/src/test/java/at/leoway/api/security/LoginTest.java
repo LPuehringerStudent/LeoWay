@@ -87,10 +87,10 @@ class LoginTest {
     }
 
     @Test
-    void sessionCookieIsHttpOnlyAndCrossSiteCompatible() {
+    void sessionCookieIsHttpOnlyAndStrict() {
         Cookie session = login(FakeWebUntis.USER, FakeWebUntis.KEY, 200);
         assertEquals(true, session.isHttpOnly());
-        assertEquals("None", session.getSameSite());
+        assertEquals("Strict", session.getSameSite());
     }
 
     @Test

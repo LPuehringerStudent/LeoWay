@@ -1,0 +1,6 @@
+# Commits that only reformatted code. `git blame` skips them after:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# GitHub's blame view reads this file automatically.
+
+# Code quality gates: google-java-format and Prettier over the whole codebase (#183, PR #184)
+f6653c76bcbd2085e9d99fdf3df7dd3053e52a49

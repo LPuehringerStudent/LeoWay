@@ -20,6 +20,8 @@
 - Every pull request needs one approval from a team member other than the author (`.github/CODEOWNERS`).
 - Nobody merges with the admin bypass, also not the project lead. If a review is urgent, ask in Discord.
 - Teammates are welcome to review too; answer every review comment before merging, or in a follow-up PR.
+- **Non-blocking nits** (from people or the review bot) are fixed before merging when they are quick. Otherwise the
+  reviewer opens a follow-up issue and links it in the approval, so nothing is lost once the PR is closed.
 - **Stacked PRs:** if your PR builds on another open PR, say so at the top. Merge the base first, then rebase
   yours onto `main`; deleting the base branch closes PRs that still target it.
 
@@ -32,8 +34,10 @@
   minimum. Afterwards CI checks that `docs/api/openapi.yaml` and the ArchUnit baseline are committed, and starts
   the API against an empty database. The coverage report is attached to the run as `backend-coverage`.
 - **frontend:** Prettier check, ESLint, `ng test` and `ng build`.
-- **lint:** shellcheck for `deploy/*.sh`, actionlint for the workflows.
-- **Tests required** (`tests-required.yml`, pull requests only): fails if production code changed but no test did.
+- **lint:** shellcheck for `deploy/*.sh` and `.github/scripts/*.sh`, the CI script tests, actionlint for the workflows.
+- **Tests required** (`tests-required.yml`, pull requests only): fails if production code (backend Java, frontend
+  TypeScript or component templates) changed but no test did. The logic is in `.github/scripts/tests-changed.sh`,
+  tested by `tests-changed.test.sh` in the **lint** job.
 - **authors** (`check-authors.yml`): see below.
 
 Run the same locally before pushing:
@@ -129,7 +133,7 @@ Old code broke many of these rules when the gates were added (#183). It is froze
 | Check | Baseline | When you fix old code |
 |---|---|---|
 | `ArchitectureTest` (ArchUnit) | `backend/src/test/resources/archunit_store/` | Run the test; it removes fixed violations. Commit the store (CI checks it). |
-| Checkstyle | `backend/checkstyle-suppressions.xml` | Delete the file's line once the file is clean. |
+| Checkstyle | `backend/checkstyle-suppressions.xml` | Delete the check from the file's line (or the whole line). `CheckstyleBaselineTest` fails while a stale entry is left. |
 | ESLint | `frontend/eslint-suppressions.json` | `npx eslint src --prune-suppressions` |
 
 Never add to a baseline. New code follows every rule. When you change a file anyway, clean up what is in it.

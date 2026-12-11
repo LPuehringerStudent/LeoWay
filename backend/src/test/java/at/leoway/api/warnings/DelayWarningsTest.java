@@ -300,10 +300,9 @@ class DelayWarningsTest {
         assertEquals(1, linzAg.queries.size());
 
         // Recorder polls every 15 s. Queued students are retried in between full runs (background
-        // requests at most
-        // every 30 s), so all three are checked within a minute: 0:00 first, 0:30 second, 0:60
-        // third. Without the
-        // retries the third would wait until 2:00, and in plain id order never.
+        // requests at most every 30 s), so all three are checked within a minute: 0:00 first, 0:30
+        // second, 0:60 third. Without the retries the third would wait until 2:00, and in plain id
+        // order never.
         for (int i = 1; i <= 4; i++) {
             at(MORNING.plusSeconds(15L * i));
             warnings.poll();

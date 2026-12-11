@@ -2,7 +2,7 @@
 <!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
         "https://checkstyle.org/dtds/configuration_1_3.dtd">
 <!--
-  Rules the formatter (Spotless, palantir-java-format) cannot fix on its own. Formatting itself is Spotless's job,
+  Rules the formatter (Spotless, google-java-format AOSP) cannot fix on its own. Formatting itself is Spotless's job,
   architecture rules live in ArchitectureTest. See CONTRIBUTING.md, "Code conventions" (#183).
 -->
 <module name="Checker">

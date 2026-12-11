@@ -17,8 +17,9 @@ describe('StopsApi', () => {
     const api = TestBed.inject(StopsApi);
     const http = TestBed.inject(HttpTestingController);
     const results: (Stop | null)[] = [];
-    for (const id of ['111', '222', '333', '444', '111'])
+    for (const id of ['111', '222', '333', '444', '111']) {
       api.resolve(id).subscribe((stop) => results.push(stop));
+    }
     for (const id of ['111', '222', '333', '444']) {
       await vi.waitFor(() => {
         const requests = http.match((r) => r.url.startsWith('/api/stops'));

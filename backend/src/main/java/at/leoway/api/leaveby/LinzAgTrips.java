@@ -174,7 +174,9 @@ public class LinzAgTrips implements ConnectionSource {
         synchronized (this) {
             now = clock.instant();
             Entry hit = cache.get(key);
-            if (hit != null && hit.expires.isAfter(now)) return hit.connections;
+            if (hit != null && hit.expires.isAfter(now)) {
+                return hit.connections;
+            }
             theirs = inFlight.get(key);
             if (theirs == null) {
                 Instant allowed =
@@ -186,13 +188,16 @@ public class LinzAgTrips implements ConnectionSource {
                     // are at most
                     // live-ttl + STALE_GRACE old, the same age LiveDelays still accepts from the
                     // recorder.
-                    if (hit != null && hit.expires.plus(STALE_GRACE).isAfter(now))
+                    if (hit != null && hit.expires.plus(STALE_GRACE).isAfter(now)) {
                         return hit.connections;
+                    }
                     throw new Unavailable(
                             "Linz AG trip request busy", Duration.between(now, allowed));
                 }
                 nextRequest = now.plus(minGap);
-                if (background) nextBackground = now.plus(backgroundGap);
+                if (background) {
+                    nextBackground = now.plus(backgroundGap);
+                }
                 mine = new CompletableFuture<>();
                 inFlight.put(key, mine);
             } else {
@@ -201,14 +206,18 @@ public class LinzAgTrips implements ConnectionSource {
         }
         // Someone is already asking for the same trips (a class refreshing together): share their
         // answer.
-        if (theirs != null) return await(theirs);
+        if (theirs != null) {
+            return await(theirs);
+        }
         try {
             List<Connection> connections = fetch(key);
             Duration ttl =
                     Duration.between(now, key.time).compareTo(LIVE_WINDOW) < 0 ? liveTtl : cacheTtl;
             synchronized (this) {
                 cache.remove(key);
-                if (cache.size() >= MAX_CACHED) cache.remove(cache.keySet().iterator().next());
+                if (cache.size() >= MAX_CACHED) {
+                    cache.remove(cache.keySet().iterator().next());
+                }
                 cache.put(key, new Entry(connections, now.plus(ttl)));
             }
             mine.complete(connections);
@@ -280,8 +289,9 @@ public class LinzAgTrips implements ConnectionSource {
                         .GET()
                         .build();
         HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
-        if (res.statusCode() != 200)
+        if (res.statusCode() != 200) {
             throw new IOException("Linz AG trip request returned HTTP " + res.statusCode());
+        }
         return res.body();
     }
 
@@ -291,7 +301,9 @@ public class LinzAgTrips implements ConnectionSource {
         for (JsonNode trip : list(body.path("trips"))) {
             List<JsonNode> legs = list(trip.path("legs"));
             List<JsonNode> rides = legs.stream().filter(LinzAgTrips::isRide).toList();
-            if (rides.isEmpty() || rides.stream().anyMatch(LinzAgTrips::cancelled)) continue;
+            if (rides.isEmpty() || rides.stream().anyMatch(LinzAgTrips::cancelled)) {
+                continue;
+            }
             JsonNode first = rides.getFirst();
             JsonNode lastRide = rides.getLast();
             JsonNode departure = list(legs.getFirst().path("points")).getFirst().path("dateTime");
@@ -353,10 +365,14 @@ public class LinzAgTrips implements ConnectionSource {
      * data.
      */
     private static Optional<Integer> delay(JsonNode ride, JsonNode dateTime) {
-        if (!"1".equals(ride.path("mode").path("realtime").asText())) return Optional.empty();
+        if (!"1".equals(ride.path("mode").path("realtime").asText())) {
+            return Optional.empty();
+        }
         String rtDate = dateTime.path("rtDate").asText(dateTime.path("date").asText());
         String rtTime = time(dateTime, "rtTimeSec", "rtTime");
-        if (rtTime.isBlank()) return Optional.empty();
+        if (rtTime.isBlank()) {
+            return Optional.empty();
+        }
         long seconds = Duration.between(planned(dateTime), at(rtDate, rtTime)).toSeconds();
         return Optional.of((int) Math.round(seconds / 60.0));
     }
@@ -376,8 +392,11 @@ public class LinzAgTrips implements ConnectionSource {
     /** EFA returns one element as an object and several as an array. */
     private static List<JsonNode> list(JsonNode node) {
         List<JsonNode> out = new ArrayList<>();
-        if (node.isArray()) node.forEach(out::add);
-        else if (node.isObject()) out.add(node);
+        if (node.isArray()) {
+            node.forEach(out::add);
+        } else if (node.isObject()) {
+            out.add(node);
+        }
         return out;
     }
 }

@@ -103,7 +103,9 @@ public class AppealService {
             // Two drafts at the same moment: neither saw the other's row, so the one-live-appeal
             // index stops the
             // second. Anything else is a real error.
-            if (violates(ex, "delay_appeal_live_idx")) throw conflict(ALREADY_DRAFTED);
+            if (violates(ex, "delay_appeal_live_idx")) {
+                throw conflict(ALREADY_DRAFTED);
+            }
             throw ex;
         }
 
@@ -125,7 +127,9 @@ public class AppealService {
     private static boolean violates(Throwable ex, String constraint) {
         for (Throwable t = ex; t != null; t = t.getCause()) {
             if (t instanceof ConstraintViolationException c
-                    && constraint.equals(c.getConstraintName())) return true;
+                    && constraint.equals(c.getConstraintName())) {
+                return true;
+            }
         }
         return false;
     }
@@ -142,6 +146,8 @@ public class AppealService {
     /** Revokes {@code a}; revoking twice keeps the first time. */
     @Transactional
     public void revoke(DelayAppeal a) {
-        if (a.revokedAt == null) a.revokedAt = now();
+        if (a.revokedAt == null) {
+            a.revokedAt = now();
+        }
     }
 }

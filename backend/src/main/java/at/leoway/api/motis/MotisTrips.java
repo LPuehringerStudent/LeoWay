@@ -90,15 +90,18 @@ public class MotisTrips implements ConnectionSource {
             try {
                 entry = new Entry(load(key), clock.instant().plus(Duration.ofMinutes(2)));
                 synchronized (this) {
-                    if (cache.size() >= 2000) cache.remove(cache.keySet().iterator().next());
+                    if (cache.size() >= 2000) {
+                        cache.remove(cache.keySet().iterator().next());
+                    }
                     cache.put(key, entry);
                 }
             } catch (IOException | RuntimeException e) {
                 // A short outage can use the recently loaded timetable, with current recorder
                 // delays below.
                 if (entry == null
-                        || !entry.expires.plus(Duration.ofMinutes(5)).isAfter(clock.instant()))
+                        || !entry.expires.plus(Duration.ofMinutes(5)).isAfter(clock.instant())) {
                     throw new Unavailable("MOTIS journeys unavailable", null);
+                }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 throw new Unavailable("MOTIS request interrupted", null);
@@ -117,10 +120,13 @@ public class MotisTrips implements ConnectionSource {
         List<String> from = stops.natives(stops.resolve(key.from), day);
         List<String> to = stops.natives(stops.resolve(key.to), day);
         int years = Math.min(from.size(), to.size());
-        if (years == 0) throw new IOException("Stop not in the loaded MOTIS data");
+        if (years == 0) {
+            throw new IOException("Stop not in the loaded MOTIS data");
+        }
         List<Journey> found = List.of();
-        for (int i = 0; i < years && found.isEmpty(); i++)
+        for (int i = 0; i < years && found.isEmpty(); i++) {
             found = plan(from.get(i), to.get(i), key);
+        }
         return found;
     }
 
@@ -151,19 +157,24 @@ public class MotisTrips implements ConnectionSource {
     }
 
     static List<Journey> parse(JsonNode body) throws IOException {
-        if (!body.path("itineraries").isArray())
+        if (!body.path("itineraries").isArray()) {
             throw new IOException("Invalid MOTIS plan response");
+        }
         List<Journey> result = new ArrayList<>();
         for (JsonNode itinerary : body.path("itineraries")) {
             List<Ride> rides = new ArrayList<>();
             List<JsonNode> legs = new ArrayList<>();
             itinerary.path("legs").forEach(legs::add);
-            if (legs.isEmpty()) throw new IOException("Missing MOTIS legs");
+            if (legs.isEmpty()) {
+                throw new IOException("Missing MOTIS legs");
+            }
             if (legs.stream()
                     .anyMatch(l ->
                             l.path("cancelled").asBoolean()
                                     || l.path("from").path("cancelled").asBoolean()
-                                    || l.path("to").path("cancelled").asBoolean())) continue;
+                                    || l.path("to").path("cancelled").asBoolean())) {
+                continue;
+            }
             long transferWalk = 0;
             for (JsonNode leg : legs) {
                 String mode = required(leg, "mode");
@@ -176,7 +187,9 @@ public class MotisTrips implements ConnectionSource {
                     continue;
                 }
                 String line = leg.path("routeShortName").asText();
-                if (line.isBlank()) line = leg.path("displayName").asText(mode);
+                if (line.isBlank()) {
+                    line = leg.path("displayName").asText(mode);
+                }
                 rides.add(
                         new Ride(
                                 line,
@@ -190,7 +203,9 @@ public class MotisTrips implements ConnectionSource {
                                 transferWalk));
                 transferWalk = 0;
             }
-            if (rides.isEmpty()) continue;
+            if (rides.isEmpty()) {
+                continue;
+            }
             Instant start = time(legs.getFirst(), "scheduledStartTime");
             Instant end = time(legs.getLast(), "scheduledEndTime");
             Ride first = rides.getFirst();
@@ -214,7 +229,9 @@ public class MotisTrips implements ConnectionSource {
 
     private static String required(JsonNode node, String field) throws IOException {
         String value = node.path(field).asText();
-        if (value.isBlank()) throw new IOException("Missing MOTIS field: " + field);
+        if (value.isBlank()) {
+            throw new IOException("Missing MOTIS field: " + field);
+        }
         return value;
     }
 

@@ -221,7 +221,9 @@ public class RiskResource {
                     SavedRoute route = SavedRoute.findById(r.routeId());
                     // Deleted or changed meanwhile: look missing, like any other student's route
                     // (S02).
-                    if (route == null || route.studentId != id) throw new NotFoundException();
+                    if (route == null || route.studentId != id) {
+                        throw new NotFoundException();
+                    }
                     route.bufferMinutes = Math.max(route.bufferMinutes, r.suggestedBuffer());
                     return new Accepted(route.id, route.bufferMinutes);
                 });
@@ -239,7 +241,9 @@ public class RiskResource {
             return Result.nothing(Status.NO_LESSON, rid, date);
         }
         LocalDate day = lesson.lessonDate;
-        if (route == null) return Result.nothing(Status.NO_ROUTE, null, day);
+        if (route == null) {
+            return Result.nothing(Status.NO_ROUTE, null, day);
+        }
 
         LeaveByCalculator.Walks walks = LeaveByCalculator.Walks.of(route);
         List<Connection> found;
@@ -259,9 +263,11 @@ public class RiskResource {
                     case LeaveBy.InTime t -> t.connection();
                     case LeaveBy.NoBuffer t -> t.connection();
                     case LeaveBy.Late t -> t.connection();
-                    case LeaveBy.NoConnection n -> null;
+                    case LeaveBy.NoConnection _ -> null;
                 };
-        if (c == null) return Result.nothing(Status.NO_CONNECTION, rid, day);
+        if (c == null) {
+            return Result.nothing(Status.NO_CONNECTION, rid, day);
+        }
 
         int weekday = day.getDayOfWeek().getValue();
         LocalDate from = day.minusWeeks(historyWeeks);
@@ -280,7 +286,9 @@ public class RiskResource {
                             from,
                             to,
                             now);
-            if (atSchool.runs() > atHome.runs()) history = atSchool;
+            if (atSchool.runs() > atHome.runs()) {
+                history = atSchool;
+            }
         }
         Double p80 = history.p80Delay();
         var level = DelayRisk.level(history.runs(), history.lateRuns());
@@ -325,9 +333,13 @@ public class RiskResource {
     }
 
     private static LocalDate date(String value) {
-        if (value == null) return null;
+        if (value == null) {
+            return null;
+        }
         try {
-            if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) return LocalDate.parse(value);
+            if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+                return LocalDate.parse(value);
+            }
         } catch (DateTimeParseException ignored) {
             // Same error for every invalid date.
         }

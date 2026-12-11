@@ -42,10 +42,14 @@ export class HomeDataService {
 
   async load(): Promise<HomeData> {
     const me = await this.session.refresh();
-    if (!me) return { kind: 'guest' };
+    if (!me) {
+      return { kind: 'guest' };
+    }
     let reconnectRequired = false;
     const unavailable = (error: unknown) => {
-      if (error instanceof HttpErrorResponse && error.status === 403) reconnectRequired = true;
+      if (error instanceof HttpErrorResponse && error.status === 403) {
+        reconnectRequired = true;
+      }
       return null;
     };
     const [webUntis, routes, leaveBy, wayHome, risk] = await Promise.all([
@@ -102,9 +106,15 @@ export function keepLastLeaveBy(
   next: HomeData,
   now: Date = new Date(),
 ): HomeData {
-  if (next.kind !== 'student' || next.leaveBy !== null) return next;
-  if (prev?.kind !== 'student' || !prev.leaveBy?.lessonStart) return next;
-  if (Date.parse(prev.leaveBy.lessonStart) <= now.getTime()) return next;
+  if (next.kind !== 'student' || next.leaveBy !== null) {
+    return next;
+  }
+  if (prev?.kind !== 'student' || !prev.leaveBy?.lessonStart) {
+    return next;
+  }
+  if (Date.parse(prev.leaveBy.lessonStart) <= now.getTime()) {
+    return next;
+  }
   return { ...next, leaveBy: prev.leaveBy, loadedAt: prev.loadedAt, outdated: true };
 }
 
@@ -114,9 +124,13 @@ export function keepLastLeaveBy(
  * server or Linz AG outage, must not delete the student's alarm. Logging out cancels it (Session.logout).
  */
 export function alarmTarget(data: HomeData): string | null | undefined {
-  if (data.kind !== 'student' || data.leaveBy === null) return undefined;
+  if (data.kind !== 'student' || data.leaveBy === null) {
+    return undefined;
+  }
   const l = data.leaveBy;
-  if (l.leaveAt) return l.leaveAt;
+  if (l.leaveAt) {
+    return l.leaveAt;
+  }
   // Only answers that really mean "nothing to wake up for" cancel; a missing connection or a stale WebUntis key
   // keeps the last alarm.
   return l.status === 'NO_LESSON' || l.status === 'NO_ROUTE' || l.status === 'NOT_CONNECTED'

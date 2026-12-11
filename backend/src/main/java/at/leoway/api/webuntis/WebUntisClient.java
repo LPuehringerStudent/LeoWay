@@ -106,7 +106,9 @@ public class WebUntisClient implements AutoCloseable {
         personId = user.path("personId").asLong(-1);
         personType = -1;
         for (JsonNode p : user.path("persons")) {
-            if (p.path("id").asLong() == personId) personType = p.path("type").asInt(-1);
+            if (p.path("id").asLong() == personId) {
+                personType = p.path("type").asInt(-1);
+            }
         }
         if (personId < 0 || personType < 0) {
             throw new WebUntisException(Reason.BAD_RESPONSE, "login returned no person");
@@ -190,7 +192,9 @@ public class WebUntisClient implements AutoCloseable {
 
     @Override
     public void close() {
-        if (sessionId == null) return;
+        if (sessionId == null) {
+            return;
+        }
         try {
             call("logout", json.createObjectNode());
         } catch (WebUntisException ignored) {
@@ -249,8 +253,9 @@ public class WebUntisClient implements AutoCloseable {
 
     private HttpResponse<String> send(HttpRequest.Builder req) {
         req.timeout(Duration.ofSeconds(15)).header("User-Agent", "LeoWay");
-        if (sessionId != null)
+        if (sessionId != null) {
             req.header("Cookie", "JSESSIONID=" + sessionId + "; schoolname=\"_" + school + "\"");
+        }
         try {
             return http.send(req.build(), HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
@@ -272,7 +277,9 @@ public class WebUntisClient implements AutoCloseable {
     }
 
     private void requireSession() {
-        if (sessionId == null) throw new IllegalStateException("not logged in");
+        if (sessionId == null) {
+            throw new IllegalStateException("not logged in");
+        }
     }
 
     private URI url(String path, String query) {

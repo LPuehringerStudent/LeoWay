@@ -63,8 +63,9 @@ class EmailAlertResourceTest {
                 public void publish(LogRecord r) {
                     logs.add(
                             r instanceof ExtLogRecord e ? e.getFormattedMessage() : r.getMessage());
-                    for (Throwable t = r.getThrown(); t != null; t = t.getCause())
+                    for (Throwable t = r.getThrown(); t != null; t = t.getCause()) {
                         logs.add(t.toString());
+                    }
                 }
 
                 @Override
@@ -87,7 +88,9 @@ class EmailAlertResourceTest {
                 new Mailer() {
                     @Override
                     public void send(Mail... mails) {
-                        if (failure != null) throw failure;
+                        if (failure != null) {
+                            throw failure;
+                        }
                         mailer.send(mails);
                     }
                 };

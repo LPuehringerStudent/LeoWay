@@ -77,7 +77,9 @@ public class WebUntisResource {
                 return new Status(true, username, rejected, null, rejected, null);
             }
         }
-        if (cached == null) return new Status(false, null, true, null, false, null);
+        if (cached == null) {
+            return new Status(false, null, true, null, false, null);
+        }
         return new Status(true, username, true, of(cached), false, cached.syncedAt);
     }
 
@@ -86,7 +88,9 @@ public class WebUntisResource {
      * something else.
      */
     static boolean outdated(FirstLessonCache c, LocalDate today) {
-        if (c.lessonDate != null) return c.lessonDate.isBefore(today);
+        if (c.lessonDate != null) {
+            return c.lessonDate.isBefore(today);
+        }
         return c.syncedAt.atZone(SCHOOL_ZONE).toLocalDate().isBefore(today);
     }
 
@@ -98,7 +102,9 @@ public class WebUntisResource {
     }
 
     private static FirstLesson of(FirstLessonCache c) {
-        if (c.lessonDate == null) return null;
+        if (c.lessonDate == null) {
+            return null;
+        }
         return new FirstLesson(
                 c.lessonDate, c.startAt.atZone(SCHOOL_ZONE).toLocalTime(), c.subject);
     }

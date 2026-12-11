@@ -200,17 +200,22 @@ public class RouteResource {
      * together.
      */
     private static void apply(SavedRoute route, RouteInput input) {
-        if (input == null) throw Errors.badRequest("route body is missing");
+        if (input == null) {
+            throw Errors.badRequest("route body is missing");
+        }
         List<String> errors = new ArrayList<>();
         String home = stopId(input.homeStopId(), "homeStopId", errors);
         String school = stopId(input.schoolStopId(), "schoolStopId", errors);
-        if (home != null && home.equals(school))
+        if (home != null && home.equals(school)) {
             errors.add("homeStopId and schoolStopId must differ");
+        }
         minutes(input.walkToStopMinutes(), "walkToStopMinutes", MAX_WALK_MINUTES, errors);
         minutes(input.walkToSchoolMinutes(), "walkToSchoolMinutes", MAX_WALK_MINUTES, errors);
         int buffer = input.bufferMinutes() == null ? DEFAULT_BUFFER_MINUTES : input.bufferMinutes();
         minutes(buffer, "bufferMinutes", MAX_BUFFER_MINUTES, errors);
-        if (!errors.isEmpty()) throw Errors.badRequest(errors);
+        if (!errors.isEmpty()) {
+            throw Errors.badRequest(errors);
+        }
         route.homeStopId = home;
         route.schoolStopId = school;
         route.walkToStopMinutes = input.walkToStopMinutes();
@@ -228,8 +233,9 @@ public class RouteResource {
     }
 
     private static void minutes(Integer value, String field, int max, List<String> errors) {
-        if (value == null || value < 0 || value > max)
+        if (value == null || value < 0 || value > max) {
             errors.add(field + " must be 0 to " + max + " minutes");
+        }
     }
 
     @DELETE

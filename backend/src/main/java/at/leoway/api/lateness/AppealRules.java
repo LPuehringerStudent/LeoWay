@@ -76,8 +76,12 @@ public final class AppealRules {
      */
     public static Optional<Evidence> evidence(
             int minutesLate, DelayRecord row, Supplier<Optional<History>> history) {
-        if (minutesLate <= 0) return Optional.empty();
-        if (cancelled(row)) return Optional.of(new Evidence(Kind.CANCELLED, null));
+        if (minutesLate <= 0) {
+            return Optional.empty();
+        }
+        if (cancelled(row)) {
+            return Optional.of(new Evidence(Kind.CANCELLED, null));
+        }
         if (row.reportedDelay != null
                 && row.reportedDelay >= MIN_DELAY_MINUTES
                 && minutesLate <= row.reportedDelay + WINDOW_MINUTES) {

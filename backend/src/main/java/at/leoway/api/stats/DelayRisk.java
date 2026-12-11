@@ -32,16 +32,24 @@ public final class DelayRisk {
 
     /** Empty if there are fewer than {@link #MIN_RUNS} measured runs. */
     public static Optional<Level> level(long measuredRuns, long lateRuns) {
-        if (measuredRuns < MIN_RUNS) return Optional.empty();
+        if (measuredRuns < MIN_RUNS) {
+            return Optional.empty();
+        }
         // Whole numbers, so 3 of 30 is exactly 10 % and counts as MEDIUM.
-        if (lateRuns * 100 < MEDIUM_FROM_PERCENT * measuredRuns) return Optional.of(Level.LOW);
-        if (lateRuns * 100 < HIGH_FROM_PERCENT * measuredRuns) return Optional.of(Level.MEDIUM);
+        if (lateRuns * 100 < MEDIUM_FROM_PERCENT * measuredRuns) {
+            return Optional.of(Level.LOW);
+        }
+        if (lateRuns * 100 < HIGH_FROM_PERCENT * measuredRuns) {
+            return Optional.of(Level.MEDIUM);
+        }
         return Optional.of(Level.HIGH);
     }
 
     /** Minutes of buffer to suggest; early departures (negative delays) count as 0. */
     public static int buffer(Level level, Double p80Delay) {
-        if (level == Level.LOW || p80Delay == null || p80Delay <= 0) return 0;
+        if (level == Level.LOW || p80Delay == null || p80Delay <= 0) {
+            return 0;
+        }
         return (int) Math.min(MAX_BUFFER, Math.ceil(p80Delay - 1e-9));
     }
 }

@@ -129,7 +129,9 @@ public class LatenessResource {
     public Entry one(@PathParam("id") long entryId) {
         LatenessEntry e = LatenessEntry.findById(entryId);
         // Another student's entry and a missing one look the same (S02).
-        if (e == null || e.studentId != current.id()) throw new NotFoundException();
+        if (e == null || e.studentId != current.id()) {
+            throw new NotFoundException();
+        }
         return entry(e, route(current.id()), new AppealEvidence.Memo());
     }
 
@@ -151,7 +153,9 @@ public class LatenessResource {
     public AppealService.Draft appeal(@PathParam("id") long entryId) {
         LatenessEntry e = LatenessEntry.findById(entryId);
         // Another student's entry and a missing one look the same (S02).
-        if (e == null || e.studentId != current.id()) throw new NotFoundException();
+        if (e == null || e.studentId != current.id()) {
+            throw new NotFoundException();
+        }
         return appeals.draft(e);
     }
 
@@ -168,7 +172,9 @@ public class LatenessResource {
      * recorded trip.
      */
     public static Optional<LatenessMatch.Match> match(LatenessEntry e, SavedRoute route) {
-        if (route == null) return Optional.empty();
+        if (route == null) {
+            return Optional.empty();
+        }
         List<DelayRecord> rows =
                 DelayRecord.<DelayRecord>find(
                                 "serviceDate = ?1 and stopId in ?2",

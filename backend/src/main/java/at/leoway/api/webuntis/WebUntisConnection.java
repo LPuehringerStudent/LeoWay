@@ -86,7 +86,9 @@ public class WebUntisConnection {
         try {
             return c.exams(day, day);
         } catch (WebUntisException e) {
-            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) throw e;
+            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) {
+                throw e;
+            }
             LOG.warnf("exam call failed: %s", e.reason());
             return List.of();
         }
@@ -109,7 +111,9 @@ public class WebUntisConnection {
     <T> Optional<T> withClient(
             long studentId, java.util.function.Function<WebUntisClient, Optional<T>> work) {
         WebUntisCredential credential = WebUntisCredential.findById(studentId);
-        if (credential == null) return Optional.empty();
+        if (credential == null) {
+            return Optional.empty();
+        }
         String key = cipher.decrypt(credential.encryptedAccessKey, studentId);
         try (WebUntisClient client = clients.create()) {
             client.login(credential.webUntisUsername, key);

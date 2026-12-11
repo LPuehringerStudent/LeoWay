@@ -49,13 +49,25 @@ export class ConnectionStatsApi {
   }
 
   private query(filter?: StatsQuery) {
-    if (!filter) return '';
+    if (!filter) {
+      return '';
+    }
     const params = new URLSearchParams();
-    if (filter.from) params.set('from', filter.from);
-    if (filter.to) params.set('to', filter.to);
-    if (filter.stop) params.set('stop', filter.stop);
-    if (filter.line) params.set('line', filter.line);
-    if (filter.sort) params.set('sort', filter.sort);
+    if (filter.from) {
+      params.set('from', filter.from);
+    }
+    if (filter.to) {
+      params.set('to', filter.to);
+    }
+    if (filter.stop) {
+      params.set('stop', filter.stop);
+    }
+    if (filter.line) {
+      params.set('line', filter.line);
+    }
+    if (filter.sort) {
+      params.set('sort', filter.sort);
+    }
     return params.size ? `?${params}` : '';
   }
 }

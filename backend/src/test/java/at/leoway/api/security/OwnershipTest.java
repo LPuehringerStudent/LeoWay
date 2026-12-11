@@ -70,7 +70,9 @@ class OwnershipTest {
                 .run(() -> {
                     Student.delete("username in ('anna', 'ben')");
                     DeletedAccount.deleteById(benId);
-                    if (sharedDelay != null) DelayRecord.deleteById(sharedDelay);
+                    if (sharedDelay != null) {
+                        DelayRecord.deleteById(sharedDelay);
+                    }
                 });
     }
 

@@ -97,7 +97,9 @@ public class LinzAgAdapter implements FeedAdapter {
         for (JsonNode d : body.path("departureList")) {
             JsonNode line = d.path("servingLine");
             JsonNode planned = d.path("dateTime");
-            if (planned.isMissingNode() || line.isMissingNode()) continue;
+            if (planned.isMissingNode() || line.isMissingNode()) {
+                continue;
+            }
             LocalDateTime local =
                     LocalDateTime.of(
                             planned.path("year").asInt(),
@@ -106,7 +108,9 @@ public class LinzAgAdapter implements FeedAdapter {
                             planned.path("hour").asInt(),
                             planned.path("minute").asInt());
             Integer delay = line.hasNonNull("delay") ? line.path("delay").asInt() : null;
-            if (delay != null && delay == -9999) delay = null;
+            if (delay != null && delay == -9999) {
+                delay = null;
+            }
             out.add(
                     new DepartureObservation(
                             line.path("number").asText(),
@@ -127,7 +131,9 @@ public class LinzAgAdapter implements FeedAdapter {
      */
     static String tripId(JsonNode departure, JsonNode line) {
         for (JsonNode a : departure.path("attrs")) {
-            if ("AVMSTripID".equals(a.path("name").asText())) return a.path("value").asText();
+            if ("AVMSTripID".equals(a.path("name").asText())) {
+                return a.path("value").asText();
+            }
         }
         return line.path("stateless").asText() + "#" + line.path("key").asText();
     }

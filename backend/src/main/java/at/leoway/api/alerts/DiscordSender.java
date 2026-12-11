@@ -58,7 +58,9 @@ public class DiscordSender implements AlertSender {
 
     @Override
     public String parseTarget(String input) {
-        if (input == null || input.isBlank()) throw new InvalidTarget("webhookUrl is missing");
+        if (input == null || input.isBlank()) {
+            throw new InvalidTarget("webhookUrl is missing");
+        }
         URI uri;
         try {
             uri = new URI(input.strip());
@@ -115,10 +117,13 @@ public class DiscordSender implements AlertSender {
             Thread.currentThread().interrupt();
             throw new Unavailable("interrupted");
         }
-        if (status >= 200 && status < 300) return;
+        if (status >= 200 && status < 300) {
+            return;
+        }
         // 401: invalid token, 403: no access, 404: webhook deleted. Retrying won't help.
-        if (status == 401 || status == 403 || status == 404)
+        if (status == 401 || status == 403 || status == 404) {
             throw new Rejected("Discord refused the webhook: " + status);
+        }
         throw new Unavailable("Discord returned HTTP " + status);
     }
 }

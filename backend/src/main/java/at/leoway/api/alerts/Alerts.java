@@ -140,7 +140,9 @@ public class Alerts {
     public Status test(long studentId, AlertChannel.Kind kind) {
         AlertChannel c =
                 QuarkusTransaction.requiringNew().call(() -> AlertChannel.find(studentId, kind));
-        if (c == null) throw new NotSet();
+        if (c == null) {
+            throw new NotSet();
+        }
         throttle(studentId, kind);
         deliver(c, TEST_MESSAGE);
         return QuarkusTransaction.requiringNew()
@@ -192,7 +194,9 @@ public class Alerts {
             QuarkusTransaction.requiringNew()
                     .run(() -> {
                         AlertChannel row = AlertChannel.find(c.studentId, c.kind);
-                        if (row != null && row.brokenAt == null) row.brokenAt = now;
+                        if (row != null && row.brokenAt == null) {
+                            row.brokenAt = now;
+                        }
                     });
             throw e;
         }
@@ -211,7 +215,9 @@ public class Alerts {
                     }
                     return now;
                 });
-        if (wait[0] != null) throw new TooSoon(Duration.between(now, wait[0]));
+        if (wait[0] != null) {
+            throw new TooSoon(Duration.between(now, wait[0]));
+        }
     }
 
     private AlertSender sender(AlertChannel.Kind kind) {

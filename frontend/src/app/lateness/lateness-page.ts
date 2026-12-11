@@ -92,13 +92,17 @@ export class LatenessPage implements OnInit {
   }
 
   protected async revoke(e: LatenessEntry) {
-    if (!e.appeal) return;
+    if (!e.appeal) {
+      return;
+    }
     this.busy.set(e.id);
     this.appealError.set(null);
     try {
       await firstValueFrom(this.api.revokeAppeal(e.appeal.id));
       this.updateEntry(e.id, { appeal: null });
-      if (this.editor()?.entryId === e.id) this.editor.set(null);
+      if (this.editor()?.entryId === e.id) {
+        this.editor.set(null);
+      }
     } catch {
       this.appealError.set({
         entryId: e.id,
@@ -119,7 +123,9 @@ export class LatenessPage implements OnInit {
 
   private updateEntry(id: number, change: Partial<LatenessEntry>) {
     const s = this.state();
-    if (s.kind !== 'ready') return;
+    if (s.kind !== 'ready') {
+      return;
+    }
     const entries = s.list.entries.map((x) => (x.id === id ? { ...x, ...change } : x));
     this.state.set({ kind: 'ready', list: { ...s.list, entries } });
   }
@@ -154,9 +160,15 @@ export class LatenessPage implements OnInit {
   }
 
   protected delayText(c: LatenessConnection): string {
-    if (c.cancelled) return 'reported cancelled';
-    if (c.delayMinutes === null) return 'no live data recorded';
-    if (c.delayMinutes <= 0) return c.delayMinutes < 0 ? `${-c.delayMinutes} min early` : 'on time';
+    if (c.cancelled) {
+      return 'reported cancelled';
+    }
+    if (c.delayMinutes === null) {
+      return 'no live data recorded';
+    }
+    if (c.delayMinutes <= 0) {
+      return c.delayMinutes < 0 ? `${-c.delayMinutes} min early` : 'on time';
+    }
     return `${c.delayMinutes} min late`;
   }
 }

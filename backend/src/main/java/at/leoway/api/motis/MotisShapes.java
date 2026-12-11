@@ -78,7 +78,9 @@ public class MotisShapes {
         Key key = new Key(from, to, day);
         synchronized (this) {
             Entry hit = cache.get(key);
-            if (hit != null && hit.expires.isAfter(clock.instant())) return hit.legs;
+            if (hit != null && hit.expires.isAfter(clock.instant())) {
+                return hit.legs;
+            }
         }
         List<String> fromIds = stops.natives(stops.resolve(from), day);
         List<String> toIds = stops.natives(stops.resolve(to), day);
@@ -86,7 +88,9 @@ public class MotisShapes {
         List<Leg> legs = List.of();
         for (String fromId : fromIds) {
             for (String toId : toIds) {
-                if (!year(fromId).equals(year(toId))) continue;
+                if (!year(fromId).equals(year(toId))) {
+                    continue;
+                }
                 legs =
                         parse(
                                 client.get(
@@ -107,12 +111,18 @@ public class MotisShapes {
                                                 "useRoutedTransfers",
                                                 "true")),
                                 arriveBy);
-                if (!legs.isEmpty()) break;
+                if (!legs.isEmpty()) {
+                    break;
+                }
             }
-            if (!legs.isEmpty()) break;
+            if (!legs.isEmpty()) {
+                break;
+            }
         }
         synchronized (this) {
-            if (cache.size() >= MAX_CACHED) cache.remove(cache.keySet().iterator().next());
+            if (cache.size() >= MAX_CACHED) {
+                cache.remove(cache.keySet().iterator().next());
+            }
             cache.put(key, new Entry(legs, clock.instant().plus(TTL)));
         }
         return legs;
@@ -125,8 +135,9 @@ public class MotisShapes {
                 local.toLocalTime().isBefore(ARRIVE_BY)
                         ? local.toLocalDate()
                         : local.toLocalDate().plusDays(1);
-        while (day.getDayOfWeek() == DayOfWeek.SATURDAY || day.getDayOfWeek() == DayOfWeek.SUNDAY)
+        while (day.getDayOfWeek() == DayOfWeek.SATURDAY || day.getDayOfWeek() == DayOfWeek.SUNDAY) {
             day = day.plusDays(1);
+        }
         return day;
     }
 
@@ -136,8 +147,9 @@ public class MotisShapes {
 
     /** Latest departure that arrives in time. When departures tie, prefer the earlier arrival. */
     static List<Leg> parse(JsonNode body, Instant arriveBy) throws IOException {
-        if (!body.path("itineraries").isArray())
+        if (!body.path("itineraries").isArray()) {
             throw new IOException("Invalid MOTIS plan response");
+        }
         List<List<Leg>> candidates = new ArrayList<>();
         for (JsonNode itinerary : body.path("itineraries")) {
             List<Leg> legs = parseLegs(itinerary.path("legs"));
@@ -161,17 +173,27 @@ public class MotisShapes {
         for (JsonNode leg : nodes) {
             if (leg.path("cancelled").asBoolean()
                     || leg.path("from").path("cancelled").asBoolean()
-                    || leg.path("to").path("cancelled").asBoolean()) return List.of();
+                    || leg.path("to").path("cancelled").asBoolean()) {
+                return List.of();
+            }
             String mode = leg.path("mode").asText();
-            if (mode.isBlank()) throw new IOException("Missing MOTIS leg mode");
+            if (mode.isBlank()) {
+                throw new IOException("Missing MOTIS leg mode");
+            }
             String line = leg.path("routeShortName").asText();
-            if (line.isBlank() && !"WALK".equals(mode)) line = leg.path("displayName").asText(mode);
+            if (line.isBlank() && !"WALK".equals(mode)) {
+                line = leg.path("displayName").asText(mode);
+            }
             Place from = place(leg.path("from"));
             Place to = place(leg.path("to"));
-            if ("WALK".equals(mode) && from.equals(to)) continue;
+            if ("WALK".equals(mode) && from.equals(to)) {
+                continue;
+            }
             List<double[]> points = decode(leg.path("legGeometry"));
             // A partial path would make a straight segment look like a real journey.
-            if (points.size() < 2) return List.of();
+            if (points.size() < 2) {
+                return List.of();
+            }
             legs.add(
                     new Leg(
                             mode,
@@ -189,8 +211,9 @@ public class MotisShapes {
     static List<double[]> decode(JsonNode geometry) throws IOException {
         String encoded = geometry.path("points").asText("");
         int precision = geometry.path("precision").asInt(6);
-        if (precision < 1 || precision > 7)
+        if (precision < 1 || precision > 7) {
             throw new IOException("Invalid MOTIS polyline precision");
+        }
         double factor = Math.pow(10, precision);
         List<double[]> points = new ArrayList<>();
         int index = 0;
@@ -203,10 +226,13 @@ public class MotisShapes {
                 int shift = 0;
                 int b;
                 do {
-                    if (index >= encoded.length() || shift > 35)
+                    if (index >= encoded.length() || shift > 35) {
                         throw new IOException("Invalid MOTIS polyline");
+                    }
                     b = encoded.charAt(index++) - 63;
-                    if (b < 0 || b > 63) throw new IOException("Invalid MOTIS polyline");
+                    if (b < 0 || b > 63) {
+                        throw new IOException("Invalid MOTIS polyline");
+                    }
                     result |= (long) (b & 0x1f) << shift;
                     shift += 5;
                 } while (b >= 0x20);
@@ -216,10 +242,13 @@ public class MotisShapes {
             lon += next[1];
             double latitude = lat / factor;
             double longitude = lon / factor;
-            if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180)
+            if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
                 throw new IOException("Invalid MOTIS polyline");
+            }
             points.add(new double[] {latitude, longitude});
-            if (points.size() > MAX_POINTS) throw new IOException("MOTIS polyline too long");
+            if (points.size() > MAX_POINTS) {
+                throw new IOException("MOTIS polyline too long");
+            }
         }
         return points;
     }
@@ -227,8 +256,9 @@ public class MotisShapes {
     private static Place place(JsonNode node) throws IOException {
         double lat = node.path("lat").asDouble(Double.NaN);
         double lon = node.path("lon").asDouble(Double.NaN);
-        if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180))
+        if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) {
             throw new IOException("Invalid MOTIS stop coordinates");
+        }
         return new Place(node.path("name").asText(), lat, lon);
     }
 

@@ -60,8 +60,9 @@ export class RoutePage implements OnInit {
           .then((status) => this.status.set(status))
           .catch((error) => {
             this.status.set(null);
-            if (error instanceof HttpErrorResponse && error.status === 403)
+            if (error instanceof HttpErrorResponse && error.status === 403) {
               this.reconnectRequired.set(true);
+            }
           }),
         this.loadRoutes(),
       ]);
@@ -79,12 +80,16 @@ export class RoutePage implements OnInit {
       for (const id of new Set(routes.flatMap((route) => [route.homeStopId, route.schoolStopId]))) {
         this.stops.resolve(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
       }
-      if (!routes.length) this.edit(null);
+      if (!routes.length) {
+        this.edit(null);
+      }
     } catch (error) {
       if (error instanceof HttpErrorResponse && error.status === 403) {
         this.reconnectRequired.set(true);
         this.routeError.set(RECONNECT_REQUIRED);
-      } else this.routeError.set('Your saved routes could not be loaded. Please try again.');
+      } else {
+        this.routeError.set('Your saved routes could not be loaded. Please try again.');
+      }
     } finally {
       this.routesLoading.set(false);
     }
@@ -100,7 +105,9 @@ export class RoutePage implements OnInit {
     this.editor.set({ key: ++this.editorKey, route });
     this.notice.set('');
     this.deleteId.set(null);
-    if (route) this.activeId.set(route.id);
+    if (route) {
+      this.activeId.set(route.id);
+    }
     if (opener instanceof HTMLElement) {
       this.editorOpener = opener;
       setTimeout(() => document.getElementById('editor-title')?.focus());
@@ -113,8 +120,9 @@ export class RoutePage implements OnInit {
     this.preview.set(null);
     const opener = this.editorOpener;
     this.editorOpener = null;
-    if (returnFocus && opener)
+    if (returnFocus && opener) {
       setTimeout(() => (opener.isConnected ? opener : this.addRouteButton())?.focus());
+    }
   }
 
   private addRouteButton(): HTMLElement | null {
@@ -132,14 +140,20 @@ export class RoutePage implements OnInit {
   }
 
   protected async remove(route: SavedRoute) {
-    if (this.deleting()) return;
+    if (this.deleting()) {
+      return;
+    }
     this.deleting.set(true);
     this.routeError.set('');
     try {
       await firstValueFrom(this.routesApi.delete(route.id));
       this.routes.update((routes) => routes.filter((r) => r.id !== route.id));
-      if (this.activeId() === route.id) this.activeId.set(this.routes()[0]?.id ?? null);
-      if (this.editor()?.route?.id === route.id) this.closeEditor();
+      if (this.activeId() === route.id) {
+        this.activeId.set(this.routes()[0]?.id ?? null);
+      }
+      if (this.editor()?.route?.id === route.id) {
+        this.closeEditor();
+      }
       this.deleteId.set(null);
       this.notice.set('Route deleted.');
     } catch {

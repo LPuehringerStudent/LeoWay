@@ -149,8 +149,12 @@ public class WayHomeResource {
         Long rid = route == null ? null : route.id;
 
         WebUntisCredential credential = WebUntisCredential.findById(id);
-        if (credential == null) return Result.nothing(Status.NOT_CONNECTED, rid);
-        if (credential.rejectedAt != null) return Result.nothing(Status.NEEDS_RECONNECT, rid);
+        if (credential == null) {
+            return Result.nothing(Status.NOT_CONNECTED, rid);
+        }
+        if (credential.rejectedAt != null) {
+            return Result.nothing(Status.NEEDS_RECONNECT, rid);
+        }
 
         Instant now = clock.instant();
         LocalDate today = now.atZone(LeaveBy.VIENNA).toLocalDate();
@@ -158,11 +162,14 @@ public class WayHomeResource {
         try {
             day = today(id, today, now);
         } catch (WebUntisException e) {
-            if (e.reason() == WebUntisException.Reason.KEY_REJECTED)
+            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) {
                 return Result.nothing(Status.NEEDS_RECONNECT, rid);
+            }
             throw unavailable(null);
         }
-        if (day == null) return Result.nothing(Status.NOT_CONNECTED, rid);
+        if (day == null) {
+            return Result.nothing(Status.NOT_CONNECTED, rid);
+        }
         if (day.endAt == null) {
             return new Result(
                     Status.NO_LESSONS,
@@ -173,9 +180,15 @@ public class WayHomeResource {
                     false,
                     List.of());
         }
-        if (route == null) return about(Status.NO_ROUTE, null, day);
-        if (now.isBefore(day.endAt.minus(BEFORE))) return about(Status.TOO_EARLY, rid, day);
-        if (now.isAfter(day.endAt.plus(AFTER))) return about(Status.OVER, rid, day);
+        if (route == null) {
+            return about(Status.NO_ROUTE, null, day);
+        }
+        if (now.isBefore(day.endAt.minus(BEFORE))) {
+            return about(Status.TOO_EARLY, rid, day);
+        }
+        if (now.isAfter(day.endAt.plus(AFTER))) {
+            return about(Status.OVER, rid, day);
+        }
 
         // Back from school: the walk to the stop is the route's walk between school and school
         // stop.
@@ -218,7 +231,9 @@ public class WayHomeResource {
     static Instant requestTime(Instant lessonEnd, Instant now, Duration toStop) {
         Instant fromLesson = lessonEnd.plus(toStop);
         Instant fromNow = now.plus(toStop);
-        if (!fromNow.isAfter(fromLesson)) return fromLesson;
+        if (!fromNow.isAfter(fromLesson)) {
+            return fromLesson;
+        }
         long step = STEP.toSeconds();
         Instant rounded =
                 Instant.ofEpochSecond(Math.floorDiv(fromNow.getEpochSecond(), step) * step);
@@ -231,8 +246,9 @@ public class WayHomeResource {
      */
     private LastLessonCache today(long studentId, LocalDate today, Instant now) {
         LastLessonCache c = LastLessonCache.findById(studentId);
-        if (c != null && c.lessonDate.equals(today) && c.syncedAt.plus(refresh).isAfter(now))
+        if (c != null && c.lessonDate.equals(today) && c.syncedAt.plus(refresh).isAfter(now)) {
             return c;
+        }
         return sync.syncLastLesson(studentId, today, now).orElse(null);
     }
 
@@ -243,7 +259,9 @@ public class WayHomeResource {
         }
         SavedRoute route = SavedRoute.findById(routeId);
         // Another student's route looks missing, like in RouteResource (S02).
-        if (route == null || route.studentId != studentId) throw new NotFoundException();
+        if (route == null || route.studentId != studentId) {
+            throw new NotFoundException();
+        }
         return route;
     }
 
@@ -275,8 +293,9 @@ public class WayHomeResource {
 
     private static WebApplicationException unavailable(Duration retryAfter) {
         Response.ResponseBuilder res = Response.status(503);
-        if (retryAfter != null)
+        if (retryAfter != null) {
             res.header("Retry-After", Math.max(1, (retryAfter.toMillis() + 999) / 1000));
+        }
         return new WebApplicationException(res.build());
     }
 }

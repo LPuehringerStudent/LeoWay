@@ -50,21 +50,30 @@ public class MotisPlaces {
                                 "ADDRESS",
                                 "numResults",
                                 String.valueOf(MAX_ADDRESSES)));
-        if (!response.isArray()) throw new IOException("Invalid MOTIS geocode response");
+        if (!response.isArray()) {
+            throw new IOException("Invalid MOTIS geocode response");
+        }
         List<Address> result = new ArrayList<>();
         for (JsonNode node : response) {
-            if (!"ADDRESS".equals(node.path("type").asText())) continue;
-            String name = node.path("name").asText();
-            if (name.isBlank() || !node.path("lat").isNumber() || !node.path("lon").isNumber())
+            if (!"ADDRESS".equals(node.path("type").asText())) {
                 continue;
+            }
+            String name = node.path("name").asText();
+            if (name.isBlank() || !node.path("lat").isNumber() || !node.path("lon").isNumber()) {
+                continue;
+            }
             String town = "";
             for (JsonNode area : node.path("areas")) {
-                if (area.path("adminLevel").asDouble() == 8) town = area.path("name").asText();
+                if (area.path("adminLevel").asDouble() == 8) {
+                    town = area.path("name").asText();
+                }
             }
             String label = town.isBlank() || name.contains(town) ? name : name + ", " + town;
             Address address =
                     new Address(label, node.path("lat").asDouble(), node.path("lon").asDouble());
-            if (result.stream().noneMatch(a -> a.name().equals(label))) result.add(address);
+            if (result.stream().noneMatch(a -> a.name().equals(label))) {
+                result.add(address);
+            }
         }
         return List.copyOf(result);
     }
@@ -84,18 +93,25 @@ public class MotisPlaces {
                                 "maxTravelTime", String.valueOf(MAX_WALK),
                                 "maxPreTransitTime", String.valueOf(MAX_WALK * 60),
                                 "maxTransfers", "0"));
-        if (!response.path("all").isArray())
+        if (!response.path("all").isArray()) {
             throw new IOException("Invalid MOTIS one-to-all response");
+        }
         Map<String, NearbyStop> byStation = new LinkedHashMap<>();
         for (JsonNode reached : response.path("all")) {
             // k = number of rides; 0 means the stop was reached on foot.
-            if (reached.path("k").asInt(-1) != 0 || !reached.path("duration").isNumber()) continue;
+            if (reached.path("k").asInt(-1) != 0 || !reached.path("duration").isNumber()) {
+                continue;
+            }
             JsonNode place = reached.path("place");
             String id = place.path("stopId").asText();
             String name = place.path("name").asText();
-            if (!StopIds.nativeId(id) || name.isBlank()) continue;
+            if (!StopIds.nativeId(id) || name.isBlank()) {
+                continue;
+            }
             int minutes = reached.path("duration").asInt();
-            if (minutes > MAX_WALK) continue;
+            if (minutes > MAX_WALK) {
+                continue;
+            }
             Double lat = place.path("lat").isNumber() ? place.path("lat").asDouble() : null;
             Double lon = place.path("lon").isNumber() ? place.path("lon").asDouble() : null;
             NearbyStop stop = new NearbyStop(StopIds.canonical(id), name, lat, lon, minutes);
@@ -133,10 +149,13 @@ public class MotisPlaces {
                                 "250",
                                 "arriveBy",
                                 "false"));
-        if (!response.isArray() || response.isEmpty())
+        if (!response.isArray() || response.isEmpty()) {
             throw new IOException("Invalid MOTIS one-to-many response");
+        }
         JsonNode duration = response.get(0).path("duration");
-        if (!duration.isNumber()) return Optional.empty();
+        if (!duration.isNumber()) {
+            return Optional.empty();
+        }
         return Optional.of((int) Math.ceil(duration.asDouble() / 60));
     }
 }

@@ -111,7 +111,9 @@ public class DelayStatsService {
                         // history yet.
                         .setParameter(2, end.isBefore(now) ? end : now)
                         .setParameter(3, lateAfterMinutes);
-        if (stop != null) query.setParameter(4, stop);
+        if (stop != null) {
+            query.setParameter(4, stop);
+        }
 
         Map<Slot, Connection> grouped = new LinkedHashMap<>();
         for (Object value : query.getResultList()) {
@@ -213,7 +215,9 @@ public class DelayStatsService {
                         .setParameter(4, stopId)
                         .setParameter(5, line)
                         .setParameter(6, plannedTime);
-        if (weekday != null) query.setParameter(7, weekday);
+        if (weekday != null) {
+            query.setParameter(7, weekday);
+        }
         Object[] row = (Object[]) query.getSingleResult();
         long recorded = ((Number) row[0]).longValue();
         long measured = ((Number) row[1]).longValue();

@@ -94,7 +94,9 @@ public class DelayWarnings {
     }
 
     void onRecorded(@ObservesAsync DelaysRecorded event) {
-        if (!enabled || !LinzAgAdapter.ID.equals(event.source())) return;
+        if (!enabled || !LinzAgAdapter.ID.equals(event.source())) {
+            return;
+        }
         poll();
     }
 
@@ -134,7 +136,9 @@ public class DelayWarnings {
     }
 
     private Result run(boolean everyone) {
-        if (!running.compareAndSet(false, true)) return new Result(0, 0, 0);
+        if (!running.compareAndSet(false, true)) {
+            return new Result(0, 0, 0);
+        }
         try {
             Instant now = clock.instant();
             List<Long> inWindow =
@@ -153,13 +157,17 @@ public class DelayWarnings {
                 skipped.retainAll(Set.copyOf(inWindow)); // lesson over or moved out of the window
                 ids.addAll(skipped);
             }
-            if (everyone) inWindow.stream().filter(id -> !ids.contains(id)).forEach(ids::add);
+            if (everyone) {
+                inWindow.stream().filter(id -> !ids.contains(id)).forEach(ids::add);
+            }
             int warned = 0;
             int skippedNow = 0;
             for (long id : ids) {
                 boolean busy = false;
                 try {
-                    if (check(id, now)) warned++;
+                    if (check(id, now)) {
+                        warned++;
+                    }
                 } catch (ConnectionSource.Unavailable e) {
                     skippedNow++;
                     // Only "busy" is worth retrying soon; a failing source waits for the next full
@@ -173,7 +181,9 @@ public class DelayWarnings {
                 }
                 synchronized (skipped) {
                     skipped.remove(id);
-                    if (busy) skipped.add(id); // to the back of the queue
+                    if (busy) {
+                        skipped.add(id); // to the back of the queue
+                    }
                 }
             }
             return new Result(ids.size(), warned, skippedNow);
@@ -185,6 +195,7 @@ public class DelayWarnings {
     /** Checks one student. True if a message went out. */
     boolean check(long studentId, Instant now) {
         record Input(FirstLessonCache lesson, SavedRoute route) {}
+
         Optional<Input> input =
                 QuarkusTransaction.requiringNew()
                         .call(() -> {
@@ -204,7 +215,9 @@ public class DelayWarnings {
                             }
                             return Optional.of(new Input(lesson, route));
                         });
-        if (input.isEmpty()) return false;
+        if (input.isEmpty()) {
+            return false;
+        }
         FirstLessonCache lesson = input.get().lesson();
         SavedRoute route = input.get().route();
         LeaveByCalculator.Walks walks = LeaveByCalculator.Walks.of(route);
@@ -223,7 +236,9 @@ public class DelayWarnings {
         boolean send =
                 QuarkusTransaction.requiringNew()
                         .call(() -> store(studentId, lessonStart, exam, late, now));
-        if (send) alerts.notify(studentId, message(lessonStart, exam, late.orElseThrow()));
+        if (send) {
+            alerts.notify(studentId, message(lessonStart, exam, late.orElseThrow()));
+        }
         return send;
     }
 
@@ -236,7 +251,9 @@ public class DelayWarnings {
             Instant now) {
         DelayWarning w = DelayWarning.findById(studentId);
         if (late.isEmpty()) {
-            if (w != null && w.resolvedAt == null) w.resolvedAt = now;
+            if (w != null && w.resolvedAt == null) {
+                w.resolvedAt = now;
+            }
             return false;
         }
         DelayCheck.Late l = late.get();
@@ -265,7 +282,9 @@ public class DelayWarnings {
         w.alternativeLeaveAt = a == null ? null : a.leaveAt();
         w.alternativeAtSchool = a == null ? null : a.atSchool();
         w.resolvedAt = null;
-        if (change) w.sentAt = now;
+        if (change) {
+            w.sentAt = now;
+        }
         w.persist();
         return change;
     }
@@ -286,7 +305,9 @@ public class DelayWarnings {
                         .append(" min after your first lesson starts (")
                         .append(time(lessonStart))
                         .append(").");
-        if (exam) m.append(" There is an exam in your first lesson.");
+        if (exam) {
+            m.append(" There is an exam in your first lesson.");
+        }
         DelayCheck.Alternative a = l.alternative();
         if (a == null) {
             m.append(" No other connection gets you there earlier.");

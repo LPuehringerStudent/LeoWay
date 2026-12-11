@@ -89,8 +89,9 @@ export class DotMatrix {
     }
     const width = Math.max(1, x0 - 1);
     // A wave from the left with a little jitter, about half a second in total.
-    for (const d of dots)
+    for (const d of dots) {
       d.delay = Math.round((d.x / width) * 420 + ((d.x * 7 + d.y * 13) % 5) * 18);
+    }
     return { width, dots };
   });
 }

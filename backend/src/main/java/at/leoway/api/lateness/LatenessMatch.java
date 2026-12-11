@@ -44,7 +44,9 @@ public final class LatenessMatch {
             Instant lessonStart) {
         Instant latest = lessonStart.minus(Duration.ofMinutes(walkToSchoolMinutes));
         Optional<DelayRecord> atSchool = lastTrip(rows, schoolStopId, latest);
-        if (atSchool.isPresent()) return Optional.of(new Match(atSchool.get(), true));
+        if (atSchool.isPresent()) {
+            return Optional.of(new Match(atSchool.get(), true));
+        }
         return lastTrip(rows, homeStopId, latest).map(r -> new Match(r, false));
     }
 

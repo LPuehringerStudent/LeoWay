@@ -86,8 +86,9 @@ public class StopResource {
             @Parameter(description = "A stop id from the search") @QueryParam("stopId")
                     String stopId) {
         String id = stopId == null ? "" : stopId.strip();
-        if (id.isEmpty() || id.length() > MAX_QUERY)
+        if (id.isEmpty() || id.length() > MAX_QUERY) {
             throw Errors.badRequest("stopId must have 1 to " + MAX_QUERY + " characters");
+        }
         try {
             Optional<Stop> stop =
                     finder.search(id).stream().filter(s -> s.id().equals(id)).findFirst();

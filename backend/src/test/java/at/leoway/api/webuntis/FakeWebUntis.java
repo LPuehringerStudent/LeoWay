@@ -72,20 +72,23 @@ public class FakeWebUntis implements AutoCloseable {
                 }
             }
             case "/WebUntis/jsonrpc.do" -> {
-                if (!session)
+                if (!session) {
                     reply(
                             ex,
                             200,
                             "{\"error\":{\"code\":-8520,\"message\":\"not authenticated\"}}");
-                else if (body.contains("\"getTimetable\""))
+                } else if (body.contains("\"getTimetable\"")) {
                     reply(ex, 200, timetable != null ? timetable : resource("timetable.json"));
-                else if (body.contains("\"getTimegridUnits\""))
+                } else if (body.contains("\"getTimegridUnits\"")) {
                     reply(
                             ex,
                             200,
                             "{\"result\":[{\"day\":2,\"timeUnits\":[{\"startTime\":800,\"endTime\":850}]}]}");
-                else if (body.contains("\"logout\"")) reply(ex, 200, "{\"result\":null}");
-                else reply(ex, 200, "{\"error\":{\"code\":-32601,\"message\":\"unknown\"}}");
+                } else if (body.contains("\"logout\"")) {
+                    reply(ex, 200, "{\"result\":null}");
+                } else {
+                    reply(ex, 200, "{\"error\":{\"code\":-32601,\"message\":\"unknown\"}}");
+                }
             }
             case "/WebUntis/api/app/config" ->
                     reply(ex, session ? 200 : 401, resource("app-config.json"));
@@ -95,8 +98,11 @@ public class FakeWebUntis implements AutoCloseable {
                             session ? 200 : 401,
                             absences != null ? absences : resource("absences.json"));
             case "/WebUntis/api/exams" -> {
-                if ("FAIL".equals(exams)) reply(ex, 500, "{}");
-                else reply(ex, session ? 200 : 401, exams != null ? exams : resource("exams.json"));
+                if ("FAIL".equals(exams)) {
+                    reply(ex, 500, "{}");
+                } else {
+                    reply(ex, session ? 200 : 401, exams != null ? exams : resource("exams.json"));
+                }
             }
             default -> reply(ex, 404, "{}");
         }

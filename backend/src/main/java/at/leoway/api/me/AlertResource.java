@@ -169,7 +169,7 @@ public class AlertResource {
 
     private static RuntimeException mapped(RuntimeException e) {
         return switch (e) {
-            case Alerts.NotSet n -> new NotFoundException();
+            case Alerts.NotSet _ -> new NotFoundException();
             case Alerts.TooSoon t ->
                     new WebApplicationException(
                             Response.status(429)
@@ -177,7 +177,7 @@ public class AlertResource {
                                             "Retry-After",
                                             Math.max(1, (t.retryAfter.toMillis() + 999) / 1000))
                                     .build());
-            case AlertSender.Unavailable u ->
+            case AlertSender.Unavailable _ ->
                     new WebApplicationException(Response.status(503).build());
             default -> e;
         };

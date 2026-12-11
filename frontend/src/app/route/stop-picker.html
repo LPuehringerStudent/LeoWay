@@ -45,6 +45,8 @@
     [attr.aria-label]="near() ? 'Stops near ' + near() : label() + ' suggestions'"
   >
     @for (stop of results(); track stop.kind + stop.id; let i = $index) {
+      <!-- Combobox pattern: keyboard input stays on the text field (aria-activedescendant), options are not focusable. -->
+      <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
       <li
         [id]="fieldId() + '-option-' + i"
         role="option"

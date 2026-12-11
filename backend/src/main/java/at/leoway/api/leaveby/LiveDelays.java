@@ -49,7 +49,9 @@ public class LiveDelays {
 
     public List<Connection> apply(
             List<Connection> connections, String homeStopId, String schoolStopId) {
-        if (connections.isEmpty()) return connections;
+        if (connections.isEmpty()) {
+            return connections;
+        }
         Instant since = clock.instant().minus(FRESH);
         // One query for all connections (#81). Only rows collected recently, newest first per trip
         // and stop.
@@ -63,9 +65,11 @@ public class LiveDelays {
                                 since)
                         .list();
         record Key(String tripId, String stopId, java.time.LocalDate serviceDate) {}
+
         java.util.Map<Key, DelayRecord> latest = new java.util.HashMap<>();
-        for (DelayRecord r : rows)
+        for (DelayRecord r : rows) {
             latest.putIfAbsent(new Key(r.tripId, r.stopId, r.serviceDate), r);
+        }
         return connections.stream()
                 .map(c ->
                         c.withDelay(

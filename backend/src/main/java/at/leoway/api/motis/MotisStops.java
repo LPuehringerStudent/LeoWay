@@ -60,7 +60,9 @@ public class MotisStops {
         String key = query.strip().toLowerCase(java.util.Locale.ROOT);
         synchronized (this) {
             Entry entry = cache.get(key);
-            if (entry != null && entry.expires.isAfter(clock.instant())) return entry.stops;
+            if (entry != null && entry.expires.isAfter(clock.instant())) {
+                return entry.stops;
+            }
         }
         List<Stop> found;
         if (StopIds.nativeId(query)
@@ -76,12 +78,18 @@ public class MotisStops {
                     client.get(
                             "/api/v1/geocode",
                             Map.of("text", query, "type", "STOP", "numResults", "10"));
-            if (!response.isArray()) throw new IOException("Invalid MOTIS geocode response");
+            if (!response.isArray()) {
+                throw new IOException("Invalid MOTIS geocode response");
+            }
             List<Stop> stops = new ArrayList<>();
             for (JsonNode node : response) {
-                if (!"STOP".equals(node.path("type").asText())) continue;
+                if (!"STOP".equals(node.path("type").asText())) {
+                    continue;
+                }
                 Stop stop = place(node, "id");
-                if (stop == null) continue;
+                if (stop == null) {
+                    continue;
+                }
                 // Around the timetable change both years are loaded: one result per stop.
                 Stop canonical =
                         new Stop(
@@ -89,13 +97,16 @@ public class MotisStops {
                                 stop.name(),
                                 stop.latitude(),
                                 stop.longitude());
-                if (stops.stream().noneMatch(s -> s.id().equals(canonical.id())))
+                if (stops.stream().noneMatch(s -> s.id().equals(canonical.id()))) {
                     stops.add(canonical);
+                }
             }
             found = List.copyOf(stops.stream().limit(10).toList());
         }
         synchronized (this) {
-            if (cache.size() >= MAX_CACHED) cache.remove(cache.keySet().iterator().next());
+            if (cache.size() >= MAX_CACHED) {
+                cache.remove(cache.keySet().iterator().next());
+            }
             cache.put(key, new Entry(found, clock.instant().plus(TTL)));
         }
         return found;
@@ -106,8 +117,12 @@ public class MotisStops {
      * matched by EFA's global id, which is the authority (a similar name alone is not enough).
      */
     public String resolve(String id) throws IOException, InterruptedException {
-        if (StopIds.nativeId(id)) return StopIds.canonical(id);
-        if (StopIds.canonicalId(id) && anyNative(id).isPresent()) return id;
+        if (StopIds.nativeId(id)) {
+            return StopIds.canonical(id);
+        }
+        if (StopIds.canonicalId(id) && anyNative(id).isPresent()) {
+            return id;
+        }
         LinzAgStops.Identity legacy = linz.identity(id);
         String global = legacy.globalId();
         return search(legacy.stop().name()).stream()
@@ -143,7 +158,9 @@ public class MotisStops {
     private Optional<Stop> anyNative(String canonical) throws IOException, InterruptedException {
         for (String id : natives(canonical, clock.instant().atZone(LeaveBy.VIENNA).toLocalDate())) {
             Optional<Stop> stop = lookup(id);
-            if (stop.isPresent()) return stop;
+            if (stop.isPresent()) {
+                return stop;
+            }
         }
         return Optional.empty();
     }
@@ -151,7 +168,9 @@ public class MotisStops {
     private Optional<Stop> lookup(String nativeId) throws IOException, InterruptedException {
         synchronized (this) {
             Place hit = places.get(nativeId);
-            if (hit != null && hit.expires.isAfter(clock.instant())) return hit.stop;
+            if (hit != null && hit.expires.isAfter(clock.instant())) {
+                return hit.stop;
+            }
         }
         Optional<Stop> stop;
         try {
@@ -160,14 +179,17 @@ public class MotisStops {
                             client.get("/api/v6/stop", Map.of("stopId", nativeId)).path("place"),
                             "stopId");
             // A broken answer is an outage, not "unknown stop", so it isn't cached.
-            if (found == null || !found.id().equals(nativeId))
+            if (found == null || !found.id().equals(nativeId)) {
                 throw new IOException("Invalid MOTIS stop");
+            }
             stop = Optional.of(found);
         } catch (MotisClient.BadRequest unknown) {
             stop = Optional.empty();
         }
         synchronized (this) {
-            if (places.size() >= MAX_CACHED) places.remove(places.keySet().iterator().next());
+            if (places.size() >= MAX_CACHED) {
+                places.remove(places.keySet().iterator().next());
+            }
             places.put(nativeId, new Place(stop, clock.instant().plus(TTL)));
         }
         return stop;
@@ -176,8 +198,9 @@ public class MotisStops {
     private static Stop place(JsonNode node, String idField) {
         String id = node.path(idField).asText();
         String name = node.path("name").asText();
-        if (!StopIds.nativeId(id) || !id.matches("[0-9A-Za-z:._-]{1,40}") || name.isBlank())
+        if (!StopIds.nativeId(id) || !id.matches("[0-9A-Za-z:._-]{1,40}") || name.isBlank()) {
             return null;
+        }
         Double lat = node.path("lat").isNumber() ? node.path("lat").asDouble() : null;
         Double lon = node.path("lon").isNumber() ? node.path("lon").asDouble() : null;
         if (lat == null

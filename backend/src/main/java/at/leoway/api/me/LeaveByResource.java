@@ -180,8 +180,12 @@ public class LeaveByResource {
         Long rid = route == null ? null : route.id;
 
         WebUntisCredential credential = WebUntisCredential.findById(id);
-        if (credential == null) return Result.nothing(Status.NOT_CONNECTED, rid, null);
-        if (credential.rejectedAt != null) return Result.nothing(Status.NEEDS_RECONNECT, rid, null);
+        if (credential == null) {
+            return Result.nothing(Status.NOT_CONNECTED, rid, null);
+        }
+        if (credential.rejectedAt != null) {
+            return Result.nothing(Status.NEEDS_RECONNECT, rid, null);
+        }
         FirstLessonCache lesson;
         try {
             lesson = nextLesson(id);
@@ -191,10 +195,13 @@ public class LeaveByResource {
             }
             throw unavailable(null);
         }
-        if (lesson == null || lesson.startAt == null)
+        if (lesson == null || lesson.startAt == null) {
             return Result.nothing(Status.NO_LESSON, rid, null);
+        }
         OffsetDateTime lessonStart = vienna(lesson.startAt);
-        if (route == null) return Result.nothing(Status.NO_ROUTE, null, lessonStart);
+        if (route == null) {
+            return Result.nothing(Status.NO_ROUTE, null, lessonStart);
+        }
 
         LeaveByCalculator.Walks walks = LeaveByCalculator.Walks.of(route);
         List<Connection> found;
@@ -246,7 +253,7 @@ public class LeaveByResource {
                                     t.connection(),
                                     t.source(),
                                     t.minutesLate());
-                    case LeaveBy.NoConnection n ->
+                    case LeaveBy.NoConnection _ ->
                             Result.nothing(Status.NO_CONNECTION, rid, lessonStart);
                 };
         return result.withWarning(warning);
@@ -254,7 +261,9 @@ public class LeaveByResource {
 
     private static Warning warning(long studentId, Instant lessonStart) {
         DelayWarning w = DelayWarning.findById(studentId);
-        if (w == null || w.resolvedAt != null || !w.lessonStart.equals(lessonStart)) return null;
+        if (w == null || w.resolvedAt != null || !w.lessonStart.equals(lessonStart)) {
+            return null;
+        }
         Alternative alternative =
                 w.alternativeLine == null
                         ? null
@@ -285,7 +294,9 @@ public class LeaveByResource {
         }
         SavedRoute route = SavedRoute.findById(routeId);
         // Another student's route looks missing, like in RouteResource (S02).
-        if (route == null || route.studentId != studentId) throw new NotFoundException();
+        if (route == null || route.studentId != studentId) {
+            throw new NotFoundException();
+        }
         return route;
     }
 
@@ -300,8 +311,9 @@ public class LeaveByResource {
         if (c != null && c.startAt != null && !c.startAt.isAfter(now)) {
             return sync.sync(studentId, today.plusDays(1)).orElse(null);
         }
-        if (c == null || WebUntisResource.outdated(c, today))
+        if (c == null || WebUntisResource.outdated(c, today)) {
             return sync.sync(studentId, today).orElse(null);
+        }
         return c;
     }
 
@@ -339,8 +351,9 @@ public class LeaveByResource {
 
     static WebApplicationException unavailable(Duration retryAfter) {
         Response.ResponseBuilder res = Response.status(503);
-        if (retryAfter != null)
+        if (retryAfter != null) {
             res.header("Retry-After", Math.max(1, (retryAfter.toMillis() + 999) / 1000));
+        }
         return new WebApplicationException(res.build());
     }
 }

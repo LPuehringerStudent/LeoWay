@@ -228,7 +228,9 @@ export class App implements OnInit {
   }
 
   protected async logout() {
-    if (this.signingOut()) return;
+    if (this.signingOut()) {
+      return;
+    }
     this.signingOut.set(true);
     try {
       await this.session.logout();

@@ -43,7 +43,9 @@ public class AppealResource {
     @APIResponse(responseCode = "404", description = "No such appeal of this student")
     public void revoke(@PathParam("id") long id) {
         DelayAppeal a = DelayAppeal.findById(id);
-        if (a == null || a.studentId != current.id()) throw new NotFoundException();
+        if (a == null || a.studentId != current.id()) {
+            throw new NotFoundException();
+        }
         appeals.revoke(a);
     }
 }

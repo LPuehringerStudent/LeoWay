@@ -54,7 +54,9 @@ export class HomePage implements OnInit {
     const lesson = points[3].t;
     const first = points[0].t;
     const span = lesson - first;
-    if (points.some((p) => Number.isNaN(p.t)) || !(span > 0)) return null;
+    if (points.some((p) => Number.isNaN(p.t)) || !(span > 0)) {
+      return null;
+    }
     return points.map((p) => ({
       label: p.label,
       time: p.time,
@@ -77,7 +79,9 @@ export class HomePage implements OnInit {
 
   async ngOnInit() {
     const timer = setInterval(() => {
-      if (!document.hidden) void this.reload();
+      if (!document.hidden) {
+        void this.reload();
+      }
     }, REFRESH_MS);
     this.destroyRef.onDestroy(() => clearInterval(timer));
     await this.reload();
@@ -91,7 +95,9 @@ export class HomePage implements OnInit {
 
     try {
       const leaveAt = alarmTarget(updated);
-      if (leaveAt === undefined) return;
+      if (leaveAt === undefined) {
+        return;
+      }
 
       const result = await this.leaveByAlarm.sync(leaveAt);
       this.alarmNotice.set(
@@ -129,7 +135,9 @@ export class HomePage implements OnInit {
 
   /** Why there is no leave-by time; null if there is one. */
   protected leaveMissing(l: LeaveByResult | null, hasRoutes: boolean | undefined): string | null {
-    if (!l) return 'Could not be calculated right now';
+    if (!l) {
+      return 'Could not be calculated right now';
+    }
     switch (l.status) {
       case 'IN_TIME':
       case 'NO_BUFFER':

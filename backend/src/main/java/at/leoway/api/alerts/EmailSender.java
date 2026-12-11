@@ -54,11 +54,16 @@ public class EmailSender implements AlertSender {
 
     @Override
     public String parseTarget(String input) {
-        if (input == null || input.isBlank()) throw new InvalidTarget("email address is missing");
-        if (input.indexOf('\r') >= 0 || input.indexOf('\n') >= 0)
+        if (input == null || input.isBlank()) {
+            throw new InvalidTarget("email address is missing");
+        }
+        if (input.indexOf('\r') >= 0 || input.indexOf('\n') >= 0) {
             throw new InvalidTarget("email address is not valid");
+        }
         String address = input.strip();
-        if (address.length() > MAX_LENGTH) throw new InvalidTarget("email address is too long");
+        if (address.length() > MAX_LENGTH) {
+            throw new InvalidTarget("email address is too long");
+        }
         Matcher m = ADDRESS.matcher(address);
         if (!m.matches()
                 || address.startsWith(".")

@@ -107,13 +107,15 @@ export class StatisticsPage implements OnInit {
           this.load(params).pipe(
             catchError((error: unknown) => {
               const status = error instanceof HttpErrorResponse ? error.status : 0;
-              if (status === 401 || status === 403) this.needsLogin.set(true);
-              else
+              if (status === 401 || status === 403) {
+                this.needsLogin.set(true);
+              } else {
                 this.error.set(
                   status === 400
                     ? 'Check the filter values and choose a period of 1 to 366 days.'
                     : 'Statistics could not be loaded. Please try again.',
                 );
+              }
               return of(null);
             }),
           ),
@@ -164,7 +166,9 @@ export class StatisticsPage implements OnInit {
         }).pipe(
           switchMap(({ saved, history }) => {
             const route = saved[0];
-            if (!route && !history) return of(all);
+            if (!route && !history) {
+              return of(all);
+            }
             const stopId =
               history?.stopId ??
               [route.homeStopId, route.schoolStopId].find((id) =>
@@ -216,8 +220,12 @@ export class StatisticsPage implements OnInit {
   }
 
   protected sortDirection(column: Column) {
-    if (this.sort() === column) return 'ascending';
-    if (this.sort() === '-' + column) return 'descending';
+    if (this.sort() === column) {
+      return 'ascending';
+    }
+    if (this.sort() === '-' + column) {
+      return 'descending';
+    }
     return null;
   }
 
@@ -236,7 +244,9 @@ export class StatisticsPage implements OnInit {
         ? `Only ${recordedRuns} recorded runs, too few to tell.`
         : `Only ${measuredRuns} of ${recordedRuns} recorded runs have usable delays, too few to tell.`;
     }
-    if (!lateRuns) return 'None of the measured runs were late.';
+    if (!lateRuns) {
+      return 'None of the measured runs were late.';
+    }
     const ratio = measuredRuns / lateRuns;
     const frequency =
       lateRuns === measuredRuns

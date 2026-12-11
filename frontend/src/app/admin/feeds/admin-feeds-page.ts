@@ -29,10 +29,16 @@ export class AdminFeedsPage implements OnInit {
     () => this.feeds()?.filter((f) => f.state === 'DOWN').length ?? 0,
   );
   protected readonly heading = computed(() => {
-    if (this.error()) return this.feeds() ? 'Status may be out of date' : 'Feed status unavailable';
+    if (this.error()) {
+      return this.feeds() ? 'Status may be out of date' : 'Feed status unavailable';
+    }
     const feeds = this.feeds();
-    if (feeds === null) return 'Checking data sources';
-    if (!feeds.length) return 'No feeds reporting yet';
+    if (feeds === null) {
+      return 'Checking data sources';
+    }
+    if (!feeds.length) {
+      return 'No feeds reporting yet';
+    }
     const issues = this.stale() + this.down();
     return issues
       ? `${issues} ${issues === 1 ? 'feed needs' : 'feeds need'} attention`

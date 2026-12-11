@@ -37,7 +37,9 @@ public class SessionIdentityProvider implements IdentityProvider<TrustedAuthenti
                 QuarkusSecurityIdentity.builder()
                         .setPrincipal(new QuarkusPrincipal(username))
                         .addRole(Roles.STUDENT);
-        if (admins.orElse(Set.of()).contains(username)) identity.addRole(Roles.ADMIN);
+        if (admins.orElse(Set.of()).contains(username)) {
+            identity.addRole(Roles.ADMIN);
+        }
         return Uni.createFrom().item(identity.build());
     }
 }

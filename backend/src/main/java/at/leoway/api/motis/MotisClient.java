@@ -39,12 +39,17 @@ public class MotisClient {
                         .GET()
                         .build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() == 400) throw new BadRequest();
-        if (response.statusCode() != 200)
+        if (response.statusCode() == 400) {
+            throw new BadRequest();
+        }
+        if (response.statusCode() != 200) {
             throw new IOException("MOTIS HTTP " + response.statusCode());
+        }
         try {
             JsonNode result = json.readTree(response.body());
-            if (result == null) throw new IOException("Empty MOTIS response");
+            if (result == null) {
+                throw new IOException("Empty MOTIS response");
+            }
             return result;
         } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
             throw new IOException("Invalid MOTIS response");

@@ -4,8 +4,11 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import at.leoway.api.domain.*;
-import at.leoway.api.leaveby.*;
+import at.leoway.api.domain.DelayRecord;
+import at.leoway.api.domain.FirstLessonCache;
+import at.leoway.api.domain.SavedRoute;
+import at.leoway.api.domain.Student;
+import at.leoway.api.domain.WebUntisCredential;
 import at.leoway.api.me.LeaveByClock;
 import at.leoway.api.me.LeaveByResource;
 import at.leoway.api.security.Roles;
@@ -16,9 +19,14 @@ import io.quarkus.test.junit.QuarkusTestProfile;
 import io.quarkus.test.junit.TestProfile;
 import io.quarkus.test.security.TestSecurity;
 import jakarta.inject.Inject;
-import java.time.*;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.Map;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 @QuarkusTest
 @TestProfile(MotisIntegrationTest.Profile.class)

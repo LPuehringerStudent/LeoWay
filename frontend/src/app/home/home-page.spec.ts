@@ -116,7 +116,7 @@ describe('HomePage', () => {
   });
 
   it('asks for a route when there is none', async () => {
-    const { text, page } = await render(student(lesson()));
+    const { page } = await render(student(lesson()));
     expect(page.querySelector('.board__pending')?.textContent?.trim()).toBe('Needs a saved route');
     expect(page.querySelector('.board__leave a')?.getAttribute('href')).toBe('/route');
     expect(page.querySelectorAll('time').length).toBe(1);
@@ -218,7 +218,7 @@ describe('HomePage', () => {
         ?.textContent?.trim(),
     ).toBe('Could not be calculated right now');
     TestBed.resetTestingModule();
-    const { text, page } = await render(student(lesson(), [ROUTE], nothing('NO_CONNECTION')));
+    const { page } = await render(student(lesson(), [ROUTE], nothing('NO_CONNECTION')));
     expect(page.querySelector('.board__pending')?.textContent?.trim()).toBe('No connection found');
     expect(page.querySelectorAll('time').length).toBe(1);
   });

@@ -98,13 +98,19 @@ public class VerifyResource {
             responseCode = "404",
             description = "Link not valid: unknown, changed, expired or revoked")
     public Verified verify(@PathParam("token") String token) {
-        if (!AppealTokens.wellFormed(token)) throw notValid();
+        if (!AppealTokens.wellFormed(token)) {
+            throw notValid();
+        }
         DelayAppeal a =
                 DelayAppeal.<DelayAppeal>find("tokenHash", (Object) AppealTokens.hash(token))
                         .firstResult();
-        if (a == null || !a.validAt(appeals.now())) throw notValid();
+        if (a == null || !a.validAt(appeals.now())) {
+            throw notValid();
+        }
         DelayRecord r = DelayRecord.findById(a.delayRecordId);
-        if (r == null) throw notValid();
+        if (r == null) {
+            throw notValid();
+        }
         boolean cancelled = AppealRules.cancelled(r);
         OffsetDateTime actual =
                 cancelled || r.reportedDelay == null

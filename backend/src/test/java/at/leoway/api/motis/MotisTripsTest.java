@@ -2,7 +2,10 @@ package at.leoway.api.motis;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import at.leoway.api.leaveby.*;
+import at.leoway.api.leaveby.Connection;
+import at.leoway.api.leaveby.ConnectionSource;
+import at.leoway.api.leaveby.LeaveBy;
+import at.leoway.api.leaveby.LeaveByCalculator;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
@@ -35,8 +38,9 @@ class MotisTripsTest {
     void excludesCancelledAndWalkingOnlyJourneys() throws Exception {
         var body = json.readTree(FakeMotis.fixture("plan.json"));
         ((ObjectNode) body.path("itineraries").get(0).path("legs").get(1)).put("cancelled", true);
-        for (var leg : body.path("itineraries").get(1).path("legs"))
+        for (var leg : body.path("itineraries").get(1).path("legs")) {
             ((ObjectNode) leg).put("mode", "WALK");
+        }
         assertEquals(1, MotisTrips.parse(body).size());
     }
 
@@ -79,7 +83,8 @@ class MotisTripsTest {
                         }
                     };
             Instant by = Instant.parse("2026-11-19T06:57:00Z");
-            String from = "linzag-2026_at:44:41084:0:1", to = "linzag-2026_at:44:41086:0:1";
+            String from = "linzag-2026_at:44:41084:0:1";
+            String to = "linzag-2026_at:44:41086:0:1";
             assertEquals(3, trips.arrivingBy(from, to, by).size());
             assertEquals(3, trips.arrivingBy(from, to, by).size());
             java.util.function.Supplier<List<String>> plans =

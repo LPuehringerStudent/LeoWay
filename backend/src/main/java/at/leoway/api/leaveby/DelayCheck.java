@@ -52,17 +52,23 @@ public final class DelayCheck {
                     case LeaveBy.NoBuffer t -> Optional.of(t.connection());
                     // Late by the timetable already: that is not a delay, the leave-by time says
                     // so.
-                    case LeaveBy.Late t -> Optional.empty();
-                    case LeaveBy.NoConnection n -> Optional.empty();
+                    case LeaveBy.Late _ -> Optional.empty();
+                    case LeaveBy.NoConnection _ -> Optional.empty();
                 };
-        if (planned.isEmpty()) return Optional.empty();
+        if (planned.isEmpty()) {
+            return Optional.empty();
+        }
         Connection chosen =
                 live.stream().filter(c -> same(c, planned.get())).findFirst().orElseThrow();
-        if (!chosen.predicted()) return Optional.empty();
+        if (!chosen.predicted()) {
+            return Optional.empty();
+        }
 
         Duration toSchool = Duration.ofMinutes(walks.toSchool());
         Instant atSchool = chosen.arrival().plus(toSchool);
-        if (!atSchool.isAfter(lessonStart)) return Optional.empty();
+        if (!atSchool.isAfter(lessonStart)) {
+            return Optional.empty();
+        }
         long late = (Duration.between(lessonStart, atSchool).toSeconds() + 59) / 60;
         int delay =
                 chosen.delayMinutes() != null
@@ -81,7 +87,7 @@ public final class DelayCheck {
                                     ? new Alternative(
                                             t.connection(), t.leaveAt(), t.atSchool(), false)
                                     : null;
-                    case LeaveBy.NoConnection n -> null;
+                    case LeaveBy.NoConnection _ -> null;
                 };
         return Optional.of(new Late(chosen, delay, atSchool, late, alternative));
     }

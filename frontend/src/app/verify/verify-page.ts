@@ -28,7 +28,9 @@ export class VerifyPage implements OnInit {
   protected readonly clock = clock;
   protected readonly heading = computed(() => {
     const s = this.state();
-    if (s.kind !== 'ready') return 'Recorded delay';
+    if (s.kind !== 'ready') {
+      return 'Recorded delay';
+    }
     return s.delay.basis === 'CANCELLED'
       ? 'Recorded cancellation'
       : s.delay.basis === 'TRACK_RECORD'

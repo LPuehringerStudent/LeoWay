@@ -30,8 +30,9 @@ public record Connection(
         Integer arrivalDelayMinutes) {
 
     public Connection {
-        if (plannedArrival.isBefore(plannedDeparture))
+        if (plannedArrival.isBefore(plannedDeparture)) {
             throw new IllegalArgumentException("arrival before departure");
+        }
     }
 
     /** One delay for the whole trip (a single ride, or a delay read from {@code delay_record}). */

@@ -226,8 +226,12 @@ export class DepartureBoard implements OnInit {
 
   protected readonly statusText = computed(() => {
     const s = this.state();
-    if (s.kind === 'loading') return 'Loading departures…';
-    if (s.kind === 'error') return "Departures can't be loaded right now";
+    if (s.kind === 'loading') {
+      return 'Loading departures…';
+    }
+    if (s.kind === 'error') {
+      return "Departures can't be loaded right now";
+    }
     const at = s.board.updatedAt.slice(11, 16);
     return s.board.live
       ? `Live · updated ${at}`
@@ -250,7 +254,9 @@ export class DepartureBoard implements OnInit {
   }
 
   protected until(d: Departure): string {
-    if (d.cancelled) return '';
+    if (d.cancelled) {
+      return '';
+    }
     const minutes = Math.round((Date.parse(d.expected) - this.now()) / 60_000);
     return minutes <= 0 ? 'now' : `in ${minutes} min`;
   }
@@ -258,7 +264,9 @@ export class DepartureBoard implements OnInit {
   ngOnInit() {
     void this.load();
     const timer = setInterval(() => {
-      if (typeof document !== 'undefined' && document.hidden) return;
+      if (typeof document !== 'undefined' && document.hidden) {
+        return;
+      }
       void this.load();
     }, BOARD_REFRESH_MS);
     this.destroyRef.onDestroy(() => clearInterval(timer));

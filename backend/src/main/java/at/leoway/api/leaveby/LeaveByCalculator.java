@@ -59,8 +59,9 @@ public final class LeaveByCalculator {
                 .<LeaveBy>map(c -> {
                     Instant leaveAt = c.departure().minus(toStop);
                     Instant atSchool = c.arrival().plus(toSchool);
-                    if (!atSchool.isAfter(lessonStart))
+                    if (!atSchool.isAfter(lessonStart)) {
                         return new LeaveBy.NoBuffer(leaveAt, c, atSchool, source(c));
+                    }
                     // Rounded up: 30 seconds late is still late.
                     long late = (Duration.between(lessonStart, atSchool).toSeconds() + 59) / 60;
                     return new LeaveBy.Late(leaveAt, c, atSchool, source(c), late);

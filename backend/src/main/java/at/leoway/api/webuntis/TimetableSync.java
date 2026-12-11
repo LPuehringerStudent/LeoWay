@@ -101,7 +101,9 @@ public class TimetableSync {
         try {
             found = connection.nextFirstLesson(studentId, from);
         } catch (WebUntisException e) {
-            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) markRejected(studentId);
+            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) {
+                markRejected(studentId);
+            }
             throw e;
         }
         Optional<Lesson> lesson = found.map(FirstLesson.Found::lesson);
@@ -122,8 +124,9 @@ public class TimetableSync {
                                                     + ", hashtext(CAST(?1 AS text)))")
                                     .setParameter(1, studentId)
                                     .getSingleResult();
-                            if (WebUntisCredential.findById(studentId) == null)
+                            if (WebUntisCredential.findById(studentId) == null) {
                                 return Optional.empty(); // disconnected meanwhile
+                            }
                             FirstLessonCache c = FirstLessonCache.findById(studentId);
                             if (c == null) {
                                 c = new FirstLessonCache();
@@ -168,10 +171,14 @@ public class TimetableSync {
         try {
             end = connection.dayEnd(studentId, day);
         } catch (WebUntisException e) {
-            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) markRejected(studentId);
+            if (e.reason() == WebUntisException.Reason.KEY_REJECTED) {
+                markRejected(studentId);
+            }
             throw e;
         }
-        if (end.isEmpty()) return Optional.empty();
+        if (end.isEmpty()) {
+            return Optional.empty();
+        }
         return QuarkusTransaction.requiringNew()
                 .call(() -> {
                     // One writer per student, like sync(): two requests on a cold cache would both
@@ -183,8 +190,9 @@ public class TimetableSync {
                                             + ", hashtext(CAST(?1 AS text)))")
                             .setParameter(1, studentId)
                             .getSingleResult();
-                    if (WebUntisCredential.findById(studentId) == null)
+                    if (WebUntisCredential.findById(studentId) == null) {
                         return Optional.<LastLessonCache>empty();
+                    }
                     LastLessonCache c = LastLessonCache.findById(studentId);
                     if (c == null) {
                         c = new LastLessonCache();
@@ -208,6 +216,7 @@ public class TimetableSync {
     public Result syncLateness(LocalDate day) {
         return forEachStudent(id -> {
             record Day(Optional<Lesson> first, List<Absence> absences) {}
+
             Optional<Day> read =
                     connection.withClient(
                             id,
@@ -240,7 +249,9 @@ public class TimetableSync {
                                     studentId,
                                     start,
                                     end)
-                            > 0) return;
+                            > 0) {
+                        return;
+                    }
                     LatenessEntry e = new LatenessEntry();
                     e.studentId = studentId;
                     e.lessonDate = a.date();
@@ -264,7 +275,9 @@ public class TimetableSync {
             try {
                 work.accept(id);
             } catch (WebUntisException e) {
-                if (e.reason() == WebUntisException.Reason.KEY_REJECTED) markRejected(id);
+                if (e.reason() == WebUntisException.Reason.KEY_REJECTED) {
+                    markRejected(id);
+                }
                 failed++;
                 LOG.warnf("sync for student %d failed: %s", id, e.reason());
             } catch (RuntimeException e) {
@@ -282,7 +295,9 @@ public class TimetableSync {
         QuarkusTransaction.requiringNew()
                 .run(() -> {
                     WebUntisCredential c = WebUntisCredential.findById(studentId);
-                    if (c != null && c.rejectedAt == null) c.rejectedAt = now;
+                    if (c != null && c.rejectedAt == null) {
+                        c.rejectedAt = now;
+                    }
                 });
     }
 

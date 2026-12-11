@@ -53,7 +53,9 @@ class RouteResourceTest {
         body.put("schoolStopId", school);
         body.put("walkToStopMinutes", walkToStop);
         body.put("walkToSchoolMinutes", walkToSchool);
-        if (buffer != null) body.put("bufferMinutes", buffer);
+        if (buffer != null) {
+            body.put("bufferMinutes", buffer);
+        }
         return body;
     }
 

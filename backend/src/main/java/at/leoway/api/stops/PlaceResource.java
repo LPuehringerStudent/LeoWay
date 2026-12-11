@@ -97,8 +97,9 @@ public class PlaceResource {
         List<Place> result = new ArrayList<>();
         boolean stopsFailed = false;
         try {
-            for (Stop s : stops.search(query))
+            for (Stop s : stops.search(query)) {
                 result.add(new Place(Kind.STOP, s.id(), s.name(), s.latitude(), s.longitude()));
+            }
         } catch (StopFinder.Busy e) {
             long seconds = Math.max(1, (e.retryAfter.toMillis() + 999) / 1000);
             throw new WebApplicationException(
@@ -115,7 +116,9 @@ public class PlaceResource {
             }
         } catch (IOException e) {
             // Addresses are an extra; stops alone are still a useful answer.
-            if (stopsFailed) throw new ServiceUnavailableException("search unavailable");
+            if (stopsFailed) {
+                throw new ServiceUnavailableException("search unavailable");
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new ServiceUnavailableException("search unavailable");

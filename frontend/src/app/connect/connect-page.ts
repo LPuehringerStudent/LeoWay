@@ -28,7 +28,9 @@ export class ConnectPage {
   protected accessKey = '';
 
   protected async submit() {
-    if (this.busy() || !this.username.trim() || !this.accessKey.trim()) return;
+    if (this.busy() || !this.username.trim() || !this.accessKey.trim()) {
+      return;
+    }
     this.busy.set(true);
     this.result.set(null);
     const result = await this.session.login(this.username.trim(), this.accessKey.trim());

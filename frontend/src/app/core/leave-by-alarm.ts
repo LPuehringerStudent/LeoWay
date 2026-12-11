@@ -62,7 +62,9 @@ export class LeaveByAlarm {
   }
 
   private async syncInternal(leaveAt: string | null): Promise<string | null> {
-    if (!this.isNative()) return null;
+    if (!this.isNative()) {
+      return null;
+    }
 
     const status = await this.plugin.getStatus();
 
@@ -85,7 +87,9 @@ export class LeaveByAlarm {
           });
 
     // Keep the alarm armed even without POST_NOTIFICATIONS; Android decides whether it can show the fallback.
-    if (time > 0 && !status.notificationsOn) return 'notificationsDisabled';
+    if (time > 0 && !status.notificationsOn) {
+      return 'notificationsDisabled';
+    }
 
     return result.result;
   }

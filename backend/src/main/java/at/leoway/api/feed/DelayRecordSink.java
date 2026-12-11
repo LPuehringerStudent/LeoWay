@@ -73,14 +73,18 @@ public class DelayRecordSink implements ObservationSink {
                                         ? newIds.get(departure)
                                         : knownTripIds(departure);
                         String tripId = tripId(o, known, collectedAt);
-                        if (tripId == null) continue;
+                        if (tripId == null) {
+                            continue;
+                        }
                         Key key = new Key(source, tripId, o.stopId(), o.bay(), o.serviceDate());
                         Last now = new Last(o.reportedDelay(), o.tripStatus());
                         Last before =
                                 stored.containsKey(key)
                                         ? stored.get(key)
                                         : last.computeIfAbsent(key, this::latestStored);
-                        if (before != null && before.equals(now)) continue;
+                        if (before != null && before.equals(now)) {
+                            continue;
+                        }
                         DelayRecord r = new DelayRecord();
                         r.source = source;
                         r.line = o.line();
@@ -94,7 +98,9 @@ public class DelayRecordSink implements ObservationSink {
                         r.collectedAt = collectedAt;
                         r.persist();
                         stored.put(key, now);
-                        if (!known.contains(tripId)) newIds.put(departure, append(known, tripId));
+                        if (!known.contains(tripId)) {
+                            newIds.put(departure, append(known, tripId));
+                        }
                     }
                 });
         // Only after the commit: a failed batch must not count as stored.
@@ -108,7 +114,9 @@ public class DelayRecordSink implements ObservationSink {
                         k.serviceDate()
                                 .isBefore(
                                         java.time.LocalDate.now(LinzAgAdapter.LINZ).minusDays(1)));
-        if (recorded != null) recorded.fireAsync(new DelaysRecorded(source, collectedAt));
+        if (recorded != null) {
+            recorded.fireAsync(new DelaysRecorded(source, collectedAt));
+        }
     }
 
     /**
@@ -133,7 +141,9 @@ public class DelayRecordSink implements ObservationSink {
 
     private List<String> knownTripIds(Departure d) {
         List<String> cached = tripIds.get(d);
-        if (cached != null) return cached;
+        if (cached != null) {
+            return cached;
+        }
         List<String> ids =
                 DelayRecord.<DelayRecord>find(
                                 "source = ?1 and line = ?2 and stopId = ?3 and plannedAt = ?4 and "
@@ -150,7 +160,9 @@ public class DelayRecordSink implements ObservationSink {
                         .map(r -> r.tripId)
                         .distinct()
                         .toList();
-        if (!ids.isEmpty()) tripIds.put(d, ids);
+        if (!ids.isEmpty()) {
+            tripIds.put(d, ids);
+        }
         return ids;
     }
 

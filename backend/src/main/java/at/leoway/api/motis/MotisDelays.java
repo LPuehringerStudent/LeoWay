@@ -30,7 +30,9 @@ public class MotisDelays {
     }
 
     public List<Connection> apply(List<MotisTrips.Journey> journeys) {
-        if (journeys.isEmpty()) return List.of();
+        if (journeys.isEmpty()) {
+            return List.of();
+        }
         Instant now = clock.instant();
         List<String> lines =
                 journeys.stream()
@@ -49,9 +51,12 @@ public class MotisDelays {
                         .list();
         Map<String, String> aliases = new HashMap<>();
         for (DelayRecord row : rows) {
-            if (aliases.containsKey(row.stopId)) continue;
-            if (StopIds.globalId(row.stopId)) aliases.put(row.stopId, StopIds.station(row.stopId));
-            else {
+            if (aliases.containsKey(row.stopId)) {
+                continue;
+            }
+            if (StopIds.globalId(row.stopId)) {
+                aliases.put(row.stopId, StopIds.station(row.stopId));
+            } else {
                 try {
                     aliases.put(row.stopId, StopIds.station(linz.identity(row.stopId).globalId()));
                 } catch (IOException | RuntimeException e) {
@@ -86,7 +91,9 @@ public class MotisDelays {
                                 ride.to(),
                                 ride.toPlatform(),
                                 ride.arrival()));
-                if (cancelled(departures.get(i)) || cancelled(arrivals.get(i))) usable = false;
+                if (cancelled(departures.get(i)) || cancelled(arrivals.get(i))) {
+                    usable = false;
+                }
                 if (i > 0) {
                     // Preserve scheduled transfer walking time; a delay on one ride does not delay
                     // the next ride.
@@ -96,7 +103,9 @@ public class MotisDelays {
                                     - ride.transferWalkSeconds();
                     long previousDelay = minutes(arrivals.get(i - 1)) * 60L;
                     long nextDelay = minutes(departures.get(i)) * 60L;
-                    if (previousDelay > available + nextDelay) usable = false;
+                    if (previousDelay > available + nextDelay) {
+                        usable = false;
+                    }
                 }
             }
             if (usable) {
@@ -129,7 +138,9 @@ public class MotisDelays {
                     || !planned.atZone(LeaveBy.VIENNA).toLocalDate().equals(row.serviceDate)
                     || !planned.truncatedTo(ChronoUnit.MINUTES)
                             .equals(row.plannedAt.truncatedTo(ChronoUnit.MINUTES))
-                    || (!platform.isBlank() && !platform.equals(row.bay))) continue;
+                    || (!platform.isBlank() && !platform.equals(row.bay))) {
+                continue;
+            }
             // Rows arrive newest first. Two different trips matching the same point are ambiguous.
             candidates.putIfAbsent(row.tripId, row);
         }

@@ -218,8 +218,9 @@ class RiskResourceTest {
 
     /** One run per Thursday before the lesson day, newest first. */
     private static void thursdays(String line, String stop, String time, int... delays) {
-        for (int i = 0; i < delays.length; i++)
+        for (int i = 0; i < delays.length; i++) {
             history(line, stop, THURSDAY.minusWeeks(i + 1), time, delays[i]);
+        }
     }
 
     private static void history(String line, String stop, LocalDate day, String time, int delay) {

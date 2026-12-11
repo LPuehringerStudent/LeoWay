@@ -78,7 +78,9 @@ public class WebUntisIdentityProvider
                 QuarkusSecurityIdentity.builder()
                         .setPrincipal(new QuarkusPrincipal(username))
                         .addRole(Roles.STUDENT);
-        if (admin) identity.addRole(Roles.ADMIN);
+        if (admin) {
+            identity.addRole(Roles.ADMIN);
+        }
         return identity.build();
     }
 }

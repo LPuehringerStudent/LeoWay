@@ -122,7 +122,9 @@ public class FakeMotis implements AutoCloseable {
     /** A stop of a loaded dataset, named after its station; null (400) for other datasets. */
     private String stop(String query) {
         String id = query.substring(query.indexOf('=') + 1);
-        if (!loaded.contains(id.substring(0, Math.max(0, id.indexOf('_'))))) return null;
+        if (!loaded.contains(id.substring(0, Math.max(0, id.indexOf('_'))))) {
+            return null;
+        }
         String name =
                 id.contains("41086")
                         ? "Meixnerkreuzung"

@@ -310,7 +310,9 @@ class TimetableSyncTest {
                         }));
             }
             start.countDown();
-            for (var r : runs) r.get(); // throws if one sync failed
+            for (var r : runs) {
+                r.get(); // throws if one sync failed
+            }
             pool.shutdown();
             assertEquals(Instant.parse("2026-11-05T07:55:00Z"), cached(a).startAt);
         }

@@ -89,8 +89,12 @@ public class LinzAgStops {
         synchronized (this) {
             Instant now = clock.instant();
             Entry hit = cache.get(key);
-            if (hit != null && hit.expires.isAfter(now)) return hit.stops;
-            if (now.isBefore(nextRequest)) throw new Busy(Duration.between(now, nextRequest));
+            if (hit != null && hit.expires.isAfter(now)) {
+                return hit.stops;
+            }
+            if (now.isBefore(nextRequest)) {
+                throw new Busy(Duration.between(now, nextRequest));
+            }
             nextRequest = now.plus(minGap);
         }
         JsonNode body = json.readTree(request(StopIds.global(key)));
@@ -114,7 +118,9 @@ public class LinzAgStops {
         }
         synchronized (this) {
             cache.remove(key);
-            if (cache.size() >= MAX_CACHED_QUERIES) cache.remove(cache.keySet().iterator().next());
+            if (cache.size() >= MAX_CACHED_QUERIES) {
+                cache.remove(cache.keySet().iterator().next());
+            }
             cache.put(key, new Entry(stops, clock.instant().plus(cacheTtl)));
         }
         return stops;
@@ -127,7 +133,9 @@ public class LinzAgStops {
     public Identity identity(String id) throws IOException, InterruptedException {
         synchronized (this) {
             Identity known = identities.get(id);
-            if (known != null) return known;
+            if (known != null) {
+                return known;
+            }
         }
         try {
             search(id);
@@ -137,26 +145,38 @@ public class LinzAgStops {
         }
         synchronized (this) {
             Identity result = identities.get(id);
-            if (result == null) throw new IOException("No global id for legacy stop");
+            if (result == null) {
+                throw new IOException("No global id for legacy stop");
+            }
             return result;
         }
     }
 
     private synchronized void remember(JsonNode body) {
         JsonNode points = body.path("stopFinder").path("points");
-        if (points.has("point")) points = points.path("point");
+        if (points.has("point")) {
+            points = points.path("point");
+        }
         List<JsonNode> nodes = new ArrayList<>();
-        if (points.isArray()) points.forEach(nodes::add);
-        else if (points.isObject()) nodes.add(points);
+        if (points.isArray()) {
+            points.forEach(nodes::add);
+        } else if (points.isObject()) {
+            nodes.add(points);
+        }
         for (JsonNode node : nodes) {
-            if (!"stop".equals(node.path("anyType").asText())) continue;
+            if (!"stop".equals(node.path("anyType").asText())) {
+                continue;
+            }
             String gid = node.path("ref").path("gid").asText();
-            if (!gid.startsWith("at:")) continue;
+            if (!gid.startsWith("at:")) {
+                continue;
+            }
             Stop stop = stop(node);
             identities.put(stop.id(), new Identity(stop, gid));
             identities.put(gid, new Identity(stop, gid));
-            while (identities.size() > MAX_CACHED_QUERIES * 2)
+            while (identities.size() > MAX_CACHED_QUERIES * 2) {
                 identities.remove(identities.keySet().iterator().next());
+            }
         }
     }
 
@@ -185,10 +205,15 @@ public class LinzAgStops {
      */
     static List<Stop> parse(JsonNode body) {
         JsonNode points = body.path("stopFinder").path("points");
-        if (points.has("point")) points = points.path("point");
+        if (points.has("point")) {
+            points = points.path("point");
+        }
         List<JsonNode> list = new ArrayList<>();
-        if (points.isArray()) points.forEach(list::add);
-        else if (points.isObject()) list.add(points);
+        if (points.isArray()) {
+            points.forEach(list::add);
+        } else if (points.isObject()) {
+            list.add(points);
+        }
 
         return list.stream()
                 .filter(p -> "stop".equals(p.path("anyType").asText()))

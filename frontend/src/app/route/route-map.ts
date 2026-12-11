@@ -61,8 +61,9 @@ export class RouteMap {
       const walk = leg.mode === 'WALK';
       const mode = leg.mode.toLowerCase().replaceAll('_', ' ');
       const label = walk ? 'Walk' : `${mode[0].toUpperCase()}${mode.slice(1)} ${leg.line}`;
-      if (!walk && !colors.has(label))
+      if (!walk && !colors.has(label)) {
         colors.set(label, rideColors[colors.size % rideColors.length]);
+      }
       return { leg, label, color: walk ? walkColor : colors.get(label)! };
     });
   });
@@ -80,7 +81,9 @@ export class RouteMap {
     effect((onCleanup) => {
       const route = this.route();
       this.legs.set([]);
-      if (!route) return;
+      if (!route) {
+        return;
+      }
       const request = this.routesApi.tripShape(route.id).subscribe({
         next: ({ legs }) => this.legs.set(legs.every((leg) => leg.points.length >= 2) ? legs : []),
         error: () => this.legs.set([]),
@@ -91,7 +94,9 @@ export class RouteMap {
       const home = this.home();
       const school = this.school();
       const trip = this.trip();
-      if (this.ready()) this.draw(home, school, trip);
+      if (this.ready()) {
+        this.draw(home, school, trip);
+      }
     });
     afterNextRender(() => void this.mount());
     this.destroyRef.onDestroy(() => {
@@ -105,7 +110,9 @@ export class RouteMap {
       const [module] = await Promise.all([import('leaflet'), loadMapStyles()]);
       // Angular's production build wraps Leaflet's CommonJS export in `default`.
       const L = (module as typeof Leaflet & { default?: typeof Leaflet }).default ?? module;
-      if (this.destroyed) return;
+      if (this.destroyed) {
+        return;
+      }
       this.leaflet = L;
       this.map = L.map(this.canvas().nativeElement, {
         scrollWheelZoom: false,
@@ -127,20 +134,26 @@ export class RouteMap {
       this.destroyRef.onDestroy(() => observer.disconnect());
       this.ready.set(true);
     } catch {
-      if (!this.destroyed) this.unavailable.set(true);
+      if (!this.destroyed) {
+        this.unavailable.set(true);
+      }
     }
   }
 
   private draw(home: Stop | null, school: Stop | null, trip: ReturnType<typeof this.trip>) {
     const L = this.leaflet;
-    if (!L || !this.layer || !this.map) return;
+    if (!L || !this.layer || !this.map) {
+      return;
+    }
     this.layer.clearLayers();
     const points: Leaflet.LatLngTuple[] = [];
     for (const [stop, label] of [
       [home, 'A'],
       [school, 'B'],
     ] as const) {
-      if (typeof stop?.latitude !== 'number' || typeof stop.longitude !== 'number') continue;
+      if (typeof stop?.latitude !== 'number' || typeof stop.longitude !== 'number') {
+        continue;
+      }
       const point: Leaflet.LatLngTuple = [stop.latitude, stop.longitude];
       points.push(point);
       const text = document.createElement('span');
@@ -169,7 +182,9 @@ export class RouteMap {
           className: walk ? 'trip-walk' : 'trip-ride',
         }).addTo(this.layer);
         points.push(...leg.points);
-        if (walk) continue;
+        if (walk) {
+          continue;
+        }
         if (riding) {
           const text = document.createElement('span');
           text.textContent = `Change at ${leg.from.name} for ${label}`;
@@ -193,12 +208,13 @@ export class RouteMap {
         className: 'trip-preview',
       }).addTo(this.layer);
     }
-    if (points.length)
+    if (points.length) {
       this.map.fitBounds(L.latLngBounds(points), {
         paddingTopLeft: [32, 32],
         paddingBottomRight: [65, 50],
         maxZoom: 15,
         animate: false,
       });
+    }
   }
 }

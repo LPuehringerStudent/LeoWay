@@ -105,7 +105,9 @@ public class DeparturesResource {
     public Board board() {
         Instant now = clock.instant();
         synchronized (this) {
-            if (cached != null && cachedAt.plus(TTL).isAfter(now)) return cached;
+            if (cached != null && cachedAt.plus(TTL).isAfter(now)) {
+                return cached;
+            }
         }
         Board board = load(now);
         synchronized (this) {
@@ -148,8 +150,12 @@ public class DeparturesResource {
                                     .toUpperCase(java.util.Locale.ROOT)
                                     .contains("CANCEL");
             Instant expected = planned.plusSeconds(60L * (delay == null ? 0 : delay));
-            if (expected.isBefore(now.minus(GRACE))) continue;
-            if (!seen.add(stop + "|" + line + "|" + bay + "|" + planned)) continue;
+            if (expected.isBefore(now.minus(GRACE))) {
+                continue;
+            }
+            if (!seen.add(stop + "|" + line + "|" + bay + "|" + planned)) {
+                continue;
+            }
             byStop.computeIfAbsent(stop, k -> new ArrayList<>())
                     .add(
                             new Departure(
@@ -186,9 +192,15 @@ public class DeparturesResource {
     }
 
     private static Instant instant(Object value) {
-        if (value instanceof Instant i) return i;
-        if (value instanceof Timestamp t) return t.toInstant();
-        if (value instanceof OffsetDateTime o) return o.toInstant();
+        if (value instanceof Instant i) {
+            return i;
+        }
+        if (value instanceof Timestamp t) {
+            return t.toInstant();
+        }
+        if (value instanceof OffsetDateTime o) {
+            return o.toInstant();
+        }
         throw new IllegalStateException("Unexpected time type " + value.getClass());
     }
 

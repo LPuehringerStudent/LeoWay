@@ -78,18 +78,11 @@
                     <span class="line-badge">{{ n }}</span>
                   }
                 </p>
+                <!-- prettier-ignore: line breaks around the @if would add a visible space before the comma -->
+                <!-- prettier-ignore -->
                 <p class="board__ride">
-                  Line {{ l!.connection!.line }} at
-                  <time [attr.datetime]="l!.connection!.departure">{{
-                    clock(l!.connection!.departure)
-                  }}</time>
-                  @if (l!.connection!.departure !== l!.connection!.plannedDeparture) {
-                    &ngsp;<span class="board__planned"
-                      >(planned {{ clock(l!.connection!.plannedDeparture) }})</span
-                    >
-                  }
-                  , at school <time [attr.datetime]="l!.atSchool">{{ clock(l!.atSchool!) }}</time>
-                </p>
+              Line {{ l!.connection!.line }} at <time [attr.datetime]="l!.connection!.departure">{{ clock(l!.connection!.departure) }}</time>@if (l!.connection!.departure !== l!.connection!.plannedDeparture) {&ngsp;<span class="board__planned">(planned {{ clock(l!.connection!.plannedDeparture) }})</span>}, at school <time [attr.datetime]="l!.atSchool">{{ clock(l!.atSchool!) }}</time>
+            </p>
                 @if (l!.warning; as w) {
                   <div class="board__warning" role="status">
                     <p class="board__warning-title"

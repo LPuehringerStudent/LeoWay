@@ -95,7 +95,9 @@ public class DelayStatsResource {
         watchedStops.forEach(id -> stops.put(id, new Stop(id, WatchedStops.name(id))));
         connections.forEach(c ->
                 stops.putIfAbsent(c.stopId(), new Stop(c.stopId(), WatchedStops.name(c.stopId()))));
-        if (stop != null) stops.putIfAbsent(stop, new Stop(stop, WatchedStops.name(stop)));
+        if (stop != null) {
+            stops.putIfAbsent(stop, new Stop(stop, WatchedStops.name(stop)));
+        }
         // Keep the other lines and the selected line available, even when it has no runs in this
         // period.
         var lines = new TreeSet<String>();
@@ -103,10 +105,14 @@ public class DelayStatsResource {
                 .map(Connection::line)
                 .filter(name -> !name.isBlank())
                 .forEach(lines::add);
-        if (line != null) lines.add(line);
+        if (line != null) {
+            lines.add(line);
+        }
         var selected = connections.stream().filter(c -> line == null || line.equals(c.line()));
         Comparator<Connection> order = sortOrder(sort);
-        if (order != null) selected = selected.sorted(order);
+        if (order != null) {
+            selected = selected.sorted(order);
+        }
         return new Report(
                 start,
                 end,
@@ -183,7 +189,9 @@ public class DelayStatsResource {
     }
 
     private static Comparator<Connection> sortOrder(String sort) {
-        if (sort == null) return null;
+        if (sort == null) {
+            return null;
+        }
         boolean descending = sort.startsWith("-");
         String column = descending ? sort.substring(1) : sort;
         Comparator<String> text =
@@ -205,7 +213,9 @@ public class DelayStatsResource {
 
     private static String cell(String value) {
         String trimmed = value.stripLeading();
-        if (!trimmed.isEmpty() && "=+-@".indexOf(trimmed.charAt(0)) >= 0) value = "'" + value;
+        if (!trimmed.isEmpty() && "=+-@".indexOf(trimmed.charAt(0)) >= 0) {
+            value = "'" + value;
+        }
         return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 
@@ -214,9 +224,13 @@ public class DelayStatsResource {
     }
 
     private static LocalDate date(String value, LocalDate fallback) {
-        if (value == null) return fallback;
+        if (value == null) {
+            return fallback;
+        }
         try {
-            if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) return LocalDate.parse(value);
+            if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+                return LocalDate.parse(value);
+            }
         } catch (DateTimeParseException ignored) {
             // Use the same error for every invalid date.
         }

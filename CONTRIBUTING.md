@@ -27,15 +27,21 @@
 
 `.github/workflows/ci.yml` runs on every push and pull request:
 
-- **backend:** `mvn verify` (tests need Docker for a temporary PostgreSQL), a check that
-  `docs/api/openapi.yaml` is up to date, and a start of the API against an empty database.
-- **frontend:** `ng test` and `ng build`.
+- **backend:** `mvn verify` (tests need Docker for a temporary PostgreSQL). It also runs the code quality gates
+  (see [Code conventions](#code-conventions)): formatting check, Checkstyle, `ArchitectureTest` and the coverage
+  minimum. Afterwards CI checks that `docs/api/openapi.yaml` and the ArchUnit baseline are committed, and starts
+  the API against an empty database. The coverage report is attached to the run as `backend-coverage`.
+- **frontend:** Prettier check, ESLint, `ng test` and `ng build`.
+- **lint:** shellcheck for `deploy/*.sh`, actionlint for the workflows.
+- **Tests required** (`tests-required.yml`, pull requests only): fails if production code changed but no test did.
 - **authors** (`check-authors.yml`): see below.
 
 Run the same locally before pushing:
 
 ```sh
-mvn -f backend/pom.xml verify
+mvn -f backend/pom.xml verify                # formats the Java code, then runs all backend checks
+npm --prefix frontend run format             # Prettier
+npm --prefix frontend run lint               # ESLint (add -- --fix for automatic fixes)
 npm --prefix frontend test -- --watch=false
 npm --prefix frontend run build
 ```
@@ -58,3 +64,72 @@ git config user.email "<your GitHub email>"
 - Database changes only through new Flyway migrations in `backend/src/main/resources/db/migration`;
   never edit a migration that is already on `main`.
 - Times are stored as `timestamptz` in UTC (5.4).
+
+## Code conventions
+
+These rules apply to every pull request. Where a tool can check a rule, CI checks it. Everything else is for the
+reviewer: if a rule is broken, ask for a change, even when the code works.
+
+### TDD
+
+- Write the failing test first, then the code that makes it pass, then clean up. A bug fix starts with a test
+  that reproduces the bug.
+- A pull request that changes production code also changes tests (`tests-required.yml`). Only pure refactorings,
+  config and style changes may use the `no-tests-needed` label, with a sentence in the PR saying why.
+- Test names say the behaviour: `rejectsAnInvalidDate()`, not `test2()`.
+- No `Thread.sleep` in tests: inject a `Clock` and move it.
+
+### Use Quarkus before writing our own code
+
+Before writing a helper, check whether Quarkus or the JDK already has it. Examples from our code:
+
+| Instead of | Use |
+|---|---|
+| `@QueryParam String from` + parsing by hand | `@RestQuery LocalDate from`, enums, `@BeanParam` records, Bean Validation (`@Pattern`, `@Size`) |
+| `Clock.systemUTC()` / `Instant.now()` + a `useClock()` setter for tests | an injected `Clock` (CDI producer), replaced in tests with `QuarkusMock` |
+| `java.net.http.HttpClient` + `JsonNode` | a REST client (`@RegisterRestClient`) with records |
+| hand-written caches, locks and rate limits | `@CacheResult` (quarkus-cache), `@RateLimit`/`@Timeout`/`@Fallback` (fault tolerance) |
+| many `@ConfigProperty` fields | one `@ConfigMapping` interface per feature |
+| a health endpoint written by hand | a SmallRye `HealthCheck` |
+| `try`/`catch` → error response in every resource | an exception mapper (`@ServerExceptionMapper`) |
+
+The frontend follows the same idea: Angular's `HttpInterceptor`, pipes and `httpResource` before hand-written helpers.
+
+### Structure
+
+- Resources (`@Path`) only translate HTTP: read the request, call a service, return the result. Logic lives in
+  services, which are easy to test without HTTP.
+- A resource never calls another resource. Shared code goes into a service both inject.
+- Feature packages depend on each other in one direction only (no cycles).
+- Classes stay small: one reason to change. Methods stay under 60 lines and take at most 6 parameters.
+
+### Naming
+
+- Methods are verbs that say what they do: `parseDate()`, `escapeCsvCell()`, `formatDelayMinutes()`. Not
+  `date()`, `cell()`, `number()`, `about()` or `handle()`. Record accessors such as `trip.date()` are fine.
+- Variables and parameters are words, not letters. One letter is only allowed for a short loop index (`i`, `j`)
+  and for unused values (`_`).
+- One name means one thing: no two types called `Connection` in different packages.
+
+### Formatting
+
+- Java: [google-java-format](https://github.com/google/google-java-format), AOSP style (4 spaces), via Spotless.
+  `mvn verify` formats the code for you; CI only checks it. Run `mvn -f backend/pom.xml spotless:apply` to format
+  without building.
+- Frontend: Prettier (`npm --prefix frontend run format`). Angular templates use strict whitespace, so formatting
+  never changes what the user sees. If Prettier would still move a line break into visible text, put
+  `<!-- prettier-ignore -->` above the element and say why.
+- The commit that formatted everything is listed in `.git-blame-ignore-revs`. Run
+  `git config blame.ignoreRevsFile .git-blame-ignore-revs` once so `git blame` skips it.
+
+### Old code and the baselines
+
+Old code broke many of these rules when the gates were added (#183). It is frozen in baselines that **only shrink**:
+
+| Check | Baseline | When you fix old code |
+|---|---|---|
+| `ArchitectureTest` (ArchUnit) | `backend/src/test/resources/archunit_store/` | Run the test; it removes fixed violations. Commit the store (CI checks it). |
+| Checkstyle | `backend/checkstyle-suppressions.xml` | Delete the file's line once the file is clean. |
+| ESLint | `frontend/eslint-suppressions.json` | `npx eslint src --prune-suppressions` |
+
+Never add to a baseline. New code follows every rule. When you change a file anyway, clean up what is in it.

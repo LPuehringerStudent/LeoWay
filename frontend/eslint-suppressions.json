@@ -1,0 +1,127 @@
+{
+  "src/app/admin/feeds/admin-feeds-page.ts": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "src/app/app.spec.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/connect/connect-page.spec.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/core/feed-health.ts": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "src/app/core/session.spec.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/core/session.ts": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "src/app/core/stops-api.spec.ts": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "src/app/core/stops-api.ts": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "src/app/home/home-data.spec.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/home/home-data.ts": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "src/app/home/home-page.spec.ts": {
+    "id-length": {
+      "count": 9
+    }
+  },
+  "src/app/home/home-page.ts": {
+    "id-length": {
+      "count": 7
+    }
+  },
+  "src/app/lateness/lateness-page.spec.ts": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "src/app/lateness/lateness-page.ts": {
+    "id-length": {
+      "count": 10
+    }
+  },
+  "src/app/route/route-editor.ts": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "src/app/route/route-map.ts": {
+    "id-length": {
+      "count": 2
+    }
+  },
+  "src/app/route/route-page.spec.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/route/route-page.ts": {
+    "id-length": {
+      "count": 3
+    }
+  },
+  "src/app/route/stop-picker.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/settings/alerts-card.spec.ts": {
+    "id-length": {
+      "count": 4
+    }
+  },
+  "src/app/settings/alerts-card.ts": {
+    "id-length": {
+      "count": 6
+    }
+  },
+  "src/app/shared/departure-board.ts": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "src/app/shared/dot-matrix.ts": {
+    "id-length": {
+      "count": 5
+    }
+  },
+  "src/app/verify/verify-page.spec.ts": {
+    "id-length": {
+      "count": 1
+    }
+  },
+  "src/app/verify/verify-page.ts": {
+    "id-length": {
+      "count": 4
+    }
+  }
+}

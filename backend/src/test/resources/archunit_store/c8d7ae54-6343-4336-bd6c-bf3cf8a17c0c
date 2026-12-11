@@ -1,0 +1,14 @@
+Parameter 0 of at.leoway.api.stats.DelayStatsResource.csv(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 0 of at.leoway.api.stats.DelayStatsResource.list(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 0 of at.leoway.api.stops.StopResource.search(java.lang.String) is an unvalidated String query parameter
+Parameter 0 of at.leoway.api.stops.StopResource.walkToSchool(java.lang.String) is an unvalidated String query parameter
+Parameter 1 of at.leoway.api.me.RiskResource.accept(java.lang.Long, java.lang.String) is an unvalidated String query parameter
+Parameter 1 of at.leoway.api.me.RiskResource.risk(java.lang.Long, java.lang.String) is an unvalidated String query parameter
+Parameter 1 of at.leoway.api.stats.DelayStatsResource.csv(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 1 of at.leoway.api.stats.DelayStatsResource.list(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 2 of at.leoway.api.stats.DelayStatsResource.csv(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 2 of at.leoway.api.stats.DelayStatsResource.list(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 3 of at.leoway.api.stats.DelayStatsResource.csv(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 3 of at.leoway.api.stats.DelayStatsResource.list(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 4 of at.leoway.api.stats.DelayStatsResource.csv(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter
+Parameter 4 of at.leoway.api.stats.DelayStatsResource.list(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String) is an unvalidated String query parameter

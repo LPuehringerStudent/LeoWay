@@ -1,0 +1,9 @@
+# Generated or third-party files Prettier must not touch (#183).
+dist/
+android/
+.angular/
+coverage/
+public/
+src/assets/
+package-lock.json
+eslint-suppressions.json

@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!--
+  Files that broke these checks when the gate was added (#183). This list only shrinks: when you touch a file, fix
+  its violations and delete its line. Never add a line; new code follows every rule.
+-->
+<suppressions>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]alerts[\\/]Alerts\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]alerts[\\/]EmailSender\.java$"/>
+    <suppress checks="MethodLength|ParameterName|ParameterNumber" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]appeals[\\/]AppealDraft\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]appeals[\\/]AppealResource\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]appeals[\\/]AppealService\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]appeals[\\/]VerifyResource\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]domain[\\/]AlertChannel\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]feed[\\/]DelayRecordSink\.java$"/>
+    <suppress checks="MethodLength" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]feed[\\/]DeparturesResource\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]feed[\\/]FeedPoller\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]feed[\\/]LinzAgAdapter\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]AppealEvidence\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]AppealRules\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]LatenessResource\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]Connection\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]DelayCheck\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LeaveBy\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LeaveByCalculator\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LinzAgTrips\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LiveDelays\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]AlertResource\.java$"/>
+    <suppress checks="LocalVariableName|MethodLength|ParameterName|ParameterNumber" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]LeaveByResource\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]MeResource\.java$"/>
+    <suppress checks="LocalVariableName|MethodLength|ParameterName|ParameterNumber" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]RiskResource\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]RouteResource\.java$"/>
+    <suppress checks="LocalVariableName|MethodLength|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]WayHomeResource\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]WebUntisResource\.java$"/>
+    <suppress checks="LocalVariableName|MethodLength" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]motis[\\/]MotisDelays\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]motis[\\/]MotisShapes\.java$"/>
+    <suppress checks="MethodLength" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]motis[\\/]MotisTrips\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]motis[\\/]StopIds\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]stats[\\/]DelayStatsResource\.java$"/>
+    <suppress checks="ParameterNumber" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]stats[\\/]DelayStatsService\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]stops[\\/]LinzAgStops\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]stops[\\/]StopResource\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]warnings[\\/]DelayWarnings\.java$"/>
+    <suppress checks="LocalVariableName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]KeyCipher\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]TimetableSync\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]Totp\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]WebUntisClient\.java$"/>
+    <suppress checks="ParameterName" files="main[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]WebUntisConnection\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]alerts[\\/]AlertResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]alerts[\\/]DiscordSenderTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]alerts[\\/]EmailAlertResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]alerts[\\/]EmailSenderTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]appeals[\\/]AppealResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]appeals[\\/]VerifyResourceTest\.java$"/>
+    <suppress checks="ParameterNumber" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]feed[\\/]DeparturesResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]feed[\\/]LinzAgAdapterTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]AppealEvidenceMemoTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]AppealRulesTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]LatenessMatchTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]lateness[\\/]LatenessResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]DelayCheckTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LeaveByCalculatorTest\.java$"/>
+    <suppress checks="ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LinzAgTripsTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]leaveby[\\/]LiveDelaysTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]LeaveByResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]RiskResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]RouteResourceTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]me[\\/]WayHomeResourceTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterNumber" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]motis[\\/]MotisIntegrationTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]security[\\/]LoginTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]security[\\/]OwnershipTest\.java$"/>
+    <suppress checks="ParameterNumber" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]stats[\\/]DelayStatsResourceTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]warnings[\\/]DelayWarningsTest\.java$"/>
+    <suppress checks="ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]FirstLessonChangedRecorder\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]KeyCipherTest\.java$"/>
+    <suppress checks="LocalVariableName|ParameterName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]TimetableSyncTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]TotpTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]WebUntisClientTest\.java$"/>
+    <suppress checks="LocalVariableName" files="test[\\/]java[\\/]at[\\/]leoway[\\/]api[\\/]webuntis[\\/]WebUntisConnectionTest\.java$"/>
+</suppressions>

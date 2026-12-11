@@ -1,0 +1,10 @@
+at.leoway.api.leaveby.LinzAgTrips.time(com.fasterxml.jackson.databind.JsonNode, java.lang.String, java.lang.String) has a vague name
+at.leoway.api.me.RiskResource.date(java.lang.String) has a vague name
+at.leoway.api.me.WayHomeResource.about(at.leoway.api.me.WayHomeResource$Status, java.lang.Long, at.leoway.api.domain.LastLessonCache) has a vague name
+at.leoway.api.motis.MotisTrips.time(com.fasterxml.jackson.databind.JsonNode, java.lang.String) has a vague name
+at.leoway.api.stats.DelayStatsResource.cell(java.lang.String) has a vague name
+at.leoway.api.stats.DelayStatsResource.date(java.lang.String, java.time.LocalDate) has a vague name
+at.leoway.api.stats.DelayStatsResource.number(java.lang.Double) has a vague name
+at.leoway.api.warnings.DelayWarnings.time(java.time.Instant) has a vague name
+at.leoway.api.webuntis.WebUntisClient.date(com.fasterxml.jackson.databind.JsonNode) has a vague name
+at.leoway.api.webuntis.WebUntisClient.time(com.fasterxml.jackson.databind.JsonNode) has a vague name

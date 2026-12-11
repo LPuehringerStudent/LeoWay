@@ -14,6 +14,7 @@ import java.net.http.HttpClient;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import org.jboss.resteasy.reactive.RestQuery;
 import org.junit.jupiter.api.Test;
 
 /** Each rule from {@link ArchitectureRules} flags the bad example and accepts the good one. */
@@ -63,6 +64,32 @@ class ArchitectureRulesTest {
     void typedQueryParameterIsAccepted() {
         assertAccepted(
                 ArchitectureRules.QUERY_PARAMETERS_ARE_TYPED_OR_VALIDATED, TypedDateResource.class);
+    }
+
+    @Test
+    void stringRestQueryParameterWithoutConstraintIsFlagged() {
+        assertViolated(
+                ArchitectureRules.QUERY_PARAMETERS_ARE_TYPED_OR_VALIDATED,
+                StringRestQueryResource.class);
+    }
+
+    @Test
+    void typedRestQueryParameterIsAccepted() {
+        assertAccepted(
+                ArchitectureRules.QUERY_PARAMETERS_ARE_TYPED_OR_VALIDATED,
+                TypedRestQueryResource.class);
+    }
+
+    @Test
+    void stringQueryFieldOfABeanParamIsFlagged() {
+        assertViolated(
+                ArchitectureRules.QUERY_PARAMETERS_ARE_TYPED_OR_VALIDATED, StringQueryBean.class);
+    }
+
+    @Test
+    void typedQueryFieldOfABeanParamIsAccepted() {
+        assertAccepted(
+                ArchitectureRules.QUERY_PARAMETERS_ARE_TYPED_OR_VALIDATED, TypedQueryBean.class);
     }
 
     @Test
@@ -159,6 +186,30 @@ class ArchitectureRulesTest {
         public String list(@QueryParam("from") LocalDate from) {
             return String.valueOf(from);
         }
+    }
+
+    @Path("/string-rest-query")
+    static class StringRestQueryResource {
+        @GET
+        public String list(@RestQuery String from) {
+            return from;
+        }
+    }
+
+    @Path("/typed-rest-query")
+    static class TypedRestQueryResource {
+        @GET
+        public String list(@RestQuery LocalDate from) {
+            return String.valueOf(from);
+        }
+    }
+
+    static class StringQueryBean {
+        @RestQuery String from;
+    }
+
+    static class TypedQueryBean {
+        @RestQuery LocalDate from;
     }
 
     static class VagueNames {

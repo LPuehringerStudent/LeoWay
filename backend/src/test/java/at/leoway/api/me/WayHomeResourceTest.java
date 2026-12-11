@@ -116,8 +116,7 @@ class WayHomeResourceTest {
     @Test
     void standardCaseShowsTheNextConnectionsAfterTheLastLesson() {
         // A05 standard: the 15:23 leaves before the lesson ends; the next three follow, earliest
-        // first.
-        // Linz AG gives this trip to the second (timeSec 15:53:30).
+        // first. Linz AG gives this trip to the second (timeSec 15:53:30).
         given().get("/api/me/way-home")
                 .then()
                 .statusCode(200)

@@ -101,8 +101,7 @@ public class AppealService {
             a.persistAndFlush();
         } catch (PersistenceException ex) {
             // Two drafts at the same moment: neither saw the other's row, so the one-live-appeal
-            // index stops the
-            // second. Anything else is a real error.
+            // index stops the second. Anything else is a real error.
             if (violates(ex, "delay_appeal_live_idx")) {
                 throw conflict(ALREADY_DRAFTED);
             }

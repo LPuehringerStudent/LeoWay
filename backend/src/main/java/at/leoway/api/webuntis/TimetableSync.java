@@ -113,9 +113,8 @@ public class TimetableSync {
                 QuarkusTransaction.requiringNew()
                         .call(() -> {
                             // One writer per student at a time (#81): the endpoint's on-demand sync
-                            // and a scheduled run can meet on a
-                            // cold cache, and both would INSERT. The lock ends with the
-                            // transaction; the second writer then sees the
+                            // and a scheduled run can meet on a cold cache, and both would INSERT.
+                            // The lock ends with the transaction; the second writer then sees the
                             // first one's row and updates it.
                             FirstLessonCache.getEntityManager()
                                     .createNativeQuery(

@@ -185,9 +185,8 @@ public class LinzAgTrips implements ConnectionSource {
                                 : nextRequest;
                 if (now.isBefore(allowed)) {
                     // Busy: a recently expired answer beats a 503 (#99 review). Live delays in it
-                    // are at most
-                    // live-ttl + STALE_GRACE old, the same age LiveDelays still accepts from the
-                    // recorder.
+                    // are at most live-ttl + STALE_GRACE old, the same age LiveDelays still accepts
+                    // from the recorder.
                     if (hit != null && hit.expires.plus(STALE_GRACE).isAfter(now)) {
                         return hit.connections;
                     }

@@ -18,8 +18,10 @@ class KeyCipherTest {
         byte[] stored = c.encrypt("JBSWY3DPEHPK3PXP", 1);
         assertFalse(new String(stored, StandardCharsets.ISO_8859_1).contains("JBSWY3DP"));
         assertEquals("JBSWY3DPEHPK3PXP", c.decrypt(stored, 1));
-        assertNotEquals(new String(stored, StandardCharsets.ISO_8859_1),
-                new String(c.encrypt("JBSWY3DPEHPK3PXP", 1), StandardCharsets.ISO_8859_1), "fresh nonce each time");
+        assertNotEquals(
+                new String(stored, StandardCharsets.ISO_8859_1),
+                new String(c.encrypt("JBSWY3DPEHPK3PXP", 1), StandardCharsets.ISO_8859_1),
+                "fresh nonce each time");
     }
 
     @Test
@@ -36,7 +38,9 @@ class KeyCipherTest {
         byte[] webhook = c.encrypt("123/token", 1, "alert:DISCORD");
         assertEquals("123/token", c.decrypt(webhook, 1, "alert:DISCORD"));
         assertThrows(IllegalStateException.class, () -> c.decrypt(webhook, 1));
-        assertThrows(IllegalStateException.class, () -> c.decrypt(c.encrypt("JBSWY3DPEHPK3PXP", 1), 1, "alert:DISCORD"));
+        assertThrows(
+                IllegalStateException.class,
+                () -> c.decrypt(c.encrypt("JBSWY3DPEHPK3PXP", 1), 1, "alert:DISCORD"));
     }
 
     @Test

@@ -6,11 +6,11 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import at.leoway.api.domain.DeletedAccount;
 import at.leoway.api.domain.AlertChannel;
 import at.leoway.api.domain.DelayAppeal;
 import at.leoway.api.domain.DelayRecord;
 import at.leoway.api.domain.DelayWarning;
+import at.leoway.api.domain.DeletedAccount;
 import at.leoway.api.domain.FirstLessonCache;
 import at.leoway.api.domain.LastLessonCache;
 import at.leoway.api.domain.LatenessEntry;
@@ -26,7 +26,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** A13: users, including admins, only reach their own private records; deletion removes private data. */
+/**
+ * A13: users, including admins, only reach their own private records; deletion removes private
+ * data.
+ */
 @QuarkusTest
 class OwnershipTest {
     long annaRoute;
@@ -37,42 +40,47 @@ class OwnershipTest {
 
     @BeforeEach
     void seed() {
-        QuarkusTransaction.requiringNew().run(() -> {
-            annaRoute = route(student("anna").id);
-            Student ben = student("ben");
-            benId = ben.id;
-            benRoute = route(ben.id);
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    annaRoute = route(student("anna").id);
+                    Student ben = student("ben");
+                    benId = ben.id;
+                    benRoute = route(ben.id);
 
-            WebUntisCredential key = new WebUntisCredential();
-            key.studentId = ben.id;
-            key.webUntisUsername = "ben.untis";
-            key.encryptedAccessKey = new byte[] {9};
-            key.keyVersion = 1;
-            key.persist();
+                    WebUntisCredential key = new WebUntisCredential();
+                    key.studentId = ben.id;
+                    key.webUntisUsername = "ben.untis";
+                    key.encryptedAccessKey = new byte[] {9};
+                    key.keyVersion = 1;
+                    key.persist();
 
-            LatenessEntry late = new LatenessEntry();
-            late.studentId = ben.id;
-            late.lessonDate = LocalDate.of(2026, 11, 4);
-            late.startAt = Instant.parse("2026-11-04T07:00:00Z");
-            late.endAt = Instant.parse("2026-11-04T07:10:00Z");
-            late.persist();
-            benLateness = late.id;
-        });
+                    LatenessEntry late = new LatenessEntry();
+                    late.studentId = ben.id;
+                    late.lessonDate = LocalDate.of(2026, 11, 4);
+                    late.startAt = Instant.parse("2026-11-04T07:00:00Z");
+                    late.endAt = Instant.parse("2026-11-04T07:10:00Z");
+                    late.persist();
+                    benLateness = late.id;
+                });
     }
 
     @AfterEach
     void clean() {
-        QuarkusTransaction.requiringNew().run(() -> {
-            Student.delete("username in ('anna', 'ben')");
-            DeletedAccount.deleteById(benId);
-            if (sharedDelay != null) DelayRecord.deleteById(sharedDelay);
-        });
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    Student.delete("username in ('anna', 'ben')");
+                    DeletedAccount.deleteById(benId);
+                    if (sharedDelay != null) DelayRecord.deleteById(sharedDelay);
+                });
     }
 
     @Test
     @TestSecurity(user = "anna", roles = Roles.STUDENT)
     void studentSeesOwnRoute() {
-        given().get("/api/me/routes/" + annaRoute).then().statusCode(200).body("id", equalTo((int) annaRoute));
+        given().get("/api/me/routes/" + annaRoute)
+                .then()
+                .statusCode(200)
+                .body("id", equalTo((int) annaRoute));
         given().get("/api/me/routes").then().statusCode(200).body("$", hasSize(1));
     }
 
@@ -81,7 +89,8 @@ class OwnershipTest {
     void otherStudentsRouteLooksMissing() {
         given().get("/api/me/routes/" + benRoute).then().statusCode(404);
         given().delete("/api/me/routes/" + benRoute).then().statusCode(404);
-        assertEquals(1, QuarkusTransaction.requiringNew().call(() -> SavedRoute.count("id", benRoute)));
+        assertEquals(
+                1, QuarkusTransaction.requiringNew().call(() -> SavedRoute.count("id", benRoute)));
     }
 
     @Test
@@ -91,7 +100,9 @@ class OwnershipTest {
     }
 
     @Test
-    @TestSecurity(user = "anna", roles = {Roles.STUDENT, Roles.ADMIN})
+    @TestSecurity(
+            user = "anna",
+            roles = {Roles.STUDENT, Roles.ADMIN})
     void adminSeesFeedsAndOwnDataOnly() {
         given().get("/api/admin/feeds").then().statusCode(200);
         given().get("/api/me").then().statusCode(200);
@@ -118,21 +129,22 @@ class OwnershipTest {
         given().get("/api/me").then().statusCode(200).body("username", equalTo("ben"));
         given().delete("/api/me").then().statusCode(204);
 
-        QuarkusTransaction.requiringNew().run(() -> {
-            assertEquals(0, Student.count("id", benId));
-            assertEquals(0, WebUntisCredential.count("studentId", benId));
-            assertEquals(0, SavedRoute.count("studentId", benId));
-            assertEquals(0, LatenessEntry.count("studentId", benId));
-            assertEquals(0, AlertChannel.count("studentId", benId));
-            assertEquals(0, DelayAppeal.count("studentId", benId));
-            assertEquals(0, DelayWarning.count("studentId", benId));
-            assertEquals(0, FirstLessonCache.count("studentId", benId));
-            assertEquals(0, LastLessonCache.count("studentId", benId));
-            assertNotNull(DelayRecord.findById(sharedDelay));
-            assertNotNull(SavedRoute.findById(annaRoute));
-            DeletedAccount gone = DeletedAccount.findById(benId);
-            assertNotNull(gone, "kept for backup restores (#55)");
-        });
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    assertEquals(0, Student.count("id", benId));
+                    assertEquals(0, WebUntisCredential.count("studentId", benId));
+                    assertEquals(0, SavedRoute.count("studentId", benId));
+                    assertEquals(0, LatenessEntry.count("studentId", benId));
+                    assertEquals(0, AlertChannel.count("studentId", benId));
+                    assertEquals(0, DelayAppeal.count("studentId", benId));
+                    assertEquals(0, DelayWarning.count("studentId", benId));
+                    assertEquals(0, FirstLessonCache.count("studentId", benId));
+                    assertEquals(0, LastLessonCache.count("studentId", benId));
+                    assertNotNull(DelayRecord.findById(sharedDelay));
+                    assertNotNull(SavedRoute.findById(annaRoute));
+                    DeletedAccount gone = DeletedAccount.findById(benId);
+                    assertNotNull(gone, "kept for backup restores (#55)");
+                });
         given().get("/api/me").then().statusCode(403);
     }
 

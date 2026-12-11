@@ -14,7 +14,11 @@ import org.hibernate.type.SqlTypes;
 @Entity
 @Table(name = "feed_status")
 public class FeedStatus extends PanacheEntityBase {
-    public enum State { OK, STALE, DOWN }
+    public enum State {
+        OK,
+        STALE,
+        DOWN
+    }
 
     @Id
     @Column(name = "feed_id")

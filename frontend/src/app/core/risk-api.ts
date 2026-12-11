@@ -49,7 +49,10 @@ export class RiskApi {
   }
 
   /** Stores the suggested buffer on the route, so the leave-by time moves earlier. */
-  acceptBuffer(routeId: number, date: string): Observable<{ routeId: number; bufferMinutes: number }> {
+  acceptBuffer(
+    routeId: number,
+    date: string,
+  ): Observable<{ routeId: number; bufferMinutes: number }> {
     return this.api.post(`/api/me/risk/buffer?routeId=${routeId}&date=${date}`, null);
   }
 }

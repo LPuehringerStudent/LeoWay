@@ -39,7 +39,9 @@ describe('RoutePage', () => {
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(page.querySelector('#home-stop')).not.toBeNull();
-      expect(page.querySelector('a[href="/settings"]')?.textContent).toContain('account and alerts');
+      expect(page.querySelector('a[href="/settings"]')?.textContent).toContain(
+        'account and alerts',
+      );
     });
     expect(page.querySelector('app-alerts-card')).toBeNull();
     http.expectNone('/api/me/alerts');
@@ -202,7 +204,9 @@ describe('RoutePage', () => {
     fixture.detectChanges();
     await vi.waitFor(() => expect(document.activeElement?.id).toBe('editor-title'));
 
-    const cancel = [...page.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Cancel');
+    const cancel = [...page.querySelectorAll('button')].find(
+      (b) => b.textContent?.trim() === 'Cancel',
+    );
     cancel!.click();
     fixture.detectChanges();
     await vi.waitFor(() => expect(document.activeElement).toBe(editButton));

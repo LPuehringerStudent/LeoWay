@@ -48,7 +48,10 @@ export class RouteEditor implements OnInit {
   protected readonly busy = signal(false);
   protected readonly errors = signal<string[]>([]);
   /** Walking times filled in from the map (#127), shown next to the field until the student changes it. */
-  protected readonly suggested = signal<{ walkToStopMinutes?: number; walkToSchoolMinutes?: number }>({});
+  protected readonly suggested = signal<{
+    walkToStopMinutes?: number;
+    walkToSchoolMinutes?: number;
+  }>({});
   protected readonly form = this.fb.group({
     walkToStopMinutes: [
       5,
@@ -124,7 +127,8 @@ export class RouteEditor implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (minutes) => {
-          if (minutes !== null && this.school()?.id === stop.id) this.suggest('walkToSchoolMinutes', minutes);
+          if (minutes !== null && this.school()?.id === stop.id)
+            this.suggest('walkToSchoolMinutes', minutes);
         },
         // No estimate: the field keeps what is there, as before.
         error: () => undefined,

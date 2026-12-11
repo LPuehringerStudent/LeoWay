@@ -13,37 +13,72 @@
         @if (d.working) {
           <p>Discord: <strong>on</strong>. Alerts go to the channel you set up.</p>
         } @else {
-          <p class="error" role="alert">Discord no longer accepts this webhook. It was probably deleted. Paste a new
-            webhook URL to turn alerts on again.</p>
+          <p class="error" role="alert"
+            >Discord no longer accepts this webhook. It was probably deleted. Paste a new webhook
+            URL to turn alerts on again.</p
+          >
         }
-        <button type="button" class="btn" (click)="test('discord')" [disabled]="discord.busy() || !d.working">Send test message</button>
-        <button type="button" class="btn btn--secondary" (click)="discord.editing.set(true)" [disabled]="discord.busy()">
+        <button
+          type="button"
+          class="btn"
+          (click)="test('discord')"
+          [disabled]="discord.busy() || !d.working"
+          >Send test message</button
+        >
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="discord.editing.set(true)"
+          [disabled]="discord.busy()"
+        >
           Use another webhook
         </button>
-        <button type="button" class="btn btn--secondary" (click)="remove('discord')" [disabled]="discord.busy()">Turn off Discord alerts</button>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="remove('discord')"
+          [disabled]="discord.busy()"
+          >Turn off Discord alerts</button
+        >
       } @else {
         <p>Get alerts in a Discord channel, for example a private server just for you.</p>
         <form (ngSubmit)="saveDiscord()">
           <label for="webhook">Discord webhook URL</label>
-          <input id="webhook" name="webhook" type="password" inputmode="url" autocomplete="off" spellcheck="false"
-                 placeholder="https://discord.com/api/webhooks/…" required [(ngModel)]="webhookUrl"
-                 aria-describedby="webhook-help" />
+          <input
+            id="webhook"
+            name="webhook"
+            type="password"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://discord.com/api/webhooks/…"
+            required
+            [(ngModel)]="webhookUrl"
+            aria-describedby="webhook-help"
+          />
           <button type="submit" class="btn" [disabled]="discord.busy() || !webhookUrl.trim()">
             {{ discord.busy() ? 'Sending test message…' : 'Save and send test message' }}
           </button>
           @if (d) {
-            <button type="button" class="btn btn--secondary" (click)="discord.editing.set(false)">Cancel</button>
+            <button type="button" class="btn btn--secondary" (click)="discord.editing.set(false)"
+              >Cancel</button
+            >
           }
         </form>
         <details id="webhook-help">
           <summary>Where do I get a webhook URL?</summary>
           <ol>
-            <li>In Discord, open the settings of the channel (gear icon) and go to <strong>Integrations</strong>.</li>
+            <li
+              >In Discord, open the settings of the channel (gear icon) and go to
+              <strong>Integrations</strong>.</li
+            >
             <li>Choose <strong>Webhooks</strong>, then <strong>New Webhook</strong>.</li>
             <li>Press <strong>Copy Webhook URL</strong> and paste it here.</li>
           </ol>
-          <p class="muted">Anyone with this URL can post in the channel, so LeoWay stores it encrypted and never shows
-            it again. Deleting the webhook in Discord stops all alerts.</p>
+          <p class="muted"
+            >Anyone with this URL can post in the channel, so LeoWay stores it encrypted and never
+            shows it again. Deleting the webhook in Discord stops all alerts.</p
+          >
         </details>
       }
       @if (discord.message(); as m) {
@@ -60,29 +95,61 @@
         @if (m.working) {
           <p>Email: <strong>on</strong>. Alerts go to the address you set up.</p>
         } @else {
-          <p class="error" role="alert">The mail server no longer accepts this address. Enter an address again to turn
-            email alerts back on.</p>
+          <p class="error" role="alert"
+            >The mail server no longer accepts this address. Enter an address again to turn email
+            alerts back on.</p
+          >
         }
-        <button type="button" class="btn" (click)="test('email')" [disabled]="email.busy() || !m.working">Send test email</button>
-        <button type="button" class="btn btn--secondary" (click)="email.editing.set(true)" [disabled]="email.busy()">
+        <button
+          type="button"
+          class="btn"
+          (click)="test('email')"
+          [disabled]="email.busy() || !m.working"
+          >Send test email</button
+        >
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="email.editing.set(true)"
+          [disabled]="email.busy()"
+        >
           Use another address
         </button>
-        <button type="button" class="btn btn--secondary" (click)="remove('email')" [disabled]="email.busy()">Turn off email alerts</button>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="remove('email')"
+          [disabled]="email.busy()"
+          >Turn off email alerts</button
+        >
       } @else {
         <p>Get alerts by email.</p>
         <form (ngSubmit)="saveEmail()">
           <label for="email">Email address</label>
-          <input id="email" name="email" type="email" autocomplete="email" spellcheck="false"
-                 placeholder="you@example.com" required [(ngModel)]="emailAddress" aria-describedby="email-help" />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            spellcheck="false"
+            placeholder="you@example.com"
+            required
+            [(ngModel)]="emailAddress"
+            aria-describedby="email-help"
+          />
           <button type="submit" class="btn" [disabled]="email.busy() || !emailAddress.trim()">
             {{ email.busy() ? 'Sending test email…' : 'Save and send test email' }}
           </button>
           @if (m) {
-            <button type="button" class="btn btn--secondary" (click)="email.editing.set(false)">Cancel</button>
+            <button type="button" class="btn btn--secondary" (click)="email.editing.set(false)"
+              >Cancel</button
+            >
           }
         </form>
-        <p id="email-help" class="muted">LeoWay stores your address encrypted, uses it only for alerts and never shows
-          it again.</p>
+        <p id="email-help" class="muted"
+          >LeoWay stores your address encrypted, uses it only for alerts and never shows it
+          again.</p
+        >
       }
       @if (email.message(); as msg) {
         <p role="status" class="ok">{{ msg }}</p>

@@ -13,7 +13,10 @@ describe('LatenessPage (#121)', () => {
   async function render(result: Observable<LatenessList>) {
     list.mockReturnValue(result);
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), { provide: LatenessApi, useValue: { list, draftAppeal, revokeAppeal } }],
+      providers: [
+        provideRouter([]),
+        { provide: LatenessApi, useValue: { list, draftAppeal, revokeAppeal } },
+      ],
     });
     const fixture = TestBed.createComponent(LatenessPage);
     fixture.detectChanges();
@@ -64,7 +67,9 @@ describe('LatenessPage (#121)', () => {
         ],
       }),
     );
-    const items = [...page.querySelectorAll('li')].map((li) => li.textContent?.replace(/\s+/g, ' ') ?? '');
+    const items = [...page.querySelectorAll('li')].map(
+      (li) => li.textContent?.replace(/\s+/g, ' ') ?? '',
+    );
     expect(items).toHaveLength(2);
     expect(items[0]).toContain('Friday 4 December');
     expect(items[0]).toContain('3 min late');
@@ -151,7 +156,7 @@ describe('LatenessPage (#121)', () => {
           minutesLate: 30,
           connection: null,
           appealable: false,
-            appealBasis: null,
+          appealBasis: null,
           appeal: null,
         },
       ],
@@ -160,7 +165,13 @@ describe('LatenessPage (#121)', () => {
 
     it('offers an appeal only on entries the delay explains, then shows an editable email', async () => {
       draftAppeal.mockReturnValue(
-        of({ id: 7, verifyUrl: url, expiresAt: '2027-01-06T11:00:00+01:00', subject: 'Delay appeal', body: `Link: ${url}` }),
+        of({
+          id: 7,
+          verifyUrl: url,
+          expiresAt: '2027-01-06T11:00:00+01:00',
+          subject: 'Delay appeal',
+          body: `Link: ${url}`,
+        }),
       );
       const { fixture, page } = await render(of(structuredClone(matched)));
       const items = page.querySelectorAll('li');
@@ -184,9 +195,15 @@ describe('LatenessPage (#121)', () => {
     it('withdraws the link', async () => {
       revokeAppeal.mockReturnValue(of(undefined));
       const list = structuredClone(matched);
-      list.entries[0].appeal = { id: 7, createdAt: '2026-12-07T11:00:00+01:00', expiresAt: '2027-01-06T11:00:00+01:00' };
+      list.entries[0].appeal = {
+        id: 7,
+        createdAt: '2026-12-07T11:00:00+01:00',
+        expiresAt: '2027-01-06T11:00:00+01:00',
+      };
       const { fixture, page } = await render(of(list));
-      const withdraw = [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Withdraw link'));
+      const withdraw = [...page.querySelectorAll('button')].find((b) =>
+        b.textContent?.includes('Withdraw link'),
+      );
       withdraw!.click();
       await fixture.whenStable();
       fixture.detectChanges();

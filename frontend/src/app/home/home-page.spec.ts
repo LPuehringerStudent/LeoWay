@@ -190,12 +190,19 @@ describe('HomePage', () => {
   it('says when no connection helps and shows nothing without a warning', async () => {
     const base = leave().warning;
     expect(base).toBeUndefined();
-    expect((await render(student(lesson(), [ROUTE], leave()))).page.querySelector('.board__warning')).toBeNull();
+    expect(
+      (await render(student(lesson(), [ROUTE], leave()))).page.querySelector('.board__warning'),
+    ).toBeNull();
     TestBed.resetTestingModule();
     const warned = leave({
       warning: {
-        line: '19', plannedDeparture: '2026-11-16T07:35:00+01:00', delayMinutes: 6,
-        atSchool: '2026-11-16T08:03:00+01:00', minutesLate: 3, exam: false, alternative: null,
+        line: '19',
+        plannedDeparture: '2026-11-16T07:35:00+01:00',
+        delayMinutes: 6,
+        atSchool: '2026-11-16T08:03:00+01:00',
+        minutesLate: 3,
+        exam: false,
+        alternative: null,
       },
     });
     const { page } = await render(student(lesson(), [ROUTE], warned));
@@ -308,8 +315,11 @@ describe('keepLastLeaveBy', () => {
 describe('alarmTarget (#64)', () => {
   it('sets the alarm to the leave-by time, also to a kept outdated one', () => {
     expect(alarmTarget(student(lesson(), [ROUTE], leave()))).toBe(leave().leaveAt);
-    const kept = keepLastLeaveBy(student(lesson(), [ROUTE], leave()), student(lesson(), [ROUTE], null),
-      new Date('2026-11-16T07:00:00+01:00'));
+    const kept = keepLastLeaveBy(
+      student(lesson(), [ROUTE], leave()),
+      student(lesson(), [ROUTE], null),
+      new Date('2026-11-16T07:00:00+01:00'),
+    );
     expect(alarmTarget(kept)).toBe(leave().leaveAt);
   });
 
@@ -367,10 +377,11 @@ describe('HomePage way home (F05)', () => {
     ],
     ...over,
   });
-  const withWayHome = (w: WayHomeResult | null): HomeData => ({
-    ...student(lesson(), [ROUTE], leave()),
-    wayHome: w,
-  } as HomeData);
+  const withWayHome = (w: WayHomeResult | null): HomeData =>
+    ({
+      ...student(lesson(), [ROUTE], leave()),
+      wayHome: w,
+    }) as HomeData;
 
   it('lists the next connections home with when to leave school', async () => {
     const { page, text } = await render(withWayHome(wayHome()));
@@ -404,12 +415,18 @@ describe('HomePage way home (F05)', () => {
   });
 
   it('says when no connection home is found', async () => {
-    const { page } = await render(withWayHome(wayHome({ status: 'NO_CONNECTION', connections: [] })));
+    const { page } = await render(
+      withWayHome(wayHome({ status: 'NO_CONNECTION', connections: [] })),
+    );
     expect(page.querySelector('.way-home')?.textContent).toContain('No connection home found');
   });
 
   it('shows no card outside the time around the last lesson or without data', async () => {
-    for (const w of [wayHome({ status: 'TOO_EARLY', connections: [] }), wayHome({ status: 'OVER', connections: [] }), null]) {
+    for (const w of [
+      wayHome({ status: 'TOO_EARLY', connections: [] }),
+      wayHome({ status: 'OVER', connections: [] }),
+      null,
+    ]) {
       TestBed.resetTestingModule();
       const { page } = await render(withWayHome(w));
       expect(page.querySelector('.way-home')).toBeNull();
@@ -431,8 +448,16 @@ describe('HomePage delay risk (F11)', () => {
     currentBuffer: 5,
     leaveEarlierMinutes: 2,
     history: {
-      line: '3', stopId: 'a', plannedTime: '07:39', from: '2026-05-21', to: '2026-11-18',
-      runs: 12, lateRuns: 4, latePercent: 33.3, lateAfterMinutes: 3, p80Delay: 6.8,
+      line: '3',
+      stopId: 'a',
+      plannedTime: '07:39',
+      from: '2026-05-21',
+      to: '2026-11-18',
+      runs: 12,
+      lateRuns: 4,
+      latePercent: 33.3,
+      lateAfterMinutes: 3,
+      p80Delay: 6.8,
     },
     ...over,
   });
@@ -460,7 +485,9 @@ describe('HomePage delay risk (F11)', () => {
     const text = card.textContent!.replace(/\s+/g, ' ');
     expect(text).toContain('Line 3 > 19 at 07:39 · Thursday · High risk');
     expect(text).toContain('Leave 2 min earlier (7 min buffer instead of 5)');
-    expect(text).toContain('Based on averages of 12 recorded mornings: 4 were more than 3 min late');
+    expect(text).toContain(
+      'Based on averages of 12 recorded mornings: 4 were more than 3 min late',
+    );
     const button = card.querySelector('button')!;
     expect(button.textContent).toContain('Use buffer');
     button.click();
@@ -475,7 +502,10 @@ describe('HomePage delay risk (F11)', () => {
         provideRouter([]),
         {
           provide: HomeDataService,
-          useValue: { load: () => Promise.resolve(withRisk(risk())), acceptBuffer: () => Promise.reject(new Error()) },
+          useValue: {
+            load: () => Promise.resolve(withRisk(risk())),
+            acceptBuffer: () => Promise.reject(new Error()),
+          },
         },
         { provide: FeedHealth, useValue: { linzAg: new Subject<FeedState>() } },
       ],
@@ -484,29 +514,45 @@ describe('HomePage delay risk (F11)', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.risk button')!.click();
+    (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.risk button')!
+      .click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('.risk [role="alert"]')?.textContent)
-      .toContain('could not be saved');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.risk [role="alert"]')?.textContent,
+    ).toContain('could not be saved');
   });
 
   it('suggests nothing when the buffer covers it or the risk is low', async () => {
-    const { page } = await render(withRisk(risk({ level: 'MEDIUM', suggestedBuffer: 4, leaveEarlierMinutes: 0 })));
-    expect(page.querySelector('.risk')?.textContent).toContain('Your 5 min buffer already covers it');
+    const { page } = await render(
+      withRisk(risk({ level: 'MEDIUM', suggestedBuffer: 4, leaveEarlierMinutes: 0 })),
+    );
+    expect(page.querySelector('.risk')?.textContent).toContain(
+      'Your 5 min buffer already covers it',
+    );
     expect(page.querySelector('.risk button')).toBeNull();
     TestBed.resetTestingModule();
-    const low = await render(withRisk(risk({ level: 'LOW', suggestedBuffer: 0, leaveEarlierMinutes: 0 })));
+    const low = await render(
+      withRisk(risk({ level: 'LOW', suggestedBuffer: 0, leaveEarlierMinutes: 0 })),
+    );
     expect(low.text()).toContain('Low risk');
     expect(low.text()).toContain('No extra buffer needed');
     expect(low.page.querySelector('.risk button')).toBeNull();
   });
 
   it('says when there is not enough history yet and suggests nothing', async () => {
-    const { page, text } = await render(withRisk(risk({
-      status: 'NOT_ENOUGH_HISTORY', level: null, suggestedBuffer: null, leaveEarlierMinutes: null,
-      history: { ...risk().history!, runs: 6, lateRuns: 1 },
-    })));
+    const { page, text } = await render(
+      withRisk(
+        risk({
+          status: 'NOT_ENOUGH_HISTORY',
+          level: null,
+          suggestedBuffer: null,
+          leaveEarlierMinutes: null,
+          history: { ...risk().history!, runs: 6, lateRuns: 1 },
+        }),
+      ),
+    );
     expect(text()).toContain('Not enough history yet: 6 of 10 recorded mornings');
     expect(text()).not.toContain('risk ·');
     expect(page.querySelector('.risk button')).toBeNull();

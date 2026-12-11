@@ -16,11 +16,11 @@ import java.util.concurrent.Executors;
 import org.jboss.logging.Logger;
 
 /**
- * Polls every {@link FeedAdapter} on its own schedule. Each poll runs on its own thread, so a failing or
- * hanging feed cannot hold up the others (S06).
+ * Polls every {@link FeedAdapter} on its own schedule. Each poll runs on its own thread, so a
+ * failing or hanging feed cannot hold up the others (S06).
  *
- * <p>States: OK while the last success is at most five minutes old (E03), then STALE. DOWN means the feed
- * is failing and has never succeeded.
+ * <p>States: OK while the last success is at most five minutes old (E03), then STALE. DOWN means
+ * the feed is failing and has never succeeded.
  */
 @Singleton
 public class FeedPoller {
@@ -37,11 +37,17 @@ public class FeedPoller {
     private final Executor executor;
 
     @Inject
-    public FeedPoller(@All List<FeedAdapter> adapters, ObservationSink sink, FeedStatusStore store) {
+    public FeedPoller(
+            @All List<FeedAdapter> adapters, ObservationSink sink, FeedStatusStore store) {
         this(adapters, sink, store, Clock.systemUTC(), Executors.newVirtualThreadPerTaskExecutor());
     }
 
-    FeedPoller(List<FeedAdapter> adapters, ObservationSink sink, FeedStatusStore store, Clock clock, Executor executor) {
+    FeedPoller(
+            List<FeedAdapter> adapters,
+            ObservationSink sink,
+            FeedStatusStore store,
+            Clock clock,
+            Executor executor) {
         this.feeds = adapters.stream().map(Feed::new).toList();
         this.sink = sink;
         this.store = store;
@@ -85,7 +91,10 @@ public class FeedPoller {
         feed.release();
     }
 
-    /** After a restart the last success comes from the database, so a working feed isn't reported as DOWN. */
+    /**
+     * After a restart the last success comes from the database, so a working feed isn't reported as
+     * DOWN.
+     */
     private void restore(Feed feed) {
         if (!feed.restored) {
             store.find(feed.adapter.id()).ifPresent(feed::restore);
@@ -172,7 +181,8 @@ public class FeedPoller {
         }
 
         private boolean isOverdue(Instant now) {
-            return lastSuccessAt != null && Duration.between(lastSuccessAt, now).compareTo(STALE_AFTER) > 0;
+            return lastSuccessAt != null
+                    && Duration.between(lastSuccessAt, now).compareTo(STALE_AFTER) > 0;
         }
 
         private static Duration backoff(int failures) {

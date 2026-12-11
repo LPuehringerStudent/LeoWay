@@ -7,7 +7,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
 
-/** Id of an account its student deleted; re-applied after a backup restore (#55). No username on purpose. */
+/**
+ * Id of an account its student deleted; re-applied after a backup restore (#55). No username on
+ * purpose.
+ */
 @Entity
 @Table(name = "deleted_account")
 public class DeletedAccount extends PanacheEntityBase {

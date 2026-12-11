@@ -16,9 +16,15 @@ import java.time.Instant;
 @Table(name = "alert_channel")
 @IdClass(AlertChannel.Key.class)
 public class AlertChannel extends PanacheEntityBase {
-    public enum Kind { DISCORD, EMAIL }
+    public enum Kind {
+        DISCORD,
+        EMAIL
+    }
 
-    /** Composite id (student, kind). A class, not a record: JPA id classes need a no-arg constructor and setters. */
+    /**
+     * Composite id (student, kind). A class, not a record: JPA id classes need a no-arg constructor
+     * and setters.
+     */
     public static class Key implements Serializable {
         public Long studentId;
         public Kind kind;
@@ -32,7 +38,9 @@ public class AlertChannel extends PanacheEntityBase {
 
         @Override
         public boolean equals(Object o) {
-            return o instanceof Key k && java.util.Objects.equals(studentId, k.studentId) && kind == k.kind;
+            return o instanceof Key k
+                    && java.util.Objects.equals(studentId, k.studentId)
+                    && kind == k.kind;
         }
 
         @Override

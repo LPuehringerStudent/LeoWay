@@ -10,7 +10,8 @@ import org.junit.jupiter.api.Test;
 /** One lateness list runs the 60-day statistics query once per departure, not once per entry. */
 class AppealEvidenceMemoTest {
     private static AppealRules.History history() {
-        return new AppealRules.History(LocalDate.of(2026, 10, 3), LocalDate.of(2026, 12, 1), 14, 7, 3, 5.0);
+        return new AppealRules.History(
+                LocalDate.of(2026, 10, 3), LocalDate.of(2026, 12, 1), 14, 7, 3, 5.0);
     }
 
     @Test

@@ -113,7 +113,8 @@ export class RoutePage implements OnInit {
     this.preview.set(null);
     const opener = this.editorOpener;
     this.editorOpener = null;
-    if (returnFocus && opener) setTimeout(() => (opener.isConnected ? opener : this.addRouteButton())?.focus());
+    if (returnFocus && opener)
+      setTimeout(() => (opener.isConnected ? opener : this.addRouteButton())?.focus());
   }
 
   private addRouteButton(): HTMLElement | null {

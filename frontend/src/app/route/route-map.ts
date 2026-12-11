@@ -187,7 +187,10 @@ export class RouteMap {
       }
     } else if (points.length === 2) {
       L.polyline(points, {
-        color: 'var(--amber)', weight: 3, dashArray: '5 8', className: 'trip-preview',
+        color: 'var(--amber)',
+        weight: 3,
+        dashArray: '5 8',
+        className: 'trip-preview',
       }).addTo(this.layer);
     }
     if (points.length)

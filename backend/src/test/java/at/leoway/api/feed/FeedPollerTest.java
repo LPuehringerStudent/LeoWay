@@ -63,7 +63,15 @@ class FeedPollerTest {
         poller.tick();
 
         int polls = 1;
-        for (Duration wait : List.of(seconds(30), seconds(60), seconds(120), seconds(240), seconds(480), seconds(600), seconds(600))) {
+        for (Duration wait :
+                List.of(
+                        seconds(30),
+                        seconds(60),
+                        seconds(120),
+                        seconds(240),
+                        seconds(480),
+                        seconds(600),
+                        seconds(600))) {
             clock.advance(wait.minusSeconds(1));
             poller.tick();
             assertEquals(polls, broken.polls.get(), "too early, before " + wait);
@@ -192,17 +200,26 @@ class FeedPollerTest {
         FakeAdapter healthy = new FakeAdapter("healthy");
         ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
         try {
-            FeedPoller poller = new FeedPoller(List.of(hanging, healthy), sink, store, clock, executor);
-            // Keep ticking like the real scheduler: a feed can't start again until its last poll has finished.
-            await(poller, () -> store.saved.containsKey("hanging") && store.saved.containsKey("healthy"));
+            FeedPoller poller =
+                    new FeedPoller(List.of(hanging, healthy), sink, store, clock, executor);
+            // Keep ticking like the real scheduler: a feed can't start again until its last poll
+            // has finished.
+            await(
+                    poller,
+                    () -> store.saved.containsKey("hanging") && store.saved.containsKey("healthy"));
 
             hanging.hang();
             clock.advance(INTERVAL);
             await(poller, () -> hanging.polls.get() == 2 && healthy.polls.get() == 2);
 
-            // Still hanging: it isn't started again, the other feed carries on, and its status goes stale.
+            // Still hanging: it isn't started again, the other feed carries on, and its status goes
+            // stale.
             clock.advance(Duration.ofMinutes(6));
-            await(poller, () -> healthy.polls.get() == 3 && store.saved.get("hanging").state() == State.STALE);
+            await(
+                    poller,
+                    () ->
+                            healthy.polls.get() == 3
+                                    && store.saved.get("hanging").state() == State.STALE);
             assertEquals(2, hanging.polls.get());
         } finally {
             hanging.release();
@@ -214,7 +231,8 @@ class FeedPollerTest {
         return Duration.ofSeconds(seconds);
     }
 
-    private static void await(FeedPoller poller, java.util.function.BooleanSupplier condition) throws InterruptedException {
+    private static void await(FeedPoller poller, java.util.function.BooleanSupplier condition)
+            throws InterruptedException {
         for (int i = 0; i < 500 && !condition.getAsBoolean(); i++) {
             poller.tick();
             Thread.sleep(10);
@@ -286,7 +304,8 @@ class FeedPollerTest {
         volatile Instant lastCollectedAt;
 
         @Override
-        public void store(String source, Instant collectedAt, List<DepartureObservation> observations) {
+        public void store(
+                String source, Instant collectedAt, List<DepartureObservation> observations) {
             if (failing) {
                 throw new IllegalStateException("database unavailable");
             }

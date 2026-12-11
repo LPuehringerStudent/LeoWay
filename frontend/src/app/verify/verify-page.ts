@@ -5,7 +5,11 @@ import { firstValueFrom } from 'rxjs';
 import { clock } from '../core/leave-by-api';
 import { VerifiedDelay, VerifyApi } from '../core/verify-api';
 
-type State = { kind: 'loading' } | { kind: 'ready'; delay: VerifiedDelay } | { kind: 'invalid' } | { kind: 'error' };
+type State =
+  | { kind: 'loading' }
+  | { kind: 'ready'; delay: VerifiedDelay }
+  | { kind: 'invalid' }
+  | { kind: 'error' };
 
 /**
  * The form teacher's page behind an appeal's verification link (#136, F07). Works without login and shows only the
@@ -34,7 +38,12 @@ export class VerifyPage implements OnInit {
 
   async ngOnInit() {
     try {
-      this.state.set({ kind: 'ready', delay: await firstValueFrom(this.api.verify(this.route.snapshot.paramMap.get('token') ?? '')) });
+      this.state.set({
+        kind: 'ready',
+        delay: await firstValueFrom(
+          this.api.verify(this.route.snapshot.paramMap.get('token') ?? ''),
+        ),
+      });
     } catch (e) {
       const status = (e as { status?: number }).status;
       this.state.set({ kind: status === 404 ? 'invalid' : 'error' });
@@ -54,7 +63,11 @@ export class VerifyPage implements OnInit {
 
   /** "9 October 2026" from 2026-10-09. */
   protected date(d: string): string {
-    return new Date(`${d}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return new Date(`${d}T12:00`).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
   }
 
   /** A printout counts as proof for form teachers (#10). */

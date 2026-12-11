@@ -55,11 +55,21 @@
       >
         <span class="option-name">
           @if (stop.kind === 'ADDRESS') {
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z" /></svg>
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 11 12 4l9 7v9H3z" />
+            </svg>
           }
           {{ stop.name }}</span
-        >@switch (stop.kind) {
+        >
+        @switch (stop.kind) {
           @case ('ADDRESS') {
             <span class="stop-tag address-tag">Address · show stops</span>
           }

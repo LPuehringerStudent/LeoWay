@@ -9,8 +9,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 
 /**
- * A student's last lesson on {@code lessonDate} as of the last sync (#119). {@code endAt} is null if no lesson takes
- * place that day; {@code plannedEndAt} counts cancelled lessons too, so an early finish shows as a difference.
+ * A student's last lesson on {@code lessonDate} as of the last sync (#119). {@code endAt} is null
+ * if no lesson takes place that day; {@code plannedEndAt} counts cancelled lessons too, so an early
+ * finish shows as a difference.
  */
 @Entity
 @Table(name = "last_lesson")
@@ -31,7 +32,9 @@ public class LastLessonCache extends PanacheEntityBase {
     @Column(name = "synced_at", nullable = false)
     public Instant syncedAt;
 
-    /** Lessons end earlier than the timetable said (cancelled or shortened at the end of the day). */
+    /**
+     * Lessons end earlier than the timetable said (cancelled or shortened at the end of the day).
+     */
     public boolean endsEarly() {
         return endAt != null && plannedEndAt != null && endAt.isBefore(plannedEndAt);
     }

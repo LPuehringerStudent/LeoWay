@@ -25,16 +25,20 @@ import java.util.regex.Pattern;
 /**
  * Read-only WebUntis access for one student, logged in with their access key (no password).
  *
- * <p>S05: only the calls in {@link #ALLOWED_RPC} and {@link #ALLOWED_REST} can be made. Messages, homework,
- * grades and everything else are unreachable from this class. S01: nothing here logs keys, session ids or
- * school data, and exception messages never contain them.
+ * <p>S05: only the calls in {@link #ALLOWED_RPC} and {@link #ALLOWED_REST} can be made. Messages,
+ * homework, grades and everything else are unreachable from this class. S01: nothing here logs
+ * keys, session ids or school data, and exception messages never contain them.
  *
  * <p>Protocol as in the {@code webuntis} npm package used by {@code webuntis-spike/}.
  */
 public class WebUntisClient implements AutoCloseable {
-    static final Set<String> ALLOWED_RPC = Set.of("getUserData2017", "getTimetable", "getTimegridUnits", "logout");
-    static final Set<String> ALLOWED_REST = Set.of("/WebUntis/api/app/config",
-            "/WebUntis/api/classreg/absences/students", "/WebUntis/api/exams");
+    static final Set<String> ALLOWED_RPC =
+            Set.of("getUserData2017", "getTimetable", "getTimegridUnits", "logout");
+    static final Set<String> ALLOWED_REST =
+            Set.of(
+                    "/WebUntis/api/app/config",
+                    "/WebUntis/api/classreg/absences/students",
+                    "/WebUntis/api/exams");
 
     private static final DateTimeFormatter UNTIS_DATE = DateTimeFormatter.BASIC_ISO_DATE;
     private static final Pattern SESSION_COOKIE = Pattern.compile("JSESSIONID=([^;]+)");
@@ -49,7 +53,8 @@ public class WebUntisClient implements AutoCloseable {
     private long personId;
     private int personType;
 
-    public WebUntisClient(HttpClient http, ObjectMapper json, URI baseUrl, String school, Clock clock) {
+    public WebUntisClient(
+            HttpClient http, ObjectMapper json, URI baseUrl, String school, Clock clock) {
         this.http = http;
         this.json = json;
         this.baseUrl = baseUrl;
@@ -63,23 +68,41 @@ public class WebUntisClient implements AutoCloseable {
         try {
             otp = Totp.code(accessKey, clock.instant());
         } catch (IllegalArgumentException e) {
-            throw new WebUntisException(Reason.KEY_REJECTED, "access key is not a valid WebUntis key");
+            throw new WebUntisException(
+                    Reason.KEY_REJECTED, "access key is not a valid WebUntis key");
         }
-        ObjectNode auth = json.createObjectNode()
-                .put("clientTime", clock.millis()).put("user", username).put("otp", otp);
+        ObjectNode auth =
+                json.createObjectNode()
+                        .put("clientTime", clock.millis())
+                        .put("user", username)
+                        .put("otp", otp);
         ObjectNode params = json.createObjectNode().set("auth", auth);
-        HttpResponse<String> res = rpc("/WebUntis/jsonrpc_intern.do", "getUserData2017",
-                json.createArrayNode().add(params), "m=getUserData2017&v=i2.2&");
+        HttpResponse<String> res =
+                rpc(
+                        "/WebUntis/jsonrpc_intern.do",
+                        "getUserData2017",
+                        json.createArrayNode().add(params),
+                        "m=getUserData2017&v=i2.2&");
         JsonNode body = parse(res);
         if (body.has("error") || res.statusCode() != 200) {
-            throw new WebUntisException(Reason.KEY_REJECTED, "WebUntis did not accept the access key");
+            throw new WebUntisException(
+                    Reason.KEY_REJECTED, "WebUntis did not accept the access key");
         }
-        Matcher m = res.headers().allValues("set-cookie").stream()
-                .map(SESSION_COOKIE::matcher).filter(Matcher::find).findFirst()
-                .orElseThrow(() -> new WebUntisException(Reason.BAD_RESPONSE, "login returned no session"));
+        Matcher m =
+                res.headers().allValues("set-cookie").stream()
+                        .map(SESSION_COOKIE::matcher)
+                        .filter(Matcher::find)
+                        .findFirst()
+                        .orElseThrow(() ->
+                                new WebUntisException(
+                                        Reason.BAD_RESPONSE, "login returned no session"));
         sessionId = m.group(1);
 
-        JsonNode user = rest("/WebUntis/api/app/config", "").path("data").path("loginServiceConfig").path("user");
+        JsonNode user =
+                rest("/WebUntis/api/app/config", "")
+                        .path("data")
+                        .path("loginServiceConfig")
+                        .path("user");
         personId = user.path("personId").asLong(-1);
         personType = -1;
         for (JsonNode p : user.path("persons")) {
@@ -91,15 +114,22 @@ public class WebUntisClient implements AutoCloseable {
     }
 
     public List<Lesson> timetable(LocalDate from, LocalDate to) {
-        ObjectNode options = json.createObjectNode()
-                .put("startDate", untisDate(from)).put("endDate", untisDate(to));
+        ObjectNode options =
+                json.createObjectNode()
+                        .put("startDate", untisDate(from))
+                        .put("endDate", untisDate(to));
         options.putObject("element").put("id", personId).put("type", personType);
         options.putArray("subjectFields").add("name");
         JsonNode result = call("getTimetable", json.createObjectNode().set("options", options));
         List<Lesson> lessons = new ArrayList<>();
         for (JsonNode l : result) {
-            lessons.add(new Lesson(date(l.path("date")), time(l.path("startTime")), time(l.path("endTime")),
-                    l.path("su").path(0).path("name").asText(null), Lesson.Status.of(l.path("code").asText(null))));
+            lessons.add(
+                    new Lesson(
+                            date(l.path("date")),
+                            time(l.path("startTime")),
+                            time(l.path("endTime")),
+                            l.path("su").path(0).path("name").asText(null),
+                            Lesson.Status.of(l.path("code").asText(null))));
         }
         return lessons;
     }
@@ -110,25 +140,50 @@ public class WebUntisClient implements AutoCloseable {
     }
 
     public List<Absence> absences(LocalDate from, LocalDate to) {
-        JsonNode data = rest("/WebUntis/api/classreg/absences/students",
-                "startDate=" + untisDate(from) + "&endDate=" + untisDate(to) + "&studentId=" + personId
-                        + "&excuseStatusId=-1").path("data").path("absences");
+        JsonNode data =
+                rest(
+                                "/WebUntis/api/classreg/absences/students",
+                                "startDate="
+                                        + untisDate(from)
+                                        + "&endDate="
+                                        + untisDate(to)
+                                        + "&studentId="
+                                        + personId
+                                        + "&excuseStatusId=-1")
+                        .path("data")
+                        .path("absences");
         List<Absence> out = new ArrayList<>();
         for (JsonNode a : data) {
             // Reason, text and excuse are never read (L02).
-            out.add(new Absence(date(a.path("startDate")), time(a.path("startTime")), time(a.path("endTime"))));
+            out.add(
+                    new Absence(
+                            date(a.path("startDate")),
+                            time(a.path("startTime")),
+                            time(a.path("endTime"))));
         }
         return out;
     }
 
     /** Exams of the student's class. Grades are never requested (S05). */
     public List<Exam> exams(LocalDate from, LocalDate to) {
-        JsonNode data = rest("/WebUntis/api/exams", "startDate=" + untisDate(from) + "&endDate=" + untisDate(to)
-                + "&klasseId=-1&withGrades=false").path("data").path("exams");
+        JsonNode data =
+                rest(
+                                "/WebUntis/api/exams",
+                                "startDate="
+                                        + untisDate(from)
+                                        + "&endDate="
+                                        + untisDate(to)
+                                        + "&klasseId=-1&withGrades=false")
+                        .path("data")
+                        .path("exams");
         List<Exam> out = new ArrayList<>();
         for (JsonNode e : data) {
-            out.add(new Exam(date(e.path("examDate")), time(e.path("startTime")), time(e.path("endTime")),
-                    e.path("subject").asText(null)));
+            out.add(
+                    new Exam(
+                            date(e.path("examDate")),
+                            time(e.path("startTime")),
+                            time(e.path("endTime")),
+                            e.path("subject").asText(null)));
         }
         return out;
     }
@@ -145,45 +200,57 @@ public class WebUntisClient implements AutoCloseable {
         }
     }
 
-    // --- transport -------------------------------------------------------------------------------------
+    // --- transport
+    // -------------------------------------------------------------------------------------
 
     private JsonNode call(String method, JsonNode params) {
         requireSession();
         HttpResponse<String> res = rpc("/WebUntis/jsonrpc.do", method, params, "");
         JsonNode body = parse(res);
         if (res.statusCode() != 200 || body.has("error") || !body.has("result")) {
-            throw new WebUntisException(Reason.UNAVAILABLE, method + " failed (HTTP " + res.statusCode() + ")");
+            throw new WebUntisException(
+                    Reason.UNAVAILABLE, method + " failed (HTTP " + res.statusCode() + ")");
         }
         return body.get("result");
     }
 
-    private HttpResponse<String> rpc(String path, String method, JsonNode params, String extraQuery) {
+    private HttpResponse<String> rpc(
+            String path, String method, JsonNode params, String extraQuery) {
         if (!ALLOWED_RPC.contains(method)) {
-            throw new WebUntisException(Reason.FORBIDDEN_CALL, method + " is not on the allow-list (S05)");
+            throw new WebUntisException(
+                    Reason.FORBIDDEN_CALL, method + " is not on the allow-list (S05)");
         }
-        ObjectNode body = json.createObjectNode().put("id", "leoway").put("method", method).put("jsonrpc", "2.0");
+        ObjectNode body =
+                json.createObjectNode()
+                        .put("id", "leoway")
+                        .put("method", method)
+                        .put("jsonrpc", "2.0");
         body.set("params", params);
-        HttpRequest.Builder req = HttpRequest.newBuilder(url(path, extraQuery + "school=" + enc(school)))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(body.toString()));
+        HttpRequest.Builder req =
+                HttpRequest.newBuilder(url(path, extraQuery + "school=" + enc(school)))
+                        .header("Content-Type", "application/json")
+                        .POST(HttpRequest.BodyPublishers.ofString(body.toString()));
         return send(req);
     }
 
     private JsonNode rest(String path, String query) {
         if (!ALLOWED_REST.contains(path)) {
-            throw new WebUntisException(Reason.FORBIDDEN_CALL, path + " is not on the allow-list (S05)");
+            throw new WebUntisException(
+                    Reason.FORBIDDEN_CALL, path + " is not on the allow-list (S05)");
         }
         requireSession();
         HttpResponse<String> res = send(HttpRequest.newBuilder(url(path, query)).GET());
         if (res.statusCode() != 200) {
-            throw new WebUntisException(Reason.UNAVAILABLE, path + " failed (HTTP " + res.statusCode() + ")");
+            throw new WebUntisException(
+                    Reason.UNAVAILABLE, path + " failed (HTTP " + res.statusCode() + ")");
         }
         return parse(res);
     }
 
     private HttpResponse<String> send(HttpRequest.Builder req) {
         req.timeout(Duration.ofSeconds(15)).header("User-Agent", "LeoWay");
-        if (sessionId != null) req.header("Cookie", "JSESSIONID=" + sessionId + "; schoolname=\"_" + school + "\"");
+        if (sessionId != null)
+            req.header("Cookie", "JSESSIONID=" + sessionId + "; schoolname=\"_" + school + "\"");
         try {
             return http.send(req.build(), HttpResponse.BodyHandlers.ofString());
         } catch (IOException e) {
@@ -198,7 +265,9 @@ public class WebUntisClient implements AutoCloseable {
         try {
             return json.readTree(res.body());
         } catch (IOException e) {
-            throw new WebUntisException(Reason.BAD_RESPONSE, "WebUntis returned no JSON (HTTP " + res.statusCode() + ")");
+            throw new WebUntisException(
+                    Reason.BAD_RESPONSE,
+                    "WebUntis returned no JSON (HTTP " + res.statusCode() + ")");
         }
     }
 

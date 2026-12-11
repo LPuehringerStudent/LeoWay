@@ -35,31 +35,30 @@ class TimetableSyncTest {
     static final LocalDate THURSDAY = LocalDate.of(2026, 11, 5);
     static final String SECOND_USER = "second.student";
 
-    @Inject
-    TimetableSync sync;
+    @Inject TimetableSync sync;
 
-    @Inject
-    WebUntisConnection connection;
+    @Inject WebUntisConnection connection;
 
-    @Inject
-    FirstLessonChangedRecorder recorder;
+    @Inject FirstLessonChangedRecorder recorder;
 
     FakeWebUntis fake;
     long a;
     long b;
     final List<String> logs = new CopyOnWriteArrayList<>();
-    final Handler capture = new Handler() {
-        @Override
-        public void publish(LogRecord r) {
-            logs.add(r instanceof ExtLogRecord e ? e.getFormattedMessage() : r.getMessage());
-        }
+    final Handler capture =
+            new Handler() {
+                @Override
+                public void publish(LogRecord r) {
+                    logs.add(
+                            r instanceof ExtLogRecord e ? e.getFormattedMessage() : r.getMessage());
+                }
 
-        @Override
-        public void flush() {}
+                @Override
+                public void flush() {}
 
-        @Override
-        public void close() {}
-    };
+                @Override
+                public void close() {}
+            };
 
     @BeforeEach
     void setUp() throws Exception {
@@ -77,16 +76,18 @@ class TimetableSyncTest {
     void tearDown() {
         java.util.logging.Logger.getLogger("at.leoway").removeHandler(capture);
         fake.close();
-        QuarkusTransaction.requiringNew().run(() -> Student.delete("username in ?1", List.of("sync-a", "sync-b")));
+        QuarkusTransaction.requiringNew()
+                .run(() -> Student.delete("username in ?1", List.of("sync-a", "sync-b")));
     }
 
     static long student(String username) {
-        return QuarkusTransaction.requiringNew().call(() -> {
-            Student s = new Student();
-            s.username = username;
-            s.persist();
-            return s.id;
-        });
+        return QuarkusTransaction.requiringNew()
+                .call(() -> {
+                    Student s = new Student();
+                    s.username = username;
+                    s.persist();
+                    return s.id;
+                });
     }
 
     static FirstLessonCache cached(long id) {
@@ -108,7 +109,10 @@ class TimetableSyncTest {
         assertEquals(Instant.parse("2026-11-05T08:45:00Z"), c.endAt);
         assertEquals("POS", c.subject);
         assertNotNull(c.syncedAt);
-        assertEquals(1, recorder.events().stream().filter(e -> e.studentId() == a).count(), "first sync counts as a change");
+        assertEquals(
+                1,
+                recorder.events().stream().filter(e -> e.studentId() == a).count(),
+                "first sync counts as a change");
     }
 
     @Test
@@ -117,13 +121,16 @@ class TimetableSyncTest {
         assertFalse(cached(a).exam, "the fixture's exam is on another day");
 
         // POS 08:55-09:45; an exam from 09:00 overlaps it (#63).
-        fake.exams = "{\"data\":{\"exams\":[{\"id\":10,\"examType\":\"Test\",\"examDate\":20261105,"
-                + "\"startTime\":900,\"endTime\":950,\"subject\":\"POS\"}]}}";
+        fake.exams =
+                "{\"data\":{\"exams\":[{\"id\":10,\"examType\":\"Test\",\"examDate\":20261105,"
+                        + "\"startTime\":900,\"endTime\":950,\"subject\":\"POS\"}]}}";
         sync.syncAll(THURSDAY);
         assertTrue(cached(a).exam);
 
         // After the lesson: not an exam of the first lesson.
-        fake.exams = fake.exams.replace("\"startTime\":900,\"endTime\":950", "\"startTime\":1000,\"endTime\":1050");
+        fake.exams =
+                fake.exams.replace(
+                        "\"startTime\":900,\"endTime\":950", "\"startTime\":1000,\"endTime\":1050");
         sync.syncAll(THURSDAY);
         assertFalse(cached(a).exam);
     }
@@ -141,12 +148,22 @@ class TimetableSyncTest {
         sync.syncAll(THURSDAY);
         recorder.events().clear();
 
-        fake.timetable = FakeWebUntis.resource("timetable.json").replace("\"code\":\"irregular\"", "\"code\":\"cancelled\"");
+        fake.timetable =
+                FakeWebUntis.resource("timetable.json")
+                        .replace("\"code\":\"irregular\"", "\"code\":\"cancelled\"");
         sync.syncAll(THURSDAY);
 
-        assertEquals(Instant.parse("2026-11-05T09:00:00Z"), cached(a).startAt, "moves to the 10:00 lesson");
-        assertTrue(recorder.events().contains(new FirstLessonChanged(a,
-                Instant.parse("2026-11-05T07:55:00Z"), Instant.parse("2026-11-05T09:00:00Z"))));
+        assertEquals(
+                Instant.parse("2026-11-05T09:00:00Z"),
+                cached(a).startAt,
+                "moves to the 10:00 lesson");
+        assertTrue(
+                recorder.events()
+                        .contains(
+                                new FirstLessonChanged(
+                                        a,
+                                        Instant.parse("2026-11-05T07:55:00Z"),
+                                        Instant.parse("2026-11-05T09:00:00Z"))));
     }
 
     @Test
@@ -176,8 +193,13 @@ class TimetableSyncTest {
         assertNull(cached(b));
 
         int before = fake.requests.size();
-        assertEquals(new TimetableSync.Result(1, 0), sync.syncAll(THURSDAY), "rejected keys are skipped");
-        assertFalse(fake.requests.subList(before, fake.requests.size()).stream().anyMatch(r -> r.contains(SECOND_USER)));
+        assertEquals(
+                new TimetableSync.Result(1, 0),
+                sync.syncAll(THURSDAY),
+                "rejected keys are skipped");
+        assertFalse(
+                fake.requests.subList(before, fake.requests.size()).stream()
+                        .anyMatch(r -> r.contains(SECOND_USER)));
 
         fake.users.add(SECOND_USER);
         connection.connect(b, SECOND_USER, FakeWebUntis.KEY);
@@ -199,9 +221,19 @@ class TimetableSyncTest {
         sync.syncAll(THURSDAY);
         sync.syncLateness(LocalDate.of(2026, 11, 4));
 
-        assertTrue(logs.stream().anyMatch(l -> l.contains("student " + b + " failed: KEY_REJECTED")), logs.toString());
-        for (String secret : List.of(FakeWebUntis.KEY, FakeWebUntis.USER, SECOND_USER, "POS", "Programmieren",
-                "SECRET", "sync-a", "sync-b")) {
+        assertTrue(
+                logs.stream().anyMatch(l -> l.contains("student " + b + " failed: KEY_REJECTED")),
+                logs.toString());
+        for (String secret :
+                List.of(
+                        FakeWebUntis.KEY,
+                        FakeWebUntis.USER,
+                        SECOND_USER,
+                        "POS",
+                        "Programmieren",
+                        "SECRET",
+                        "sync-a",
+                        "sync-b")) {
             assertTrue(logs.stream().noneMatch(l -> l.contains(secret)), secret + " in " + logs);
         }
     }
@@ -209,20 +241,28 @@ class TimetableSyncTest {
     @Test
     void latenessInTheFirstLessonIsStoredOnce() {
         LocalDate wednesday = LocalDate.of(2026, 11, 4);
-        fake.timetable = """
+        fake.timetable =
+                """
                 {"result":[{"id":9,"date":20261104,"startTime":800,"endTime":850,"su":[{"name":"D"}]},
-                           {"id":10,"date":20261104,"startTime":900,"endTime":950,"su":[{"name":"E"}]}]}""";
-        fake.absences = """
+                           {"id":10,"date":20261104,"startTime":900,"endTime":950,"su":[{"name":"E"}]}]}\
+                """;
+        fake.absences =
+                """
                 {"data":{"absences":[
                   {"id":1,"startDate":20261104,"endDate":20261104,"startTime":800,"endTime":810},
                   {"id":2,"startDate":20261104,"endDate":20261104,"startTime":800,"endTime":1200},
-                  {"id":3,"startDate":20261104,"endDate":20261104,"startTime":900,"endTime":910}]}}""";
+                  {"id":3,"startDate":20261104,"endDate":20261104,"startTime":900,"endTime":910}]}}\
+                """;
 
         sync.syncLateness(wednesday);
         sync.syncLateness(wednesday);
 
-        List<LatenessEntry> entries = QuarkusTransaction.requiringNew().call(() -> LatenessEntry.list("studentId", a));
-        assertEquals(1, entries.size(), "only 08:00-08:10; the whole-morning absence and the later one don't match");
+        List<LatenessEntry> entries =
+                QuarkusTransaction.requiringNew().call(() -> LatenessEntry.list("studentId", a));
+        assertEquals(
+                1,
+                entries.size(),
+                "only 08:00-08:10; the whole-morning absence and the later one don't match");
         assertEquals(Instant.parse("2026-11-04T07:00:00Z"), entries.getFirst().startAt);
         assertEquals(Instant.parse("2026-11-04T07:10:00Z"), entries.getFirst().endAt);
     }
@@ -232,7 +272,9 @@ class TimetableSyncTest {
     void statusAsksToReconnectAfterARejectedKey() {
         fake.users.remove(SECOND_USER);
         sync.syncAll(THURSDAY);
-        given().get("/api/me/webuntis").then().statusCode(200)
+        given().get("/api/me/webuntis")
+                .then()
+                .statusCode(200)
                 .body("connected", equalTo(true))
                 .body("needsReconnect", equalTo(true));
     }
@@ -240,7 +282,9 @@ class TimetableSyncTest {
     @Test
     @TestSecurity(user = "sync-a", roles = Roles.STUDENT)
     void statusIsServedFromTheSync() {
-        given().get("/api/me/webuntis").then().statusCode(200)
+        given().get("/api/me/webuntis")
+                .then()
+                .statusCode(200)
                 .body("needsReconnect", equalTo(false))
                 .body("syncedAt", notNullValue());
         assertNotNull(cached(a), "an outdated or missing cache is filled on the first request");
@@ -259,10 +303,11 @@ class TimetableSyncTest {
             var pool = java.util.concurrent.Executors.newFixedThreadPool(4);
             List<java.util.concurrent.Future<?>> runs = new java.util.ArrayList<>();
             for (int i = 0; i < 4; i++) {
-                runs.add(pool.submit(() -> {
-                    start.await();
-                    return sync.sync(a, THURSDAY);
-                }));
+                runs.add(
+                        pool.submit(() -> {
+                            start.await();
+                            return sync.sync(a, THURSDAY);
+                        }));
             }
             start.countDown();
             for (var r : runs) r.get(); // throws if one sync failed

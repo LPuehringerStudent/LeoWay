@@ -3,210 +3,301 @@
     <app-guest-home />
   } @else {
     <div class="student">
-    <div class="student__main">
-    <section class="board" aria-labelledby="today-heading">
-      @let s = h.webUntis;
-      @if (s?.connected && s?.available && s?.firstLesson; as f) {
-        @let d = dayLabel(f.date);
-        <h1 id="today-heading" class="board__day">{{ d.day }} <span class="board__date">{{ d.date }}</span></h1>
+      <div class="student__main">
+        <section class="board" aria-labelledby="today-heading">
+          @let s = h.webUntis;
+          @if (s?.connected && s?.available && s?.firstLesson; as f) {
+            @let d = dayLabel(f.date);
+            <h1 id="today-heading" class="board__day"
+              >{{ d.day }} <span class="board__date">{{ d.date }}</span></h1
+            >
 
-        <p class="board__label">First lesson</p>
-        <p class="board__lesson">
-          <time class="digits digits--big" [attr.datetime]="f.date + 'T' + f.start"><app-dot-matrix [text]="f.start.slice(0, 5)" /></time>
-          <app-time-source source="timetable" />
-        </p>
-        @if (f.subject) {
-          <p class="board__subject">{{ f.subject }}</p>
-        }
-
-        <div class="board__leave">
-          <p class="board__label">Leave by</p>
-          @let l = h.leaveBy;
-          @let missing = leaveMissing(l, h.routes ? h.routes.length > 0 : undefined);
-          @if (!missing && l?.leaveAt && l?.connection; as c) {
-            <p class="board__time">
-              <time class="digits digits--leave" [attr.datetime]="l!.leaveAt"><app-dot-matrix [text]="clock(l!.leaveAt!)" /></time>
-              <app-time-source [source]="l!.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
+            <p class="board__label">First lesson</p>
+            <p class="board__lesson">
+              <time class="digits digits--big" [attr.datetime]="f.date + 'T' + f.start"
+                ><app-dot-matrix [text]="f.start.slice(0, 5)"
+              /></time>
+              <app-time-source source="timetable" />
             </p>
-            @if (morning(l!, f.date, f.start); as m) {
-              <div class="strip" aria-hidden="true">
-                <div class="strip__track"></div>
-                @for (p of m; track p.label) {
-                  <div class="strip__stop" [class.strip__stop--end]="$last" [class.strip__stop--up]="$odd" [style.left.%]="p.at">
-                    <span class="strip__dot"></span>
-                    <span class="strip__time">{{ p.time }}</span>
-                    <span class="strip__label">{{ p.label }}</span>
+            @if (f.subject) {
+              <p class="board__subject">{{ f.subject }}</p>
+            }
+
+            <div class="board__leave">
+              <p class="board__label">Leave by</p>
+              @let l = h.leaveBy;
+              @let missing = leaveMissing(l, h.routes ? h.routes.length > 0 : undefined);
+              @if (!missing && l?.leaveAt && l?.connection; as c) {
+                <p class="board__time">
+                  <time class="digits digits--leave" [attr.datetime]="l!.leaveAt"
+                    ><app-dot-matrix [text]="clock(l!.leaveAt!)"
+                  /></time>
+                  <app-time-source
+                    [source]="l!.source === 'PREDICTION' ? 'prediction' : 'timetable'"
+                  />
+                </p>
+                @if (morning(l!, f.date, f.start); as m) {
+                  <div class="strip" aria-hidden="true">
+                    <div class="strip__track"></div>
+                    @for (p of m; track p.label) {
+                      <div
+                        class="strip__stop"
+                        [class.strip__stop--end]="$last"
+                        [class.strip__stop--up]="$odd"
+                        [style.left.%]="p.at"
+                      >
+                        <span class="strip__dot"></span>
+                        <span class="strip__time">{{ p.time }}</span>
+                        <span class="strip__label">{{ p.label }}</span>
+                      </div>
+                    }
                   </div>
                 }
-              </div>
-            }
-            @if (leaveNote(l!); as note) {
-              <p class="board__note" [class.board__note--late]="l!.status === 'LATE'">{{ note }}</p>
-            }
-            @if (alarmNotice(); as notice) {
-              <p class="board__note" role="status">{{ notice }}</p>
-              @if (notice.startsWith('Exact alarm')) {
-                <button type="button" class="btn" (click)="openAlarmSettings()">Exact alarm settings</button>
-              } @else {
-                <button type="button" class="btn" (click)="enableAlarmNotifications()">Enable notifications</button>
-              }
-            }
-            <p class="board__lines" aria-hidden="true">
-              @for (n of lines(l!.connection!.line); track $index) {
-                @if ($index > 0) {<span class="board__change">›</span>}
-                <span class="line-badge">{{ n }}</span>
-              }
-            </p>
-            <p class="board__ride">
-              Line {{ l!.connection!.line }} at <time [attr.datetime]="l!.connection!.departure">{{ clock(l!.connection!.departure) }}</time>@if (l!.connection!.departure !== l!.connection!.plannedDeparture) {&ngsp;<span class="board__planned">(planned {{ clock(l!.connection!.plannedDeparture) }})</span>}, at school <time [attr.datetime]="l!.atSchool">{{ clock(l!.atSchool!) }}</time>
-            </p>
-            @if (l!.warning; as w) {
-              <div class="board__warning" role="status">
-                <p class="board__warning-title">Line {{ w.line }} at {{ clock(w.plannedDeparture) }} is {{ w.delayMinutes }} min late:
-                  at school {{ clock(w.atSchool) }}, {{ w.minutesLate }} min late</p>
-                @if (w.exam) {
-                  <p class="board__warning-exam">Exam in your first lesson</p>
+                @if (leaveNote(l!); as note) {
+                  <p class="board__note" [class.board__note--late]="l!.status === 'LATE'">{{
+                    note
+                  }}</p>
                 }
-                @if (w.alternative; as a) {
-                  @if (a.inTime) {
-                    <p>Take line {{ a.line }} at {{ clock(a.departure) }} instead, leave home at {{ clock(a.leaveAt) }}</p>
+                @if (alarmNotice(); as notice) {
+                  <p class="board__note" role="status">{{ notice }}</p>
+                  @if (notice.startsWith('Exact alarm')) {
+                    <button type="button" class="btn" (click)="openAlarmSettings()"
+                      >Exact alarm settings</button
+                    >
                   } @else {
-                    <p>Earliest: line {{ a.line }} at {{ clock(a.departure) }}, at school {{ clock(a.atSchool) }}</p>
+                    <button type="button" class="btn" (click)="enableAlarmNotifications()"
+                      >Enable notifications</button
+                    >
                   }
-                } @else {
-                  <p>No other connection gets you there earlier</p>
                 }
-              </div>
-            }
-            @if (h.outdated) {
-              <p class="board__updated" role="status">Can't update right now, last update {{ timeOfDay(h.loadedAt) }}</p>
-            } @else if (l!.source !== 'PREDICTION') {
-              <p class="board__updated">No live data yet, updated {{ timeOfDay(h.loadedAt) }}</p>
-            }
-          } @else {
-            <p class="board__pending">{{ missing }}</p>
-            @if (l?.status === 'NO_ROUTE' && h.routes?.length === 0) {
-              <a routerLink="/route">Set up your route</a>
-            }
-          }
-        </div>
-      } @else {
-        <h1 id="today-heading" class="board__day">Your day</h1>
-        @if (h.reconnectRequired) {
-          <p class="board__message">Please log out and reconnect WebUntis to use your routes and timetable.</p>
-          <a class="btn btn--amber" routerLink="/connect">Reconnect WebUntis</a>
-        } @else if (!s) {
-          <p class="board__message">Your timetable could not be loaded. Reload the page in a moment.</p>
-        } @else if (!s.connected) {
-          <p class="board__message">WebUntis is not connected, so LeoWay doesn't know your first lesson.</p>
-          <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
-        } @else if (s.needsReconnect) {
-          <p class="board__message">WebUntis no longer accepts your access key. Log in again to update your timetable.</p>
-          <a class="btn btn--amber" routerLink="/connect">Log in again</a>
-        } @else if (!s.available) {
-          <p class="board__message">WebUntis can't be reached right now. Your first lesson shows here once it's back.</p>
-        } @else {
-          <p class="board__message">No lessons found for the next school days.</p>
-        }
-      }
-    </section>
-
-    <app-departure-board [compact]="true" [perStop]="3" title="Live at the school stops" />
-    </div>
-    <div class="student__side">
-    @if (h.risk; as r) {
-      @if (r.status === 'OK' || r.status === 'NOT_ENOUGH_HISTORY') {
-        <section class="card risk" aria-labelledby="risk-heading">
-          <h2 id="risk-heading">Delay risk</h2>
-          <p class="risk__summary">
-            Line {{ r.connection }} at <time [attr.datetime]="r.plannedDeparture">{{ clock(r.plannedDeparture!) }}</time>
-            · {{ weekday(r.weekday) }}@if (r.status === 'OK') {&ngsp;·
-              <span [class]="'risk__level risk__level--' + r.level!.toLowerCase()">{{ riskLevel(r.level) }}</span>
-            }
-          </p>
-          @if (r.status === 'NOT_ENOUGH_HISTORY') {
-            <p>Not enough history yet: {{ r.history?.runs ?? 0 }} of 10 recorded mornings. No buffer is suggested.</p>
-          } @else {
-            @if (r.leaveEarlierMinutes! > 0) {
-              <div class="risk__advice">
-                <p id="risk-advice"><strong>Leave {{ r.leaveEarlierMinutes }} min earlier</strong>
-                  ({{ r.suggestedBuffer }} min buffer instead of {{ r.currentBuffer }})</p>
-                <button type="button" class="btn" aria-describedby="risk-advice" [disabled]="accepting()"
-                  (click)="useBuffer(r)">{{ accepting() ? 'Saving…' : 'Use buffer' }}</button>
-              </div>
-              @if (acceptError(); as e) {
-                <p class="error" role="alert">{{ e }}</p>
+                <p class="board__lines" aria-hidden="true">
+                  @for (n of lines(l!.connection!.line); track $index) {
+                    @if ($index > 0) {
+                      <span class="board__change">›</span>
+                    }
+                    <span class="line-badge">{{ n }}</span>
+                  }
+                </p>
+                <p class="board__ride">
+                  Line {{ l!.connection!.line }} at
+                  <time [attr.datetime]="l!.connection!.departure">{{
+                    clock(l!.connection!.departure)
+                  }}</time>
+                  @if (l!.connection!.departure !== l!.connection!.plannedDeparture) {
+                    &ngsp;<span class="board__planned"
+                      >(planned {{ clock(l!.connection!.plannedDeparture) }})</span
+                    >
+                  }
+                  , at school <time [attr.datetime]="l!.atSchool">{{ clock(l!.atSchool!) }}</time>
+                </p>
+                @if (l!.warning; as w) {
+                  <div class="board__warning" role="status">
+                    <p class="board__warning-title"
+                      >Line {{ w.line }} at {{ clock(w.plannedDeparture) }} is
+                      {{ w.delayMinutes }} min late: at school {{ clock(w.atSchool) }},
+                      {{ w.minutesLate }} min late</p
+                    >
+                    @if (w.exam) {
+                      <p class="board__warning-exam">Exam in your first lesson</p>
+                    }
+                    @if (w.alternative; as a) {
+                      @if (a.inTime) {
+                        <p
+                          >Take line {{ a.line }} at {{ clock(a.departure) }} instead, leave home at
+                          {{ clock(a.leaveAt) }}</p
+                        >
+                      } @else {
+                        <p
+                          >Earliest: line {{ a.line }} at {{ clock(a.departure) }}, at school
+                          {{ clock(a.atSchool) }}</p
+                        >
+                      }
+                    } @else {
+                      <p>No other connection gets you there earlier</p>
+                    }
+                  </div>
+                }
+                @if (h.outdated) {
+                  <p class="board__updated" role="status"
+                    >Can't update right now, last update {{ timeOfDay(h.loadedAt) }}</p
+                  >
+                } @else if (l!.source !== 'PREDICTION') {
+                  <p class="board__updated"
+                    >No live data yet, updated {{ timeOfDay(h.loadedAt) }}</p
+                  >
+                }
+              } @else {
+                <p class="board__pending">{{ missing }}</p>
+                @if (l?.status === 'NO_ROUTE' && h.routes?.length === 0) {
+                  <a routerLink="/route">Set up your route</a>
+                }
               }
-            } @else if (r.level === 'LOW') {
-              <p>No extra buffer needed.</p>
+            </div>
+          } @else {
+            <h1 id="today-heading" class="board__day">Your day</h1>
+            @if (h.reconnectRequired) {
+              <p class="board__message"
+                >Please log out and reconnect WebUntis to use your routes and timetable.</p
+              >
+              <a class="btn btn--amber" routerLink="/connect">Reconnect WebUntis</a>
+            } @else if (!s) {
+              <p class="board__message"
+                >Your timetable could not be loaded. Reload the page in a moment.</p
+              >
+            } @else if (!s.connected) {
+              <p class="board__message"
+                >WebUntis is not connected, so LeoWay doesn't know your first lesson.</p
+              >
+              <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
+            } @else if (s.needsReconnect) {
+              <p class="board__message"
+                >WebUntis no longer accepts your access key. Log in again to update your
+                timetable.</p
+              >
+              <a class="btn btn--amber" routerLink="/connect">Log in again</a>
+            } @else if (!s.available) {
+              <p class="board__message"
+                >WebUntis can't be reached right now. Your first lesson shows here once it's
+                back.</p
+              >
             } @else {
-              <p>Your {{ r.currentBuffer }} min buffer already covers it.</p>
+              <p class="board__message">No lessons found for the next school days.</p>
             }
-            <p class="muted">Based on averages of {{ r.history!.runs }} recorded mornings:
-              {{ r.history!.lateRuns }} were more than {{ r.history!.lateAfterMinutes }} min late.</p>
           }
         </section>
-      }
-    }
 
-    @if (h.wayHome; as w) {
-      @if (w.status === 'OK' || w.status === 'NO_CONNECTION') {
-        <section class="card way-home" aria-labelledby="way-home-heading">
-          <h2 id="way-home-heading">Way home</h2>
-          <p class="way-home__end">Last lesson ends
-            <time [attr.datetime]="w.lastLessonEnd">{{ clock(w.lastLessonEnd!) }}</time>
-            @if (w.endsEarly) {
-              &ngsp;<span class="way-home__changed">(changed, planned {{ clock(w.plannedEnd!) }})</span>
-            }
-          </p>
-          @if (w.connections.length === 0) {
-            <p class="muted">No connection home found right now.</p>
-          } @else {
-            <ul class="plain way-home__list">
-              @for (c of w.connections; track c.departure + c.line) {
-                <li>
-                  <span class="way-home__ride">Line {{ c.line }}
-                    <time [attr.datetime]="c.departure">{{ clock(c.departure) }}</time> →
-                    <time [attr.datetime]="c.arrival">{{ clock(c.arrival) }}</time></span>
-                  <span class="way-home__leave">leave school {{ clock(c.leaveSchoolAt) }}</span>
-                  <app-time-source [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
-                </li>
+        <app-departure-board [compact]="true" [perStop]="3" title="Live at the school stops" />
+      </div>
+      <div class="student__side">
+        @if (h.risk; as r) {
+          @if (r.status === 'OK' || r.status === 'NOT_ENOUGH_HISTORY') {
+            <section class="card risk" aria-labelledby="risk-heading">
+              <h2 id="risk-heading">Delay risk</h2>
+              <p class="risk__summary">
+                Line {{ r.connection }} at
+                <time [attr.datetime]="r.plannedDeparture">{{ clock(r.plannedDeparture!) }}</time> ·
+                {{ weekday(r.weekday) }}
+                @if (r.status === 'OK') {
+                  &ngsp;·
+                  <span [class]="'risk__level risk__level--' + r.level!.toLowerCase()">{{
+                    riskLevel(r.level)
+                  }}</span>
+                }
+              </p>
+              @if (r.status === 'NOT_ENOUGH_HISTORY') {
+                <p
+                  >Not enough history yet: {{ r.history?.runs ?? 0 }} of 10 recorded mornings. No
+                  buffer is suggested.</p
+                >
+              } @else {
+                @if (r.leaveEarlierMinutes! > 0) {
+                  <div class="risk__advice">
+                    <p id="risk-advice"
+                      ><strong>Leave {{ r.leaveEarlierMinutes }} min earlier</strong> ({{
+                        r.suggestedBuffer
+                      }}
+                      min buffer instead of {{ r.currentBuffer }})</p
+                    >
+                    <button
+                      type="button"
+                      class="btn"
+                      aria-describedby="risk-advice"
+                      [disabled]="accepting()"
+                      (click)="useBuffer(r)"
+                      >{{ accepting() ? 'Saving…' : 'Use buffer' }}</button
+                    >
+                  </div>
+                  @if (acceptError(); as e) {
+                    <p class="error" role="alert">{{ e }}</p>
+                  }
+                } @else if (r.level === 'LOW') {
+                  <p>No extra buffer needed.</p>
+                } @else {
+                  <p>Your {{ r.currentBuffer }} min buffer already covers it.</p>
+                }
+                <p class="muted"
+                  >Based on averages of {{ r.history!.runs }} recorded mornings:
+                  {{ r.history!.lateRuns }} were more than {{ r.history!.lateAfterMinutes }} min
+                  late.</p
+                >
               }
-            </ul>
+            </section>
           }
-        </section>
-      }
-    }
-
-    <section class="card" aria-labelledby="route-heading">
-      <h2 id="route-heading">Your way to school</h2>
-      @if (h.reconnectRequired) {
-        <p class="muted">Reconnect WebUntis to load your routes.</p>
-      } @else if (h.routes === null) {
-        <p class="error">Your routes could not be loaded.</p>
-      } @else if (h.routes.length === 0) {
-        <p class="muted">No route saved yet. Saving a route is coming soon; then LeoWay works out your leave-by time.</p>
-      } @else {
-        @for (r of h.routes; track r.id) {
-          <p>{{ r.walkToStopMinutes }} min to the stop, {{ r.walkToSchoolMinutes }} min from the stop to school,
-            {{ r.bufferMinutes }} min buffer</p>
         }
-      }
-      <p><a routerLink="/lateness">My lateness and recorded delays</a></p>
-    </section>
-    <section class="card" aria-labelledby="live-heading">
-      <h2 id="live-heading">Live bus and tram data</h2>
-      <p class="feed" role="status">
-        <span [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()" aria-hidden="true"></span>
-        {{ feedText(feed()) }}
-      </p>
-      <p class="muted">Linz AG departures at Limesstraße and Meixnerkreuzung, checked every 30 seconds.</p>
-    </section>
-    </div>
+
+        @if (h.wayHome; as w) {
+          @if (w.status === 'OK' || w.status === 'NO_CONNECTION') {
+            <section class="card way-home" aria-labelledby="way-home-heading">
+              <h2 id="way-home-heading">Way home</h2>
+              <p class="way-home__end"
+                >Last lesson ends
+                <time [attr.datetime]="w.lastLessonEnd">{{ clock(w.lastLessonEnd!) }}</time>
+                @if (w.endsEarly) {
+                  &ngsp;<span class="way-home__changed"
+                    >(changed, planned {{ clock(w.plannedEnd!) }})</span
+                  >
+                }
+              </p>
+              @if (w.connections.length === 0) {
+                <p class="muted">No connection home found right now.</p>
+              } @else {
+                <ul class="plain way-home__list">
+                  @for (c of w.connections; track c.departure + c.line) {
+                    <li>
+                      <span class="way-home__ride"
+                        >Line {{ c.line }}
+                        <time [attr.datetime]="c.departure">{{ clock(c.departure) }}</time> →
+                        <time [attr.datetime]="c.arrival">{{ clock(c.arrival) }}</time></span
+                      >
+                      <span class="way-home__leave">leave school {{ clock(c.leaveSchoolAt) }}</span>
+                      <app-time-source
+                        [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'"
+                      />
+                    </li>
+                  }
+                </ul>
+              }
+            </section>
+          }
+        }
+
+        <section class="card" aria-labelledby="route-heading">
+          <h2 id="route-heading">Your way to school</h2>
+          @if (h.reconnectRequired) {
+            <p class="muted">Reconnect WebUntis to load your routes.</p>
+          } @else if (h.routes === null) {
+            <p class="error">Your routes could not be loaded.</p>
+          } @else if (h.routes.length === 0) {
+            <p class="muted"
+              >No route saved yet. Saving a route is coming soon; then LeoWay works out your
+              leave-by time.</p
+            >
+          } @else {
+            @for (r of h.routes; track r.id) {
+              <p
+                >{{ r.walkToStopMinutes }} min to the stop, {{ r.walkToSchoolMinutes }} min from the
+                stop to school, {{ r.bufferMinutes }} min buffer</p
+              >
+            }
+          }
+          <p><a routerLink="/lateness">My lateness and recorded delays</a></p>
+        </section>
+        <section class="card" aria-labelledby="live-heading">
+          <h2 id="live-heading">Live bus and tram data</h2>
+          <p class="feed" role="status">
+            <span
+              [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()"
+              aria-hidden="true"
+            ></span>
+            {{ feedText(feed()) }}
+          </p>
+          <p class="muted"
+            >Linz AG departures at Limesstraße and Meixnerkreuzung, checked every 30 seconds.</p
+          >
+        </section>
+      </div>
     </div>
   }
-
-
 } @else {
   <!-- About the size of the student board, so little moves when the data arrives (CLS, U01). The feed card
        only comes with the data for the same reason. -->

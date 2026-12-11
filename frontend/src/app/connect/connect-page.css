@@ -1,21 +1,69 @@
 /* Connect: the heading stays on the left, consent or the form fills the right column. */
-:host { display: grid; gap: var(--space-4) var(--space-7); align-items: start; }
-h1 { font-size: var(--step-5); margin-bottom: 0; max-width: 8ch; }
-.lead { margin: var(--space-4) 0 0; }
+:host {
+  display: grid;
+  gap: var(--space-4) var(--space-7);
+  align-items: start;
+}
+h1 {
+  font-size: var(--step-5);
+  margin-bottom: 0;
+  max-width: 8ch;
+}
+.lead {
+  margin: var(--space-4) 0 0;
+}
 @media (min-width: 960px) {
-  :host { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
-  .intro { position: sticky; top: var(--space-6); }
+  :host {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  }
+  .intro {
+    position: sticky;
+    top: var(--space-6);
+  }
 }
-.card { padding: var(--space-5); gap: var(--space-2); }
-label { font-weight: 600; margin-top: var(--space-3); }
+.card {
+  padding: var(--space-5);
+  gap: var(--space-2);
+}
+label {
+  font-weight: 600;
+  margin-top: var(--space-3);
+}
 input {
-  font: 500 var(--step-1)/1.2 var(--body); padding: var(--space-3); min-height: 3.25rem;
-  border: 1px solid var(--line); border-bottom: 2px solid var(--text); border-radius: 0;
-  background: var(--surface); color: var(--text);
+  font: 500 var(--step-1)/1.2 var(--body);
+  padding: var(--space-3);
+  min-height: 3.25rem;
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--text);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
 }
-details { margin-top: var(--space-4); border-top: 1px solid var(--line); padding-top: var(--space-3); }
-summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; }
-ol, ul { padding-left: 1.2rem; margin: var(--space-2) 0 0; }
-li + li { margin-top: var(--space-1); }
-.card > .btn { align-self: start; }
-.card form { display: flex; flex-direction: column; gap: var(--space-2); }
+details {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+ol,
+ul {
+  padding-left: 1.2rem;
+  margin: var(--space-2) 0 0;
+}
+li + li {
+  margin-top: var(--space-1);
+}
+.card > .btn {
+  align-self: start;
+}
+.card form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

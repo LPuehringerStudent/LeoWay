@@ -1,11 +1,28 @@
 /* Student: the board is the big block on the left, the timetable sections stack on the right. */
-:host { display: block; }
-.student { display: grid; gap: var(--space-5); align-items: start; }
-.student__main, .student__side { display: grid; gap: var(--space-5); min-width: 0; }
-@media (min-width: 900px) {
-  .student { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-6); }
+:host {
+  display: block;
 }
-.plain { margin: var(--space-1) 0 var(--space-2); padding-left: 1.1rem; }
+.student {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+.student__main,
+.student__side {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .student {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-6);
+  }
+}
+.plain {
+  margin: var(--space-1) 0 var(--space-2);
+  padding-left: 1.1rem;
+}
 
 /* Student board */
 .board--loading {
@@ -270,19 +287,34 @@
   top: auto;
   bottom: calc(50% - 0.5rem);
 }
-.strip__stop--up .strip__dot { order: 3; }
-.strip__stop--up .strip__time { order: 2; margin: 0 0 var(--space-1); }
-.strip__stop--up .strip__label { order: 1; }
+.strip__stop--up .strip__dot {
+  order: 3;
+}
+.strip__stop--up .strip__time {
+  order: 2;
+  margin: 0 0 var(--space-1);
+}
+.strip__stop--up .strip__label {
+  order: 1;
+}
 @keyframes strip-draw {
-  from { transform: scaleX(0); }
+  from {
+    transform: scaleX(0);
+  }
 }
 @media (max-width: 420px) {
-  .strip__label { font-size: 0.75rem; }
-  .strip__time { font-size: 0.95rem; }
+  .strip__label {
+    font-size: 0.75rem;
+  }
+  .strip__time {
+    font-size: 0.95rem;
+  }
 }
 
 /* Sections are numbered like timetable pages: big, quiet numerals (hidden from screen readers). */
-.student__side { counter-reset: section; }
+.student__side {
+  counter-reset: section;
+}
 .card {
   position: relative;
   counter-increment: section;
@@ -300,8 +332,6 @@
   font-variant-numeric: tabular-nums;
   color: var(--line);
 }
-.card h2 { font-size: var(--step-2); }
-
-
-
-
+.card h2 {
+  font-size: var(--step-2);
+}

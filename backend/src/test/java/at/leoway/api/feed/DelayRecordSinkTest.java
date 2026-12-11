@@ -19,8 +19,7 @@ import org.junit.jupiter.api.Test;
 /** #6: one row per change, not per poll; restarts don't duplicate. */
 @QuarkusTest
 class DelayRecordSinkTest {
-    @Inject
-    DelayRecordSink sink;
+    @Inject DelayRecordSink sink;
 
     static final Instant T0 = Instant.parse("2026-11-05T06:00:00Z");
 
@@ -35,15 +34,25 @@ class DelayRecordSinkTest {
     }
 
     static DepartureObservation obs(String tripId, Integer delay, Instant plannedAt) {
-        return new DepartureObservation("19", tripId, "60501780", "1", LocalDate.now(LinzAgAdapter.LINZ),
-                plannedAt, delay, "MONITORED");
+        return new DepartureObservation(
+                "19",
+                tripId,
+                "60501780",
+                "1",
+                LocalDate.now(LinzAgAdapter.LINZ),
+                plannedAt,
+                delay,
+                "MONITORED");
     }
 
     @AfterEach
     void clean() {
         // delay_record forbids UPDATE, not DELETE.
-        QuarkusTransaction.requiringNew().run(() -> DelayRecord.delete("tripId in ?1",
-                List.of("trip-sink-test", "trip-sink-test-2", FALLBACK)));
+        QuarkusTransaction.requiringNew()
+                .run(() ->
+                        DelayRecord.delete(
+                                "tripId in ?1",
+                                List.of("trip-sink-test", "trip-sink-test-2", FALLBACK)));
     }
 
     long rows() {
@@ -75,10 +84,19 @@ class DelayRecordSinkTest {
     @Test
     void failedBatchIsStoredByTheNextPoll() {
         DelayRecordSink fresh = new DelayRecordSink();
-        DepartureObservation invalid = new DepartureObservation(null, "trip-sink-test", "60501780", "2",
-                LocalDate.now(LinzAgAdapter.LINZ), T0.plusSeconds(1800), 1, "MONITORED");
+        DepartureObservation invalid =
+                new DepartureObservation(
+                        null,
+                        "trip-sink-test",
+                        "60501780",
+                        "2",
+                        LocalDate.now(LinzAgAdapter.LINZ),
+                        T0.plusSeconds(1800),
+                        1,
+                        "MONITORED");
 
-        assertThrows(RuntimeException.class, () -> fresh.store("test", T0, List.of(obs(2), invalid)));
+        assertThrows(
+                RuntimeException.class, () -> fresh.store("test", T0, List.of(obs(2), invalid)));
         assertEquals(0, rows());
 
         fresh.store("test", T0.plusSeconds(30), List.of(obs(2)));
@@ -133,7 +151,8 @@ class DelayRecordSinkTest {
 
     @Test
     void twoRealIdsForOneDepartureStaySeparate() {
-        // Seen on trams 3 and 4: ids differing only in the suffix may be two vehicles, so they are not merged.
+        // Seen on trams 3 and 4: ids differing only in the suffix may be two vehicles, so they are
+        // not merged.
         DelayRecordSink fresh = new DelayRecordSink();
         fresh.store("test", T0, List.of(obs(1), obs("trip-sink-test-2", 1)));
         assertEquals(1, rows());
@@ -142,7 +161,8 @@ class DelayRecordSinkTest {
 
     @Test
     void fallbackSightingIsSkippedWhenTwoVehiclesShareTheDeparture() {
-        // #77: a -1 regular trip and a -2 extra trip with the same planned time. The fallback can't be assigned.
+        // #77: a -1 regular trip and a -2 extra trip with the same planned time. The fallback can't
+        // be assigned.
         DelayRecordSink fresh = new DelayRecordSink();
         fresh.store("test", T0, List.of(obs(1), obs("trip-sink-test-2", 3)));
         fresh.store("test", T0.plusSeconds(30), List.of(obs(FALLBACK, 5)));
@@ -159,7 +179,8 @@ class DelayRecordSinkTest {
     @Test
     void secondVehicleIsFoundAfterARestart() {
         new DelayRecordSink().store("test", T0, List.of(obs(1)));
-        new DelayRecordSink().store("test", T0.plusSeconds(30), List.of(obs("trip-sink-test-2", 3)));
+        new DelayRecordSink()
+                .store("test", T0.plusSeconds(30), List.of(obs("trip-sink-test-2", 3)));
         new DelayRecordSink().store("test", T0.plusSeconds(60), List.of(obs(FALLBACK, 5)));
         assertEquals(1, rows());
         assertEquals(1, rows("trip-sink-test-2"));

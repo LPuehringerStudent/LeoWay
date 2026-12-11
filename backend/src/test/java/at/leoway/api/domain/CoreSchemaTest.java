@@ -20,8 +20,7 @@ import org.junit.jupiter.api.Test;
 class CoreSchemaTest {
     private static final Instant COLLECTED = Instant.parse("2026-11-04T06:00:00Z");
 
-    @Inject
-    EntityManager em;
+    @Inject EntityManager em;
 
     @Test
     @TestTransaction
@@ -54,11 +53,14 @@ class CoreSchemaTest {
     @TestTransaction
     void routeBufferDefaultsToTenMinutesInTheDatabase() {
         Student student = student("cara");
-        em.createNativeQuery("""
-                INSERT INTO saved_route
-                    (student_id, home_stop_id, school_stop_id, walk_to_stop_minutes, walk_to_school_minutes)
-                VALUES (:student, '1', '60501780', 4, 6)
-                """).setParameter("student", student.id).executeUpdate();
+        em.createNativeQuery(
+                        """
+                        INSERT INTO saved_route
+                            (student_id, home_stop_id, school_stop_id, walk_to_stop_minutes, walk_to_school_minutes)
+                        VALUES (:student, '1', '60501780', 4, 6)
+                        """)
+                .setParameter("student", student.id)
+                .executeUpdate();
 
         SavedRoute found = SavedRoute.find("studentId", student.id).firstResult();
         assertEquals(10, found.bufferMinutes);
@@ -75,7 +77,9 @@ class CoreSchemaTest {
         entry.endAt = COLLECTED.plusSeconds(600);
         entry.persistAndFlush();
 
-        em.createNativeQuery("DELETE FROM student WHERE id = :id").setParameter("id", student.id).executeUpdate();
+        em.createNativeQuery("DELETE FROM student WHERE id = :id")
+                .setParameter("id", student.id)
+                .executeUpdate();
         em.clear();
 
         assertEquals(0, LatenessEntry.count("studentId", student.id));
@@ -150,18 +154,25 @@ class CoreSchemaTest {
         DelayRecord record = delayRecord("bay A", COLLECTED, 0);
         record.persistAndFlush();
 
-        PersistenceException failure = assertThrows(PersistenceException.class, () -> em
-                .createNativeQuery("UPDATE delay_record SET reported_delay = 9 WHERE id = :id")
-                .setParameter("id", record.id)
-                .executeUpdate());
+        PersistenceException failure =
+                assertThrows(
+                        PersistenceException.class,
+                        () ->
+                                em.createNativeQuery(
+                                                "UPDATE delay_record SET reported_delay = 9 WHERE"
+                                                        + " id = :id")
+                                        .setParameter("id", record.id)
+                                        .executeUpdate());
         assertTrue(rootMessage(failure).contains("cannot be changed"), rootMessage(failure));
     }
 
     @Test
     @TestTransaction
     void delayRecordCannotBeTruncated() {
-        PersistenceException failure = assertThrows(PersistenceException.class,
-                () -> em.createNativeQuery("TRUNCATE delay_record").executeUpdate());
+        PersistenceException failure =
+                assertThrows(
+                        PersistenceException.class,
+                        () -> em.createNativeQuery("TRUNCATE delay_record").executeUpdate());
         assertTrue(rootMessage(failure).contains("cannot be truncated"), rootMessage(failure));
     }
 
@@ -171,9 +182,11 @@ class CoreSchemaTest {
         DelayRecord record = delayRecord("bay A", COLLECTED, 0);
         record.persistAndFlush();
 
-        assertEquals(1, em.createNativeQuery("DELETE FROM delay_record WHERE id = :id")
-                .setParameter("id", record.id)
-                .executeUpdate());
+        assertEquals(
+                1,
+                em.createNativeQuery("DELETE FROM delay_record WHERE id = :id")
+                        .setParameter("id", record.id)
+                        .executeUpdate());
     }
 
     @Test
@@ -192,30 +205,41 @@ class CoreSchemaTest {
     @Test
     @TestTransaction
     void feedStatusRejectsUnknownStates() {
-        assertThrows(PersistenceException.class, () -> em.createNativeQuery(
-                "INSERT INTO feed_status (feed_id, state) VALUES ('x', 'BROKEN')").executeUpdate());
+        assertThrows(
+                PersistenceException.class,
+                () ->
+                        em.createNativeQuery(
+                                        "INSERT INTO feed_status (feed_id, state) VALUES ('x',"
+                                                + " 'BROKEN')")
+                                .executeUpdate());
     }
 
     @Test
     void schemaHasNoColumnsForDataWeMustNotStore() {
-        List<?> forbidden = em.createNativeQuery("""
-                SELECT table_name || '.' || column_name FROM information_schema.columns
-                WHERE table_schema = 'public'
-                  AND table_name <> 'flyway_schema_history'
-                  AND column_name ~* 'password|address|gps|latitude|longitude|reason|note'
-                """).getResultList();
+        List<?> forbidden =
+                em.createNativeQuery(
+                                """
+                                SELECT table_name || '.' || column_name FROM information_schema.columns
+                                WHERE table_schema = 'public'
+                                  AND table_name <> 'flyway_schema_history'
+                                  AND column_name ~* 'password|address|gps|latitude|longitude|reason|note'
+                                """)
+                        .getResultList();
 
         assertEquals(List.of(), forbidden);
     }
 
     @Test
     void everyTimestampIsStoredWithATimeZone() {
-        List<?> withoutZone = em.createNativeQuery("""
-                SELECT table_name || '.' || column_name FROM information_schema.columns
-                WHERE table_schema = 'public'
-                  AND table_name <> 'flyway_schema_history'
-                  AND data_type = 'timestamp without time zone'
-                """).getResultList();
+        List<?> withoutZone =
+                em.createNativeQuery(
+                                """
+                                SELECT table_name || '.' || column_name FROM information_schema.columns
+                                WHERE table_schema = 'public'
+                                  AND table_name <> 'flyway_schema_history'
+                                  AND data_type = 'timestamp without time zone'
+                                """)
+                        .getResultList();
 
         assertEquals(List.of(), withoutZone);
     }

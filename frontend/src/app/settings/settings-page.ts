@@ -60,8 +60,12 @@ export class SettingsPage implements OnInit {
     try {
       await firstValueFrom(this.webUntis.disconnect());
       this.status.set({
-        connected: false, username: null, syncedAt: null, firstLesson: null,
-        available: true, needsReconnect: false,
+        connected: false,
+        username: null,
+        syncedAt: null,
+        firstLesson: null,
+        available: true,
+        needsReconnect: false,
       });
     } catch {
       this.error.set('WebUntis could not be disconnected. Please try again.');
@@ -74,7 +78,10 @@ export class SettingsPage implements OnInit {
     if (this.busy()) return;
     this.busy.set(true);
     await this.session.logout();
-    await this.router.navigateByUrl('/connect', { replaceUrl: true, state: { returningUser: true } });
+    await this.router.navigateByUrl('/connect', {
+      replaceUrl: true,
+      state: { returningUser: true },
+    });
   }
 
   protected openConfirmation() {

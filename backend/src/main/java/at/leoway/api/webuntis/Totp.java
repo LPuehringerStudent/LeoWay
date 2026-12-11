@@ -8,8 +8,9 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * One-time codes from a WebUntis access key (RFC 6238: SHA-1, 6 digits, 30 s), so LeoWay never needs the
- * student's password. The access key is the Base32 secret shown under WebUntis → Profil → Freigaben.
+ * One-time codes from a WebUntis access key (RFC 6238: SHA-1, 6 digits, 30 s), so LeoWay never
+ * needs the student's password. The access key is the Base32 secret shown under WebUntis → Profil →
+ * Freigaben.
  */
 public final class Totp {
     private static final String BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
@@ -26,14 +27,20 @@ public final class Totp {
             mac.init(new SecretKeySpec(key, "HmacSHA1"));
             byte[] h = mac.doFinal(ByteBuffer.allocate(8).putLong(counter).array());
             int o = h[h.length - 1] & 0x0f;
-            int bin = ((h[o] & 0x7f) << 24) | ((h[o + 1] & 0xff) << 16) | ((h[o + 2] & 0xff) << 8) | (h[o + 3] & 0xff);
+            int bin =
+                    ((h[o] & 0x7f) << 24)
+                            | ((h[o + 1] & 0xff) << 16)
+                            | ((h[o + 2] & 0xff) << 8)
+                            | (h[o + 3] & 0xff);
             return String.format("%06d", bin % 1_000_000);
         } catch (GeneralSecurityException e) {
             throw new IllegalStateException("HmacSHA1 unavailable", e);
         }
     }
 
-    /** Decodes Base32, ignoring spaces, dashes, padding and case (keys are often shown in groups). */
+    /**
+     * Decodes Base32, ignoring spaces, dashes, padding and case (keys are often shown in groups).
+     */
     static byte[] decodeBase32(String s) {
         String clean = s.replaceAll("[\\s=-]", "").toUpperCase(Locale.ROOT);
         if (clean.isEmpty()) {

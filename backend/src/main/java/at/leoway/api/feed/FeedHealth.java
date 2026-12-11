@@ -9,5 +9,4 @@ public record FeedHealth(
         FeedStatus.State state,
         Instant lastSuccessAt,
         Instant lastErrorAt,
-        String lastError) {
-}
+        String lastError) {}

@@ -36,6 +36,11 @@ public class FeedStatusStore {
     }
 
     private static FeedHealth toHealth(FeedStatus status) {
-        return new FeedHealth(status.feedId, status.state, status.lastSuccessAt, status.lastErrorAt, status.lastError);
+        return new FeedHealth(
+                status.feedId,
+                status.state,
+                status.lastSuccessAt,
+                status.lastErrorAt,
+                status.lastError);
     }
 }

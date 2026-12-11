@@ -29,7 +29,10 @@ describe('VerifyPage (#136)', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: VerifyApi, useValue: { verify } },
-        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ token: 'tok' }) } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ token: 'tok' }) } },
+        },
       ],
     });
     const fixture = TestBed.createComponent(VerifyPage);
@@ -90,7 +93,14 @@ describe('VerifyPage (#136)', () => {
         basis: 'TRACK_RECORD',
         delayMinutes: 2,
         actualAt: '2026-12-02T07:54:00+01:00',
-        history: { from: '2026-10-09', to: '2026-12-07', measuredRuns: 14, lateRuns: 7, latePercent: 50, lateAfterMinutes: 3 },
+        history: {
+          from: '2026-10-09',
+          to: '2026-12-07',
+          measuredRuns: 14,
+          lateRuns: 7,
+          latePercent: 50,
+          lateAfterMinutes: 3,
+        },
       }),
     );
     expect(text).toContain('Departure that is often late');
@@ -109,7 +119,9 @@ describe('VerifyPage (#136)', () => {
   it('prints the page', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
     await render(of(base));
-    const button = [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Print'));
+    const button = [...page.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Print'),
+    );
     button!.click();
     expect(print).toHaveBeenCalled();
     expect(button!.closest('.no-print')).not.toBeNull();

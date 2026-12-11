@@ -165,7 +165,9 @@ describe('LeaveByAlarm', () => {
       notificationsOn: false,
     });
 
-    expect(await service.sync(new Date(Date.now() + 60_000).toISOString())).toBe('notificationsDisabled');
+    expect(await service.sync(new Date(Date.now() + 60_000).toISOString())).toBe(
+      'notificationsDisabled',
+    );
     expect(mocks.setAlarm).toHaveBeenCalled();
   });
 });

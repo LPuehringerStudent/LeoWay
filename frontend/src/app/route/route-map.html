@@ -18,8 +18,12 @@
         <ol>
           @for (step of trip(); track $index) {
             <li>
-              <span class="leg-swatch" [class.walk]="step.leg.mode === 'WALK'"
-                [style.border-color]="step.color" aria-hidden="true"></span>
+              <span
+                class="leg-swatch"
+                [class.walk]="step.leg.mode === 'WALK'"
+                [style.border-color]="step.color"
+                aria-hidden="true"
+              ></span>
               <div>
                 <strong>{{ step.label }}</strong>
                 <span>{{ step.leg.from.name }} → {{ step.leg.to.name }}</span>
@@ -42,9 +46,11 @@
         </dl>
         @if (home() && school()) {
           <p>
-            {{ mapped()
-              ? 'The dashed line connects your stops. It is not the bus route.'
-              : 'Stop positions are not available yet. You can still save this route.' }}
+            {{
+              mapped()
+                ? 'The dashed line connects your stops. It is not the bus route.'
+                : 'Stop positions are not available yet. You can still save this route.'
+            }}
           </p>
         }
       </div>

@@ -23,13 +23,17 @@ class FeedHealthResourceTest {
 
     private Response check(String... feedIds) {
         FeedHealthResource resource = new FeedHealthResource();
-        resource.adapters = List.of(feedIds).stream().<FeedAdapter>map(FeedHealthResourceTest::adapter).toList();
-        resource.store = new FeedStatusStore() {
-            @Override
-            public Optional<FeedHealth> find(String feedId) {
-                return Optional.ofNullable(rows.get(feedId));
-            }
-        };
+        resource.adapters =
+                List.of(feedIds).stream()
+                        .<FeedAdapter>map(FeedHealthResourceTest::adapter)
+                        .toList();
+        resource.store =
+                new FeedStatusStore() {
+                    @Override
+                    public Optional<FeedHealth> find(String feedId) {
+                        return Optional.ofNullable(rows.get(feedId));
+                    }
+                };
         resource.clock = Clock.fixed(NOW, ZoneOffset.UTC);
         return resource.check();
     }
@@ -68,7 +72,9 @@ class FeedHealthResourceTest {
 
         assertEquals(503, response.getStatus());
         assertEquals("DOWN", ((Report) response.getEntity()).status());
-        assertEquals(List.of(new FeedState("linz", "STALE"), new FeedState("mvo", "OK")), feeds(response));
+        assertEquals(
+                List.of(new FeedState("linz", "STALE"), new FeedState("mvo", "OK")),
+                feeds(response));
     }
 
     @Test

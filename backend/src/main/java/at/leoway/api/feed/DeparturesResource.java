@@ -29,10 +29,11 @@ import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
 /**
- * The next departures at the watched stops, for the public departure board on Home. Public transport data only, no
- * student data, so it needs no login. Read from what the recorder already stored: it stores every departure when first
- * seen and again whenever its delay or status changes, so the newest row per departure is the current state. No extra
- * request to Linz AG is made; answers are cached for {@link #TTL}.
+ * The next departures at the watched stops, for the public departure board on Home. Public
+ * transport data only, no student data, so it needs no login. Read from what the recorder already
+ * stored: it stores every departure when first seen and again whenever its delay or status changes,
+ * so the newest row per departure is the current state. No extra request to Linz AG is made;
+ * answers are cached for {@link #TTL}.
  */
 @Path("/departures")
 @PermitAll
@@ -41,8 +42,10 @@ import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 public class DeparturesResource {
     static final Duration TTL = Duration.ofSeconds(15);
     static final Duration AHEAD = Duration.ofMinutes(90);
+
     /** A departure stays on the board this long after it should have left. */
     static final Duration GRACE = Duration.ofSeconds(30);
+
     static final int PER_STOP = 6;
 
     /**
@@ -52,21 +55,27 @@ public class DeparturesResource {
      * @param cancelled the feed reported the trip as cancelled
      */
     @Schema(name = "Departure")
-    public record Departure(String line, String bay, OffsetDateTime planned, OffsetDateTime expected,
-            Integer delayMinutes, boolean cancelled) {}
+    public record Departure(
+            String line,
+            String bay,
+            OffsetDateTime planned,
+            OffsetDateTime expected,
+            Integer delayMinutes,
+            boolean cancelled) {}
 
     @Schema(name = "DepartureStop")
     public record Stop(String id, String name, List<Departure> departures) {}
 
-    /** {@code live} is false when the feed is not OK right now; the board then says the data may be old. */
+    /**
+     * {@code live} is false when the feed is not OK right now; the board then says the data may be
+     * old.
+     */
     @Schema(name = "DepartureBoard")
     public record Board(OffsetDateTime updatedAt, boolean live, List<Stop> stops) {}
 
-    @Inject
-    EntityManager em;
+    @Inject EntityManager em;
 
-    @Inject
-    FeedStatusStore status;
+    @Inject FeedStatusStore status;
 
     @ConfigProperty(name = "leoway.feeds.linz-ag.stops", defaultValue = "60501780,60500120")
     List<String> stops;
@@ -84,10 +93,15 @@ public class DeparturesResource {
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
-    @Operation(summary = "Next departures at the watched stops",
-            description = "Up to six departures per stop in the next 90 minutes, soonest expected first, from the "
-                    + "Linz AG feed LeoWay already records. Times in Vienna time. Public, no login.")
-    @APIResponse(responseCode = "200", description = "The board; stops without departures have an empty list")
+    @Operation(
+            summary = "Next departures at the watched stops",
+            description =
+                    "Up to six departures per stop in the next 90 minutes, soonest expected first,"
+                            + " from the Linz AG feed LeoWay already records. Times in Vienna time."
+                            + " Public, no login.")
+    @APIResponse(
+            responseCode = "200",
+            description = "The board; stops without departures have an empty list")
     public Board board() {
         Instant now = clock.instant();
         synchronized (this) {
@@ -104,17 +118,19 @@ public class DeparturesResource {
     @jakarta.transaction.Transactional
     Board load(Instant now) {
         @SuppressWarnings("unchecked")
-        List<Object[]> rows = em.createNativeQuery("""
-                SELECT DISTINCT ON (trip_id, stop_id, coalesce(bay, ''))
-                       line, stop_id, bay, planned_at, reported_delay, trip_status
-                FROM delay_record
-                WHERE source = 'linz-ag' AND stop_id IN (:stops) AND planned_at BETWEEN :from AND :to
-                ORDER BY trip_id, stop_id, coalesce(bay, ''), collected_at DESC, id DESC
-                """)
-                .setParameter("stops", stops)
-                .setParameter("from", Timestamp.from(now.minus(Duration.ofMinutes(30))))
-                .setParameter("to", Timestamp.from(now.plus(AHEAD)))
-                .getResultList();
+        List<Object[]> rows =
+                em.createNativeQuery(
+                                """
+                                SELECT DISTINCT ON (trip_id, stop_id, coalesce(bay, ''))
+                                       line, stop_id, bay, planned_at, reported_delay, trip_status
+                                FROM delay_record
+                                WHERE source = 'linz-ag' AND stop_id IN (:stops) AND planned_at BETWEEN :from AND :to
+                                ORDER BY trip_id, stop_id, coalesce(bay, ''), collected_at DESC, id DESC
+                                """)
+                        .setParameter("stops", stops)
+                        .setParameter("from", Timestamp.from(now.minus(Duration.ofMinutes(30))))
+                        .setParameter("to", Timestamp.from(now.plus(AHEAD)))
+                        .getResultList();
 
         Map<String, List<Departure>> byStop = new LinkedHashMap<>();
         stops.forEach(id -> byStop.put(id, new ArrayList<>()));
@@ -126,22 +142,46 @@ public class DeparturesResource {
             String bay = (String) r[2];
             Instant planned = instant(r[3]);
             Integer delay = r[4] == null ? null : ((Number) r[4]).intValue();
-            boolean cancelled = r[5] != null && ((String) r[5]).toUpperCase(java.util.Locale.ROOT).contains("CANCEL");
+            boolean cancelled =
+                    r[5] != null
+                            && ((String) r[5])
+                                    .toUpperCase(java.util.Locale.ROOT)
+                                    .contains("CANCEL");
             Instant expected = planned.plusSeconds(60L * (delay == null ? 0 : delay));
             if (expected.isBefore(now.minus(GRACE))) continue;
             if (!seen.add(stop + "|" + line + "|" + bay + "|" + planned)) continue;
             byStop.computeIfAbsent(stop, k -> new ArrayList<>())
-                    .add(new Departure(line, bay, vienna(planned), vienna(expected), delay, cancelled));
+                    .add(
+                            new Departure(
+                                    line,
+                                    bay,
+                                    vienna(planned),
+                                    vienna(expected),
+                                    delay,
+                                    cancelled));
         }
-        List<Stop> result = byStop.entrySet().stream()
-                .map(e -> new Stop(e.getKey(), WatchedStops.name(e.getKey()), e.getValue().stream()
-                        .sorted(Comparator.comparing(Departure::expected).thenComparing(Departure::line))
-                        .limit(PER_STOP).toList()))
-                .toList();
-        boolean live = status.find(LinzAgAdapter.ID)
-                .map(h -> h.state() == at.leoway.api.domain.FeedStatus.State.OK && h.lastSuccessAt() != null
-                        && Duration.between(h.lastSuccessAt(), now).compareTo(FeedPoller.STALE_AFTER) <= 0)
-                .orElse(false);
+        List<Stop> result =
+                byStop.entrySet().stream()
+                        .map(e ->
+                                new Stop(
+                                        e.getKey(),
+                                        WatchedStops.name(e.getKey()),
+                                        e.getValue().stream()
+                                                .sorted(
+                                                        Comparator.comparing(Departure::expected)
+                                                                .thenComparing(Departure::line))
+                                                .limit(PER_STOP)
+                                                .toList()))
+                        .toList();
+        boolean live =
+                status.find(LinzAgAdapter.ID)
+                        .map(h ->
+                                h.state() == at.leoway.api.domain.FeedStatus.State.OK
+                                        && h.lastSuccessAt() != null
+                                        && Duration.between(h.lastSuccessAt(), now)
+                                                        .compareTo(FeedPoller.STALE_AFTER)
+                                                <= 0)
+                        .orElse(false);
         return new Board(vienna(now), live, result);
     }
 

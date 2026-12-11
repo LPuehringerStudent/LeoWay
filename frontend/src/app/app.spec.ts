@@ -11,31 +11,60 @@ import { ConnectPage } from './connect/connect-page';
 class AdminStub {}
 
 describe('Admin navigation', () => {
-  it.each([true, false, null])('shows Admin and Settings for the right sessions (%s)', admin => {
-    TestBed.configureTestingModule({ providers: [
-      provideRouter([]),
-      { provide: ApiHealth, useValue: { status: of('Ready') } },
-      { provide: Session, useValue: { me: signal(admin === null ? null : { username: 'test', admin }), refresh: vi.fn() } },
-    ] });
+  it.each([true, false, null])('shows Admin and Settings for the right sessions (%s)', (admin) => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: ApiHealth, useValue: { status: of('Ready') } },
+        {
+          provide: Session,
+          useValue: {
+            me: signal(admin === null ? null : { username: 'test', admin }),
+            refresh: vi.fn(),
+          },
+        },
+      ],
+    });
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(a => a.textContent?.trim());
+    const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(
+      (a) => a.textContent?.trim(),
+    );
     expect(links).toEqual([
-      'Home', ...(admin ? ['Admin'] : []), 'Route', 'Statistics',
-      ...(admin !== null ? ['Settings'] : []), 'Privacy',
+      'Home',
+      ...(admin ? ['Admin'] : []),
+      'Route',
+      'Statistics',
+      ...(admin !== null ? ['Settings'] : []),
+      'Privacy',
     ]);
-    expect(!!(fixture.nativeElement as HTMLElement).querySelector('button.logout')).toBe(admin !== null);
+    expect(!!(fixture.nativeElement as HTMLElement).querySelector('button.logout')).toBe(
+      admin !== null,
+    );
   });
 
   it('lets an administrator log out from the header and returns to WebUntis login', async () => {
-    const me = signal<{ username: string; admin: boolean } | null>({ username: 'admin', admin: true });
+    const me = signal<{ username: string; admin: boolean } | null>({
+      username: 'admin',
+      admin: true,
+    });
     let finish!: () => void;
-    const logout = vi.fn(() => new Promise<void>(resolve => { finish = () => { me.set(null); resolve(); }; }));
-    TestBed.configureTestingModule({ providers: [
-      provideRouter([]),
-      { provide: ApiHealth, useValue: { status: of('Ready') } },
-      { provide: Session, useValue: { me, refresh: vi.fn(), logout } },
-    ] });
+    const logout = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = () => {
+            me.set(null);
+            resolve();
+          };
+        }),
+    );
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: ApiHealth, useValue: { status: of('Ready') } },
+        { provide: Session, useValue: { me, refresh: vi.fn(), logout } },
+      ],
+    });
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
@@ -49,18 +78,38 @@ describe('Admin navigation', () => {
     finish();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(navigate).toHaveBeenCalledWith('/connect', { replaceUrl: true, state: { returningUser: true } });
+    expect(navigate).toHaveBeenCalledWith('/connect', {
+      replaceUrl: true,
+      state: { returningUser: true },
+    });
     expect(page.querySelector('button.logout')).toBeNull();
     expect(page.querySelector('a[href="/admin/feeds"]')).toBeNull();
   });
 
   it('renders the login form immediately after logout using actual router navigation', async () => {
-    const me = signal<{ username: string; admin: boolean } | null>({ username: 'admin', admin: true });
-    TestBed.configureTestingModule({ providers: [
-      provideRouter([{ path: 'admin/feeds', component: AdminStub }, { path: 'connect', component: ConnectPage }]),
-      { provide: ApiHealth, useValue: { status: of('Ready') } },
-      { provide: Session, useValue: { me, refresh: vi.fn(), logout: async () => { me.set(null); } } },
-    ] });
+    const me = signal<{ username: string; admin: boolean } | null>({
+      username: 'admin',
+      admin: true,
+    });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: 'admin/feeds', component: AdminStub },
+          { path: 'connect', component: ConnectPage },
+        ]),
+        { provide: ApiHealth, useValue: { status: of('Ready') } },
+        {
+          provide: Session,
+          useValue: {
+            me,
+            refresh: vi.fn(),
+            logout: async () => {
+              me.set(null);
+            },
+          },
+        },
+      ],
+    });
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();

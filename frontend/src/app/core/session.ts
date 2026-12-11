@@ -39,7 +39,9 @@ export class Session {
 
   async login(username: string, accessKey: string): Promise<LoginResult> {
     try {
-      await firstValueFrom(this.api.postForm('/j_security_check', { j_username: username, j_password: accessKey }));
+      await firstValueFrom(
+        this.api.postForm('/j_security_check', { j_username: username, j_password: accessKey }),
+      );
       await this.refresh();
       return 'ok';
     } catch (e) {

@@ -16,7 +16,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** The public departure board on Home: newest state per departure, soonest expected first, no login. */
+/**
+ * The public departure board on Home: newest state per departure, soonest expected first, no login.
+ */
 @QuarkusTest
 class DeparturesResourceTest {
     private static final String API = "/api/departures";
@@ -27,35 +29,39 @@ class DeparturesResourceTest {
     @BeforeEach
     void seed() {
         resource.useClock(Clock.fixed(NOW, ZoneOffset.UTC));
-        QuarkusTransaction.requiringNew().run(() -> {
-            // 19 at 07:33: first seen on time, then 4 min late. Only the newest row counts.
-            record("a", "19", "60501780", "06:33", 0, null, 600);
-            record("a", "19", "60501780", "06:33", 4, null, 60);
-            // 3 at 07:31, no real-time data: timetable only.
-            record("b", "3", "60501780", "06:31", null, null, 300);
-            // Left already: planned 07:20, 2 min late.
-            record("c", "19", "60501780", "06:20", 2, null, 300);
-            // Cancelled.
-            record("d", "11", "60500120", "06:40", null, "TRIP_CANCELLED", 300);
-            // Same departure under a second trip id (#77): shown once.
-            record("e", "11", "60500120", "06:45", 1, null, 120);
-            record("e2", "11", "60500120", "06:45", 1, null, 60);
-            // Too far ahead.
-            record("f", "3", "60500120", "09:00", 0, null, 60);
-            // Another stop LeoWay doesn't watch.
-            record("g", "3", "60999999", "06:35", 0, null, 60);
-        });
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    // 19 at 07:33: first seen on time, then 4 min late. Only the newest row counts.
+                    record("a", "19", "60501780", "06:33", 0, null, 600);
+                    record("a", "19", "60501780", "06:33", 4, null, 60);
+                    // 3 at 07:31, no real-time data: timetable only.
+                    record("b", "3", "60501780", "06:31", null, null, 300);
+                    // Left already: planned 07:20, 2 min late.
+                    record("c", "19", "60501780", "06:20", 2, null, 300);
+                    // Cancelled.
+                    record("d", "11", "60500120", "06:40", null, "TRIP_CANCELLED", 300);
+                    // Same departure under a second trip id (#77): shown once.
+                    record("e", "11", "60500120", "06:45", 1, null, 120);
+                    record("e2", "11", "60500120", "06:45", 1, null, 60);
+                    // Too far ahead.
+                    record("f", "3", "60500120", "09:00", 0, null, 60);
+                    // Another stop LeoWay doesn't watch.
+                    record("g", "3", "60999999", "06:35", 0, null, 60);
+                });
     }
 
     @AfterEach
     void clean() {
         resource.useClock(Clock.systemUTC());
-        QuarkusTransaction.requiringNew().run(() -> DelayRecord.delete("tripId like 'departures-test-%'"));
+        QuarkusTransaction.requiringNew()
+                .run(() -> DelayRecord.delete("tripId like 'departures-test-%'"));
     }
 
     @Test
     void showsTheNewestStateSoonestFirstWithoutLogin() {
-        given().get(API).then().statusCode(200)
+        given().get(API)
+                .then()
+                .statusCode(200)
                 .body("updatedAt", startsWith("2026-12-09T07:30"))
                 .body("stops.id", contains("60501780", "60500120"))
                 .body("stops[0].name", equalTo("Limesstraße"))
@@ -82,7 +88,13 @@ class DeparturesResourceTest {
         given().get(API).then().statusCode(200).body("live", equalTo(false));
     }
 
-    private static void record(String id, String line, String stop, String utcTime, Integer delay, String tripStatus,
+    private static void record(
+            String id,
+            String line,
+            String stop,
+            String utcTime,
+            Integer delay,
+            String tripStatus,
             long secondsBefore) {
         DelayRecord row = new DelayRecord();
         row.tripId = "departures-test-" + id;

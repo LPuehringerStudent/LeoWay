@@ -7,8 +7,7 @@ import java.time.Clock;
 /** Lets tests in other packages reset {@link LinzAgTrips} and read the trip fixture. */
 @ApplicationScoped
 public class LinzAgTripsAccess {
-    @Inject
-    LinzAgTrips trips;
+    @Inject LinzAgTrips trips;
 
     public void reset(Clock clock) {
         trips.clearCache();

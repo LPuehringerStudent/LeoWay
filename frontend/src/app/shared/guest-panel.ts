@@ -34,9 +34,21 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
   styles: `
-    :host { display: block; }
-    .guest__kicker { font-family: var(--display); font-weight: 700; font-size: var(--step-1); color: var(--muted); margin-bottom: var(--space-2); }
-    .guest__example { margin: 0; background: var(--surface); min-width: 0; }
+    :host {
+      display: block;
+    }
+    .guest__kicker {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: var(--step-1);
+      color: var(--muted);
+      margin-bottom: var(--space-2);
+    }
+    .guest__example {
+      margin: 0;
+      background: var(--surface);
+      min-width: 0;
+    }
   `,
 })
 export class GuestPanel {

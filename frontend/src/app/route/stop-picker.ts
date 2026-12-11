@@ -118,9 +118,15 @@ export class StopPicker implements OnInit {
     this.near.set(null);
     this.open.set(false);
     this.results.set([]);
-    const stop: Stop = { id: option.id, name: option.name, latitude: option.latitude, longitude: option.longitude };
+    const stop: Stop = {
+      id: option.id,
+      name: option.name,
+      latitude: option.latitude,
+      longitude: option.longitude,
+    };
     this.selectedChange.emit(stop);
-    if (option.kind === 'NEARBY' && option.walkMinutes !== undefined) this.walkSuggested.emit(option.walkMinutes);
+    if (option.kind === 'NEARBY' && option.walkMinutes !== undefined)
+      this.walkSuggested.emit(option.walkMinutes);
   }
 
   /** Lists the stops near a picked address. The address stays in this component only, never saved (L02). */
@@ -142,7 +148,9 @@ export class StopPicker implements OnInit {
           this.results.set(stops.map(fromNearby));
           this.active.set(stops.length ? 0 : -1);
           this.open.set(true);
-          this.message.set(stops.length ? '' : 'No stop within 20 minutes on foot. Search a stop by name.');
+          this.message.set(
+            stops.length ? '' : 'No stop within 20 minutes on foot. Search a stop by name.',
+          );
         },
         error: () => {
           if (this.near() !== address.name) return;

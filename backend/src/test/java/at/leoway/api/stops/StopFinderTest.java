@@ -28,11 +28,23 @@ class StopFinderTest {
         finder.baseUrl = fake.baseUrl();
         finder.cacheTtl = Duration.ofDays(1);
         finder.minGap = Duration.ofSeconds(2);
-        finder.useClock(new Clock() {
-            @Override public ZoneOffset getZone() { return ZoneOffset.UTC; }
-            @Override public Clock withZone(java.time.ZoneId zone) { return this; }
-            @Override public Instant instant() { return now; }
-        });
+        finder.useClock(
+                new Clock() {
+                    @Override
+                    public ZoneOffset getZone() {
+                        return ZoneOffset.UTC;
+                    }
+
+                    @Override
+                    public Clock withZone(java.time.ZoneId zone) {
+                        return this;
+                    }
+
+                    @Override
+                    public Instant instant() {
+                        return now;
+                    }
+                });
     }
 
     @AfterEach
@@ -43,19 +55,37 @@ class StopFinderTest {
     @Test
     void parsesOneMatchAsObjectAndSeveralAsArray() throws Exception {
         ObjectMapper json = new ObjectMapper();
-        assertEquals(List.of(new Stop("60500120", "Leonding, Meixnerkreuzung", 48.262799, 14.258649)),
-                LinzAgStops.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-one.json"))));
-        assertEquals(List.of("60501810", "60502210", "60508077"),
-                LinzAgStops.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-many.json")))
-                        .stream().map(Stop::id).toList());
-        assertEquals(List.of(),
-                LinzAgStops.parse(json.readTree(getClass().getResourceAsStream("/linz-ag/stopfinder-none.json"))));
+        assertEquals(
+                List.of(new Stop("60500120", "Leonding, Meixnerkreuzung", 48.262799, 14.258649)),
+                LinzAgStops.parse(
+                        json.readTree(
+                                getClass().getResourceAsStream("/linz-ag/stopfinder-one.json"))));
+        assertEquals(
+                List.of("60501810", "60502210", "60508077"),
+                LinzAgStops.parse(
+                                json.readTree(
+                                        getClass()
+                                                .getResourceAsStream(
+                                                        "/linz-ag/stopfinder-many.json")))
+                        .stream()
+                        .map(Stop::id)
+                        .toList());
+        assertEquals(
+                List.of(),
+                LinzAgStops.parse(
+                        json.readTree(
+                                getClass().getResourceAsStream("/linz-ag/stopfinder-none.json"))));
     }
 
     @Test
     void missingOrInvalidCoordinatesDoNotHideAStop() throws Exception {
         for (String coords : List.of("", "bad,coords", "NaN,48", "181,48")) {
-            var body = new ObjectMapper().readTree("{\"stopFinder\":{\"points\":[{\"anyType\":\"stop\",\"name\":\"Test\",\"ref\":{\"id\":\"1\",\"coords\":\"" + coords + "\"}}]}}");
+            var body =
+                    new ObjectMapper()
+                            .readTree(
+                                    "{\"stopFinder\":{\"points\":[{\"anyType\":\"stop\",\"name\":\"Test\",\"ref\":{\"id\":\"1\",\"coords\":\""
+                                            + coords
+                                            + "\"}}]}}");
             assertEquals(List.of(new Stop("1", "Test", null, null)), LinzAgStops.parse(body));
         }
     }
@@ -63,7 +93,8 @@ class StopFinderTest {
     @Test
     void spacesUncachedRequestsButServesCachedOnes() throws Exception {
         finder.search("auwiesen");
-        StopFinder.Busy busy = assertThrows(StopFinder.Busy.class, () -> finder.search("meixnerkr"));
+        StopFinder.Busy busy =
+                assertThrows(StopFinder.Busy.class, () -> finder.search("meixnerkr"));
         assertEquals(Duration.ofSeconds(2), busy.retryAfter);
         assertEquals(3, finder.search("Auwiesen").size(), "cached, so not limited");
 

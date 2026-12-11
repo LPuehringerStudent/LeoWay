@@ -1,6 +1,9 @@
 package at.leoway.api.stops;
 
-/** Names of the stops the delay recorder watches, so records and statistics can show a name instead of an id. */
+/**
+ * Names of the stops the delay recorder watches, so records and statistics can show a name instead
+ * of an id.
+ */
 public final class WatchedStops {
     private WatchedStops() {}
 

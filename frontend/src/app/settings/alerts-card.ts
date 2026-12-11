@@ -70,7 +70,9 @@ export class AlertsCard implements OnInit {
       kind,
       async () => {
         this.state(kind).channel.set(await firstValueFrom(this.api.test(kind)));
-        this.state(kind).message.set(kind === 'discord' ? 'Test message sent to Discord.' : 'Test email sent.');
+        this.state(kind).message.set(
+          kind === 'discord' ? 'Test message sent to Discord.' : 'Test email sent.',
+        );
       },
       true,
     );
@@ -80,7 +82,9 @@ export class AlertsCard implements OnInit {
     await this.run(kind, async () => {
       await firstValueFrom(this.api.remove(kind));
       this.state(kind).channel.set(null);
-      this.state(kind).message.set(kind === 'discord' ? 'Discord alerts removed.' : 'Email alerts removed.');
+      this.state(kind).message.set(
+        kind === 'discord' ? 'Discord alerts removed.' : 'Email alerts removed.',
+      );
     });
   }
 
@@ -121,7 +125,12 @@ export function errorText(e: unknown, channel: Kind): string {
   switch (e.status) {
     case 400:
     case 409:
-      return fromServer ?? (discord ? 'Discord did not accept this webhook URL.' : 'The mail server did not accept this address.');
+      return (
+        fromServer ??
+        (discord
+          ? 'Discord did not accept this webhook URL.'
+          : 'The mail server did not accept this address.')
+      );
     case 429:
       return `Wait ${e.headers.get('Retry-After') ?? 'a few'} seconds before sending another test ${discord ? 'message' : 'email'}.`;
     case 503:

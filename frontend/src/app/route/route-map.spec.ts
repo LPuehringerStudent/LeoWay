@@ -81,8 +81,12 @@ describe('RouteMap', () => {
       request.flush({ legs: [] }, { status, statusText: status === 200 ? 'OK' : 'Unavailable' });
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('The dashed line connects your stops');
-      expect(fixture.nativeElement.querySelector('.map-caption dl').textContent).toContain(home.name);
-      expect(fixture.nativeElement.querySelector('.map-caption dl').textContent).toContain(school.name);
+      expect(fixture.nativeElement.querySelector('.map-caption dl').textContent).toContain(
+        home.name,
+      );
+      expect(fixture.nativeElement.querySelector('.map-caption dl').textContent).toContain(
+        school.name,
+      );
       expect(fixture.nativeElement.querySelector('.trip-legend')).toBeNull();
     },
   );

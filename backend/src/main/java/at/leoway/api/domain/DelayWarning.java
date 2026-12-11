@@ -8,8 +8,9 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 
 /**
- * A student's current delay warning for the next first lesson (#63, F03). One row per student; {@code resolvedAt}
- * is set when the connection is back in time. The alternative fields are all null if there is no alternative.
+ * A student's current delay warning for the next first lesson (#63, F03). One row per student;
+ * {@code resolvedAt} is set when the connection is back in time. The alternative fields are all
+ * null if there is no alternative.
  */
 @Entity
 @Table(name = "delay_warning")

@@ -3,10 +3,14 @@
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero__copy">
       <h1 id="hero-heading">Know when to leave for school</h1>
-      <p class="lead">LeoWay reads your first lesson from WebUntis, watches the buses and trams to HTL Leonding live
-        and tells you the minute to leave home.</p>
+      <p class="lead"
+        >LeoWay reads your first lesson from WebUntis, watches the buses and trams to HTL Leonding
+        live and tells you the minute to leave home.</p
+      >
       <a class="btn btn--amber" routerLink="/connect">Connect WebUntis</a>
-      <p class="hero__note">For HTL Leonding students. You log in with a WebUntis access key, never your password.</p>
+      <p class="hero__note"
+        >For HTL Leonding students. You log in with a WebUntis access key, never your password.</p
+      >
     </div>
     <app-departure-board class="hero__board" title="Live at the school stops" [perStop]="5" />
   </section>
@@ -43,8 +47,10 @@
         </ul>
       </div>
     </div>
-    <p class="trust__key">Your access key is stored encrypted and never written to logs.
-      <a routerLink="/privacy">Read the full privacy notes</a></p>
+    <p class="trust__key"
+      >Your access key is stored encrypted and never written to logs.
+      <a routerLink="/privacy">Read the full privacy notes</a></p
+    >
   </section>
 
   <!-- 5. Data sources and the closing action. -->
@@ -58,18 +64,26 @@
         <h3><a href="https://www.linzag.at/">Linz AG</a></h3>
         <p>Live departures and delays at Limesstraße and Meixnerkreuzung.</p>
         <p class="feed" role="status">
-          <span [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()" aria-hidden="true"></span>
+          <span
+            [class]="'feed__dot feed__dot--' + (feed() ?? 'checking').toLowerCase()"
+            aria-hidden="true"
+          ></span>
           {{ feedText(feed()) }}
         </p>
       </li>
       <li>
         <h3><a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich</a></h3>
-        <p>Timetables of every bus, tram and train, planned on our own server. Data source: Mobilitätsverbünde
-          Österreich OG.</p>
+        <p
+          >Timetables of every bus, tram and train, planned on our own server. Data source:
+          Mobilitätsverbünde Österreich OG.</p
+        >
       </li>
       <li>
         <h3><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></h3>
-        <p>Streets and footpaths for walking times, and the route map. © OpenStreetMap contributors.</p>
+        <p
+          >Streets and footpaths for walking times, and the route map. © OpenStreetMap
+          contributors.</p
+        >
       </li>
     </ul>
     <div class="closing board">

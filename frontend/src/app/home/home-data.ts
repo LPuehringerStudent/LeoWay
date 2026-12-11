@@ -119,5 +119,7 @@ export function alarmTarget(data: HomeData): string | null | undefined {
   if (l.leaveAt) return l.leaveAt;
   // Only answers that really mean "nothing to wake up for" cancel; a missing connection or a stale WebUntis key
   // keeps the last alarm.
-  return l.status === 'NO_LESSON' || l.status === 'NO_ROUTE' || l.status === 'NOT_CONNECTED' ? null : undefined;
+  return l.status === 'NO_LESSON' || l.status === 'NO_ROUTE' || l.status === 'NOT_CONNECTED'
+    ? null
+    : undefined;
 }

@@ -29,27 +29,36 @@ import org.eclipse.microprofile.openapi.annotations.responses.APIResponse;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
 /**
- * The student's lateness entries from WebUntis, each with the connection that morning and its recorded delay (#121).
- * Only the student's own entries (S02); another student's entry looks missing (404). Times in Vienna time.
+ * The student's lateness entries from WebUntis, each with the connection that morning and its
+ * recorded delay (#121). Only the student's own entries (S02); another student's entry looks
+ * missing (404). Times in Vienna time.
  */
 @Path("/me/lateness")
 @RolesAllowed(Roles.STUDENT)
 @ApplicationScoped
-@Tag(name = "Lateness", description = "My lateness entries matched with recorded delays (base for F07, F12).")
+@Tag(
+        name = "Lateness",
+        description = "My lateness entries matched with recorded delays (base for F07, F12).")
 public class LatenessResource {
     static final int DAYS = 30;
 
     /**
-     * @param stopId the stop where the delay was recorded: the school stop, or the home stop if the school stop is
-     *     not watched
+     * @param stopId the stop where the delay was recorded: the school stop, or the home stop if the
+     *     school stop is not watched
      * @param atSchool true if recorded at the school stop (arrival side), false at the home stop
      * @param delayMinutes last recorded delay; null if the departure had no real-time data
      * @param source PREDICTION with real-time data, TIMETABLE without (U03)
      * @param cancelled the trip was reported cancelled
      */
     @Schema(name = "LatenessConnection")
-    public record Connection(String line, String stopId, boolean atSchool, OffsetDateTime plannedAt,
-            Integer delayMinutes, LeaveBy.Source source, boolean cancelled) {}
+    public record Connection(
+            String line,
+            String stopId,
+            boolean atSchool,
+            OffsetDateTime plannedAt,
+            Integer delayMinutes,
+            LeaveBy.Source source,
+            boolean cancelled) {}
 
     /** The entry's live appeal (#136): drafted, not revoked, not expired. */
     @Schema(name = "LatenessAppeal")
@@ -57,26 +66,31 @@ public class LatenessResource {
 
     /**
      * @param connection null if no recorded connection matches (nothing is guessed)
-     * @param appealable a delay, a cancellation or the departure's track record explains this lateness, so an appeal
-     *     can be drafted (F07, #10)
+     * @param appealable a delay, a cancellation or the departure's track record explains this
+     *     lateness, so an appeal can be drafted (F07, #10)
      * @param appealBasis which of the three an appeal would rest on; null if not appealable
      * @param appeal the live appeal for this entry, or null
      */
     @Schema(name = "LatenessEntry")
-    public record Entry(long id, LocalDate date, OffsetDateTime lessonStart, OffsetDateTime arrivedAt,
-            int minutesLate, Connection connection, boolean appealable, AppealRules.Kind appealBasis, Appeal appeal) {}
+    public record Entry(
+            long id,
+            LocalDate date,
+            OffsetDateTime lessonStart,
+            OffsetDateTime arrivedAt,
+            int minutesLate,
+            Connection connection,
+            boolean appealable,
+            AppealRules.Kind appealBasis,
+            Appeal appeal) {}
 
     @Schema(name = "LatenessList")
     public record Result(int days, boolean hasRoute, List<Entry> entries) {}
 
-    @Inject
-    CurrentStudent current;
+    @Inject CurrentStudent current;
 
-    @Inject
-    AppealService appeals;
+    @Inject AppealService appeals;
 
-    @Inject
-    AppealEvidence evidence;
+    @Inject AppealEvidence evidence;
 
     private Clock clock = Clock.systemUTC();
 
@@ -85,19 +99,26 @@ public class LatenessResource {
     }
 
     @GET
-    @Operation(summary = "My lateness entries of the last 30 days, newest first",
-            description = "Each entry is matched with the last trip of the student's first saved route that was "
-                    + "planned to arrive in time, and its last recorded delay.")
+    @Operation(
+            summary = "My lateness entries of the last 30 days, newest first",
+            description =
+                    "Each entry is matched with the last trip of the student's first saved route"
+                            + " that was planned to arrive in time, and its last recorded delay.")
     @APIResponse(responseCode = "200", description = "The entries; empty if there are none")
     public Result list() {
         long id = current.id();
         LocalDate today = clock.instant().atZone(LeaveBy.VIENNA).toLocalDate();
-        List<LatenessEntry> entries = LatenessEntry.<LatenessEntry>find(
-                "studentId = ?1 and lessonDate >= ?2 order by lessonDate desc, startAt desc",
-                id, today.minusDays(DAYS)).list();
+        List<LatenessEntry> entries =
+                LatenessEntry.<LatenessEntry>find(
+                                "studentId = ?1 and lessonDate >= ?2 order by lessonDate desc,"
+                                        + " startAt desc",
+                                id,
+                                today.minusDays(DAYS))
+                        .list();
         SavedRoute route = route(id);
         AppealEvidence.Memo memo = new AppealEvidence.Memo();
-        return new Result(DAYS, route != null, entries.stream().map(e -> entry(e, route, memo)).toList());
+        return new Result(
+                DAYS, route != null, entries.stream().map(e -> entry(e, route, memo)).toList());
     }
 
     @GET
@@ -114,13 +135,19 @@ public class LatenessResource {
 
     @POST
     @Path("/{id}/appeal")
-    @Operation(summary = "Draft a delay appeal for one of my lateness entries (F07)",
-            description = "Creates a new verification link and returns the email draft. Drafting again revokes the "
-                    + "entry's previous link, so each entry has at most one working link.")
+    @Operation(
+            summary = "Draft a delay appeal for one of my lateness entries (F07)",
+            description =
+                    "Creates a new verification link and returns the email draft. Drafting again"
+                            + " revokes the entry's previous link, so each entry has at most one"
+                            + " working link.")
     @APIResponse(responseCode = "200", description = "The draft with the new verification link")
     @APIResponse(responseCode = "404", description = "No such entry of this student")
-    @APIResponse(responseCode = "409", description = "Nothing explains this lateness entry, or another draft for it "
-            + "was made at the same moment")
+    @APIResponse(
+            responseCode = "409",
+            description =
+                    "Nothing explains this lateness entry, or another draft for it "
+                            + "was made at the same moment")
     public AppealService.Draft appeal(@PathParam("id") long entryId) {
         LatenessEntry e = LatenessEntry.findById(entryId);
         // Another student's entry and a missing one look the same (S02).
@@ -128,18 +155,28 @@ public class LatenessResource {
         return appeals.draft(e);
     }
 
-    /** The student's first saved route, the one lateness entries are matched against; null if there is none. */
+    /**
+     * The student's first saved route, the one lateness entries are matched against; null if there
+     * is none.
+     */
     public static SavedRoute route(long studentId) {
         return SavedRoute.<SavedRoute>find("studentId = ?1 order by id", studentId).firstResult();
     }
 
-    /** The connection that morning for {@code e}, as in the list; empty without a route or a recorded trip. */
+    /**
+     * The connection that morning for {@code e}, as in the list; empty without a route or a
+     * recorded trip.
+     */
     public static Optional<LatenessMatch.Match> match(LatenessEntry e, SavedRoute route) {
         if (route == null) return Optional.empty();
-        List<DelayRecord> rows = DelayRecord.<DelayRecord>find(
-                "serviceDate = ?1 and stopId in ?2", e.lessonDate,
-                List.of(route.homeStopId, route.schoolStopId)).list();
-        return LatenessMatch.match(rows, route.homeStopId, route.schoolStopId, route.walkToSchoolMinutes, e.startAt);
+        List<DelayRecord> rows =
+                DelayRecord.<DelayRecord>find(
+                                "serviceDate = ?1 and stopId in ?2",
+                                e.lessonDate,
+                                List.of(route.homeStopId, route.schoolStopId))
+                        .list();
+        return LatenessMatch.match(
+                rows, route.homeStopId, route.schoolStopId, route.walkToSchoolMinutes, e.startAt);
     }
 
     public static int minutesLate(LatenessEntry e) {
@@ -150,20 +187,39 @@ public class LatenessResource {
         int minutes = minutesLate(e);
         Optional<LatenessMatch.Match> match = match(e, route);
         DelayAppeal live = appeals.live(e.id);
-        // A live appeal already stores its basis, so only entries without one run the evidence check.
-        AppealRules.Kind basis = live != null ? AppealRules.Kind.valueOf(live.kind)
-                : match.flatMap(m -> evidence.of(e, m, memo)).map(AppealRules.Evidence::kind).orElse(null);
-        return new Entry(e.id, e.lessonDate, vienna(e.startAt), vienna(e.endAt), minutes,
+        // A live appeal already stores its basis, so only entries without one run the evidence
+        // check.
+        AppealRules.Kind basis =
+                live != null
+                        ? AppealRules.Kind.valueOf(live.kind)
+                        : match.flatMap(m -> evidence.of(e, m, memo))
+                                .map(AppealRules.Evidence::kind)
+                                .orElse(null);
+        return new Entry(
+                e.id,
+                e.lessonDate,
+                vienna(e.startAt),
+                vienna(e.endAt),
+                minutes,
                 match.map(LatenessResource::connection).orElse(null),
-                basis != null, basis,
-                live == null ? null : new Appeal(live.id, vienna(live.createdAt), vienna(live.expiresAt)));
+                basis != null,
+                basis,
+                live == null
+                        ? null
+                        : new Appeal(live.id, vienna(live.createdAt), vienna(live.expiresAt)));
     }
 
     private static Connection connection(LatenessMatch.Match m) {
         DelayRecord r = m.row();
         boolean cancelled = AppealRules.cancelled(r);
-        return new Connection(r.line, r.stopId, m.atSchool(), vienna(r.plannedAt), r.reportedDelay,
-                r.reportedDelay == null ? LeaveBy.Source.TIMETABLE : LeaveBy.Source.PREDICTION, cancelled);
+        return new Connection(
+                r.line,
+                r.stopId,
+                m.atSchool(),
+                vienna(r.plannedAt),
+                r.reportedDelay,
+                r.reportedDelay == null ? LeaveBy.Source.TIMETABLE : LeaveBy.Source.PREDICTION,
+                cancelled);
     }
 
     public static OffsetDateTime vienna(Instant t) {

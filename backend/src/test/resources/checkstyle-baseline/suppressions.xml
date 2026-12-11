@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!-- Fixture for CheckstyleBaselineTest. -->
+<suppressions>
+    <suppress checks="ParameterName" files="src[\\/]Dirty\.java$"/>
+    <suppress checks="ParameterName|NeedBraces" files="src[\\/]Dirty\.java$"/>
+    <suppress checks="ParameterName" files="src[\\/]Clean\.java$"/>
+    <suppress checks="ParameterName" files="src[\\/]Missing\.java$"/>
+</suppressions>

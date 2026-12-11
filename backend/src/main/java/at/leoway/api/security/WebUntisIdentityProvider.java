@@ -21,18 +21,19 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
 /**
- * Login with the WebUntis username and access key (decision on #20). LeoWay has no passwords of its own.
+ * Login with the WebUntis username and access key (decision on #20). LeoWay has no passwords of its
+ * own.
  *
- * <p>Students: the key is checked with a real WebUntis login; on the first login the account is created and the
- * key stored encrypted, which also connects WebUntis (F01). Later logins refresh the stored key.
- * Administrators keep their own student features and also receive the admin role.
+ * <p>Students: the key is checked with a real WebUntis login; on the first login the account is
+ * created and the key stored encrypted, which also connects WebUntis (F01). Later logins refresh
+ * the stored key. Administrators keep their own student features and also receive the admin role.
  */
 @ApplicationScoped
-public class WebUntisIdentityProvider implements IdentityProvider<UsernamePasswordAuthenticationRequest> {
+public class WebUntisIdentityProvider
+        implements IdentityProvider<UsernamePasswordAuthenticationRequest> {
     private static final Logger LOG = Logger.getLogger(WebUntisIdentityProvider.class);
 
-    @Inject
-    WebUntisConnection connection;
+    @Inject WebUntisConnection connection;
 
     // Empty or unset LEOWAY_ADMINS means no admins.
     @ConfigProperty(name = "leoway.admins")
@@ -44,8 +45,8 @@ public class WebUntisIdentityProvider implements IdentityProvider<UsernamePasswo
     }
 
     @Override
-    public Uni<SecurityIdentity> authenticate(UsernamePasswordAuthenticationRequest request,
-                                              AuthenticationRequestContext context) {
+    public Uni<SecurityIdentity> authenticate(
+            UsernamePasswordAuthenticationRequest request, AuthenticationRequestContext context) {
         String username = request.getUsername().trim().toLowerCase(Locale.ROOT);
         String key = new String(request.getPassword().getPassword());
         return context.runBlocking(() -> login(username, key));
@@ -53,16 +54,17 @@ public class WebUntisIdentityProvider implements IdentityProvider<UsernamePasswo
 
     SecurityIdentity login(String username, String key) {
         try {
-            QuarkusTransaction.requiringNew().run(() -> {
-                Student student = Student.<Student>find("username", username).firstResult();
-                if (student == null) {
-                    student = new Student();
-                    student.username = username;
-                    student.persistAndFlush();
-                }
-                // Rolls the new account back if WebUntis rejects the key.
-                connection.connect(student.id, username, key);
-            });
+            QuarkusTransaction.requiringNew()
+                    .run(() -> {
+                        Student student = Student.<Student>find("username", username).firstResult();
+                        if (student == null) {
+                            student = new Student();
+                            student.username = username;
+                            student.persistAndFlush();
+                        }
+                        // Rolls the new account back if WebUntis rejects the key.
+                        connection.connect(student.id, username, key);
+                    });
             return identity(username, admins.orElse(Set.of()).contains(username));
         } catch (WebUntisException e) {
             // Reason only: never the username or key (S01).
@@ -72,8 +74,13 @@ public class WebUntisIdentityProvider implements IdentityProvider<UsernamePasswo
     }
 
     private static SecurityIdentity identity(String username, boolean admin) {
-        var identity = QuarkusSecurityIdentity.builder().setPrincipal(new QuarkusPrincipal(username)).addRole(Roles.STUDENT);
-        if (admin) identity.addRole(Roles.ADMIN);
+        var identity =
+                QuarkusSecurityIdentity.builder()
+                        .setPrincipal(new QuarkusPrincipal(username))
+                        .addRole(Roles.STUDENT);
+        if (admin) {
+            identity.addRole(Roles.ADMIN);
+        }
         return identity.build();
     }
 }

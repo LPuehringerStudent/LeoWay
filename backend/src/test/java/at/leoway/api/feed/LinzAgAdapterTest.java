@@ -13,7 +13,9 @@ import org.junit.jupiter.api.Test;
 class LinzAgAdapterTest {
     @Test
     void parsesDepartures() throws Exception {
-        var body = new ObjectMapper().readTree(getClass().getResourceAsStream("/linz-ag/departures.json"));
+        var body =
+                new ObjectMapper()
+                        .readTree(getClass().getResourceAsStream("/linz-ag/departures.json"));
         List<DepartureObservation> d = LinzAgAdapter.parse("60500120", body);
         assertEquals(3, d.size());
 
@@ -27,7 +29,10 @@ class LinzAgAdapterTest {
         assertEquals(3, bus19.reportedDelay());
         assertEquals("MONITORED", bus19.tripStatus());
 
-        assertEquals("lil:03003:E:R:f26#77", d.get(1).tripId(), "without AVMSTripID: line id + trip key");
+        assertEquals(
+                "lil:03003:E:R:f26#77",
+                d.get(1).tripId(),
+                "without AVMSTripID: line id + trip key");
         assertEquals(-1, d.get(1).reportedDelay());
 
         assertNull(d.get(2).reportedDelay(), "-9999 means no real-time data");

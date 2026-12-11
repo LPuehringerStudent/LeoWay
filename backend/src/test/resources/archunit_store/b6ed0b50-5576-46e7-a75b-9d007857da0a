@@ -1,0 +1,73 @@
+Cycle detected: Slice leaveby -> \
+                Slice motis -> \
+                Slice leaveby\
+  1. Dependencies of Slice leaveby\
+    - Field <at.leoway.api.leaveby.ConnectionSources.motis> has type <at.leoway.api.motis.MotisTrips> in (ConnectionSources.java:0)\
+    - Method <at.leoway.api.leaveby.ConnectionSources.departingAfter(java.lang.String, java.lang.String, java.time.Instant)> calls method <at.leoway.api.motis.MotisTrips.departingAfter(java.lang.String, java.lang.String, java.time.Instant)> in (ConnectionSources.java:45)\
+    - Method <at.leoway.api.leaveby.ConnectionSources.departingAfter(java.lang.String, java.lang.String, java.time.Instant)> calls method <at.leoway.api.motis.StopIds.global(java.lang.String)> in (ConnectionSources.java:52)\
+    - Method <at.leoway.api.leaveby.ConnectionSources.get(java.lang.String, java.lang.String, java.time.Instant, boolean)> calls method <at.leoway.api.motis.MotisTrips.arrivingBy(java.lang.String, java.lang.String, java.time.Instant)> in (ConnectionSources.java:58)\
+    - Method <at.leoway.api.leaveby.ConnectionSources.get(java.lang.String, java.lang.String, java.time.Instant, boolean)> calls method <at.leoway.api.motis.StopIds.global(java.lang.String)> in (ConnectionSources.java:68)\
+    - Method <at.leoway.api.leaveby.ConnectionSources.get(java.lang.String, java.lang.String, java.time.Instant, boolean)> calls method <at.leoway.api.motis.StopIds.global(java.lang.String)> in (ConnectionSources.java:69)\
+  2. Dependencies of Slice motis\
+    - Class <at.leoway.api.motis.MotisTrips> implements interface <at.leoway.api.leaveby.ConnectionSource> in (MotisTrips.java:0)\
+    - Constructor <at.leoway.api.motis.MotisTrips$Journey.<init>(at.leoway.api.leaveby.Connection, java.util.List)> has parameter of type <at.leoway.api.leaveby.Connection> in (MotisTrips.java:0)\
+    - Field <at.leoway.api.motis.MotisTrips$Journey.connection> has type <at.leoway.api.leaveby.Connection> in (MotisTrips.java:0)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> has generic return type <java.util.List<at.leoway.api.leaveby.Connection>> with type argument depending on <at.leoway.api.leaveby.Connection> in (MotisDelays.java:0)\
+    - Method <at.leoway.api.motis.MotisTrips$Journey.connection()> has return type <at.leoway.api.leaveby.Connection> in (MotisTrips.java:0)\
+    - Method <at.leoway.api.motis.MotisTrips.arrivingBy(java.lang.String, java.lang.String, java.time.Instant)> has generic return type <java.util.List<at.leoway.api.leaveby.Connection>> with type argument depending on <at.leoway.api.leaveby.Connection> in (MotisTrips.java:0)\
+    - Method <at.leoway.api.motis.MotisTrips.departingAfter(java.lang.String, java.lang.String, java.time.Instant)> has generic return type <java.util.List<at.leoway.api.leaveby.Connection>> with type argument depending on <at.leoway.api.leaveby.Connection> in (MotisTrips.java:0)\
+    - Method <at.leoway.api.motis.MotisTrips.get(at.leoway.api.motis.MotisTrips$Key)> has generic return type <java.util.List<at.leoway.api.leaveby.Connection>> with type argument depending on <at.leoway.api.leaveby.Connection> in (MotisTrips.java:0)\
+    - Method <at.leoway.api.motis.MotisShapes.trip(java.lang.String, java.lang.String)> gets field <at.leoway.api.leaveby.LeaveBy.VIENNA> in (MotisShapes.java:87)\
+    - Method <at.leoway.api.motis.MotisTrips.get(at.leoway.api.motis.MotisTrips$Key)> calls constructor <at.leoway.api.leaveby.ConnectionSource$Unavailable.<init>(java.lang.String, java.time.Duration)> in (MotisTrips.java:103)\
+    - Method <at.leoway.api.motis.MotisTrips.get(at.leoway.api.motis.MotisTrips$Key)> calls constructor <at.leoway.api.leaveby.ConnectionSource$Unavailable.<init>(java.lang.String, java.time.Duration)> in (MotisTrips.java:107)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.leaveby.Connection.line()> in (MotisDelays.java:115)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.leaveby.Connection.tripId()> in (MotisDelays.java:116)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.leaveby.Connection.serviceDate()> in (MotisDelays.java:117)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.leaveby.Connection.plannedDeparture()> in (MotisDelays.java:118)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.leaveby.Connection.plannedArrival()> in (MotisDelays.java:119)\
+    - Method <at.leoway.api.motis.MotisTrips.load(at.leoway.api.motis.MotisTrips$Key)> gets field <at.leoway.api.leaveby.LeaveBy.VIENNA> in (MotisTrips.java:119)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls constructor <at.leoway.api.leaveby.Connection.<init>(java.lang.String, java.lang.String, java.time.LocalDate, java.time.Instant, java.time.Instant, java.lang.Integer, java.lang.Integer)> in (MotisDelays.java:121)\
+    - Method <at.leoway.api.motis.MotisShapes.schoolDay(java.time.Instant)> gets field <at.leoway.api.leaveby.LeaveBy.VIENNA> in (MotisShapes.java:133)\
+    - Method <at.leoway.api.motis.MotisDelays.match(java.util.List, java.util.Map, java.lang.String, java.lang.String, java.lang.String, java.time.Instant)> gets field <at.leoway.api.leaveby.LeaveBy.VIENNA> in (MotisDelays.java:137)\
+    (3 further dependencies have been omitted...)
+Cycle detected: Slice motis -> \
+                Slice stops -> \
+                Slice motis\
+  1. Dependencies of Slice motis\
+    - Constructor <at.leoway.api.motis.MotisStops$Entry.<init>(java.util.List, java.time.Instant)> has generic parameter type <java.util.List<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Constructor <at.leoway.api.motis.MotisStops$Place.<init>(java.util.Optional, java.time.Instant)> has generic parameter type <java.util.Optional<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Field <at.leoway.api.motis.MotisDelays.linz> has type <at.leoway.api.stops.LinzAgStops> in (MotisDelays.java:0)\
+    - Field <at.leoway.api.motis.MotisStops$Entry.stops> has generic type <java.util.List<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Field <at.leoway.api.motis.MotisStops$Place.stop> has generic type <java.util.Optional<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Field <at.leoway.api.motis.MotisStops.linz> has type <at.leoway.api.stops.LinzAgStops> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops$Entry.stops()> has generic return type <java.util.List<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops$Place.stop()> has generic return type <java.util.Optional<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops.anyNative(java.lang.String)> has generic return type <java.util.Optional<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops.lookup(java.lang.String)> has generic return type <java.util.Optional<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops.place(com.fasterxml.jackson.databind.JsonNode, java.lang.String)> has return type <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops.search(java.lang.String)> has generic return type <java.util.List<at.leoway.api.stops.StopFinder$Stop>> with type argument depending on <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisStops.stop(java.lang.String)> has return type <at.leoway.api.stops.StopFinder$Stop> in (MotisStops.java:0)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.stops.LinzAgStops$Identity.globalId()> in (MotisDelays.java:61)\
+    - Method <at.leoway.api.motis.MotisDelays.apply(java.util.List)> calls method <at.leoway.api.stops.LinzAgStops.identity(java.lang.String)> in (MotisDelays.java:61)\
+    - Method <at.leoway.api.motis.MotisStops.search(java.lang.String)> calls constructor <at.leoway.api.stops.StopFinder$Stop.<init>(java.lang.String, java.lang.String, java.lang.Double, java.lang.Double)> in (MotisStops.java:75)\
+    - Method <at.leoway.api.motis.MotisStops.search(java.lang.String)> calls method <at.leoway.api.stops.StopFinder$Stop.latitude()> in (MotisStops.java:75)\
+    - Method <at.leoway.api.motis.MotisStops.search(java.lang.String)> calls method <at.leoway.api.stops.StopFinder$Stop.longitude()> in (MotisStops.java:75)\
+    - Method <at.leoway.api.motis.MotisStops.search(java.lang.String)> calls method <at.leoway.api.stops.StopFinder$Stop.name()> in (MotisStops.java:75)\
+    - Method <at.leoway.api.motis.MotisStops.search(java.lang.String)> calls method <at.leoway.api.stops.StopFinder$Stop.id()> in (MotisStops.java:96)\
+    (13 further dependencies have been omitted...)\
+  2. Dependencies of Slice stops\
+    - Field <at.leoway.api.stops.PlaceResource.places> has type <at.leoway.api.motis.MotisPlaces> in (PlaceResource.java:0)\
+    - Field <at.leoway.api.stops.StopFinder.motis> has type <at.leoway.api.motis.MotisStops> in (StopFinder.java:0)\
+    - Field <at.leoway.api.stops.StopResource.places> has type <at.leoway.api.motis.MotisPlaces> in (StopResource.java:0)\
+    - Method <at.leoway.api.stops.PlaceResource.nearbyStops(at.leoway.api.stops.PlaceResource$Point)> has generic return type <java.util.List<at.leoway.api.motis.MotisPlaces$NearbyStop>> with type argument depending on <at.leoway.api.motis.MotisPlaces$NearbyStop> in (PlaceResource.java:0)\
+    - Method <at.leoway.api.stops.StopFinder.search(java.lang.String)> calls method <at.leoway.api.motis.MotisStops.search(java.lang.String)> in (StopFinder.java:34)\
+    - Method <at.leoway.api.stops.StopResource.walkToSchool(java.lang.String)> calls method <at.leoway.api.motis.MotisPlaces.walkMinutes(double, double, double, double)> in (StopResource.java:99)\
+    - Method <at.leoway.api.stops.LinzAgStops.search(java.lang.String)> calls method <at.leoway.api.motis.StopIds.global(java.lang.String)> in (LinzAgStops.java:100)\
+    - Method <at.leoway.api.stops.LinzAgStops.search(java.lang.String)> calls method <at.leoway.api.motis.StopIds.globalId(java.lang.String)> in (LinzAgStops.java:103)\
+    - Method <at.leoway.api.stops.LinzAgStops.search(java.lang.String)> calls method <at.leoway.api.motis.StopIds.station(java.lang.String)> in (LinzAgStops.java:104)\
+    - Method <at.leoway.api.stops.LinzAgStops.search(java.lang.String)> calls method <at.leoway.api.motis.StopIds.station(java.lang.String)> in (LinzAgStops.java:114)\
+    - Method <at.leoway.api.stops.PlaceResource.search(at.leoway.api.stops.PlaceResource$Search)> calls method <at.leoway.api.motis.MotisPlaces.addresses(java.lang.String)> in (PlaceResource.java:114)\
+    - Method <at.leoway.api.stops.PlaceResource.search(at.leoway.api.stops.PlaceResource$Search)> calls method <at.leoway.api.motis.MotisPlaces$Address.latitude()> in (PlaceResource.java:115)\
+    - Method <at.leoway.api.stops.PlaceResource.search(at.leoway.api.stops.PlaceResource$Search)> calls method <at.leoway.api.motis.MotisPlaces$Address.longitude()> in (PlaceResource.java:115)\
+    - Method <at.leoway.api.stops.PlaceResource.search(at.leoway.api.stops.PlaceResource$Search)> calls method <at.leoway.api.motis.MotisPlaces$Address.name()> in (PlaceResource.java:115)\
+    - Method <at.leoway.api.stops.PlaceResource.nearbyStops(at.leoway.api.stops.PlaceResource$Point)> calls method <at.leoway.api.motis.MotisPlaces.nearbyStops(double, double)> in (PlaceResource.java:159)

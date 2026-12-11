@@ -48,7 +48,10 @@ export class RouteEditor implements OnInit {
   protected readonly busy = signal(false);
   protected readonly errors = signal<string[]>([]);
   /** Walking times filled in from the map (#127), shown next to the field until the student changes it. */
-  protected readonly suggested = signal<{ walkToStopMinutes?: number; walkToSchoolMinutes?: number }>({});
+  protected readonly suggested = signal<{
+    walkToStopMinutes?: number;
+    walkToSchoolMinutes?: number;
+  }>({});
   protected readonly form = this.fb.group({
     walkToStopMinutes: [
       5,
@@ -108,12 +111,16 @@ export class RouteEditor implements OnInit {
   protected select(which: 'home' | 'school', stop: Stop | null) {
     this[which].set(stop);
     this.preview();
-    if (which === 'school' && stop) this.suggestWalkToSchool(stop);
+    if (which === 'school' && stop) {
+      this.suggestWalkToSchool(stop);
+    }
   }
 
   /** A suggestion from the map (#127): fills the field; the student can still change it. */
   protected suggest(field: 'walkToStopMinutes' | 'walkToSchoolMinutes', minutes: number) {
-    if (!Number.isInteger(minutes) || minutes < 0 || minutes > 60) return;
+    if (!Number.isInteger(minutes) || minutes < 0 || minutes > 60) {
+      return;
+    }
     this.form.controls[field].setValue(minutes);
     this.suggested.update((s) => ({ ...s, [field]: minutes }));
   }
@@ -124,7 +131,9 @@ export class RouteEditor implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (minutes) => {
-          if (minutes !== null && this.school()?.id === stop.id) this.suggest('walkToSchoolMinutes', minutes);
+          if (minutes !== null && this.school()?.id === stop.id) {
+            this.suggest('walkToSchoolMinutes', minutes);
+          }
         },
         // No estimate: the field keeps what is there, as before.
         error: () => undefined,
@@ -146,21 +155,30 @@ export class RouteEditor implements OnInit {
   }
 
   protected async save() {
-    if (this.busy()) return;
+    if (this.busy()) {
+      return;
+    }
     this.submitted.set(true);
     const home = this.home();
     const school = this.school();
     const errors: string[] = [];
-    if (!home) errors.push('Choose your home stop from the suggestions.');
-    if (!school) errors.push('Choose your school stop from the suggestions.');
-    if (home && home.id === school?.id) errors.push('Choose two different stops.');
+    if (!home) {
+      errors.push('Choose your home stop from the suggestions.');
+    }
+    if (!school) {
+      errors.push('Choose your school stop from the suggestions.');
+    }
+    if (home && home.id === school?.id) {
+      errors.push('Choose two different stops.');
+    }
     for (const [key, label, max] of [
       ['walkToStopMinutes', 'Walk to the stop', 60],
       ['walkToSchoolMinutes', 'Walk to school', 60],
       ['bufferMinutes', 'Extra buffer', 30],
     ] as const) {
-      if (this.form.controls[key].invalid)
+      if (this.form.controls[key].invalid) {
         errors.push(`${label} must be a whole number from 0 to ${max} minutes.`);
+      }
     }
     this.errors.set(errors);
     if (errors.length || !home || !school) {

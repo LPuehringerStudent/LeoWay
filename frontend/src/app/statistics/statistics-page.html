@@ -1,16 +1,31 @@
 @if (needsLogin()) {
-  <app-guest-panel id="stats" kicker="Statistics" title="Connection delays"
+  <app-guest-panel
+    id="stats"
+    kicker="Statistics"
+    title="Connection delays"
     lead="Compare recorded delays for buses and trams near school."
-    [points]="['See how often a connection is late', 'Filter by date, stop and line', 'Download the results as CSV']"
-    exampleLabel="Example: recorded by LeoWay, weekday mornings, 12 Nov – 9 Dec 2026">
+    [points]="[
+      'See how often a connection is late',
+      'Filter by date, stop and line',
+      'Download the results as CSV',
+    ]"
+    exampleLabel="Example: recorded by LeoWay, weekday mornings, 12 Nov – 9 Dec 2026"
+  >
     <p guest-after class="muted">Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
     <ol class="stats-example" aria-label="Example ranking">
       @for (c of exampleStats; track c.line + c.time) {
         <li class="stats-example__row">
           <span class="line-badge line-badge--ink" aria-hidden="true">{{ c.line }}</span>
-          <span class="stats-example__what"><b>Line {{ c.line }} {{ c.time }}</b><small>{{ c.stop }} · {{ c.runs }} mornings</small></span>
-          <span class="stats-example__bar" aria-hidden="true"><i [style.width.%]="c.late"></i></span>
-          <span class="stats-example__pct"><b>{{ c.late }}%</b><small>Avg {{ c.avg }} min</small></span>
+          <span class="stats-example__what"
+            ><b>Line {{ c.line }} {{ c.time }}</b
+            ><small>{{ c.stop }} · {{ c.runs }} mornings</small></span
+          >
+          <span class="stats-example__bar" aria-hidden="true"
+            ><i [style.width.%]="c.late"></i
+          ></span>
+          <span class="stats-example__pct"
+            ><b>{{ c.late }}%</b><small>Avg {{ c.avg }} min</small></span
+          >
         </li>
       }
     </ol>
@@ -18,23 +33,34 @@
 } @else {
   <header class="stats-intro">
     <h1>Statistics</h1>
-    <p class="lead">Recorded public transport delays. Data from <a href="https://www.linzag.at/">Linz AG</a>.</p>
+    <p class="lead"
+      >Recorded public transport delays. Data from <a href="https://www.linzag.at/">Linz AG</a>.</p
+    >
   </header>
 }
 
 @if (!needsLogin() && (report() || error())) {
   <section class="card filters" aria-label="Filter connections">
-    <label>From <input #from type="date" [value]="filters().from" (change)="change({ from: from.value })" /></label>
-    <label>To <input #to type="date" [value]="filters().to" (change)="change({ to: to.value })" /></label>
-    <label for="stats-stop">Stop
+    <label
+      >From
+      <input #from type="date" [value]="filters().from" (change)="change({ from: from.value })"
+    /></label>
+    <label
+      >To <input #to type="date" [value]="filters().to" (change)="change({ to: to.value })"
+    /></label>
+    <label for="stats-stop"
+      >Stop
       <select #stop id="stats-stop" (change)="change({ stop: stop.value || null, line: null })">
         <option value="" [selected]="!filters().stop">All stops</option>
         @for (option of report()?.stops; track option.id) {
-          <option [value]="option.id" [selected]="option.id === filters().stop">{{ option.name }}</option>
+          <option [value]="option.id" [selected]="option.id === filters().stop">{{
+            option.name
+          }}</option>
         }
       </select>
     </label>
-    <label for="stats-line">Line
+    <label for="stats-line"
+      >Line
       <select #line id="stats-line" (change)="change({ line: line.value || null })">
         <option value="" [selected]="!filters().line">All lines</option>
         @for (option of report()?.lines; track option) {
@@ -45,10 +71,14 @@
   </section>
 }
 
-@if (loading()) { <p role="status">Loading statistics…</p> }
+@if (loading()) {
+  <p role="status">Loading statistics…</p>
+}
 @if (error()) {
   <p class="error" role="alert">{{ error() }}</p>
-  @if (report()) { <p class="muted">Showing the last successful results.</p> }
+  @if (report()) {
+    <p class="muted">Showing the last successful results.</p>
+  }
   <div class="result-actions">
     <button class="btn btn--secondary" type="button" (click)="retry()">Try again</button>
     <a routerLink="/statistics">Reset filters</a>
@@ -59,10 +89,14 @@
   <section aria-labelledby="results-heading" [attr.aria-busy]="loading()">
     <div class="results-heading">
       <h2 id="results-heading">Connections</h2>
-      @if (!loading()) { <a [href]="csv()">Download CSV</a> }
+      @if (!loading()) {
+        <a [href]="csv()">Download CSV</a>
+      }
     </div>
-    <p class="muted note">Late means more than {{ result.lateAfterMinutes }} minutes after the planned time.
-      The percentages exclude cancelled runs and runs with no reported delay.</p>
+    <p class="muted note"
+      >Late means more than {{ result.lateAfterMinutes }} minutes after the planned time. The
+      percentages exclude cancelled runs and runs with no reported delay.</p
+    >
 
     @if (selected(); as current) {
       <div class="stats-layout">
@@ -74,7 +108,13 @@
                   <th scope="col" [attr.aria-sort]="sortDirection(column.key)">
                     <button type="button" (click)="sortBy(column.key)">
                       {{ column.label }}
-                      <span aria-hidden="true">{{ sortDirection(column.key) === 'descending' ? '↓' : sortDirection(column.key) ? '↑' : '↕' }}</span>
+                      <span aria-hidden="true">{{
+                        sortDirection(column.key) === 'descending'
+                          ? '↓'
+                          : sortDirection(column.key)
+                            ? '↑'
+                            : '↕'
+                      }}</span>
                     </button>
                   </th>
                 }
@@ -84,47 +124,100 @@
               @for (connection of result.connections; track key(connection)) {
                 <tr [class.selected]="current === connection">
                   <td>
-                    <button type="button" class="line-button line-badge line-badge--ink" (click)="selected.set(connection)"
+                    <button
+                      type="button"
+                      class="line-button line-badge line-badge--ink"
+                      (click)="selected.set(connection)"
                       [attr.aria-pressed]="current === connection"
-                      [attr.aria-label]="'Show line ' + connection.line + ' at ' + connection.plannedTime + ', ' + stopName(result, connection.stopId)">
+                      [attr.aria-label]="
+                        'Show line ' +
+                        connection.line +
+                        ' at ' +
+                        connection.plannedTime +
+                        ', ' +
+                        stopName(result, connection.stopId)
+                      "
+                    >
                       {{ connection.line }}
                     </button>
                   </td>
                   <td>{{ stopName(result, connection.stopId) }}</td>
                   <td>{{ connection.plannedTime }}</td>
-                  <td>{{ connection.summary.latePercent === null ? '—' : (connection.summary.latePercent | number:'1.0-1') + '%' }}</td>
-                  <td>{{ connection.summary.typicalLateDelay === null ? '—' : (connection.summary.typicalLateDelay | number:'1.0-1') + ' min' }}</td>
+                  <td>{{
+                    connection.summary.latePercent === null
+                      ? '—'
+                      : (connection.summary.latePercent | number: '1.0-1') + '%'
+                  }}</td>
+                  <td>{{
+                    connection.summary.typicalLateDelay === null
+                      ? '—'
+                      : (connection.summary.typicalLateDelay | number: '1.0-1') + ' min'
+                  }}</td>
                 </tr>
               }
             </tbody>
           </table>
         </div>
 
-        <section class="card connection-detail" aria-labelledby="selected-heading" aria-live="polite">
+        <section
+          class="card connection-detail"
+          aria-labelledby="selected-heading"
+          aria-live="polite"
+        >
           <h3 id="selected-heading">Line {{ current.line }} at {{ current.plannedTime }}</h3>
           <p class="muted">{{ stopName(result, current.stopId) }}</p>
           <p class="headline">{{ headline(current) }}</p>
-          <p class="muted">Based on {{ current.summary.recordedRuns }} recorded runs
-            ({{ current.summary.measuredRuns }} with usable delay data).</p>
+          <p class="muted"
+            >Based on {{ current.summary.recordedRuns }} recorded runs ({{
+              current.summary.measuredRuns
+            }}
+            with usable delay data).</p
+          >
           <dl class="figures">
-            <div><dt>Average delay</dt><dd>{{ current.summary.averageDelay === null ? '—' : (current.summary.averageDelay | number:'1.0-1') + ' min' }}</dd></div>
-            <div><dt>90th percentile</dt><dd>{{ current.summary.p90Delay === null ? '—' : (current.summary.p90Delay | number:'1.0-1') + ' min' }}</dd></div>
-            <div><dt>Late runs</dt><dd>{{ current.summary.lateRuns }}</dd></div>
+            <div
+              ><dt>Average delay</dt
+              ><dd>{{
+                current.summary.averageDelay === null
+                  ? '—'
+                  : (current.summary.averageDelay | number: '1.0-1') + ' min'
+              }}</dd></div
+            >
+            <div
+              ><dt>90th percentile</dt
+              ><dd>{{
+                current.summary.p90Delay === null
+                  ? '—'
+                  : (current.summary.p90Delay | number: '1.0-1') + ' min'
+              }}</dd></div
+            >
+            <div
+              ><dt>Late runs</dt><dd>{{ current.summary.lateRuns }}</dd></div
+            >
           </dl>
           <h4>Late runs by weekday</h4>
           <ul class="weekdays">
             @for (weekday of weekdays(); track weekday.day) {
               <li>
                 <span>{{ weekday.day }}</span>
-                <span class="track" aria-hidden="true"><span [style.width.%]="weekday.percent ?? 0"></span></span>
-                <span>{{ weekday.fewRuns ? 'Few runs' : weekday.percent === null ? 'No data' : (weekday.percent | number:'1.0-1') + '%' }}</span>
+                <span class="track" aria-hidden="true"
+                  ><span [style.width.%]="weekday.percent ?? 0"></span
+                ></span>
+                <span>{{
+                  weekday.fewRuns
+                    ? 'Few runs'
+                    : weekday.percent === null
+                      ? 'No data'
+                      : (weekday.percent | number: '1.0-1') + '%'
+                }}</span>
               </li>
             }
           </ul>
         </section>
       </div>
     } @else {
-      <p class="card">No recorded departures match these filters. Try more dates, all stops or all lines.</p>
+      <p class="card"
+        >No recorded departures match these filters. Try more dates, all stops or all lines.</p
+      >
     }
   </section>
 }

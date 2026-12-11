@@ -21,5 +21,4 @@ import { feedText } from './feed-text';
 export class GuestHome {
   protected readonly feed = toSignal(inject(FeedHealth).linzAg);
   protected readonly feedText = feedText;
-
 }

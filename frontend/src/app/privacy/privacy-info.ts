@@ -8,15 +8,36 @@ import { RouterLink } from '@angular/router';
   templateUrl: './privacy-info.html',
   styles: `
     /* Set in columns on wide screens; every section starts with a rule, like a timetable notice. */
-    :host { display: block; columns: 2 24rem; column-gap: var(--space-7); }
-    h2 {
-      font-size: var(--step-2); margin: var(--space-6) 0 var(--space-2); padding-top: var(--space-3);
-      border-top: var(--rule-w) solid var(--rule); break-after: avoid;
+    :host {
+      display: block;
+      columns: 2 24rem;
+      column-gap: var(--space-7);
     }
-    h2:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
-    p, li { margin: var(--space-2) 0; break-inside: avoid; max-width: 62ch; }
-    ul { padding-left: 1.2rem; margin: 0; }
-    li::marker { color: var(--muted); }
+    h2 {
+      font-size: var(--step-2);
+      margin: var(--space-6) 0 var(--space-2);
+      padding-top: var(--space-3);
+      border-top: var(--rule-w) solid var(--rule);
+      break-after: avoid;
+    }
+    h2:first-child {
+      margin-top: 0;
+      border-top: 0;
+      padding-top: 0;
+    }
+    p,
+    li {
+      margin: var(--space-2) 0;
+      break-inside: avoid;
+      max-width: 62ch;
+    }
+    ul {
+      padding-left: 1.2rem;
+      margin: 0;
+    }
+    li::marker {
+      color: var(--muted);
+    }
   `,
 })
 export class PrivacyInfo {}

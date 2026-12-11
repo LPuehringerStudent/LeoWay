@@ -11,8 +11,7 @@ import org.junit.jupiter.api.Test;
 
 @QuarkusTest
 class FeedSchedulingTest {
-    @Inject
-    FeedStatusStore store;
+    @Inject FeedStatusStore store;
 
     @Test
     void schedulerPollsANewAdapterWithoutAnyOtherChange() throws InterruptedException {

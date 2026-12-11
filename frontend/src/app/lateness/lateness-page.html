@@ -6,9 +6,17 @@
     <p role="status" class="muted">Loading…</p>
   }
   @case ('login') {
-    <app-guest-panel id="lateness" kicker="My lateness" title="Late because of the bus? Prove it"
+    <app-guest-panel
+      id="lateness"
+      kicker="My lateness"
+      title="Late because of the bus? Prove it"
       lead="Log in with WebUntis to see your lateness entries, each next to the delay LeoWay recorded that morning."
-      [points]="['Your WebUntis lateness entries of the last 30 days', 'The trip you needed, with its recorded delay', 'An email draft with a link your form teacher can check']">
+      [points]="[
+        'Your WebUntis lateness entries of the last 30 days',
+        'The trip you needed, with its recorded delay',
+        'An email draft with a link your form teacher can check',
+      ]"
+    >
       <div class="late-example" aria-hidden="true">
         <p class="late-example__day"><b>Thursday 3 December</b> · lesson 7:55 · arrived 8:04</p>
         <p class="late-example__late">9 min late</p>
@@ -23,16 +31,20 @@
     </app-guest-panel>
   }
   @case ('error') {
-    <p class="error" role="alert">Your lateness entries could not be loaded. Please try again later.</p>
+    <p class="error" role="alert"
+      >Your lateness entries could not be loaded. Please try again later.</p
+    >
   }
   @case ('ready') {
     @if (list(); as list) {
       <p class="muted">
-        Lateness entries from WebUntis of the last {{ list.days }} days, each with the connection you would have
-        needed that morning and the delay LeoWay recorded for it.
+        Lateness entries from WebUntis of the last {{ list.days }} days, each with the connection
+        you would have needed that morning and the delay LeoWay recorded for it.
       </p>
       @if (!list.hasRoute) {
-        <p class="muted">Save a route to see the recorded delays: <a routerLink="/route">Set up your route</a></p>
+        <p class="muted"
+          >Save a route to see the recorded delays: <a routerLink="/route">Set up your route</a></p
+        >
       }
       @if (list.entries.length === 0) {
         <p class="card">No lateness entries in the last {{ list.days }} days.</p>
@@ -43,7 +55,8 @@
               <h2>{{ day(e.date) }}</h2>
               <p>
                 <strong>{{ e.minutesLate }} min late</strong>: lesson at
-                <time [attr.datetime]="e.lessonStart">{{ clock(e.lessonStart) }}</time>, arrived
+                <time [attr.datetime]="e.lessonStart">{{ clock(e.lessonStart) }}</time
+                >, arrived
                 <time [attr.datetime]="e.arrivedAt">{{ clock(e.arrivedAt) }}</time>
               </p>
               @if (e.connection; as c) {
@@ -51,8 +64,12 @@
                   Line {{ c.line }}, planned
                   <time [attr.datetime]="c.plannedAt">{{ clock(c.plannedAt) }}</time>
                   {{ c.atSchool ? 'at your school stop' : 'at your home stop' }}:
-                  <strong [class.late]="c.cancelled || (c.delayMinutes ?? 0) > 0">{{ delayText(c) }}</strong>
-                  <app-time-source [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'" />
+                  <strong [class.late]="c.cancelled || (c.delayMinutes ?? 0) > 0">{{
+                    delayText(c)
+                  }}</strong>
+                  <app-time-source
+                    [source]="c.source === 'PREDICTION' ? 'prediction' : 'timetable'"
+                  />
                 </p>
               } @else {
                 <p class="muted">No recorded connection found for this morning.</p>
@@ -61,20 +78,44 @@
                 <div class="appeal">
                   @if (editor(); as ed) {
                     @if (ed.entryId === e.id) {
-                      <form class="appeal__form" (submit)="$event.preventDefault()"
-                            [attr.aria-label]="'Appeal email for ' + day(e.date)">
+                      <form
+                        class="appeal__form"
+                        (submit)="$event.preventDefault()"
+                        [attr.aria-label]="'Appeal email for ' + day(e.date)"
+                      >
                         <label [for]="'to-' + e.id">Form teacher's email address</label>
-                        <input [id]="'to-' + e.id" name="to" type="email" autocomplete="off" spellcheck="false"
-                               placeholder="teacher@example.com" [(ngModel)]="ed.to"
-                               [attr.aria-describedby]="'to-help-' + e.id" />
-                        <p [id]="'to-help-' + e.id" class="muted">Only used for the email; LeoWay doesn't store it.</p>
+                        <input
+                          [id]="'to-' + e.id"
+                          name="to"
+                          type="email"
+                          autocomplete="off"
+                          spellcheck="false"
+                          placeholder="teacher@example.com"
+                          [(ngModel)]="ed.to"
+                          [attr.aria-describedby]="'to-help-' + e.id"
+                        />
+                        <p [id]="'to-help-' + e.id" class="muted"
+                          >Only used for the email; LeoWay doesn't store it.</p
+                        >
                         <label [for]="'subject-' + e.id">Subject</label>
-                        <input [id]="'subject-' + e.id" name="subject" type="text" [(ngModel)]="ed.subject" />
+                        <input
+                          [id]="'subject-' + e.id"
+                          name="subject"
+                          type="text"
+                          [(ngModel)]="ed.subject"
+                        />
                         <label [for]="'body-' + e.id">Email</label>
-                        <textarea [id]="'body-' + e.id" name="body" rows="14" [(ngModel)]="ed.body"></textarea>
+                        <textarea
+                          [id]="'body-' + e.id"
+                          name="body"
+                          rows="14"
+                          [(ngModel)]="ed.body"
+                        ></textarea>
                         <div class="appeal__actions">
                           <a class="btn" [href]="mailtoLink(ed)">Open in mail app</a>
-                          <button type="button" class="btn btn--secondary" (click)="closeEditor()">Close</button>
+                          <button type="button" class="btn btn--secondary" (click)="closeEditor()"
+                            >Close</button
+                          >
                         </div>
                       </form>
                     }
@@ -82,7 +123,12 @@
                   @if (e.appeal; as a) {
                     <p class="muted">
                       Verification link active until {{ date(a.expiresAt) }}.
-                      <button type="button" class="link" (click)="revoke(e)" [disabled]="busy() === e.id">
+                      <button
+                        type="button"
+                        class="link"
+                        (click)="revoke(e)"
+                        [disabled]="busy() === e.id"
+                      >
                         Withdraw link
                       </button>
                     </p>
@@ -91,8 +137,19 @@
                     <p class="muted">{{ basisText(e.appealBasis) }}</p>
                   }
                   @if (e.appealable && editor()?.entryId !== e.id) {
-                    <button type="button" class="btn" (click)="draftAppeal(e)" [disabled]="busy() === e.id">
-                      {{ busy() === e.id ? 'Preparing…' : e.appeal ? 'Draft again with a new link' : 'Draft appeal' }}
+                    <button
+                      type="button"
+                      class="btn"
+                      (click)="draftAppeal(e)"
+                      [disabled]="busy() === e.id"
+                    >
+                      {{
+                        busy() === e.id
+                          ? 'Preparing…'
+                          : e.appeal
+                            ? 'Draft again with a new link'
+                            : 'Draft appeal'
+                      }}
                     </button>
                   }
                   @if (appealError(); as err) {

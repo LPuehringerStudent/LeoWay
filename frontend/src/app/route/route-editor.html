@@ -13,8 +13,8 @@
     <span class="step">01 / 02</span>
   </div>
   <p class="intro">
-    Select your home and school stops. You can also search your street: LeoWay suggests the stops near it and the
-    walking times, and you can change them.
+    Select your home and school stops. You can also search your street: LeoWay suggests the stops
+    near it and the walking times, and you can change them.
   </p>
   @if (errors().length) {
     <div class="error-summary" role="alert" tabindex="-1" #errorBox>
@@ -117,8 +117,9 @@
     </div>
   </div>
   <p class="privacy-note">
-    <span aria-hidden="true">◇</span> Only stop IDs and times are saved, never your street. Map requests share your IP
-    address and map area with OpenStreetMap. <a routerLink="/privacy">Privacy details</a>
+    <span aria-hidden="true">◇</span> Only stop IDs and times are saved, never your street. Map
+    requests share your IP address and map area with OpenStreetMap.
+    <a routerLink="/privacy">Privacy details</a>
   </p>
   <div class="form-actions">
     <button class="save" type="submit" [disabled]="busy()">

@@ -20,9 +20,13 @@ export class FeedHealth {
     switchMap(() =>
       this.api.get<Report>('/api/health/feeds', { timeout: 5000 }).pipe(
         catchError((e: unknown) =>
-          e instanceof HttpErrorResponse && e.status === 503 && e.error?.feeds ? of(e.error as Report) : of(null),
+          e instanceof HttpErrorResponse && e.status === 503 && e.error?.feeds
+            ? of(e.error as Report)
+            : of(null),
         ),
-        map((r): FeedState => (r ? (r.feeds.find((f) => f.feedId === 'linz-ag')?.state ?? 'UNKNOWN') : 'OFFLINE')),
+        map((r): FeedState =>
+          r ? (r.feeds.find((f) => f.feedId === 'linz-ag')?.state ?? 'UNKNOWN') : 'OFFLINE',
+        ),
       ),
     ),
   );

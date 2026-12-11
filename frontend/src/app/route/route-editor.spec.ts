@@ -159,13 +159,19 @@ describe('RouteEditor', () => {
     const walkSchool = page.querySelector<HTMLInputElement>('#walk-school')!;
     expect(walkStop.value).toBe('7');
     expect(walkSchool.value).toBe('13');
-    expect(page.querySelector('#walk-stop-hint')?.textContent).toContain('Suggested from your street');
-    expect(page.querySelector('#walk-school-hint')?.textContent).toContain('Suggested from the map');
+    expect(page.querySelector('#walk-stop-hint')?.textContent).toContain(
+      'Suggested from your street',
+    );
+    expect(page.querySelector('#walk-school-hint')?.textContent).toContain(
+      'Suggested from the map',
+    );
     walkSchool.value = '9';
     walkSchool.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     expect(page.querySelector('#walk-school-hint')?.textContent?.trim()).toBe('');
-    page.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    page
+      .querySelector('form')!
+      .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await fixture.whenStable();
     expect(create).toHaveBeenCalledWith(
       expect.objectContaining({ walkToStopMinutes: 7, walkToSchoolMinutes: 9 }),

@@ -11,8 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * A local stand-in for Discord webhooks on the port in %test.leoway.alerts.discord.base-url. Webhooks are known
- * unless deleted; ids starting with 9 answer 500 (outage).
+ * A local stand-in for Discord webhooks on the port in %test.leoway.alerts.discord.base-url.
+ * Webhooks are known unless deleted; ids starting with 9 answer 500 (outage).
  */
 public class FakeDiscord implements AutoCloseable {
     public record Post(String path, String body) {}
@@ -30,7 +30,10 @@ public class FakeDiscord implements AutoCloseable {
     private void handle(HttpExchange ex) throws IOException {
         String path = ex.getRequestURI().getPath();
         String id = path.substring("/api/webhooks/".length()).split("/")[0];
-        posts.add(new Post(path, new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8)));
+        posts.add(
+                new Post(
+                        path,
+                        new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8)));
         int status = deleted.contains(id) ? 404 : id.startsWith("9") ? 500 : 204;
         ex.sendResponseHeaders(status, -1);
         ex.close();

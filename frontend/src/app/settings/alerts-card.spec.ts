@@ -6,8 +6,18 @@ import { AlertsCard, errorText } from './alerts-card';
 
 const URL = 'https://discord.com/api/webhooks/1234567890123456789/secret-token';
 const ADDRESS = 'student@example.com';
-const ON_EMAIL: AlertChannel = { kind: 'EMAIL', working: true, since: '2026-11-18T18:00:00Z', brokenAt: null };
-const ON: AlertChannel = { kind: 'DISCORD', working: true, since: '2026-11-18T18:00:00Z', brokenAt: null };
+const ON_EMAIL: AlertChannel = {
+  kind: 'EMAIL',
+  working: true,
+  since: '2026-11-18T18:00:00Z',
+  brokenAt: null,
+};
+const ON: AlertChannel = {
+  kind: 'DISCORD',
+  working: true,
+  since: '2026-11-18T18:00:00Z',
+  brokenAt: null,
+};
 
 async function render(channels: AlertChannel[]) {
   TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
@@ -47,21 +57,29 @@ describe('AlertsCard', () => {
   });
 
   it('shows a broken channel and asks for a new webhook', async () => {
-    const { page, text } = await render([{ ...ON, working: false, brokenAt: '2026-11-18T19:00:00Z' }]);
+    const { page, text } = await render([
+      { ...ON, working: false, brokenAt: '2026-11-18T19:00:00Z' },
+    ]);
     expect(text()).toContain('no longer accepts this webhook');
-    const testButton = [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Send test'));
+    const testButton = [...page.querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Send test'),
+    );
     expect(testButton?.disabled).toBe(true);
   });
 
   it('marks the channel broken when the test message is refused', async () => {
     const { http, page, text, settle } = await render([ON]);
     [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Send test'))!.click();
-    http.expectOne('/api/me/alerts/discord/test').flush(
-      { errors: ['Discord no longer accepts this webhook. Paste a new webhook URL.'] },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/me/alerts/discord/test')
+      .flush(
+        { errors: ['Discord no longer accepts this webhook. Paste a new webhook URL.'] },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
-    http.expectOne('/api/me/alerts').flush([{ ...ON, working: false, brokenAt: '2026-11-18T19:00:00Z' }]);
+    http
+      .expectOne('/api/me/alerts')
+      .flush([{ ...ON, working: false, brokenAt: '2026-11-18T19:00:00Z' }]);
     await vi.waitFor(async () => {
       await settle();
       expect(text()).toContain('It was probably deleted');
@@ -111,12 +129,16 @@ describe('AlertsCard email', () => {
   it('marks the channel broken when the test email is refused', async () => {
     const { http, page, text, settle } = await render([ON_EMAIL]);
     button(page, 'Send test email').click();
-    http.expectOne('/api/me/alerts/email/test').flush(
-      { errors: ['The mail server rejected this address.'] },
-      { status: 409, statusText: 'Conflict' },
-    );
+    http
+      .expectOne('/api/me/alerts/email/test')
+      .flush(
+        { errors: ['The mail server rejected this address.'] },
+        { status: 409, statusText: 'Conflict' },
+      );
     await settle();
-    http.expectOne('/api/me/alerts').flush([{ ...ON_EMAIL, working: false, brokenAt: '2026-11-18T19:00:00Z' }]);
+    http
+      .expectOne('/api/me/alerts')
+      .flush([{ ...ON_EMAIL, working: false, brokenAt: '2026-11-18T19:00:00Z' }]);
     await vi.waitFor(async () => {
       await settle();
       expect(text()).toContain('no longer accepts this address');
@@ -163,7 +185,9 @@ describe('AlertsCard email', () => {
     expect(text()).toContain('Discord: on');
     // an error on one channel leaves the other's status alone
     button(page, 'Send test message').click();
-    http.expectOne('/api/me/alerts/discord/test').flush(null, { status: 503, statusText: 'Unavailable' });
+    http
+      .expectOne('/api/me/alerts/discord/test')
+      .flush(null, { status: 503, statusText: 'Unavailable' });
     await settle();
     expect(text()).toContain("Discord can't be reached");
     expect(text()).toContain('Email alerts removed');
@@ -175,9 +199,12 @@ describe('errorText', () => {
   const err = (status: number, error: unknown = null, headers = new HttpHeaders()) =>
     new HttpErrorResponse({ status, error, headers });
   it('explains every failure', () => {
-    expect(errorText(err(400, { errors: ['webhookUrl is not a Discord webhook URL'] }), 'discord'))
-      .toBe('webhookUrl is not a Discord webhook URL');
-    expect(errorText(err(429, null, new HttpHeaders({ 'Retry-After': '6' })), 'discord')).toContain('Wait 6 seconds');
+    expect(
+      errorText(err(400, { errors: ['webhookUrl is not a Discord webhook URL'] }), 'discord'),
+    ).toBe('webhookUrl is not a Discord webhook URL');
+    expect(errorText(err(429, null, new HttpHeaders({ 'Retry-After': '6' })), 'discord')).toContain(
+      'Wait 6 seconds',
+    );
     expect(errorText(err(503), 'discord')).toContain("Discord can't be reached");
     expect(errorText(err(503), 'email')).toContain("mail server can't be reached");
     expect(errorText(err(400), 'email')).toContain('mail server did not accept');

@@ -9,16 +9,15 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.NotFoundException;
 
 /**
- * Resolves the logged-in student. Every private query goes through {@link #id()} or
- * {@link #owned}, so a student can only ever reach their own rows (S02, A13).
+ * Resolves the logged-in student. Every private query goes through {@link #id()} or {@link #owned},
+ * so a student can only ever reach their own rows (S02, A13).
  *
- * <p>Independent of the login mechanism: whatever authenticates the request must put the
- * student's username in the principal and the {@code student} role in the identity.
+ * <p>Independent of the login mechanism: whatever authenticates the request must put the student's
+ * username in the principal and the {@code student} role in the identity.
  */
 @RequestScoped
 public class CurrentStudent {
-    @Inject
-    SecurityIdentity identity;
+    @Inject SecurityIdentity identity;
 
     private Student student;
 
@@ -30,10 +29,11 @@ public class CurrentStudent {
             if (!identity.hasRole(Roles.STUDENT)) {
                 throw new ForbiddenException();
             }
-            student = Student.<Student>find("username", identity.getPrincipal().getName())
-                    .firstResultOptional()
-                    // Logged in, but the account was deleted: treat like a stranger.
-                    .orElseThrow(ForbiddenException::new);
+            student =
+                    Student.<Student>find("username", identity.getPrincipal().getName())
+                            .firstResultOptional()
+                            // Logged in, but the account was deleted: treat like a stranger.
+                            .orElseThrow(ForbiddenException::new);
         }
         return student;
     }

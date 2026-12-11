@@ -11,8 +11,7 @@ import java.util.List;
 @Path("/admin/feeds")
 @RolesAllowed("admin")
 public class AdminFeedsResource {
-    @Inject
-    FeedStatusStore store;
+    @Inject FeedStatusStore store;
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)

@@ -6,15 +6,29 @@
     <p role="status" class="muted">Checking the link…</p>
   }
   @case ('invalid') {
-    <app-guest-panel id="verify" kicker="Recorded delay" title="This link doesn't work anymore"
+    <app-guest-panel
+      id="verify"
+      kicker="Recorded delay"
+      title="This link doesn't work anymore"
       lead="The link is unknown, was changed, has expired or was withdrawn by the student. Ask the student for the current email."
-      [points]="['Links work for 30 days', 'A new draft by the student replaces the old link', 'The link only ever shows one recorded delay, no student data']"
-      action="" exampleLabel="Example: what a valid link shows">
+      [points]="[
+        'Links work for 30 days',
+        'A new draft by the student replaces the old link',
+        'The link only ever shows one recorded delay, no student data',
+      ]"
+      action=""
+      exampleLabel="Example: what a valid link shows"
+    >
       <p guest-after class="card error verify-invalid" role="alert">Link not valid</p>
       <div class="verify-example board" aria-hidden="true">
         <p class="verify-example__day">Thursday 3 December 2026</p>
-        <div class="verify-example__row"><span class="line-badge">19</span><span class="digits">07:21</span><span class="delay delay--very-late">+8 min</span></div>
-        <p class="verify-example__meta">Limesstraße, departure · Linz AG live data · recorded 07:24</p>
+        <div class="verify-example__row"
+          ><span class="line-badge">19</span><span class="digits">07:21</span
+          ><span class="delay delay--very-late">+8 min</span></div
+        >
+        <p class="verify-example__meta"
+          >Limesstraße, departure · Linz AG live data · recorded 07:24</p
+        >
       </div>
     </app-guest-panel>
   }
@@ -30,30 +44,45 @@
             <dt>Line</dt>
             <dd>{{ s.delay.line }}</dd>
             <dt>Stop</dt>
-            <dd>{{ s.delay.stopName }} ({{ s.delay.atSchool ? 'arrival near the school' : 'departure' }})</dd>
+            <dd
+              >{{ s.delay.stopName }} ({{
+                s.delay.atSchool ? 'arrival near the school' : 'departure'
+              }})</dd
+            >
             <dt>Planned</dt>
-            <dd><time [attr.datetime]="s.delay.plannedAt">{{ clock(s.delay.plannedAt) }}</time></dd>
+            <dd
+              ><time [attr.datetime]="s.delay.plannedAt">{{ clock(s.delay.plannedAt) }}</time></dd
+            >
             @if (s.delay.cancelled) {
               <dt>Status</dt>
               <dd><strong class="late">Cancelled</strong></dd>
             } @else {
               @if (s.delay.actualAt; as actual) {
                 <dt>Expected with delay</dt>
-                <dd><time [attr.datetime]="actual">{{ clock(actual) }}</time></dd>
+                <dd
+                  ><time [attr.datetime]="actual">{{ clock(actual) }}</time></dd
+                >
               }
               <dt>{{ s.delay.basis === 'TRACK_RECORD' ? 'Delay that morning' : 'Delay' }}</dt>
               <dd>
                 @if (s.delay.delayMinutes === null) {
                   no live data
                 } @else {
-                  <strong [class.late]="s.delay.delayMinutes > 0">{{ s.delay.delayMinutes }} min</strong>
+                  <strong [class.late]="s.delay.delayMinutes > 0"
+                    >{{ s.delay.delayMinutes }} min</strong
+                  >
                 }
               </dd>
             }
             <dt>Source</dt>
-            <dd>{{ feedName(s.delay.feed) }}{{ s.delay.source === 'PREDICTION' ? '' : ' (timetable only)' }}</dd>
+            <dd
+              >{{ feedName(s.delay.feed)
+              }}{{ s.delay.source === 'PREDICTION' ? '' : ' (timetable only)' }}</dd
+            >
             <dt>Recorded at</dt>
-            <dd><time [attr.datetime]="s.delay.recordedAt">{{ clock(s.delay.recordedAt) }}</time></dd>
+            <dd
+              ><time [attr.datetime]="s.delay.recordedAt">{{ clock(s.delay.recordedAt) }}</time></dd
+            >
           </dl>
         </section>
         @if (s.delay.history; as h) {
@@ -61,16 +90,20 @@
             <h2 id="verify-history">How often this departure is late</h2>
             <p>
               From {{ date(h.from) }} to {{ date(h.to) }} LeoWay recorded line {{ s.delay.line }} at
-              {{ clock(s.delay.plannedAt) }} {{ h.measuredRuns }} times. It was more than {{ h.lateAfterMinutes }} min
-              late <strong class="late">{{ h.lateRuns }} times ({{ h.latePercent }} %)</strong>.
+              {{ clock(s.delay.plannedAt) }} {{ h.measuredRuns }} times. It was more than
+              {{ h.lateAfterMinutes }} min late
+              <strong class="late">{{ h.lateRuns }} times ({{ h.latePercent }} %)</strong>.
             </p>
           </section>
         }
         <p class="muted">
-          LeoWay recorded this from the public transport feed at the time shown. It shows what the source
-          reported, not that the student was on the vehicle. The student's lateness itself is in WebUntis.
+          LeoWay recorded this from the public transport feed at the time shown. It shows what the
+          source reported, not that the student was on the vehicle. The student's lateness itself is
+          in WebUntis.
         </p>
-        <p class="no-print"><button type="button" class="btn btn--secondary" (click)="print()">Print</button></p>
+        <p class="no-print"
+          ><button type="button" class="btn btn--secondary" (click)="print()">Print</button></p
+        >
       }
     }
   }

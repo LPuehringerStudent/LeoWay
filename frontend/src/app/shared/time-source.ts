@@ -6,7 +6,9 @@ export type TimeSource = 'prediction' | 'timetable';
 /** Small label next to every time, so students can tell predictions from timetable times (U03). */
 @Component({
   selector: 'app-time-source',
-  template: `<span class="tag" [class.tag--timetable]="source() === 'timetable'">{{ text() }}</span>`,
+  template: `<span class="tag" [class.tag--timetable]="source() === 'timetable'">{{
+    text()
+  }}</span>`,
   styles: `
     .tag {
       display: inline-block;

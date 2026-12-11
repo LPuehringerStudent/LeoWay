@@ -27,11 +27,15 @@ export class Session {
     const revision = this.revision;
     try {
       const me = await firstValueFrom(this.api.get<Me>('/api/session'));
-      if (revision !== this.revision) return this.me() ?? null;
+      if (revision !== this.revision) {
+        return this.me() ?? null;
+      }
       this.me.set(me);
       return me;
     } catch {
-      if (revision !== this.revision) return this.me() ?? null;
+      if (revision !== this.revision) {
+        return this.me() ?? null;
+      }
       this.me.set(null);
       return null;
     }
@@ -39,7 +43,9 @@ export class Session {
 
   async login(username: string, accessKey: string): Promise<LoginResult> {
     try {
-      await firstValueFrom(this.api.postForm('/j_security_check', { j_username: username, j_password: accessKey }));
+      await firstValueFrom(
+        this.api.postForm('/j_security_check', { j_username: username, j_password: accessKey }),
+      );
       await this.refresh();
       return 'ok';
     } catch (e) {

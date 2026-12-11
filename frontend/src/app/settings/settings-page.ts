@@ -54,14 +54,20 @@ export class SettingsPage implements OnInit {
   }
 
   protected async disconnect() {
-    if (this.busy()) return;
+    if (this.busy()) {
+      return;
+    }
     this.busy.set(true);
     this.error.set('');
     try {
       await firstValueFrom(this.webUntis.disconnect());
       this.status.set({
-        connected: false, username: null, syncedAt: null, firstLesson: null,
-        available: true, needsReconnect: false,
+        connected: false,
+        username: null,
+        syncedAt: null,
+        firstLesson: null,
+        available: true,
+        needsReconnect: false,
       });
     } catch {
       this.error.set('WebUntis could not be disconnected. Please try again.');
@@ -71,10 +77,15 @@ export class SettingsPage implements OnInit {
   }
 
   protected async logout() {
-    if (this.busy()) return;
+    if (this.busy()) {
+      return;
+    }
     this.busy.set(true);
     await this.session.logout();
-    await this.router.navigateByUrl('/connect', { replaceUrl: true, state: { returningUser: true } });
+    await this.router.navigateByUrl('/connect', {
+      replaceUrl: true,
+      state: { returningUser: true },
+    });
   }
 
   protected openConfirmation() {
@@ -83,11 +94,15 @@ export class SettingsPage implements OnInit {
   }
 
   protected cancelConfirmation(event: Event) {
-    if (this.busy()) event.preventDefault();
+    if (this.busy()) {
+      event.preventDefault();
+    }
   }
 
   protected async deleteAccount() {
-    if (this.busy() || !this.confirmation()?.nativeElement.open) return;
+    if (this.busy() || !this.confirmation()?.nativeElement.open) {
+      return;
+    }
     this.busy.set(true);
     this.deleteError.set('');
     try {

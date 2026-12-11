@@ -9,7 +9,9 @@ describe('Session', () => {
   const flush = () => new Promise((r) => setTimeout(r));
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
     session = TestBed.inject(Session);
     http = TestBed.inject(HttpTestingController);
   });

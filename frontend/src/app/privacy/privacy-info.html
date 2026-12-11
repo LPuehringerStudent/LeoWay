@@ -8,54 +8,75 @@
 
 <h2>What LeoWay never stores</h2>
 <ul>
-  <li>Your WebUntis password. You log in with an <strong>access key</strong> instead, which you can revoke in
-    WebUntis at any time.</li>
+  <li
+    >Your WebUntis password. You log in with an <strong>access key</strong> instead, which you can
+    revoke in WebUntis at any time.</li
+  >
   <li>Absence reasons, notes or excuses.</li>
   <li>Your location (no GPS) or your home address.</li>
   <li>Messages, homework or grades: LeoWay cannot request them.</li>
 </ul>
 
 <h2>How your access key is protected</h2>
-<p>The key is stored encrypted on the LeoWay server. The encryption key is kept separately, outside the database
-  and the source code. The key is never written to logs.</p>
+<p
+  >The key is stored encrypted on the LeoWay server. The encryption key is kept separately, outside
+  the database and the source code. The key is never written to logs.</p
+>
 
 <h2>Alerts (Discord and email)</h2>
-<p>If you turn on Discord alerts, LeoWay stores your webhook URL encrypted, like the access key, and sends alert
-  messages to it: your leave-by time and delays, your first lesson's start time and whether it is an exam; never
-  subjects, other lessons or absences. Discord's own privacy policy
-  applies to what is posted there. Turning alerts off or deleting your account removes the URL.</p>
-<p>If you turn on email alerts, LeoWay stores your email address encrypted, in the same way. It is used only to send
-  you the same alerts and the test email when you save it. It is never shown again and never written to logs.
-  Turning email alerts off or deleting your account removes the address. Your mail provider handles delivery and
-  sees the messages as any email.</p>
+<p
+  >If you turn on Discord alerts, LeoWay stores your webhook URL encrypted, like the access key, and
+  sends alert messages to it: your leave-by time and delays, your first lesson's start time and
+  whether it is an exam; never subjects, other lessons or absences. Discord's own privacy policy
+  applies to what is posted there. Turning alerts off or deleting your account removes the URL.</p
+>
+<p
+  >If you turn on email alerts, LeoWay stores your email address encrypted, in the same way. It is
+  used only to send you the same alerts and the test email when you save it. It is never shown again
+  and never written to logs. Turning email alerts off or deleting your account removes the address.
+  Your mail provider handles delivery and sees the messages as any email.</p
+>
 
 <h2>How long data is kept</h2>
 <ul>
   <li>Your account, saved routes and contacts: until you delete your account.</li>
   <li>Timetable data: replaced on every sync.</li>
-  <li>Lateness entries and appeals: until the end of the school year or until you delete your account.</li>
+  <li
+    >Lateness entries and appeals: until the end of the school year or until you delete your
+    account.</li
+  >
   <li>Bus and tram delay records are not personal data and are kept for statistics.</li>
 </ul>
 
 <h2>Third parties</h2>
 <ul>
-  <li><strong>OpenStreetMap:</strong> your browser loads map tiles directly from
-    <code>tile.openstreetmap.org</code>. OpenStreetMap receives your IP address and the requested map area.
-    A map centred on your home stop can reveal the approximate area of that stop, even though LeoWay
-    does not collect your GPS position or home address.</li>
-  <li><strong>Stop search:</strong> searches go through the LeoWay server to the configured planner: our own
-    MOTIS server or Linz AG. Linz AG is also the backup and resolves older saved stop ids. When Linz AG is used,
-    it receives the stop search text or public stop id and the server's IP address. Your WebUntis access key
-    and timetable are not sent with stop searches. Only public stops are returned.</li>
-  <li><strong>Street search:</strong> in the route editor you can also search your street. Our own MOTIS server
-    finds the address and, when you pick it, the stops near it with the walking times (OpenStreetMap data). The
-    search text is also used for the stop search above, so it can reach Linz AG like any stop search. LeoWay does
-    not save or log the address or its position; only the stop you pick is saved.</li>
+  <li
+    ><strong>OpenStreetMap:</strong> your browser loads map tiles directly from
+    <code>tile.openstreetmap.org</code>. OpenStreetMap receives your IP address and the requested
+    map area. A map centred on your home stop can reveal the approximate area of that stop, even
+    though LeoWay does not collect your GPS position or home address.</li
+  >
+  <li
+    ><strong>Stop search:</strong> searches go through the LeoWay server to the configured planner:
+    our own MOTIS server or Linz AG. Linz AG is also the backup and resolves older saved stop ids.
+    When Linz AG is used, it receives the stop search text or public stop id and the server's IP
+    address. Your WebUntis access key and timetable are not sent with stop searches. Only public
+    stops are returned.</li
+  >
+  <li
+    ><strong>Street search:</strong> in the route editor you can also search your street. Our own
+    MOTIS server finds the address and, when you pick it, the stops near it with the walking times
+    (OpenStreetMap data). The search text is also used for the stop search above, so it can reach
+    Linz AG like any stop search. LeoWay does not save or log the address or its position; only the
+    stop you pick is saved.</li
+  >
 </ul>
 
 <h2>Your choice</h2>
-<p>Using LeoWay is voluntary. If you are 14 or older, you can agree yourself. You can disconnect WebUntis or
-  delete your account at any time in <a routerLink="/settings">Settings</a>. Deleting removes your WebUntis key,
-  cached timetable, saved routes, alert channels, lateness entries, appeals and warnings. Recorded public
-  transport delays stay.</p>
+<p
+  >Using LeoWay is voluntary. If you are 14 or older, you can agree yourself. You can disconnect
+  WebUntis or delete your account at any time in <a routerLink="/settings">Settings</a>. Deleting
+  removes your WebUntis key, cached timetable, saved routes, alert channels, lateness entries,
+  appeals and warnings. Recorded public transport delays stay.</p
+>
 <p>LeoWay is a school project at HTL Leonding. Questions: ask the LeoWay team.</p>

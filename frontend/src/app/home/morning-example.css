@@ -1,36 +1,145 @@
-:host { display: block; }
-/* 2. One school morning */
-.morning-example { display: grid; gap: var(--space-6); padding: var(--space-7) var(--space-5) var(--space-5); margin: 0; background: var(--surface); }
-.morning-example .example__tag { background: var(--page); }
-.morning-example__sign { padding: var(--space-5); display: grid; align-content: start; gap: var(--space-1); }
-.morning-example__label { color: var(--on-night-muted); font-size: var(--step--1); }
-.morning-example__leave { font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem); margin-top: var(--space-2); }
-.morning-example__caption { color: var(--muted); font-size: var(--step--1); max-width: 70ch; }
-.morning { list-style: none; margin: 0; padding: 0; position: relative; }
-.morning__step { display: grid; grid-template-columns: 1rem 3.5rem 1fr; column-gap: var(--space-3); align-items: baseline; padding: var(--space-2) 0; position: relative; }
-.morning__dot { width: 1rem; height: 1rem; background: var(--surface); border: 3px solid var(--text); align-self: center; z-index: 1; }
-.morning__step--key .morning__dot { background: var(--amber); }
-.morning__time { font-family: var(--display); font-weight: 700; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
-.morning__what { font-weight: 600; display: inline-flex; align-items: center; gap: var(--space-2); }
-.morning__what .line-badge { font-size: 0.85rem; }
-.morning__where { grid-column: 3; color: var(--muted); font-size: var(--step--1); }
-/* Phones: a vertical line through the dots, every label kept. */
-.morning::before { content: '' / ''; position: absolute; left: calc(0.5rem - 2px); top: 1.2rem; bottom: 1.2rem; width: 4px; background: var(--text); }
-@media (min-width: 1000px) {
-  .morning-example { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-7); align-items: center; }
-  .morning-example__caption { grid-column: 1 / -1; }
-  .morning { height: 13rem; margin-inline: 0.5rem 3rem; }
-  .morning::before { left: 0; right: 0; top: calc(50% - 2px); bottom: auto; width: auto; height: 4px; }
-  .morning__step {
-    position: absolute; top: calc(50% - 0.5rem); left: var(--at); transform: translateX(-0.5rem);
-    display: grid; grid-template-columns: auto; justify-items: start; row-gap: 0.1rem; padding: 0; white-space: nowrap;
-  }
-  .morning__step:last-child { justify-items: end; transform: translateX(calc(-100% + 0.5rem)); }
-  .morning__where { grid-column: auto; }
-  .morning__step--up { top: auto; bottom: calc(50% - 0.5rem); }
-  .morning__step--up .morning__dot { order: 4; }
-  .morning__step--up .morning__time { order: 3; }
-  .morning__step--up .morning__what { order: 2; }
-  .morning__step--up .morning__where { order: 1; }
+:host {
+  display: block;
 }
-
+/* 2. One school morning */
+.morning-example {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  margin: 0;
+  background: var(--surface);
+}
+.morning-example .example__tag {
+  background: var(--page);
+}
+.morning-example__sign {
+  padding: var(--space-5);
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+}
+.morning-example__label {
+  color: var(--on-night-muted);
+  font-size: var(--step--1);
+}
+.morning-example__leave {
+  font-size: clamp(2.75rem, 2rem + 2vw, 3.5rem);
+  margin-top: var(--space-2);
+}
+.morning-example__caption {
+  color: var(--muted);
+  font-size: var(--step--1);
+  max-width: 70ch;
+}
+.morning {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.morning__step {
+  display: grid;
+  grid-template-columns: 1rem 3.5rem 1fr;
+  column-gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-2) 0;
+  position: relative;
+}
+.morning__dot {
+  width: 1rem;
+  height: 1rem;
+  background: var(--surface);
+  border: 3px solid var(--text);
+  align-self: center;
+  z-index: 1;
+}
+.morning__step--key .morning__dot {
+  background: var(--amber);
+}
+.morning__time {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+.morning__what {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.morning__what .line-badge {
+  font-size: 0.85rem;
+}
+.morning__where {
+  grid-column: 3;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+/* Phones: a vertical line through the dots, every label kept. */
+.morning::before {
+  content: '' / '';
+  position: absolute;
+  left: calc(0.5rem - 2px);
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 4px;
+  background: var(--text);
+}
+@media (min-width: 1000px) {
+  .morning-example {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-7);
+    align-items: center;
+  }
+  .morning-example__caption {
+    grid-column: 1 / -1;
+  }
+  .morning {
+    height: 13rem;
+    margin-inline: 0.5rem 3rem;
+  }
+  .morning::before {
+    left: 0;
+    right: 0;
+    top: calc(50% - 2px);
+    bottom: auto;
+    width: auto;
+    height: 4px;
+  }
+  .morning__step {
+    position: absolute;
+    top: calc(50% - 0.5rem);
+    left: var(--at);
+    transform: translateX(-0.5rem);
+    display: grid;
+    grid-template-columns: auto;
+    justify-items: start;
+    row-gap: 0.1rem;
+    padding: 0;
+    white-space: nowrap;
+  }
+  .morning__step:last-child {
+    justify-items: end;
+    transform: translateX(calc(-100% + 0.5rem));
+  }
+  .morning__where {
+    grid-column: auto;
+  }
+  .morning__step--up {
+    top: auto;
+    bottom: calc(50% - 0.5rem);
+  }
+  .morning__step--up .morning__dot {
+    order: 4;
+  }
+  .morning__step--up .morning__time {
+    order: 3;
+  }
+  .morning__step--up .morning__what {
+    order: 2;
+  }
+  .morning__step--up .morning__where {
+    order: 1;
+  }
+}

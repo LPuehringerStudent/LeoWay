@@ -1,0 +1,33 @@
+# TDD (#183): a pull request that changes production code must also change tests.
+# Pure refactorings, config or style changes can skip this with the 'no-tests-needed' label; say why in the PR.
+name: Tests required
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  tests-changed:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-tests-needed') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Production changes come with test changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA"...HEAD)
+          production=$(printf '%s\n' "$changed" | grep -E '^backend/src/main/java/|^frontend/src/.*\.ts$' | grep -vE '\.spec\.ts$' || true)
+          tests=$(printf '%s\n' "$changed" | grep -E '^backend/src/test/|^frontend/src/.*\.spec\.ts$' || true)
+          if [ -n "$production" ] && [ -z "$tests" ]; then
+            echo "Production code changed:"
+            printf '%s\n' "$production" | sed 's/^/  /'
+            echo "::error::No test changed. Write the failing test first (CONTRIBUTING.md, 'Code conventions'), or add the 'no-tests-needed' label and explain why in the PR."
+            exit 1
+          fi
+          echo "OK: no production change without a test change."

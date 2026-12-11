@@ -19,14 +19,18 @@ export class ConnectPage {
   private readonly router = inject(Router);
 
   // A user who just logged out already acknowledged the information before their previous login.
-  protected readonly consented = signal(this.router.currentNavigation()?.extras.state?.['returningUser'] === true);
+  protected readonly consented = signal(
+    this.router.currentNavigation()?.extras.state?.['returningUser'] === true,
+  );
   protected readonly busy = signal(false);
   protected readonly result = signal<LoginResult | null>(null);
   protected username = '';
   protected accessKey = '';
 
   protected async submit() {
-    if (this.busy() || !this.username.trim() || !this.accessKey.trim()) return;
+    if (this.busy() || !this.username.trim() || !this.accessKey.trim()) {
+      return;
+    }
     this.busy.set(true);
     this.result.set(null);
     const result = await this.session.login(this.username.trim(), this.accessKey.trim());

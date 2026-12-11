@@ -8,7 +8,10 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.time.LocalDate;
 
-/** A student's next first real lesson as of the last sync (#59). Lesson fields are null if none was found. */
+/**
+ * A student's next first real lesson as of the last sync (#59). Lesson fields are null if none was
+ * found.
+ */
 @Entity
 @Table(name = "first_lesson")
 public class FirstLessonCache extends PanacheEntityBase {

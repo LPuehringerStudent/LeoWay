@@ -13,15 +13,17 @@ import javax.crypto.spec.SecretKeySpec;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
- * Encrypts WebUntis access keys with AES-256-GCM (S01). The key comes from {@code LEOWAY_KEY_ENCRYPTION_KEY}
- * (Base64, 32 bytes) and is never stored in the database or the repo. Stored value: 12-byte nonce + ciphertext.
- * The student id is bound as associated data, so a ciphertext copied to another student's row won't decrypt.
- * Other secrets (alert channel targets, #62) also bind a purpose, so they can't be swapped with the access key.
+ * Encrypts WebUntis access keys with AES-256-GCM (S01). The key comes from {@code
+ * LEOWAY_KEY_ENCRYPTION_KEY} (Base64, 32 bytes) and is never stored in the database or the repo.
+ * Stored value: 12-byte nonce + ciphertext. The student id is bound as associated data, so a
+ * ciphertext copied to another student's row won't decrypt. Other secrets (alert channel targets,
+ * #62) also bind a purpose, so they can't be swapped with the access key.
  */
 @ApplicationScoped
 public class KeyCipher {
     /** Stored in webuntis_credential.key_version; bump when rotating the key. */
     public static final int VERSION = 1;
+
     private static final int NONCE = 12;
 
     private final SecretKey key;
@@ -35,7 +37,8 @@ public class KeyCipher {
             throw new IllegalStateException("LEOWAY_KEY_ENCRYPTION_KEY is not Base64");
         }
         if (raw.length != 32) {
-            throw new IllegalStateException("LEOWAY_KEY_ENCRYPTION_KEY must be 32 bytes (openssl rand -base64 32)");
+            throw new IllegalStateException(
+                    "LEOWAY_KEY_ENCRYPTION_KEY must be 32 bytes (openssl rand -base64 32)");
         }
         key = new SecretKeySpec(raw, "AES");
     }
@@ -49,8 +52,8 @@ public class KeyCipher {
     }
 
     /**
-     * @param purpose bound as associated data next to the student id, e.g. "alert:DISCORD". Empty for the
-     *                WebUntis access key, which keeps the format of keys stored before #62.
+     * @param purpose bound as associated data next to the student id, e.g. "alert:DISCORD". Empty
+     *     for the WebUntis access key, which keeps the format of keys stored before #62.
      */
     public byte[] encrypt(String secret, long studentId, String purpose) {
         byte[] nonce = new byte[NONCE];
@@ -66,14 +69,22 @@ public class KeyCipher {
 
     public String decrypt(byte[] stored, long studentId, String purpose) {
         try {
-            Cipher c = cipher(Cipher.DECRYPT_MODE, java.util.Arrays.copyOf(stored, NONCE), studentId, purpose);
-            return new String(c.doFinal(stored, NONCE, stored.length - NONCE), StandardCharsets.UTF_8);
+            Cipher c =
+                    cipher(
+                            Cipher.DECRYPT_MODE,
+                            java.util.Arrays.copyOf(stored, NONCE),
+                            studentId,
+                            purpose);
+            return new String(
+                    c.doFinal(stored, NONCE, stored.length - NONCE), StandardCharsets.UTF_8);
         } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("stored secret cannot be decrypted (wrong key or tampered)");
+            throw new IllegalStateException(
+                    "stored secret cannot be decrypted (wrong key or tampered)");
         }
     }
 
-    private Cipher cipher(int mode, byte[] nonce, long studentId, String purpose) throws GeneralSecurityException {
+    private Cipher cipher(int mode, byte[] nonce, long studentId, String purpose)
+            throws GeneralSecurityException {
         Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
         c.init(mode, key, new GCMParameterSpec(128, nonce));
         byte[] p = purpose.getBytes(StandardCharsets.UTF_8);

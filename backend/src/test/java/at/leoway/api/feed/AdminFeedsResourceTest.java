@@ -20,8 +20,7 @@ import org.junit.jupiter.api.Test;
 class AdminFeedsResourceTest {
     private static final String PATH = "/api/admin/feeds";
 
-    @Inject
-    FeedStatusStore store;
+    @Inject FeedStatusStore store;
 
     @AfterEach
     void removeTestFeed() {
@@ -43,12 +42,21 @@ class AdminFeedsResourceTest {
     @Test
     @TestSecurity(user = "root", roles = "admin")
     void adminSeesFeedStatuses() {
-        store.save(new FeedHealth("resource-test", State.STALE, Instant.parse("2026-11-04T06:00:00Z"), null, null));
+        store.save(
+                new FeedHealth(
+                        "resource-test",
+                        State.STALE,
+                        Instant.parse("2026-11-04T06:00:00Z"),
+                        null,
+                        null));
 
-        given().get(PATH).then()
+        given().get(PATH)
+                .then()
                 .statusCode(200)
                 .body("feedId", hasItem("resource-test"))
                 .body("find { it.feedId == 'resource-test' }.state", equalTo("STALE"))
-                .body("find { it.feedId == 'resource-test' }.lastSuccessAt", equalTo("2026-11-04T06:00:00Z"));
+                .body(
+                        "find { it.feedId == 'resource-test' }.lastSuccessAt",
+                        equalTo("2026-11-04T06:00:00Z"));
     }
 }

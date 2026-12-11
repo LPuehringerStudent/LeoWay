@@ -31,7 +31,10 @@ describe('ConnectPage', () => {
     fixture.detectChanges();
   }
 
-  beforeEach(() => { login.mockReset(); me.mockReset().mockReturnValue(null); });
+  beforeEach(() => {
+    login.mockReset();
+    me.mockReset().mockReturnValue(null);
+  });
 
   it('shows the privacy information before the form (L01)', () => {
     const { page } = render();

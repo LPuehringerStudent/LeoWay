@@ -1,0 +1,7 @@
+Method <at.leoway.api.appeals.VerifyResource.verify(java.lang.String)> calls method <at.leoway.api.lateness.LatenessResource.vienna(java.time.Instant)> in (VerifyResource.java:118)
+Method <at.leoway.api.appeals.VerifyResource.verify(java.lang.String)> calls method <at.leoway.api.lateness.LatenessResource.vienna(java.time.Instant)> in (VerifyResource.java:135)
+Method <at.leoway.api.appeals.VerifyResource.verify(java.lang.String)> calls method <at.leoway.api.lateness.LatenessResource.vienna(java.time.Instant)> in (VerifyResource.java:141)
+Method <at.leoway.api.me.LeaveByResource.nextLesson(long)> calls method <at.leoway.api.me.WebUntisResource.outdated(at.leoway.api.domain.FirstLessonCache, java.time.LocalDate)> in (LeaveByResource.java:314)
+Method <at.leoway.api.me.RiskResource.assess(long, java.lang.Long, java.time.LocalDate)> calls method <at.leoway.api.me.LeaveByResource.route(long, java.lang.Long)> in (RiskResource.java:233)
+Method <at.leoway.api.me.RiskResource.assess(long, java.lang.Long, java.time.LocalDate)> calls method <at.leoway.api.me.LeaveByResource.unavailable(java.time.Duration)> in (RiskResource.java:257)
+Method <at.leoway.api.me.RiskResource.assess(long, java.lang.Long, java.time.LocalDate)> calls method <at.leoway.api.me.LeaveByResource.vienna(java.time.Instant)> in (RiskResource.java:304)

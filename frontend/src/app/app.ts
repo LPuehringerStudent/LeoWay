@@ -27,9 +27,13 @@ import { Session } from './core/session';
           >
         }
         <a routerLink="/route" routerLinkActive="active" ariaCurrentWhenActive="page">Route</a>
-        <a routerLink="/statistics" routerLinkActive="active" ariaCurrentWhenActive="page">Statistics</a>
+        <a routerLink="/statistics" routerLinkActive="active" ariaCurrentWhenActive="page"
+          >Statistics</a
+        >
         @if (session.me()) {
-          <a routerLink="/settings" routerLinkActive="active" ariaCurrentWhenActive="page">Settings</a>
+          <a routerLink="/settings" routerLinkActive="active" ariaCurrentWhenActive="page"
+            >Settings</a
+          >
         }
         <a routerLink="/privacy" routerLinkActive="active" ariaCurrentWhenActive="page">Privacy</a>
       </nav>
@@ -154,7 +158,8 @@ import { Session } from './core/session';
       margin: 0 auto;
       padding: var(--space-4) var(--space-5) var(--space-5);
       /* The rule stays inside the content edges, like the cards above it. */
-      background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--space-5)) 1px no-repeat;
+      background: linear-gradient(var(--line), var(--line)) top center /
+        calc(100% - 2 * var(--space-5)) 1px no-repeat;
       color: var(--muted);
       font-size: var(--step--1);
       display: flex;
@@ -223,7 +228,9 @@ export class App implements OnInit {
   }
 
   protected async logout() {
-    if (this.signingOut()) return;
+    if (this.signingOut()) {
+      return;
+    }
     this.signingOut.set(true);
     try {
       await this.session.logout();

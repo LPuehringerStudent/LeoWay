@@ -24,8 +24,8 @@ import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.hibernate.exception.ConstraintViolationException;
 
 /**
- * Creates and revokes delay appeals (#136, F07). Callers check ownership (S02) first. The form teacher's address is
- * typed in the student's mail app and never reaches LeoWay.
+ * Creates and revokes delay appeals (#136, F07). Callers check ownership (S02) first. The form
+ * teacher's address is typed in the student's mail app and never reaches LeoWay.
  */
 @ApplicationScoped
 public class AppealService {
@@ -36,7 +36,8 @@ public class AppealService {
      * @param body email text, editable by the student
      */
     @Schema(name = "AppealDraft")
-    public record Draft(long id, String verifyUrl, OffsetDateTime expiresAt, String subject, String body) {}
+    public record Draft(
+            long id, String verifyUrl, OffsetDateTime expiresAt, String subject, String body) {}
 
     @ConfigProperty(name = "leoway.public-base-url")
     String publicBaseUrl;
@@ -45,10 +46,10 @@ public class AppealService {
     Duration validity;
 
     static final String NO_EVIDENCE = "No recorded delay explains this lateness entry.";
-    static final String ALREADY_DRAFTED = "An appeal for this entry was drafted at the same moment. Reload the page.";
+    static final String ALREADY_DRAFTED =
+            "An appeal for this entry was drafted at the same moment. Reload the page.";
 
-    @Inject
-    AppealEvidence evidence;
+    @Inject AppealEvidence evidence;
 
     private Clock clock = Clock.systemUTC();
 
@@ -61,20 +62,24 @@ public class AppealService {
     }
 
     /**
-     * A new verification link and email draft for the student's own entry {@code e}. Revokes the entry's previous
-     * link, so each entry has at most one working link. 409 if nothing explains the lateness, or if another draft
-     * for the same entry is being made at the same moment.
+     * A new verification link and email draft for the student's own entry {@code e}. Revokes the
+     * entry's previous link, so each entry has at most one working link. 409 if nothing explains
+     * the lateness, or if another draft for the same entry is being made at the same moment.
      */
     @Transactional
     public Draft draft(LatenessEntry e) {
         int minutesLate = LatenessResource.minutesLate(e);
-        LatenessMatch.Match match = LatenessResource.match(e, LatenessResource.route(e.studentId))
-                .orElseThrow(() -> conflict(NO_EVIDENCE));
-        AppealRules.Evidence evidence = this.evidence.of(e, match).orElseThrow(() -> conflict(NO_EVIDENCE));
+        LatenessMatch.Match match =
+                LatenessResource.match(e, LatenessResource.route(e.studentId))
+                        .orElseThrow(() -> conflict(NO_EVIDENCE));
+        AppealRules.Evidence evidence =
+                this.evidence.of(e, match).orElseThrow(() -> conflict(NO_EVIDENCE));
 
         Instant now = now();
-        // A bulk update runs at once, before the insert below, so the one-live-appeal index is never violated.
-        DelayAppeal.update("revokedAt = ?1 where latenessEntryId = ?2 and revokedAt is null", now, e.id);
+        // A bulk update runs at once, before the insert below, so the one-live-appeal index is
+        // never violated.
+        DelayAppeal.update(
+                "revokedAt = ?1 where latenessEntryId = ?2 and revokedAt is null", now, e.id);
         String token = AppealTokens.create();
         DelayAppeal a = new DelayAppeal();
         a.studentId = e.studentId;
@@ -95,39 +100,54 @@ public class AppealService {
         try {
             a.persistAndFlush();
         } catch (PersistenceException ex) {
-            // Two drafts at the same moment: neither saw the other's row, so the one-live-appeal index stops the
+            // Two drafts at the same moment: neither saw the other's row, so the one-live-appeal
+            // index stops the
             // second. Anything else is a real error.
-            if (violates(ex, "delay_appeal_live_idx")) throw conflict(ALREADY_DRAFTED);
+            if (violates(ex, "delay_appeal_live_idx")) {
+                throw conflict(ALREADY_DRAFTED);
+            }
             throw ex;
         }
 
         String link = publicBaseUrl.replaceAll("/+$", "") + "/verify/" + token;
-        AppealDraft.Draft d = AppealDraft.of(e, minutesLate, match.row(), match.atSchool(), evidence, link,
-                a.expiresAt);
+        AppealDraft.Draft d =
+                AppealDraft.of(
+                        e, minutesLate, match.row(), match.atSchool(), evidence, link, a.expiresAt);
         return new Draft(a.id, link, LatenessResource.vienna(a.expiresAt), d.subject(), d.body());
     }
 
     private static ClientErrorException conflict(String message) {
-        return new ClientErrorException(Response.status(409).type(MediaType.APPLICATION_JSON)
-                .entity(new Errors(List.of(message))).build());
+        return new ClientErrorException(
+                Response.status(409)
+                        .type(MediaType.APPLICATION_JSON)
+                        .entity(new Errors(List.of(message)))
+                        .build());
     }
 
     private static boolean violates(Throwable ex, String constraint) {
         for (Throwable t = ex; t != null; t = t.getCause()) {
-            if (t instanceof ConstraintViolationException c && constraint.equals(c.getConstraintName())) return true;
+            if (t instanceof ConstraintViolationException c
+                    && constraint.equals(c.getConstraintName())) {
+                return true;
+            }
         }
         return false;
     }
 
     /** The entry's appeal that is neither revoked nor expired, or null. */
     public DelayAppeal live(long latenessEntryId) {
-        return DelayAppeal.<DelayAppeal>find("latenessEntryId = ?1 and revokedAt is null and expiresAt > ?2",
-                latenessEntryId, now()).firstResult();
+        return DelayAppeal.<DelayAppeal>find(
+                        "latenessEntryId = ?1 and revokedAt is null and expiresAt > ?2",
+                        latenessEntryId,
+                        now())
+                .firstResult();
     }
 
     /** Revokes {@code a}; revoking twice keeps the first time. */
     @Transactional
     public void revoke(DelayAppeal a) {
-        if (a.revokedAt == null) a.revokedAt = now();
+        if (a.revokedAt == null) {
+            a.revokedAt = now();
+        }
     }
 }

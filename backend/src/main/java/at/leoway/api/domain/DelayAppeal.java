@@ -11,8 +11,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 
 /**
- * A delay appeal (#136, F07): one lateness entry, the delay record behind it and a verification token. Only the
- * token's SHA-256 hash is stored (S03). A revoked or expired appeal's link shows "Link not valid".
+ * A delay appeal (#136, F07): one lateness entry, the delay record behind it and a verification
+ * token. Only the token's SHA-256 hash is stored (S03). A revoked or expired appeal's link shows
+ * "Link not valid".
  */
 @Entity
 @Table(name = "delay_appeal")

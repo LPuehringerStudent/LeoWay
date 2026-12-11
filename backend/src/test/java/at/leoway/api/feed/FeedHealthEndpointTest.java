@@ -1,9 +1,9 @@
 package at.leoway.api.feed;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.not;
-import static org.hamcrest.Matchers.containsString;
 
 import at.leoway.api.domain.FeedStatus.State;
 import io.quarkus.test.junit.QuarkusTest;
@@ -18,8 +18,7 @@ import org.junit.jupiter.api.Test;
 class FeedHealthEndpointTest {
     private static final String PATH = "/api/health/feeds";
 
-    @Inject
-    FeedStatusStore store;
+    @Inject FeedStatusStore store;
 
     @BeforeEach
     void waitForFirstPoll() throws InterruptedException {
@@ -37,7 +36,8 @@ class FeedHealthEndpointTest {
     void healthyFeedAnswers200() {
         store.save(new FeedHealth(WiringTestAdapter.ID, State.OK, Instant.now(), null, null));
 
-        given().get(PATH).then()
+        given().get(PATH)
+                .then()
                 .statusCode(200)
                 .body("status", equalTo("UP"))
                 .body("feeds[0].feedId", equalTo(WiringTestAdapter.ID))
@@ -47,9 +47,12 @@ class FeedHealthEndpointTest {
     @Test
     void staleFeedAnswers503WithoutErrorDetails() {
         Instant old = Instant.now().minusSeconds(600);
-        store.save(new FeedHealth(WiringTestAdapter.ID, State.STALE, old, old, "IOException: secret-detail"));
+        store.save(
+                new FeedHealth(
+                        WiringTestAdapter.ID, State.STALE, old, old, "IOException: secret-detail"));
 
-        given().get(PATH).then()
+        given().get(PATH)
+                .then()
                 .statusCode(503)
                 .body("status", equalTo("DOWN"))
                 .body("feeds[0].state", equalTo("STALE"))

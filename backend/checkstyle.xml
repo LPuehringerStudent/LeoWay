@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<!--
+  Rules the formatter (Spotless, palantir-java-format) cannot fix on its own. Formatting itself is Spotless's job,
+  architecture rules live in ArchitectureTest. See CONTRIBUTING.md, "Code conventions" (#183).
+-->
+<module name="Checker">
+    <property name="severity" value="error"/>
+    <module name="TreeWalker">
+        <!-- Spacing: a blank line between methods, constructors and nested types; fields may be grouped. -->
+        <module name="EmptyLineSeparator">
+            <property name="allowNoEmptyLineBetweenFields" value="true"/>
+            <property name="allowMultipleEmptyLines" value="false"/>
+            <property name="allowMultipleEmptyLinesInsideClassMembers" value="false"/>
+            <property name="tokens"
+                      value="PACKAGE_DEF, IMPORT, STATIC_IMPORT, CLASS_DEF, INTERFACE_DEF, ENUM_DEF, RECORD_DEF,
+                             STATIC_INIT, INSTANCE_INIT, METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF, VARIABLE_DEF"/>
+        </module>
+
+        <!-- Naming: Java conventions, and names longer than one letter outside short loops. -->
+        <module name="TypeName"/>
+        <module name="MethodName"/>
+        <module name="MemberName"/>
+        <module name="ConstantName"/>
+        <module name="StaticVariableName"/>
+        <module name="ParameterName">
+            <property name="format" value="^([a-z][a-zA-Z0-9]+|_)$"/>
+        </module>
+        <module name="LocalVariableName">
+            <property name="format" value="^([a-z][a-zA-Z0-9]+|_)$"/>
+            <property name="allowOneCharVarInForLoop" value="true"/>
+        </module>
+        <module name="RecordComponentName"/>
+        <module name="AbbreviationAsWordInName">
+            <property name="allowedAbbreviationLength" value="3"/>
+            <property name="ignoreFinal" value="false"/>
+        </module>
+
+        <!-- Readability. -->
+        <module name="NeedBraces"/>
+        <module name="OneStatementPerLine"/>
+        <module name="MultipleVariableDeclarations"/>
+        <module name="AvoidStarImport">
+            <!-- Static assertion and matcher imports in tests read better as a star import. -->
+            <property name="excludes" value="org.hamcrest.Matchers, org.junit.jupiter.api.Assertions"/>
+        </module>
+        <module name="UnusedLocalVariable"/>
+        <module name="ParameterNumber">
+            <property name="max" value="6"/>
+            <property name="ignoreOverriddenMethods" value="true"/>
+        </module>
+        <module name="MethodLength">
+            <property name="max" value="60"/>
+            <property name="countEmpty" value="false"/>
+        </module>
+    </module>
+</module>

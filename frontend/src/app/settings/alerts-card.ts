@@ -46,7 +46,9 @@ export class AlertsCard implements OnInit {
   }
 
   protected async saveDiscord() {
-    if (!this.webhookUrl.trim()) return;
+    if (!this.webhookUrl.trim()) {
+      return;
+    }
     await this.run('discord', async () => {
       this.discord.channel.set(await firstValueFrom(this.api.setDiscord(this.webhookUrl.trim())));
       this.webhookUrl = '';
@@ -56,7 +58,9 @@ export class AlertsCard implements OnInit {
   }
 
   protected async saveEmail() {
-    if (!this.emailAddress.trim()) return;
+    if (!this.emailAddress.trim()) {
+      return;
+    }
     await this.run('email', async () => {
       this.email.channel.set(await firstValueFrom(this.api.setEmail(this.emailAddress.trim())));
       this.emailAddress = '';
@@ -70,7 +74,9 @@ export class AlertsCard implements OnInit {
       kind,
       async () => {
         this.state(kind).channel.set(await firstValueFrom(this.api.test(kind)));
-        this.state(kind).message.set(kind === 'discord' ? 'Test message sent to Discord.' : 'Test email sent.');
+        this.state(kind).message.set(
+          kind === 'discord' ? 'Test message sent to Discord.' : 'Test email sent.',
+        );
       },
       true,
     );
@@ -80,7 +86,9 @@ export class AlertsCard implements OnInit {
     await this.run(kind, async () => {
       await firstValueFrom(this.api.remove(kind));
       this.state(kind).channel.set(null);
-      this.state(kind).message.set(kind === 'discord' ? 'Discord alerts removed.' : 'Email alerts removed.');
+      this.state(kind).message.set(
+        kind === 'discord' ? 'Discord alerts removed.' : 'Email alerts removed.',
+      );
     });
   }
 
@@ -95,7 +103,9 @@ export class AlertsCard implements OnInit {
 
   private async run(kind: Kind, work: () => Promise<void>, reloadOnConflict = false) {
     const s = this.state(kind);
-    if (s.busy()) return;
+    if (s.busy()) {
+      return;
+    }
     s.busy.set(true);
     s.message.set(null);
     s.error.set(null);
@@ -105,7 +115,9 @@ export class AlertsCard implements OnInit {
       s.error.set(errorText(e, kind));
       if (reloadOnConflict && e instanceof HttpErrorResponse && e.status === 409) {
         const channels = await firstValueFrom(this.api.list()).catch(() => null);
-        if (channels) s.channel.set(channels.find((c) => c.kind === kind.toUpperCase()) ?? null);
+        if (channels) {
+          s.channel.set(channels.find((c) => c.kind === kind.toUpperCase()) ?? null);
+        }
       }
     } finally {
       s.busy.set(false);
@@ -115,13 +127,20 @@ export class AlertsCard implements OnInit {
 
 /** What went wrong, in words; the server's own message for 400 and 409. */
 export function errorText(e: unknown, channel: Kind): string {
-  if (!(e instanceof HttpErrorResponse)) return 'Something went wrong. Try again.';
+  if (!(e instanceof HttpErrorResponse)) {
+    return 'Something went wrong. Try again.';
+  }
   const fromServer = e.error?.errors?.[0];
   const discord = channel === 'discord';
   switch (e.status) {
     case 400:
     case 409:
-      return fromServer ?? (discord ? 'Discord did not accept this webhook URL.' : 'The mail server did not accept this address.');
+      return (
+        fromServer ??
+        (discord
+          ? 'Discord did not accept this webhook URL.'
+          : 'The mail server did not accept this address.')
+      );
     case 429:
       return `Wait ${e.headers.get('Retry-After') ?? 'a few'} seconds before sending another test ${discord ? 'message' : 'email'}.`;
     case 503:

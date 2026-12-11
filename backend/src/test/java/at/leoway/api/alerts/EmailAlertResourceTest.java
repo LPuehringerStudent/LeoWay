@@ -40,7 +40,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** /api/me/alerts/email (#120, F04, S01) with the mock mailbox; refusals and outages come from a stand-in Mailer. */
+/**
+ * /api/me/alerts/email (#120, F04, S01) with the mock mailbox; refusals and outages come from a
+ * stand-in Mailer.
+ */
 @QuarkusTest
 @TestSecurity(user = "erika", roles = Roles.STUDENT)
 class EmailAlertResourceTest {
@@ -49,52 +52,60 @@ class EmailAlertResourceTest {
     static final Instant T0 = Instant.parse("2026-11-18T18:00:00Z");
 
     long erikaId;
+
     /** What the stand-in Mailer throws; null delivers to the mock mailbox. */
     RuntimeException failure;
+
     final List<String> logs = new CopyOnWriteArrayList<>();
-    final Handler capture = new Handler() {
-        @Override
-        public void publish(LogRecord r) {
-            logs.add(r instanceof ExtLogRecord e ? e.getFormattedMessage() : r.getMessage());
-            for (Throwable t = r.getThrown(); t != null; t = t.getCause()) logs.add(t.toString());
-        }
+    final Handler capture =
+            new Handler() {
+                @Override
+                public void publish(LogRecord r) {
+                    logs.add(
+                            r instanceof ExtLogRecord e ? e.getFormattedMessage() : r.getMessage());
+                    for (Throwable t = r.getThrown(); t != null; t = t.getCause()) {
+                        logs.add(t.toString());
+                    }
+                }
 
-        @Override
-        public void flush() {}
+                @Override
+                public void flush() {}
 
-        @Override
-        public void close() {}
-    };
+                @Override
+                public void close() {}
+            };
 
-    @Inject
-    Alerts alerts;
+    @Inject Alerts alerts;
 
-    @Inject
-    Mailer mailer;
+    @Inject Mailer mailer;
 
-    @Inject
-    MockMailbox mailbox;
+    @Inject MockMailbox mailbox;
 
     @BeforeEach
     void start() {
         EmailSender sender = new EmailSender();
-        sender.mailer = new Mailer() {
-            @Override
-            public void send(Mail... mails) {
-                if (failure != null) throw failure;
-                mailer.send(mails);
-            }
-        };
+        sender.mailer =
+                new Mailer() {
+                    @Override
+                    public void send(Mail... mails) {
+                        if (failure != null) {
+                            throw failure;
+                        }
+                        mailer.send(mails);
+                    }
+                };
         QuarkusMock.installMockForType(sender, EmailSender.class);
         mailbox.clear();
         alerts.resetThrottle();
         at(T0);
-        erikaId = QuarkusTransaction.requiringNew().call(() -> {
-            Student s = new Student();
-            s.username = "erika";
-            s.persist();
-            return s.id;
-        });
+        erikaId =
+                QuarkusTransaction.requiringNew()
+                        .call(() -> {
+                            Student s = new Student();
+                            s.username = "erika";
+                            s.persist();
+                            return s.id;
+                        });
         java.util.logging.Logger.getLogger("").addHandler(capture);
     }
 
@@ -102,11 +113,14 @@ class EmailAlertResourceTest {
     void stop() {
         java.util.logging.Logger.getLogger("").removeHandler(capture);
         alerts.useClock(Clock.systemUTC());
-        QuarkusTransaction.requiringNew().run(() -> {
-            Student.delete("username", "erika");
-            DeletedAccount.deleteById(erikaId);
-        });
-        assertTrue(logs.stream().noneMatch(l -> l != null && l.contains(LOCAL)), "address in the log: " + logs);
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    Student.delete("username", "erika");
+                    DeletedAccount.deleteById(erikaId);
+                });
+        assertTrue(
+                logs.stream().noneMatch(l -> l != null && l.contains(LOCAL)),
+                "address in the log: " + logs);
     }
 
     void at(Instant t) {
@@ -114,41 +128,69 @@ class EmailAlertResourceTest {
     }
 
     static void save(int status) {
-        given().contentType(ContentType.JSON).body(Map.of("address", ADDRESS)).put("/api/me/alerts/email")
-                .then().statusCode(status);
+        given().contentType(ContentType.JSON)
+                .body(Map.of("address", ADDRESS))
+                .put("/api/me/alerts/email")
+                .then()
+                .statusCode(status);
     }
 
     /** Shaped like a real refusal: the server's reply repeats the address. */
     static RuntimeException refusal() {
-        return new CompletionException(new SMTPException(
-                "recipient address not accepted", 550, List.of("550 <" + ADDRESS + "> unknown"), false));
+        return new CompletionException(
+                new SMTPException(
+                        "recipient address not accepted",
+                        550,
+                        List.of("550 <" + ADDRESS + "> unknown"),
+                        false));
     }
 
     @Test
     void savingSendsATestEmailAndStoresTheAddressEncrypted() {
-        String res = given().contentType(ContentType.JSON).body(Map.of("address", ADDRESS)).put("/api/me/alerts/email")
-                .then().statusCode(200)
-                .body("kind", equalTo("EMAIL")).body("working", equalTo(true)).body("since", notNullValue())
-                .extract().asString();
+        String res =
+                given().contentType(ContentType.JSON)
+                        .body(Map.of("address", ADDRESS))
+                        .put("/api/me/alerts/email")
+                        .then()
+                        .statusCode(200)
+                        .body("kind", equalTo("EMAIL"))
+                        .body("working", equalTo(true))
+                        .body("since", notNullValue())
+                        .extract()
+                        .asString();
         assertFalse(res.contains(LOCAL), "response never contains the address");
 
         var sent = mailbox.getMailMessagesSentTo(ADDRESS);
         assertEquals(1, sent.size());
         assertEquals(Alerts.TEST_MESSAGE, sent.getFirst().getText());
 
-        byte[] stored = QuarkusTransaction.requiringNew().call(
-                () -> AlertChannel.find(erikaId, AlertChannel.Kind.EMAIL).encryptedTarget);
-        assertFalse(new String(stored, StandardCharsets.ISO_8859_1).contains(LOCAL), "stored as ciphertext");
+        byte[] stored =
+                QuarkusTransaction.requiringNew()
+                        .call(() ->
+                                AlertChannel.find(erikaId, AlertChannel.Kind.EMAIL)
+                                        .encryptedTarget);
+        assertFalse(
+                new String(stored, StandardCharsets.ISO_8859_1).contains(LOCAL),
+                "stored as ciphertext");
 
-        String list = given().get("/api/me/alerts").then().statusCode(200)
-                .body("$", hasSize(1)).body("[0].kind", equalTo("EMAIL")).extract().asString();
+        String list =
+                given().get("/api/me/alerts")
+                        .then()
+                        .statusCode(200)
+                        .body("$", hasSize(1))
+                        .body("[0].kind", equalTo("EMAIL"))
+                        .extract()
+                        .asString();
         assertFalse(list.contains(LOCAL));
     }
 
     @Test
     void invalidAddressIs400AndStoresNothing() {
-        given().contentType(ContentType.JSON).body(Map.of("address", LOCAL + "@nodot"))
-                .put("/api/me/alerts/email").then().statusCode(400)
+        given().contentType(ContentType.JSON)
+                .body(Map.of("address", LOCAL + "@nodot"))
+                .put("/api/me/alerts/email")
+                .then()
+                .statusCode(400)
                 .body("errors", hasItem("email address is not valid"));
         assertEquals(0, mailbox.getTotalMessagesSent());
         given().get("/api/me/alerts").then().body("$", empty());
@@ -157,10 +199,16 @@ class EmailAlertResourceTest {
     @Test
     void refusalOnSaveIs400AndStoresNothing() {
         failure = refusal();
-        given().contentType(ContentType.JSON).body(Map.of("address", ADDRESS)).put("/api/me/alerts/email")
-                .then().statusCode(400)
-                .body("errors", hasItem("The mail server did not accept this address. "
-                        + "Check it for typos or use another one."));
+        given().contentType(ContentType.JSON)
+                .body(Map.of("address", ADDRESS))
+                .put("/api/me/alerts/email")
+                .then()
+                .statusCode(400)
+                .body(
+                        "errors",
+                        hasItem(
+                                "The mail server did not accept this address. "
+                                        + "Check it for typos or use another one."));
         given().get("/api/me/alerts").then().body("$", empty());
     }
 
@@ -176,10 +224,18 @@ class EmailAlertResourceTest {
         save(200);
         failure = refusal();
         at(T0.plusSeconds(60));
-        given().post("/api/me/alerts/email/test").then().statusCode(409)
-                .body("errors", hasItem("The mail server no longer accepts this address. "
-                        + "Enter it again or use another one."));
-        given().get("/api/me/alerts").then().body("[0].working", equalTo(false)).body("[0].brokenAt", notNullValue());
+        given().post("/api/me/alerts/email/test")
+                .then()
+                .statusCode(409)
+                .body(
+                        "errors",
+                        hasItem(
+                                "The mail server no longer accepts this address. "
+                                        + "Enter it again or use another one."));
+        given().get("/api/me/alerts")
+                .then()
+                .body("[0].working", equalTo(false))
+                .body("[0].brokenAt", notNullValue());
 
         failure = null;
         at(T0.plusSeconds(120));
@@ -193,7 +249,9 @@ class EmailAlertResourceTest {
         save(200);
         failure = refusal();
         assertEquals(0, alerts.notify(erikaId, "Leave by 07:24"));
-        assertTrue(logs.stream().anyMatch(l -> l != null && l.contains("via EMAIL failed")), "logged: " + logs);
+        assertTrue(
+                logs.stream().anyMatch(l -> l != null && l.contains("via EMAIL failed")),
+                "logged: " + logs);
     }
 
     @Test
@@ -212,6 +270,8 @@ class EmailAlertResourceTest {
     void deletingTheAccountDeletesTheEmailChannel() {
         save(200);
         given().delete("/api/me").then().statusCode(204);
-        assertNull(QuarkusTransaction.requiringNew().call(() -> AlertChannel.find(erikaId, AlertChannel.Kind.EMAIL)));
+        assertNull(
+                QuarkusTransaction.requiringNew()
+                        .call(() -> AlertChannel.find(erikaId, AlertChannel.Kind.EMAIL)));
     }
 }

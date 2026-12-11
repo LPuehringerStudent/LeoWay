@@ -1,0 +1,8 @@
+#
+#Fri Dec 11 09:06:47 CET 2026
+classes\ should\ bind\ query\ parameters\ to\ typed\ values\ or\ validate\ them,\ because\ Quarkus\ REST\ binds\ LocalDate,\ enums\ and\ numbers\ itself;\ a\ plain\ String\ needs\ a\ Bean\ Validation\ constraint\ such\ as\ @Pattern\ or\ @Size=c8d7ae54-6343-4336-bd6c-bf3cf8a17c0c
+methods\ should\ not\ have\ a\ vague\ name\ like\ date(),\ cell()\ or\ number(),\ because\ a\ method\ name\ is\ a\ verb\ phrase\ that\ says\ what\ it\ does,\ e.g.\ parseDate()\ or\ escapeCsvCell()=ab05bd9b-66da-4b06-b043-27b8c57d65df
+no\ classes\ should\ depend\ on\ classes\ that\ belong\ to\ any\ of\ [java.net.http.HttpClient],\ because\ outgoing\ HTTP\ uses\ a\ Quarkus\ REST\ client\ (@RegisterRestClient)\ with\ typed\ records=ee42b35c-a8a2-4313-8562-e2f05776bcea
+no\ classes\ that\ are\ annotated\ with\ @Path\ should\ depend\ on\ classes\ that\ are\ annotated\ with\ @Path,\ because\ shared\ logic\ belongs\ in\ a\ service\ that\ both\ resources\ inject=108845c1-1007-4837-a64e-e12b1fa7ad0d
+no\ classes\ that\ reside\ outside\ of\ package\ 'at.leoway.api.time..'\ should\ call\ method\ Clock.systemUTC()\ or\ should\ call\ method\ Clock.systemDefaultZone()\ or\ should\ call\ method\ Instant.now()\ or\ should\ call\ method\ LocalDate.now()\ or\ should\ call\ method\ LocalTime.now()\ or\ should\ call\ method\ LocalDateTime.now()\ or\ should\ call\ method\ ZonedDateTime.now(),\ because\ the\ current\ time\ comes\ from\ the\ injected\ CDI\ Clock,\ so\ tests\ swap\ it\ with\ QuarkusMock\ instead\ of\ a\ useClock()\ setter=1a59c19d-3466-40e6-98c2-e86270a407af
+slices\ matching\ 'at.leoway.api.(*)..'\ should\ be\ free\ of\ cycles,\ because\ feature\ packages\ depend\ on\ each\ other\ in\ one\ direction\ only=b6ed0b50-5576-46e7-a75b-9d007857da0a

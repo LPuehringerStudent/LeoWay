@@ -5,7 +5,13 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { clock } from '../core/leave-by-api';
-import { AppealDraft, LatenessApi, LatenessConnection, LatenessEntry, LatenessList } from '../core/lateness-api';
+import {
+  AppealDraft,
+  LatenessApi,
+  LatenessConnection,
+  LatenessEntry,
+  LatenessList,
+} from '../core/lateness-api';
 import { AppealBasis } from '../core/verify-api';
 import { TimeSourceLabel } from '../shared/time-source';
 
@@ -68,7 +74,9 @@ export class LatenessPage implements OnInit {
     try {
       const draft = await firstValueFrom(this.api.draftAppeal(e.id));
       this.editor.set({ entryId: e.id, draft, to: '', subject: draft.subject, body: draft.body });
-      this.updateEntry(e.id, { appeal: { id: draft.id, createdAt: new Date().toISOString(), expiresAt: draft.expiresAt } });
+      this.updateEntry(e.id, {
+        appeal: { id: draft.id, createdAt: new Date().toISOString(), expiresAt: draft.expiresAt },
+      });
     } catch (err) {
       const status = err instanceof HttpErrorResponse ? err.status : 0;
       this.appealError.set({
@@ -84,15 +92,22 @@ export class LatenessPage implements OnInit {
   }
 
   protected async revoke(e: LatenessEntry) {
-    if (!e.appeal) return;
+    if (!e.appeal) {
+      return;
+    }
     this.busy.set(e.id);
     this.appealError.set(null);
     try {
       await firstValueFrom(this.api.revokeAppeal(e.appeal.id));
       this.updateEntry(e.id, { appeal: null });
-      if (this.editor()?.entryId === e.id) this.editor.set(null);
+      if (this.editor()?.entryId === e.id) {
+        this.editor.set(null);
+      }
     } catch {
-      this.appealError.set({ entryId: e.id, text: 'The link could not be withdrawn. Please try again later.' });
+      this.appealError.set({
+        entryId: e.id,
+        text: 'The link could not be withdrawn. Please try again later.',
+      });
     } finally {
       this.busy.set(null);
     }
@@ -108,7 +123,9 @@ export class LatenessPage implements OnInit {
 
   private updateEntry(id: number, change: Partial<LatenessEntry>) {
     const s = this.state();
-    if (s.kind !== 'ready') return;
+    if (s.kind !== 'ready') {
+      return;
+    }
     const entries = s.list.entries.map((x) => (x.id === id ? { ...x, ...change } : x));
     this.state.set({ kind: 'ready', list: { ...s.list, entries } });
   }
@@ -124,7 +141,11 @@ export class LatenessPage implements OnInit {
 
   /** "6 January" from an ISO time. */
   protected date(t: string): string {
-    return new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/Vienna' });
+    return new Date(t).toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'Europe/Vienna',
+    });
   }
 
   protected basisText(basis: AppealBasis): string {
@@ -139,9 +160,15 @@ export class LatenessPage implements OnInit {
   }
 
   protected delayText(c: LatenessConnection): string {
-    if (c.cancelled) return 'reported cancelled';
-    if (c.delayMinutes === null) return 'no live data recorded';
-    if (c.delayMinutes <= 0) return c.delayMinutes < 0 ? `${-c.delayMinutes} min early` : 'on time';
+    if (c.cancelled) {
+      return 'reported cancelled';
+    }
+    if (c.delayMinutes === null) {
+      return 'no live data recorded';
+    }
+    if (c.delayMinutes <= 0) {
+      return c.delayMinutes < 0 ? `${-c.delayMinutes} min early` : 'on time';
+    }
     return `${c.delayMinutes} min late`;
   }
 }

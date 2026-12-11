@@ -25,8 +25,13 @@ class WebUntisClientTest {
     @BeforeEach
     void start() throws Exception {
         fake = new FakeWebUntis(0);
-        client = new WebUntisClient(HttpClient.newHttpClient(), new ObjectMapper(), URI.create(fake.baseUrl()),
-                "htl-leonding", Clock.systemUTC());
+        client =
+                new WebUntisClient(
+                        HttpClient.newHttpClient(),
+                        new ObjectMapper(),
+                        URI.create(fake.baseUrl()),
+                        "htl-leonding",
+                        Clock.systemUTC());
     }
 
     @AfterEach
@@ -45,9 +50,15 @@ class WebUntisClientTest {
 
     @Test
     void rejectedKeyGivesKeyRejected() {
-        var e = assertThrows(WebUntisException.class, () -> client.login("someone.else", FakeWebUntis.KEY));
+        var e =
+                assertThrows(
+                        WebUntisException.class,
+                        () -> client.login("someone.else", FakeWebUntis.KEY));
         assertEquals(Reason.KEY_REJECTED, e.reason());
-        var invalid = assertThrows(WebUntisException.class, () -> client.login(FakeWebUntis.USER, "not base32!"));
+        var invalid =
+                assertThrows(
+                        WebUntisException.class,
+                        () -> client.login(FakeWebUntis.USER, "not base32!"));
         assertEquals(Reason.KEY_REJECTED, invalid.reason());
     }
 
@@ -57,7 +68,9 @@ class WebUntisClientTest {
         List<Lesson> lessons = client.timetable(THU, THU.plusDays(1));
         assertEquals(4, lessons.size());
         assertEquals(Lesson.Status.CANCELLED, lessons.getFirst().status());
-        assertTrue(fake.requests.stream().anyMatch(r -> r.contains("\"id\":4711") && r.contains("\"type\":5")));
+        assertTrue(
+                fake.requests.stream()
+                        .anyMatch(r -> r.contains("\"id\":4711") && r.contains("\"type\":5")));
 
         // 08:00 is cancelled, the irregular 08:55 lesson counts.
         Lesson first = FirstLesson.on(THU, lessons).orElseThrow();
@@ -71,7 +84,13 @@ class WebUntisClientTest {
     void absencesKeepOnlyDateAndTime() {
         client.login(FakeWebUntis.USER, FakeWebUntis.KEY);
         List<Absence> absences = client.absences(THU.minusDays(7), THU);
-        assertEquals(List.of(new Absence(LocalDate.of(2026, 11, 4), LocalTime.of(8, 0), LocalTime.of(8, 10))), absences);
+        assertEquals(
+                List.of(
+                        new Absence(
+                                LocalDate.of(2026, 11, 4),
+                                LocalTime.of(8, 0),
+                                LocalTime.of(8, 10))),
+                absences);
         assertFalse(absences.toString().contains("SECRET"));
     }
 
@@ -79,16 +98,29 @@ class WebUntisClientTest {
     void examsAreRequestedWithoutGrades() {
         client.login(FakeWebUntis.USER, FakeWebUntis.KEY);
         List<Exam> exams = client.exams(THU, THU.plusDays(7));
-        assertEquals(new Exam(LocalDate.of(2026, 11, 10), LocalTime.of(10, 0), LocalTime.of(10, 50), "AM"), exams.getFirst());
-        assertTrue(fake.requests.stream().anyMatch(r -> r.contains("/api/exams") && r.contains("withGrades=false")));
+        assertEquals(
+                new Exam(
+                        LocalDate.of(2026, 11, 10),
+                        LocalTime.of(10, 0),
+                        LocalTime.of(10, 50),
+                        "AM"),
+                exams.getFirst());
+        assertTrue(
+                fake.requests.stream()
+                        .anyMatch(r -> r.contains("/api/exams") && r.contains("withGrades=false")));
     }
 
     @Test
     void onlyAllowListedCallsExist() {
-        assertEquals(java.util.Set.of("getUserData2017", "getTimetable", "getTimegridUnits", "logout"),
+        assertEquals(
+                java.util.Set.of("getUserData2017", "getTimetable", "getTimegridUnits", "logout"),
                 WebUntisClient.ALLOWED_RPC);
-        assertTrue(WebUntisClient.ALLOWED_REST.stream().noneMatch(p -> p.contains("message") || p.contains("homework")
-                || p.contains("grade")));
+        assertTrue(
+                WebUntisClient.ALLOWED_REST.stream()
+                        .noneMatch(p ->
+                                p.contains("message")
+                                        || p.contains("homework")
+                                        || p.contains("grade")));
     }
 
     @Test
@@ -102,7 +134,10 @@ class WebUntisClientTest {
     @Test
     void unreachableServerIsUnavailable() {
         fake.close();
-        var e = assertThrows(WebUntisException.class, () -> client.login(FakeWebUntis.USER, FakeWebUntis.KEY));
+        var e =
+                assertThrows(
+                        WebUntisException.class,
+                        () -> client.login(FakeWebUntis.USER, FakeWebUntis.KEY));
         assertEquals(Reason.UNAVAILABLE, e.reason());
     }
 }

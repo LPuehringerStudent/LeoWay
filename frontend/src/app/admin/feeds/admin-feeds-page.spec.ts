@@ -5,16 +5,27 @@ import { of, Subject, throwError } from 'rxjs';
 import { AdminFeed, AdminFeedsApi } from '../../core/admin-feeds-api';
 import { AdminFeedsPage } from './admin-feeds-page';
 
-const feed: AdminFeed = { feedId: 'linz-ag', state: 'OK', lastSuccessAt: '2026-11-18T08:00:00Z', lastErrorAt: null, lastError: null };
+const feed: AdminFeed = {
+  feedId: 'linz-ag',
+  state: 'OK',
+  lastSuccessAt: '2026-11-18T08:00:00Z',
+  lastErrorAt: null,
+  lastError: null,
+};
 
 describe('AdminFeedsPage', () => {
   const list = vi.fn();
   beforeEach(() => {
     vi.useFakeTimers();
     list.mockReset().mockReturnValue(of([feed]));
-    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: AdminFeedsApi, useValue: { list } }] });
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), { provide: AdminFeedsApi, useValue: { list } }],
+    });
   });
-  afterEach(() => { TestBed.resetTestingModule(); vi.useRealTimers(); });
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    vi.useRealTimers();
+  });
 
   async function render() {
     const fixture = TestBed.createComponent(AdminFeedsPage);
@@ -50,7 +61,7 @@ describe('AdminFeedsPage', () => {
     expect(list).toHaveBeenCalledTimes(3);
   });
 
-  it.each([401, 403])('shows Not allowed for HTTP %s and stops polling', async status => {
+  it.each([401, 403])('shows Not allowed for HTTP %s and stops polling', async (status) => {
     list.mockReturnValue(throwError(() => new HttpErrorResponse({ status })));
     const { page, text } = await render();
     expect(text()).toContain('Not allowed');
@@ -84,10 +95,17 @@ describe('AdminFeedsPage', () => {
   });
 
   it('shows STALE and DOWN with text and historical error details', async () => {
-    list.mockReturnValue(of([
-      { ...feed, state: 'STALE', lastErrorAt: feed.lastSuccessAt, lastError: '<script>bad()</script>' },
-      { ...feed, feedId: 'other', state: 'DOWN', lastSuccessAt: null },
-    ]));
+    list.mockReturnValue(
+      of([
+        {
+          ...feed,
+          state: 'STALE',
+          lastErrorAt: feed.lastSuccessAt,
+          lastError: '<script>bad()</script>',
+        },
+        { ...feed, feedId: 'other', state: 'DOWN', lastSuccessAt: null },
+      ]),
+    );
     const { page, text } = await render();
     expect(text()).toContain('2 feeds need attention');
     expect(text()).toContain('STALE');

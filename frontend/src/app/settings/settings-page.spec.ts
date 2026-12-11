@@ -36,8 +36,12 @@ describe('SettingsPage', () => {
     expect(description.textContent).toContain('lateness entries, appeals and warnings');
     expect(description.textContent).toContain('Recorded public transport delays stay.');
     // The test DOM does not implement native modal behavior.
-    dialog.showModal = () => { dialog.open = true; };
-    dialog.close = () => { dialog.open = false; };
+    dialog.showModal = () => {
+      dialog.open = true;
+    };
+    dialog.close = () => {
+      dialog.open = false;
+    };
     page.querySelector<HTMLButtonElement>('.delete-card button')!.click();
     expect(dialog.open).toBe(true);
     http.expectNone('/api/me');

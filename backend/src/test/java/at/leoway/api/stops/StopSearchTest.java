@@ -4,8 +4,8 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
-import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasSize;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -17,14 +17,16 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** GET /api/stops (#57) against a fake Linz AG stop finder on the port in %test.leoway.feeds.linz-ag.base-url. */
+/**
+ * GET /api/stops (#57) against a fake Linz AG stop finder on the port in
+ * %test.leoway.feeds.linz-ag.base-url.
+ */
 @QuarkusTest
 @TestSecurity(user = "anna", roles = Roles.STUDENT)
 class StopSearchTest {
     FakeLinzAg fake;
 
-    @Inject
-    StopFinder finder;
+    @Inject StopFinder finder;
 
     @BeforeEach
     void start() throws Exception {
@@ -39,7 +41,10 @@ class StopSearchTest {
 
     @Test
     void findsStopsBestFirstAndNoAddresses() {
-        given().queryParam("q", "Auwiesen").get("/api/stops").then().statusCode(200)
+        given().queryParam("q", "Auwiesen")
+                .get("/api/stops")
+                .then()
+                .statusCode(200)
                 .body("id", contains("60501810", "60502210", "60508077"))
                 .body("name[0]", equalTo("Linz/Donau, Auwiesen"));
     }
@@ -48,26 +53,42 @@ class StopSearchTest {
     void asksForStopsOnly() {
         given().queryParam("q", "auwiesen").get("/api/stops").then().statusCode(200);
         assertTrue(fake.queries.getFirst().contains("anyObjFilter_sf=2"), fake.queries.getFirst());
-        assertTrue(fake.queries.getFirst().contains("coordOutputFormat=WGS84"), fake.queries.getFirst());
+        assertTrue(
+                fake.queries.getFirst().contains("coordOutputFormat=WGS84"),
+                fake.queries.getFirst());
     }
 
     @Test
     void handlesASingleMatchAndNoMatch() {
-        given().queryParam("q", "Meixnerkr").get("/api/stops").then().statusCode(200)
-                .body("$", hasSize(1)).body("[0].id", equalTo("60500120"));
-        given().queryParam("q", "xyzzy").get("/api/stops").then().statusCode(200).body("$", empty());
+        given().queryParam("q", "Meixnerkr")
+                .get("/api/stops")
+                .then()
+                .statusCode(200)
+                .body("$", hasSize(1))
+                .body("[0].id", equalTo("60500120"));
+        given().queryParam("q", "xyzzy")
+                .get("/api/stops")
+                .then()
+                .statusCode(200)
+                .body("$", empty());
     }
 
     @Test
     void cachesNormalisedQueries() {
         given().queryParam("q", "Auwiesen").get("/api/stops").then().statusCode(200);
-        given().queryParam("q", "  auwiesen ").get("/api/stops").then().statusCode(200).body("$", hasSize(3));
+        given().queryParam("q", "  auwiesen ")
+                .get("/api/stops")
+                .then()
+                .statusCode(200)
+                .body("$", hasSize(3));
         assertEquals(1, fake.queries.size());
     }
 
     @Test
     void rejectsTooShortOrTooLongQueries() {
-        given().get("/api/stops").then().statusCode(400)
+        given().get("/api/stops")
+                .then()
+                .statusCode(400)
                 .body("errors", hasItem("q must have 2 to 60 characters"));
         given().queryParam("q", " a ").get("/api/stops").then().statusCode(400);
         given().queryParam("q", "x".repeat(61)).get("/api/stops").then().statusCode(400);
@@ -88,7 +109,9 @@ class StopSearchTest {
     }
 
     @Test
-    @TestSecurity(user = "root", roles = {Roles.ADMIN, Roles.STUDENT})
+    @TestSecurity(
+            user = "root",
+            roles = {Roles.ADMIN, Roles.STUDENT})
     void adminCanSearchStopsForOwnRoutes() {
         given().queryParam("q", "auwiesen").get("/api/stops").then().statusCode(200);
     }

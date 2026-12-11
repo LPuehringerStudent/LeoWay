@@ -20,7 +20,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-/** GET /api/me/lateness (#121): own entries of the last 30 days with the matched recorded connection. */
+/**
+ * GET /api/me/lateness (#121): own entries of the last 30 days with the matched recorded
+ * connection.
+ */
 @QuarkusTest
 @TestSecurity(user = "lena", roles = Roles.STUDENT)
 class LatenessResourceTest {
@@ -28,8 +31,7 @@ class LatenessResourceTest {
     static final String SCHOOL = "60500120";
     static final LocalDate DAY = LocalDate.of(2026, 12, 2);
 
-    @Inject
-    LatenessResource resource;
+    @Inject LatenessResource resource;
 
     long lena;
     long otherEntry;
@@ -39,31 +41,33 @@ class LatenessResourceTest {
     @BeforeEach
     void seed() {
         resource.useClock(Clock.fixed(Instant.parse("2026-12-07T10:00:00Z"), ZoneOffset.UTC));
-        QuarkusTransaction.requiringNew().run(() -> {
-            Student s = new Student();
-            s.username = "lena";
-            s.persist();
-            lena = s.id;
-            Student o = new Student();
-            o.username = "lena-other";
-            o.persist();
-            SavedRoute r = new SavedRoute();
-            r.studentId = lena;
-            r.homeStopId = HOME;
-            r.schoolStopId = SCHOOL;
-            r.walkToStopMinutes = 4;
-            r.walkToSchoolMinutes = 5;
-            r.bufferMinutes = 5;
-            r.persist();
-            // 2.12.: lesson 08:00, arrived 08:07. 4.12.: no recorded trip. 1.11.: older than 30 days.
-            matched = entry(lena, DAY, "07:00", "07:07");
-            unmatched = entry(lena, LocalDate.of(2026, 12, 4), "07:00", "07:03");
-            entry(lena, LocalDate.of(2026, 11, 1), "07:00", "07:10");
-            otherEntry = entry(o.id, DAY, "07:00", "07:20");
-            record("late-test-19", SCHOOL, "06:52", 2, "06:40", null);
-            record("late-test-19", SCHOOL, "06:52", 7, "06:50", null);
-            record("late-test-early", SCHOOL, "06:37", 0, "06:36", null);
-        });
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    Student s = new Student();
+                    s.username = "lena";
+                    s.persist();
+                    lena = s.id;
+                    Student o = new Student();
+                    o.username = "lena-other";
+                    o.persist();
+                    SavedRoute r = new SavedRoute();
+                    r.studentId = lena;
+                    r.homeStopId = HOME;
+                    r.schoolStopId = SCHOOL;
+                    r.walkToStopMinutes = 4;
+                    r.walkToSchoolMinutes = 5;
+                    r.bufferMinutes = 5;
+                    r.persist();
+                    // 2.12.: lesson 08:00, arrived 08:07. 4.12.: no recorded trip. 1.11.: older
+                    // than 30 days.
+                    matched = entry(lena, DAY, "07:00", "07:07");
+                    unmatched = entry(lena, LocalDate.of(2026, 12, 4), "07:00", "07:03");
+                    entry(lena, LocalDate.of(2026, 11, 1), "07:00", "07:10");
+                    otherEntry = entry(o.id, DAY, "07:00", "07:20");
+                    record("late-test-19", SCHOOL, "06:52", 2, "06:40", null);
+                    record("late-test-19", SCHOOL, "06:52", 7, "06:50", null);
+                    record("late-test-early", SCHOOL, "06:37", 0, "06:36", null);
+                });
     }
 
     static long entry(long student, LocalDate day, String startZ, String endZ) {
@@ -76,7 +80,13 @@ class LatenessResourceTest {
         return e.id;
     }
 
-    static void record(String trip, String stop, String plannedZ, Integer delay, String collectedZ, String status) {
+    static void record(
+            String trip,
+            String stop,
+            String plannedZ,
+            Integer delay,
+            String collectedZ,
+            String status) {
         DelayRecord r = new DelayRecord();
         r.source = "linz-ag";
         r.tripId = trip;
@@ -94,15 +104,18 @@ class LatenessResourceTest {
     @AfterEach
     void clean() {
         resource.useClock(Clock.systemUTC());
-        QuarkusTransaction.requiringNew().run(() -> {
-            Student.delete("username in ?1", java.util.List.of("lena", "lena-other"));
-            DelayRecord.delete("tripId like 'late-test-%'");
-        });
+        QuarkusTransaction.requiringNew()
+                .run(() -> {
+                    Student.delete("username in ?1", java.util.List.of("lena", "lena-other"));
+                    DelayRecord.delete("tripId like 'late-test-%'");
+                });
     }
 
     @Test
     void listsOwnEntriesOfTheLast30DaysWithTheMatchedDelay() {
-        given().get("/api/me/lateness").then().statusCode(200)
+        given().get("/api/me/lateness")
+                .then()
+                .statusCode(200)
                 .body("days", equalTo(30))
                 .body("hasRoute", equalTo(true))
                 .body("entries", hasSize(2))
@@ -121,7 +134,10 @@ class LatenessResourceTest {
 
     @Test
     void anotherStudentsEntryIs404() {
-        given().get("/api/me/lateness/" + matched).then().statusCode(200).body("minutesLate", equalTo(7));
+        given().get("/api/me/lateness/" + matched)
+                .then()
+                .statusCode(200)
+                .body("minutesLate", equalTo(7));
         given().get("/api/me/lateness/" + otherEntry).then().statusCode(404);
         given().get("/api/me/lateness/999999999").then().statusCode(404);
     }
@@ -129,7 +145,9 @@ class LatenessResourceTest {
     @Test
     void withoutARouteEntriesHaveNoMatch() {
         QuarkusTransaction.requiringNew().run(() -> SavedRoute.delete("studentId", lena));
-        given().get("/api/me/lateness").then().statusCode(200)
+        given().get("/api/me/lateness")
+                .then()
+                .statusCode(200)
                 .body("hasRoute", equalTo(false))
                 .body("entries", hasSize(2))
                 .body("entries.connection", everyItem(nullValue()));
@@ -137,8 +155,11 @@ class LatenessResourceTest {
 
     @Test
     void recordWithoutLiveDataIsTimetableOnly() {
-        QuarkusTransaction.requiringNew().run(() -> record("late-test-19", SCHOOL, "06:52", null, "06:55", null));
-        given().get("/api/me/lateness/" + matched).then().statusCode(200)
+        QuarkusTransaction.requiringNew()
+                .run(() -> record("late-test-19", SCHOOL, "06:52", null, "06:55", null));
+        given().get("/api/me/lateness/" + matched)
+                .then()
+                .statusCode(200)
                 .body("connection.delayMinutes", nullValue())
                 .body("connection.source", equalTo("TIMETABLE"));
     }

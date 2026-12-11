@@ -35,13 +35,31 @@ jobs:
           distribution: temurin
           java-version: "25"
           cache: maven
-      - name: Build and test
+      # Also runs the code quality gates (#183): Spotless check, Checkstyle, ArchitectureTest, JaCoCo minimum.
+      - name: Build, test and check code quality
         run: mvn -B verify
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/target/jacoco-report/
+          if-no-files-found: ignore
       - name: Check docs/api/openapi.yaml is up to date
         working-directory: .
         run: |
           git diff --exit-code docs/api/openapi.yaml || {
             echo "::error::docs/api/openapi.yaml is outdated. Run 'mvn -f backend/pom.xml package' and commit it."; exit 1; }
+      # Fixed architecture violations leave the frozen baseline; the smaller baseline must be committed.
+      - name: Check the ArchUnit baseline is committed
+        working-directory: .
+        run: |
+          store=backend/src/test/resources/archunit_store
+          if [ -n "$(git status --porcelain -- "$store")" ]; then
+            git status --short -- "$store"
+            echo "::error::$store changed. Run 'mvn -f backend/pom.xml test -Dtest=ArchitectureTest' and commit the store."
+            exit 1
+          fi
       # Starts the packaged API against a fresh PostgreSQL: catches broken Flyway migrations.
       - name: Start API and check readiness
         env:
@@ -71,6 +89,11 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      # Code quality gates (#183). Fix locally with 'npm run format' and 'npx eslint src --fix'.
+      - name: Check formatting
+        run: npm run format:check
+      - name: Lint
+        run: npm run lint
       - name: Test
         run: npx ng test --watch=false
       - name: Build

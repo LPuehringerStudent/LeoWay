@@ -12,21 +12,29 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/** A local stand-in for WebUntis that replays synthetic responses from src/test/resources/webuntis. */
+/**
+ * A local stand-in for WebUntis that replays synthetic responses from src/test/resources/webuntis.
+ */
 public class FakeWebUntis implements AutoCloseable {
     public static final String USER = "test.student";
     public static final String ADMIN = "root.admin";
+
     /** Base32 test key; the fake accepts any 6-digit code for it. */
     public static final String KEY = "JBSWY3DPEHPK3PXP";
 
     public final List<String> requests = new CopyOnWriteArrayList<>();
+
     /** WebUntis users whose key is accepted. Remove one to simulate a revoked key. */
     public final Set<String> users = ConcurrentHashMap.newKeySet();
+
     /** Replaces timetable.json / absences.json when set, e.g. to cancel a lesson overnight. */
     public volatile String timetable;
+
     public volatile String absences;
+
     /** Replaces exams.json when set; "FAIL" answers HTTP 500. */
     public volatile String exams;
+
     private final HttpServer server;
 
     public FakeWebUntis(int port) throws IOException {
@@ -50,25 +58,51 @@ public class FakeWebUntis implements AutoCloseable {
 
         switch (path) {
             case "/WebUntis/jsonrpc_intern.do" -> {
-                if (users.stream().anyMatch(u -> body.contains("\"user\":\"" + u + "\"")) && body.matches("(?s).*\"otp\":\"\\d{6}\".*")) {
-                    ex.getResponseHeaders().add("Set-Cookie", "JSESSIONID=fake-session; Path=/WebUntis");
+                if (users.stream().anyMatch(u -> body.contains("\"user\":\"" + u + "\""))
+                        && body.matches("(?s).*\"otp\":\"\\d{6}\".*")) {
+                    ex.getResponseHeaders()
+                            .add("Set-Cookie", "JSESSIONID=fake-session; Path=/WebUntis");
                     reply(ex, 200, "{\"jsonrpc\":\"2.0\",\"id\":\"leoway\",\"result\":{}}");
                 } else {
-                    reply(ex, 200, "{\"jsonrpc\":\"2.0\",\"id\":\"leoway\",\"error\":{\"code\":-8504,\"message\":\"bad credentials\"}}");
+                    reply(
+                            ex,
+                            200,
+                            "{\"jsonrpc\":\"2.0\",\"id\":\"leoway\",\"error\":{\"code\":-8504,\"message\":\"bad"
+                                + " credentials\"}}");
                 }
             }
             case "/WebUntis/jsonrpc.do" -> {
-                if (!session) reply(ex, 200, "{\"error\":{\"code\":-8520,\"message\":\"not authenticated\"}}");
-                else if (body.contains("\"getTimetable\"")) reply(ex, 200, timetable != null ? timetable : resource("timetable.json"));
-                else if (body.contains("\"getTimegridUnits\"")) reply(ex, 200, "{\"result\":[{\"day\":2,\"timeUnits\":[{\"startTime\":800,\"endTime\":850}]}]}");
-                else if (body.contains("\"logout\"")) reply(ex, 200, "{\"result\":null}");
-                else reply(ex, 200, "{\"error\":{\"code\":-32601,\"message\":\"unknown\"}}");
+                if (!session) {
+                    reply(
+                            ex,
+                            200,
+                            "{\"error\":{\"code\":-8520,\"message\":\"not authenticated\"}}");
+                } else if (body.contains("\"getTimetable\"")) {
+                    reply(ex, 200, timetable != null ? timetable : resource("timetable.json"));
+                } else if (body.contains("\"getTimegridUnits\"")) {
+                    reply(
+                            ex,
+                            200,
+                            "{\"result\":[{\"day\":2,\"timeUnits\":[{\"startTime\":800,\"endTime\":850}]}]}");
+                } else if (body.contains("\"logout\"")) {
+                    reply(ex, 200, "{\"result\":null}");
+                } else {
+                    reply(ex, 200, "{\"error\":{\"code\":-32601,\"message\":\"unknown\"}}");
+                }
             }
-            case "/WebUntis/api/app/config" -> reply(ex, session ? 200 : 401, resource("app-config.json"));
-            case "/WebUntis/api/classreg/absences/students" -> reply(ex, session ? 200 : 401, absences != null ? absences : resource("absences.json"));
+            case "/WebUntis/api/app/config" ->
+                    reply(ex, session ? 200 : 401, resource("app-config.json"));
+            case "/WebUntis/api/classreg/absences/students" ->
+                    reply(
+                            ex,
+                            session ? 200 : 401,
+                            absences != null ? absences : resource("absences.json"));
             case "/WebUntis/api/exams" -> {
-                if ("FAIL".equals(exams)) reply(ex, 500, "{}");
-                else reply(ex, session ? 200 : 401, exams != null ? exams : resource("exams.json"));
+                if ("FAIL".equals(exams)) {
+                    reply(ex, 500, "{}");
+                } else {
+                    reply(ex, session ? 200 : 401, exams != null ? exams : resource("exams.json"));
+                }
             }
             default -> reply(ex, 404, "{}");
         }
